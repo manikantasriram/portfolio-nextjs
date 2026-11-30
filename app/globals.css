@@ -1289,9 +1289,29 @@
     border-radius: 50%;
     background: currentColor;
   }
-  .pstatus[data-status="live"] {
+  .pstatus[data-status="live"],
+  .pstatus[data-status="released"] {
     color: color-mix(in srgb, var(--ok) 80%, var(--ink));
     background: color-mix(in srgb, var(--ok) 11%, transparent);
+  }
+  .ptags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .ptags .pstatus {
+    margin-bottom: 0;
+  }
+  /* "Built with Claude Code": Claude's clay colour, same pill shape. */
+  .pbuilt {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font: var(--fs-xs) / 1 var(--f-mono);
+    color: color-mix(in srgb, #d97757 82%, var(--ink));
+    background: color-mix(in srgb, #d97757 13%, transparent);
   }
   .plinks {
     display: flex;

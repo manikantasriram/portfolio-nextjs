@@ -128,8 +128,10 @@ export interface Project {
   name: string;
   description: string;
   stack: string[];
-  /** "live" = deployed, "in progress" = still being built. */
-  status?: "live" | "in progress";
+  /** "live" = deployed, "released" = a downloadable app, "in progress" = still being built. */
+  status?: "live" | "released" | "in progress";
+  /** Shown as a tag next to the status, e.g. how the project was built. */
+  builtWith?: string;
   links?: { demo?: string; code?: string };
 }
 
@@ -178,6 +180,14 @@ export const projects: Project[] = [
       demo: "https://nexusflow-manikanta.vercel.app",
       code: "https://github.com/manikantasriram/nexusflow",
     },
+  },
+  {
+    name: "Strider — Scrolling Window Manager for Windows",
+    description:
+      "A native Windows 10/11 app that lines every open window up on one endless horizontal strip, so you move between full-size windows with the keyboard, mouse wheel or touchpad instead of digging through overlaps. It has stacks and tabs, a bento grid that fits every window on one screen and resizes its neighbours live as you drag an edge, pinned columns, an animated dot-island indicator, per-app rules, multi-monitor support and session restore, plus a tray settings app where every change applies instantly. Built entirely with Claude Code: I set the product direction, design and testing bar, and Claude wrote the Rust and React. Shipped as v1.0 with 100 unit tests and a 57-check end-to-end suite that drives real keyboard and mouse input.",
+    stack: ["Claude Code", "Rust", "Win32 API", "Tauri", "React", "Motion"],
+    status: "released",
+    builtWith: "Built with Claude Code",
   },
 ];
 
@@ -294,6 +304,11 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
 
 /** Tools that appear in project stacks but not in the Skills section. */
 const stackOnlyIcons: Record<string, SkillIcon> = {
+  "Claude Code": badge("Cl", "#ffffff", "#D97757", true),
+  Rust: badge("Rs", "#ffffff", "#B7410E", true),
+  "Win32 API": badge("W3", "#ffffff", "#0078D4", true),
+  Tauri: badge("Ta", "#1B1B1D", "#FFC131", true),
+  Motion: badge("Mo", "#1B1B1D", "#FFF312", true),
   "TanStack Query": icon("tanstack"),
   Zustand: icon("zustand"),
   SQLAlchemy: icon("sqlalchemy"),

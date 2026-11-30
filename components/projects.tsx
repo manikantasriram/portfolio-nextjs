@@ -12,10 +12,15 @@ export function ProjectList() {
           </p>
           <h3>{p.name}</h3>
           <div className="pbody">
-            {p.status && (
-              <p className="pstatus" data-status={p.status}>
-                <i aria-hidden="true" />
-                {p.status}
+            {(p.status || p.builtWith) && (
+              <p className="ptags">
+                {p.status && (
+                  <span className="pstatus" data-status={p.status}>
+                    <i aria-hidden="true" />
+                    {p.status}
+                  </span>
+                )}
+                {p.builtWith && <span className="pbuilt">{p.builtWith}</span>}
               </p>
             )}
             <p>{p.description}</p>

@@ -12,6 +12,7 @@ Both are live, with demo accounts on their sign-in pages.
 | ------- | ---------- | ----- |
 | **NexusFlow** | Multi-tenant B2B project and document intelligence SaaS: organisations with owner, admin and member roles, a keyboard-accessible Kanban board with optimistic updates, and documents that are summarised and turned into tasks. React, TypeScript, TanStack Query, FastAPI, PostgreSQL, Redis, Docker, GitHub Actions. | [Live demo](https://nexusflow-manikanta.vercel.app) · [Source](https://github.com/manikantasriram/nexusflow) |
 | **Hotel Rate & Booking Manager** | Hotels, room types, rate plans and bookings with admin and staff roles, sortable data grids and a row lock that stops two people booking the last room. React, TypeScript, TanStack Query, FastAPI, PostgreSQL, Docker. | [Live demo](https://hotel-booking-manager.vercel.app) · [Source](https://github.com/manikantasriram/hotel-booking-manager) |
+| **Strider** *(built with Claude Code)* | Native Windows 10/11 scrolling window manager: windows on one horizontal strip, stacks and tabs, a screen-filling bento grid with live edge resizing, pinning, an animated dot-island indicator and a tray settings app. Built entirely with Claude Code; Rust, Win32, Tauri, React. 100 unit tests and a 57-check end-to-end suite. | Source available on request |
 
 The demo APIs run on Render's free plan, which sleeps when idle, so the first request after a quiet spell can take up to a minute.
 
