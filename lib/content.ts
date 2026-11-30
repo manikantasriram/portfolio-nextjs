@@ -304,11 +304,12 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
 
 /** Tools that appear in project stacks but not in the Skills section. */
 const stackOnlyIcons: Record<string, SkillIcon> = {
-  "Claude Code": badge("Cl", "#ffffff", "#D97757", true),
-  Rust: badge("Rs", "#ffffff", "#B7410E", true),
-  "Win32 API": badge("W3", "#ffffff", "#0078D4", true),
-  Tauri: badge("Ta", "#1B1B1D", "#FFC131", true),
-  Motion: badge("Mo", "#1B1B1D", "#FFF312", true),
+  // Official marks: Claude from Simple Icons (CC0), the rest from Devicon (MIT).
+  "Claude Code": icon("claude"),
+  Rust: icon("rust", true),
+  "Win32 API": icon("windows"),
+  Tauri: icon("tauri"),
+  Motion: icon("motion", true),
   "TanStack Query": icon("tanstack"),
   Zustand: icon("zustand"),
   SQLAlchemy: icon("sqlalchemy"),
