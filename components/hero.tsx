@@ -1,21 +1,22 @@
 import { ArrowDownRight, Download } from "lucide-react";
-import { HeroBackdrop } from "@/components/hero-backdrop";
+import { HeroBackdrop, ReactAtom } from "@/components/hero-backdrop";
+import { HeroDecor } from "@/components/hero-decor";
 import { hero } from "@/lib/content";
 import { site } from "@/lib/site";
 
-/** One token of the main.py listing: [text, syntax class]. */
+/** One token of the Developer.tsx listing: [text, syntax class]. */
 type Token = [text: string, cls?: string];
 
-const mainPy: Token[][] = [
-  [["# products, end to end", "cc"]],
-  [["developer = {"]],
-  [["    "], ['"name"', "s"], [": "], ['"Manikanta Sriram"', "s"], [","]],
-  [["    "], ['"role"', "s"], [": "], ['"Full Stack Developer"', "s"], [","]],
-  [["    "], ['"frontend"', "s"], [": "], ["["], ['"React"', "s"], [", "], ['"TypeScript"', "s"], ["]"], [","]],
-  [["    "], ['"backend"', "s"], [": "], ["["], ['"FastAPI"', "s"], [", "], ['"PostgreSQL"', "s"], ["]"], [","]],
-  [["    "], ['"location"', "s"], [": "], ['"Hyderabad, India"', "s"], [","]],
-  [["    "], ['"open_to_work"', "s"], [": "], ["True", "n"], [","]],
-  [["}"]],
+const developerTsx: Token[][] = [
+  [["// products, end to end", "cc"]],
+  [["export const ", "k"], ["Developer", "p"], [" = () => ("]],
+  [["  "], ["<", "tg"], ["Engineer", "re"], [" "], ["openToWork", "p"]],
+  [["    "], ["name", "p"], ["="], ['"Manikanta Sriram"', "s"]],
+  [["    "], ["role", "p"], ["="], ['"Full Stack Developer"', "s"]],
+  [["    "], ["frontend", "p"], ["={["], ['"React"', "s"], [", "], ['"TypeScript"', "s"], ["]}"]],
+  [["    "], ["backend", "p"], ["={["], ['"FastAPI"', "s"], [", "], ['"PostgreSQL"', "s"], ["]}"]],
+  [["    "], ["location", "p"], ["="], ['"Hyderabad, India"', "s"]],
+  [["  "], ["/>", "tg"], [");"]],
 ];
 
 /** Letters carry their index so CSS can stagger them (`--i`). */
@@ -34,6 +35,7 @@ export function Hero() {
     <header className="hero">
       <HeroBackdrop />
       <div className="wrap">
+        <HeroDecor />
         <p className="kick" aria-hidden="true">
           <b>$</b>
           <span className="cmd">whoami</span>
@@ -73,10 +75,13 @@ export function Hero() {
               <i />
               <i />
               <i />
-              <span className="tab on">main.py</span>
+              <span className="tab on">
+                <ReactAtom className="tab-atom" />
+                Developer.tsx
+              </span>
             </div>
             <pre className="code" aria-hidden="true">
-              {mainPy.map((tokens, i) => (
+              {developerTsx.map((tokens, i) => (
                 <span key={i} className="l" style={{ "--i": i } as React.CSSProperties}>
                   {tokens.map(([text, cls], j) =>
                     cls ? (
@@ -87,15 +92,15 @@ export function Hero() {
                       text
                     ),
                   )}
-                  {i === mainPy.length - 1 && <b className="caret" />}
+                  {i === developerTsx.length - 1 && <b className="caret" />}
                 </span>
               ))}
             </pre>
             <p className="out" aria-hidden="true">
               <span>
-                <b className="k">$</b> python main.py
+                <b className="k">$</b> npm run dev
               </span>
-              <span className="ok">✓ ready to ship · open_to_work=True</span>
+              <span className="ok">✓ compiled · &lt;Engineer openToWork /&gt;</span>
             </p>
           </div>
         </div>

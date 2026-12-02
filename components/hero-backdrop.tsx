@@ -36,3 +36,17 @@ export function HeroBackdrop() {
 
   return <div ref={ref} className="hero-grid" aria-hidden="true" />;
 }
+
+/** Atom mark: three orbits and a nucleus, drawn in currentColor. Decorative only. */
+export function ReactAtom({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="-12 -12 24 24" fill="none" aria-hidden="true" focusable="false">
+      <g stroke="currentColor" strokeWidth="1">
+        <ellipse rx="11" ry="4.2" />
+        <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+        <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+      </g>
+      <circle r="1.6" stroke="currentColor" strokeWidth="1" />
+    </svg>
+  );
+}

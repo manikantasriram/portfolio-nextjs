@@ -7,7 +7,7 @@ interface SectionProps {
   children: React.ReactNode;
 }
 
-/** Section with a file-tab header; number, file name and title come from lib/site.ts. */
+/** Section with a file-tab header: number, JSX component tag, file name and title come from lib/site.ts. */
 export function Section({ id, comment, children }: SectionProps) {
   const meta = sectionMeta(id);
   const headingId = `${id}-title`;
@@ -17,6 +17,9 @@ export function Section({ id, comment, children }: SectionProps) {
         <header className="sh" data-scene="header">
           <p className="hunk" aria-hidden="true">
             <b>{meta.number}</b>
+            <span className="jsx">
+              &lt;<em>{meta.label}</em> /&gt;
+            </span>
             <span className="file">{meta.file}</span>
             <i />
           </p>

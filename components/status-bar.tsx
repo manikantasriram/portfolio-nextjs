@@ -9,7 +9,7 @@ import { sections } from "@/lib/site";
 export function StatusBar() {
   const section = useActiveSection();
   const lineRef = useRef<HTMLSpanElement>(null);
-  const file = sections.find((s) => s.id === section)?.file ?? "main.py";
+  const file = sections.find((s) => s.id === section)?.file ?? "Developer.tsx";
 
   // updated in the DOM directly on every scroll frame
   useEffect(

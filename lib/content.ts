@@ -139,7 +139,7 @@ export const projects: Project[] = [
   {
     name: "Hotel Rate & Booking Manager",
     description:
-      "A full stack app for managing hotels, room types, rate plans and bookings, with admin and staff roles. Sortable, filterable data grids, optimistic updates, JWT auth and a documented REST API. Availability is checked against the busiest night of each stay, and a database row lock stops two people from booking the last room.",
+      "A full stack app for hotels to manage rooms, rate plans and bookings, with admin and staff roles. Fast, filterable data grids, and a database lock so two people can never book the last room.",
     stack: [
       "React",
       "TypeScript",
@@ -161,7 +161,7 @@ export const projects: Project[] = [
   {
     name: "NexusFlow — Multi-Tenant B2B Project & Document Intelligence SaaS",
     description:
-      "A B2B SaaS where organisations manage projects, tasks and documents in one workspace, with owner, admin and member roles. Every query is scoped to the organisation and covered by tenant-isolation tests. The Kanban board updates optimistically, rolls back on errors and works fully by keyboard. Uploaded documents are summarised, and their to-dos become tasks in one click. Rotating refresh tokens with reuse detection, Redis-backed caching and login rate limiting, and Docker with GitHub Actions CI on PostgreSQL.",
+      "A multi-tenant SaaS where teams manage projects, tasks and documents in one workspace. Each organisation's data is isolated and tested, the Kanban board updates instantly, and uploaded documents turn into tasks in one click.",
     stack: [
       "React",
       "TypeScript",
@@ -184,7 +184,7 @@ export const projects: Project[] = [
   {
     name: "Strider — Scrolling Window Manager for Windows",
     description:
-      "A native Windows 10/11 app that lines every open window up on one endless horizontal strip, so you move between full-size windows with the keyboard, mouse wheel or touchpad instead of digging through overlaps. It has stacks and tabs, a bento grid that fits every window on one screen and resizes its neighbours live as you drag an edge, pinned columns, an animated dot-island indicator, per-app rules, multi-monitor support and session restore, plus a tray settings app where every change applies instantly. Built entirely with Claude Code: I set the product direction, design and testing bar, and Claude wrote the Rust and React. Shipped as v1.0 with 100 unit tests and a 57-check end-to-end suite that drives real keyboard and mouse input.",
+      "A native Windows 10/11 app that lines your windows up on one scrolling strip, with stacks, tabs, a bento grid and new FancyZones-style zones in v1.2. Built entirely with Claude Code, with 100 unit tests and 73 end-to-end checks.",
     stack: ["Claude Code", "Rust", "Win32 API", "Tauri", "React", "Motion"],
     status: "released",
     builtWith: "Built with Claude Code",
@@ -357,7 +357,6 @@ export const photography = {
   intro:
     "Photography is where I slow down. Away from the screen, a camera teaches me to wait for the light, look twice and fall for what most people walk past: the pattern hiding in a plastic chair, a spider signing its web, a temple tower glowing against the night. Every frame here is a moment that made me stop, breathe and press the shutter.",
   instagram: { handle: "travelwithmanik", url: "https://instagram.com/travelwithmanik" },
-  vsco: { handle: "manikantasriram", url: "https://vsco.co/manikantasriram/" },
   photos: [
     {
       slug: "charminar",
