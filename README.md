@@ -2,7 +2,7 @@
 
 Source for my personal site, [manikantasriram.vercel.app](https://manikantasriram.vercel.app).
 
-I'm a full stack developer in Hyderabad. The site is styled like a code editor: each section is a file (`about.md`, `experience.log`, `projects.tsx`, `skills.json`), my work history is drawn as a `git log --graph`, and a status bar at the bottom shows which file you're reading as you scroll.
+I'm a full stack developer in Hyderabad. The site is styled like a code editor with a React theme: each section is a file and a JSX component (`<About />` in `about.md`, `<Projects />` in `projects.tsx`), the hero shows a `Developer.tsx` component with small floating React stickers, my work history is drawn as a `git log --graph`, and a status bar at the bottom shows which file you're reading as you scroll. React cyan (`#61DAFB`) is the second accent alongside blue.
 
 ## Featured projects
 
@@ -12,7 +12,7 @@ Both are live, with demo accounts on their sign-in pages.
 | ------- | ---------- | ----- |
 | **NexusFlow** | Multi-tenant B2B project and document intelligence SaaS: organisations with owner, admin and member roles, a keyboard-accessible Kanban board with optimistic updates, and documents that are summarised and turned into tasks. React, TypeScript, TanStack Query, FastAPI, PostgreSQL, Redis, Docker, GitHub Actions. | [Live demo](https://nexusflow-manikanta.vercel.app) · [Source](https://github.com/manikantasriram/nexusflow) |
 | **Hotel Rate & Booking Manager** | Hotels, room types, rate plans and bookings with admin and staff roles, sortable data grids and a row lock that stops two people booking the last room. React, TypeScript, TanStack Query, FastAPI, PostgreSQL, Docker. | [Live demo](https://hotel-booking-manager.vercel.app) · [Source](https://github.com/manikantasriram/hotel-booking-manager) |
-| **Strider** *(built with Claude Code)* | Native Windows 10/11 scrolling window manager: windows on one horizontal strip, stacks and tabs, a screen-filling bento grid with live edge resizing, pinning, an animated dot-island indicator and a tray settings app. Built entirely with Claude Code; Rust, Win32, Tauri, React. 100 unit tests and a 57-check end-to-end suite. | Source available on request |
+| **Strider** *(built with Claude Code)* | Native Windows 10/11 scrolling window manager: windows on one horizontal strip, stacks and tabs, a screen-filling bento grid, and FancyZones-style zones new in v1.2. Built entirely with Claude Code; Rust, Win32, Tauri, React. 100 unit tests and 73 end-to-end checks. | Source available on request |
 
 The demo APIs run on Render's free plan, which sleeps when idle, so the first request after a quiet spell can take up to a minute.
 
@@ -38,13 +38,13 @@ The demo APIs run on Render's free plan, which sleeps when idle, so the first re
 
 | Section    | Contents |
 | ---------- | -------- |
-| Hero       | Name, tagline, resume download and a `main.py` code card |
+| Hero       | Name, tagline, resume download, a `Developer.tsx` code card written as a JSX component, and small floating React stickers (`useState()`, `<Suspense />`, `props` and an atom) that stay clear of the text at every screen size |
 | About      | Background, portrait and six "How I build" principles |
 | Experience | Work history as a commit graph that draws itself as you scroll, filterable by `feat`, `perf` and `fix` |
 | Projects   | Each project's description, tech stack (logo and name chips), live demo and source links |
 | Skills     | Tools grouped by area as overlapping logos; hover or focus a logo to see its name |
 | Education  | Degree and college |
-| Frames     | My photography as a horizontal reel with tag filters |
+| Frames     | My photography as a horizontal reel with tag filters, ending with a link to my Instagram |
 | Contact    | Email (with a copy button), resume, LinkedIn and GitHub |
 
 Every photo also has its own page at `/photos/<slug>` with the full-size original, a download button, previous and next links, and keyboard shortcuts (← and → to browse, Esc to go back). Opening a photo from the reel and going back returns you to the same frame.
@@ -58,7 +58,7 @@ The site has a light and a dark theme. It follows your OS setting on the first v
 | Framework  | Next.js 16 (App Router), built as a static export |
 | UI         | React 19, TypeScript in strict mode |
 | Styling    | Tailwind CSS 4 and hand-written CSS with design tokens for both themes |
-| Animation  | CSS for the hero and simple reveals, GSAP 3 with ScrollTrigger and SplitText for the scroll scenes |
+| Animation  | CSS for the hero, the floating stickers and simple reveals, GSAP 3 with ScrollTrigger and SplitText for the scroll scenes |
 | Icons      | lucide-react, plus SVG logos in `public/skills` |
 | Fonts      | Space Grotesk, DM Sans and DM Mono, self-hosted through `next/font` |
 | Images     | sharp, which generates the WebP copies of each photo |

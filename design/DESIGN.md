@@ -20,6 +20,7 @@ Two themes. Light mode sits on pure white and dark mode on pure black, with neut
 | `--br` | Freelance branch label | `#7c3aed` · 5.7:1 | `#a78bfa` · 7.7:1 |
 | `--ok` | Live status | `#15803d` · 5.0:1 | `#4ade80` · 12.1:1 |
 | `--warn` | In-progress status | `#b45309` · 5.0:1 | `#fb923c` · 9.3:1 |
+| `--re` | React cyan: JSX tags, sticker chips, component labels, the atom icon | `#0a7699` · 5.2:1 | `#61dafb` · 12.9:1 |
 | `--k` | Code keywords | `#be123c` | `#fb7185` |
 | `--s` | Code strings | `#15803d` | `#4ade80` |
 | `--p` | Code properties, JSON keys | `#1d4ed8` · 6.7:1 | `#7dd3fc` · 12.6:1 |
