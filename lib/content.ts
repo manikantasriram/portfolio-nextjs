@@ -8,7 +8,7 @@ export const hero = {
 export const about = {
   tenure: "3+ years of production experience · React · TypeScript · Python",
   background:
-    "I'm a React developer and full stack Python developer. For three years at Cendyn I shipped production UI for global hospitality brands: responsive, cross-browser React and TypeScript interfaces built from Figma, on top of a reusable component library. On the backend I build REST APIs with Python, FastAPI, Pydantic and SQLAlchemy on PostgreSQL, tested with pytest and shipped with Docker.",
+    "React and TypeScript developer with three years of production UI for global hospitality brands at Cendyn. On the backend, I build Python REST APIs with FastAPI and PostgreSQL.",
 } as const;
 
 export const contact = {
@@ -198,27 +198,27 @@ export const projects: Project[] = [
 export const approach = [
   {
     title: "Accessible by default",
-    text: "Semantic HTML, keyboard support, ARIA only where it's needed and visible focus states, built WCAG-aware from the first commit.",
+    text: "Semantic HTML, keyboard support and visible focus, WCAG-aware.",
   },
   {
     title: "Reliable across browsers",
-    text: "Responsive, cross-browser UI, verified across browsers and email clients, Outlook and MSO quirks included.",
+    text: "Responsive UI tested across browsers and email clients.",
   },
   {
     title: "Reusable components",
-    text: "Composable React components and shared template libraries with consistent naming, so new screens ship fast and stay maintainable.",
+    text: "Composable React components that keep new screens fast to ship.",
   },
   {
     title: "Typed and tested",
-    text: "TypeScript end to end, Jest and React Testing Library on the frontend, Pytest on the API, all running in GitHub Actions CI.",
+    text: "TypeScript, Jest, React Testing Library and Pytest in CI.",
   },
   {
     title: "Owned end to end",
-    text: "From requirements and code review to production release and live support.",
+    text: "From requirements to release and production support.",
   },
   {
     title: "Clear communication",
-    text: "Technical trade-offs explained plainly to designers, QA and non-technical stakeholders.",
+    text: "Trade-offs explained plainly to design, QA and product.",
   },
 ];
 
