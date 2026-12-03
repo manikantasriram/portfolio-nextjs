@@ -31,18 +31,18 @@ export default function Home() {
         <Hero />
         <About />
 
-        <Section id="experience" comment="// git log --graph, newest first">
+        <Section id="experience" comment="// git log --graph · newest first">
           {/* separate Suspense boundary so it hydrates as its own task */}
           <Suspense>
             <ExperienceGraph />
           </Suspense>
         </Section>
 
-        <Section id="projects" comment="// full stack projects, both live">
+        <Section id="projects" comment="// React + Python full stack builds · two live, with demo logins">
           <ProjectList />
         </Section>
 
-        <Section id="skills" comment="// tools I reach for">
+        <Section id="skills" comment="// React and TypeScript on the front · Python and FastAPI behind">
           <SkillsGrid />
         </Section>
 
@@ -50,7 +50,7 @@ export default function Home() {
           <Education />
         </Section>
 
-        <Section id="photos" comment="// what I see when I step away from the screen">
+        <Section id="photos" comment="// photography · what I see away from the keyboard">
           <PhotoSheet />
         </Section>
 
@@ -63,7 +63,7 @@ export default function Home() {
             </p>
             {/* headline instead of the giant address: the form is the main action now */}
             <div className="big-mask" data-scene="email">
-              <h3 className="ctitle">Let&apos;s build something together.</h3>
+              <h3 className="ctitle">Open to hire. Joining immediately.</h3>
             </div>
             <div data-reveal="">
               <ContactForm />

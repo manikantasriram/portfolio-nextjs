@@ -8,13 +8,13 @@ import { site } from "@/lib/site";
 type Token = [text: string, cls?: string];
 
 const developerTsx: Token[][] = [
-  [["// products, end to end", "cc"]],
+  [["// React developer · full stack Python", "cc"]],
   [["export const ", "k"], ["Developer", "p"], [" = () => ("]],
   [["  "], ["<", "tg"], ["Engineer", "re"], [" "], ["openToWork", "p"]],
   [["    "], ["name", "p"], ["="], ['"Manikanta Sriram"', "s"]],
-  [["    "], ["role", "p"], ["="], ['"Full Stack Developer"', "s"]],
+  [["    "], ["role", "p"], ["="], ['"React + Full Stack Python"', "s"]],
   [["    "], ["frontend", "p"], ["={["], ['"React"', "s"], [", "], ['"TypeScript"', "s"], ["]}"]],
-  [["    "], ["backend", "p"], ["={["], ['"FastAPI"', "s"], [", "], ['"PostgreSQL"', "s"], ["]}"]],
+  [["    "], ["backend", "p"], ["={["], ['"Python"', "s"], [", "], ['"FastAPI"', "s"], ["]}"]],
   [["    "], ["location", "p"], ["="], ['"Hyderabad, India"', "s"]],
   [["  "], ["/>", "tg"], [");"]],
 ];
@@ -100,7 +100,7 @@ export function Hero() {
               <span>
                 <b className="k">$</b> npm run dev
               </span>
-              <span className="ok">✓ compiled · &lt;Engineer openToWork /&gt;</span>
+              <span className="ok">✓ compiled · React UI + Python API</span>
             </p>
           </div>
         </div>

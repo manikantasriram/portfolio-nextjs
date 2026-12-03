@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export function About() {
   return (
-    <Section id="about" comment="// background and development philosophy">
+    <Section id="about" comment="// React developer · full stack Python developer">
       <div className="about">
         <div className="about-text">
           <p className="tenure" data-reveal="">

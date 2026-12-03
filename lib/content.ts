@@ -2,17 +2,17 @@
 
 export const hero = {
   /** The middle phrase is underlined. */
-  tagline: ["Pixel-perfect interfaces.", "Rock-solid APIs.", "One developer who ships it all."],
+  tagline: ["Production React frontends.", "Python and FastAPI behind them.", "One developer, UI to API."],
 } as const;
 
 export const about = {
-  tenure: "3+ years of production experience",
+  tenure: "3+ years of production experience · React · TypeScript · Python",
   background:
-    "React and TypeScript on the front, FastAPI and PostgreSQL behind it. I spent three years building for global hospitality brands, where a layout that breaks in Outlook isn't an option. Now I take products from first sketch to production.",
+    "I'm a React developer and full stack Python developer. For three years at Cendyn I shipped production UI for global hospitality brands: responsive, cross-browser React and TypeScript interfaces built from Figma, on top of a reusable component library. On the backend I build REST APIs with Python, FastAPI, Pydantic and SQLAlchemy on PostgreSQL, tested with pytest and shipped with Docker.",
 } as const;
 
 export const contact = {
-  availability: "open to full stack roles in Hyderabad and remote",
+  availability: "open to React developer and full stack Python developer roles · Hyderabad or remote · immediate joiner",
 } as const;
 
 export type CommitType = "feat" | "perf" | "fix";
@@ -43,29 +43,29 @@ export const experience: Role[] = [
     ref: { label: "main", tone: "main" },
     commits: [
       {
-        hash: "a3f9c1e",
-        type: "feat",
-        text: "Delivered 20+ monthly UI and email template projects for global hospitality brands, owning each from requirement intake to release.",
+        hash: "5c8e0f2",
+        type: "perf",
+        text: "Built a reusable library of React and TypeScript components and HTML/SASS templates, cutting new-template build time by an estimated 25%.",
       },
       {
         hash: "7b21d4a",
         type: "feat",
-        text: "Converted Figma and Adobe XD mockups into responsive, cross-browser interfaces with designers, product managers and QA.",
-      },
-      {
-        hash: "5c8e0f2",
-        type: "perf",
-        text: "Built React and TypeScript components plus a reusable HTML and SASS library, cutting new-template time by an estimated 25%.",
+        text: "Turned Figma and Adobe XD designs into responsive, pixel-accurate, cross-browser UI in close loops with designers, product managers and QA.",
       },
       {
         hash: "e19a7b3",
         type: "feat",
-        text: "Integrated 300+ CRM rate and room-type codes into templates with conditional logic, JSON payloads and third-party APIs.",
+        text: "Wired 300+ CRM rate and room-type codes into templates with conditional rendering, JSON payloads and third-party API data.",
+      },
+      {
+        hash: "a3f9c1e",
+        type: "feat",
+        text: "Shipped 20+ UI and email template projects every month for global hospitality brands, owning each from requirements to production release.",
       },
       {
         hash: "2d64c8b",
         type: "fix",
-        text: "Resolved recurring Outlook and MSO rendering defects and responsive breakage on a subscription preference center.",
+        text: "Fixed recurring Outlook and MSO rendering bugs and responsive layout regressions on a subscription preference center.",
       },
     ],
   },
@@ -79,17 +79,17 @@ export const experience: Role[] = [
       {
         hash: "6f2b8d3",
         type: "feat",
-        text: "Designed wireframes and interactive prototypes in Figma and Adobe XD for a risk management fintech application.",
+        text: "Designed wireframes and clickable Figma and Adobe XD prototypes for a risk-management fintech web app.",
       },
       {
         hash: "b40e7c9",
         type: "feat",
-        text: "Created new designs for the company's web pages and web app, from first layout to developer-ready screens.",
+        text: "Designed the company's website and web app screens, from first layout to developer-ready handoff.",
       },
       {
         hash: "d93a1f5",
         type: "feat",
-        text: "Partnered with the UI team to refine existing interfaces with consistent design standards and cleaner layouts.",
+        text: "Worked with UI engineers to apply consistent design standards and tighten existing layouts.",
       },
     ],
   },
@@ -103,22 +103,22 @@ export const experience: Role[] = [
       {
         hash: "9d4e2a1",
         type: "feat",
-        text: "Edited videos for the Gadgetbytes Instagram page for over two years, taking each one from raw footage to the final published cut.",
+        text: "Edited short-form tech videos for the Gadgetbytes Instagram page for over two years, from raw footage to the published cut.",
       },
       {
         hash: "4b7c3e8",
         type: "feat",
-        text: "Cut, paced and sequenced footage in Adobe Premiere Pro to keep short-form videos tight and easy to watch.",
+        text: "Cut, paced and sequenced footage in Adobe Premiere Pro so every video stays tight and easy to follow.",
       },
       {
         hash: "c82f1d6",
         type: "feat",
-        text: "Added motion graphics and animated titles in Adobe After Effects.",
+        text: "Designed motion graphics and animated titles in Adobe After Effects.",
       },
       {
         hash: "1e5a9b0",
         type: "feat",
-        text: "Created cover and thumbnail graphics in Adobe Photoshop.",
+        text: "Designed cover and thumbnail graphics in Adobe Photoshop.",
       },
     ],
   },
@@ -139,12 +139,13 @@ export const projects: Project[] = [
   {
     name: "Hotel Rate & Booking Manager",
     description:
-      "A full stack app for hotels to manage rooms, rate plans and bookings, with admin and staff roles. Fast, filterable data grids, and a database lock so two people can never book the last room.",
+      "Rooms, rate plans and bookings for hotel teams, with admin and staff roles. A React 19, TypeScript and TanStack Query frontend on a documented FastAPI and PostgreSQL REST API, with JWT auth, optimistic updates and a row-level lock that prevents double-booking.",
     stack: [
       "React",
       "TypeScript",
       "TanStack Query",
       "Tailwind CSS",
+      "Python",
       "FastAPI",
       "SQLAlchemy",
       "PostgreSQL",
@@ -161,18 +162,21 @@ export const projects: Project[] = [
   {
     name: "NexusFlow — Multi-Tenant B2B Project & Document Intelligence SaaS",
     description:
-      "A multi-tenant SaaS where teams manage projects, tasks and documents in one workspace. Each organisation's data is isolated and tested, the Kanban board updates instantly, and uploaded documents turn into tasks in one click.",
+      "Multi-tenant SaaS for projects, tasks and documents. React with TanStack Query, Zustand and Zod on a FastAPI, Pydantic and PostgreSQL backend, with tenant-isolated queries, Redis caching, refresh-token rotation and 89 automated tests in CI.",
     stack: [
       "React",
       "TypeScript",
       "TanStack Query",
       "Zustand",
       "Tailwind CSS",
+      "Python",
       "FastAPI",
       "SQLAlchemy",
       "PostgreSQL",
       "Redis",
       "Docker",
+      "Pytest",
+      "Vitest",
       "GitHub Actions",
     ],
     status: "live",
@@ -184,7 +188,7 @@ export const projects: Project[] = [
   {
     name: "Strider — Scrolling Window Manager for Windows",
     description:
-      "A native Windows 10/11 app that lines your windows up on one scrolling strip, with stacks, tabs, a bento grid and new FancyZones-style zones in v1.2. Built entirely with Claude Code, with 100 unit tests and 73 end-to-end checks.",
+      "Native Windows 10/11 scrolling window manager, built with Claude Code. A pure-Rust layout engine on the Win32 API and a Tauri + React settings app, with 100 unit tests and 73 end-to-end checks.",
     stack: ["Claude Code", "Rust", "Win32 API", "Tauri", "React", "Motion"],
     status: "released",
     builtWith: "Built with Claude Code",
@@ -194,27 +198,27 @@ export const projects: Project[] = [
 export const approach = [
   {
     title: "Accessible by default",
-    text: "Semantic HTML, WCAG-aware markup and visible focus states come first, not as an afterthought.",
+    text: "Semantic HTML, keyboard support, ARIA only where it's needed and visible focus states, built WCAG-aware from the first commit.",
   },
   {
-    title: "Reliable across clients",
-    text: "Interfaces and emails are checked across browsers and email clients, including Outlook and MSO quirks.",
+    title: "Reliable across browsers",
+    text: "Responsive, cross-browser UI, verified across browsers and email clients, Outlook and MSO quirks included.",
   },
   {
     title: "Reusable components",
-    text: "Shared component and template libraries with consistent class naming keep new work fast and easy to maintain.",
+    text: "Composable React components and shared template libraries with consistent naming, so new screens ship fast and stay maintainable.",
   },
   {
     title: "Typed and tested",
-    text: "TypeScript, Jest, React Testing Library and Pytest, with GitHub Actions running the checks.",
+    text: "TypeScript end to end, Jest and React Testing Library on the frontend, Pytest on the API, all running in GitHub Actions CI.",
   },
   {
     title: "Owned end to end",
-    text: "From requirement intake and code review to release and live production support.",
+    text: "From requirements and code review to production release and live support.",
   },
   {
     title: "Clear communication",
-    text: "Technical issues explained plainly to designers, QA and non-technical stakeholders.",
+    text: "Technical trade-offs explained plainly to designers, QA and non-technical stakeholders.",
   },
 ];
 
@@ -355,14 +359,14 @@ export interface Photo {
 
 export const photography = {
   intro:
-    "Photography is where I slow down. Away from the screen, a camera teaches me to wait for the light, look twice and fall for what most people walk past: the pattern hiding in a plastic chair, a spider signing its web, a temple tower glowing against the night. Every frame here is a moment that made me stop, breathe and press the shutter.",
+    "Away from the keyboard I shoot architecture, temples, birds and macro. It's the same eye I bring to UI: wait for the right light, look twice, and notice the detail most people walk past, from the grid in a plastic chair to a temple tower lit tier by tier. Open any frame for the full-resolution original.",
   instagram: { handle: "travelwithmanik", url: "https://instagram.com/travelwithmanik" },
   photos: [
     {
       slug: "charminar",
       title: "Charminar, after dark",
       tag: "architecture",
-      caption: "Four minarets and one clock. Four centuries of Hyderabad, holding still for a second.",
+      caption: "Hyderabad's Charminar at night: four minarets, one clock and four centuries of history, holding still for a second.",
       alt: "Charminar in Hyderabad lit up at night against a deep blue sky, seen from below",
       full: { width: 1170, height: 1560 },
     },
@@ -370,7 +374,7 @@ export const photography = {
       slug: "macaw",
       title: "Red-and-green macaw",
       tag: "birds",
-      caption: "Every colour turned all the way up. Nature never worried about a design system.",
+      caption: "Every colour turned all the way up. Nature never needed a design system.",
       alt: "A red-and-green macaw with turquoise wings perched on a wooden bar inside an aviary",
       full: { width: 1000, height: 2000 },
     },
@@ -378,7 +382,7 @@ export const photography = {
       slug: "raja-gopuram",
       title: "Raja Gopuram",
       tag: "architecture",
-      caption: "Arunachaleswarar Temple, lit tier by tier, like a page that loads from the bottom up.",
+      caption: "Arunachaleswarar Temple in Tiruvannamalai, lit tier by tier, like a page that loads from the bottom up.",
       alt: "The towering Raja Gopuram of Arunachaleswarar Temple outlined in lights at night",
       full: { width: 1500, height: 2000 },
     },
@@ -386,7 +390,7 @@ export const photography = {
       slug: "ambedkar-statue",
       title: "Dr. B. R. Ambedkar statue",
       tag: "architecture",
-      caption: "Lit gold against a black sky, one hand pointing ahead. Some subjects ask you to look up.",
+      caption: "Lit gold against a black sky, one hand pointing ahead. Some subjects make you look up.",
       alt: "A giant statue of Dr. B. R. Ambedkar lit gold at night, holding a book and pointing upward",
       full: { width: 1125, height: 2000 },
     },
@@ -394,7 +398,7 @@ export const photography = {
       slug: "chai",
       title: "Chai, from above",
       tag: "still life",
-      caption: "A cup of tea at the centre of a plastic chair's pattern. Grids aren't only a CSS thing.",
+      caption: "A cup of tea centred in a plastic chair's lattice. Grids aren't only a CSS thing.",
       alt: "Top-down view of a frothy cup of tea in the centre of a plastic chair's lattice pattern",
       full: { width: 1125, height: 2000 },
     },
@@ -402,7 +406,7 @@ export const photography = {
       slug: "signature-spider",
       title: "Signature spider",
       tag: "macro",
-      caption: "It weaves its own zigzags into the web. Every builder leaves a signature.",
+      caption: "It weaves its own zigzags into the web. Every good builder leaves a signature.",
       alt: "Close-up of a yellow and black signature spider in its web, with zigzag silk bands",
       full: { width: 1500, height: 2000 },
     },
@@ -410,7 +414,7 @@ export const photography = {
       slug: "reclining-vishnu",
       title: "Reclining Vishnu",
       tag: "devotion",
-      caption: "Stone that never moves, water that never stops. Good contrast is everything.",
+      caption: "Still stone, moving water. Good contrast makes everything readable.",
       alt: "Black stone statue of a reclining Vishnu with marigold garlands, in a green temple pond",
       full: { width: 1500, height: 2000 },
     },

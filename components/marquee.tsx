@@ -1,8 +1,8 @@
 const items = [
-  "Open to frontend & full-stack roles",
-  "React · TypeScript · FastAPI",
+  "React developer",
+  "Full stack Python developer",
+  "React · TypeScript · Python · FastAPI · PostgreSQL",
   "Hyderabad · Remote",
-  "Immediate joiner",
 ];
 
 /**
@@ -13,7 +13,7 @@ export function Marquee() {
   return (
     <div className="mq" data-scene="marquee">
       <p className="sr-only">
-        Open to frontend and full-stack developer roles, in Hyderabad or remote, and able to join immediately.
+        React developer and full stack Python developer: React, TypeScript, Python, FastAPI and PostgreSQL, based in Hyderabad and working remotely.
       </p>
       <div className="mq-row" aria-hidden="true">
         <div className="mq-track">

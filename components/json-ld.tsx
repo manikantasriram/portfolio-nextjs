@@ -20,7 +20,7 @@ export function JsonLd() {
         email: `mailto:${site.email}`,
         jobTitle: site.jobTitle,
         description:
-          "Full stack developer in Hyderabad, India building React and TypeScript interfaces with Python, FastAPI and PostgreSQL backends.",
+          "React developer and full stack Python developer in Hyderabad, India: React and TypeScript frontends, Python, FastAPI and PostgreSQL backends, 3+ years in production. Open to hire, immediate joiner.",
         address: {
           "@type": "PostalAddress",
           addressLocality: site.locality,

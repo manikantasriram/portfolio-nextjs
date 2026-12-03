@@ -1753,6 +1753,40 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
+  /* Desktop: each full-width card uses its whole width. The description sits on the left, the tech
+     stack and links on the right, so there is no empty half and lines stay a readable length. */
+  @media (min-width: 900px) {
+    .pbody {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-template-areas:
+        "tags tags"
+        "desc stack"
+        "desc links";
+      column-gap: clamp(32px, 4vw, 64px);
+      align-items: start;
+    }
+    .pbody > .ptags {
+      grid-area: tags;
+    }
+    .pbody > p:not([class]) {
+      grid-area: desc;
+      max-width: none;
+    }
+    .pbody > .pstack {
+      grid-area: stack;
+      margin-top: 4px;
+    }
+    /* the last row's name label opens below its logo: keep 40px clear above the links */
+    .pbody > .plinks {
+      grid-area: links;
+      align-self: end;
+      margin-top: 40px;
+    }
+    /* the logos can wrap here: 40px between rows (as main) so a first-row label never covers the next row */
+    .pstack .orbs {
+      row-gap: 40px;
+    }
+  }
 
   /* Approach */
   /* cards in the same style as the project cards: surface, border, radius, shadow and cursor glow */
@@ -2936,11 +2970,12 @@
     }
   }
 
-  /* "Download resume" becomes "Resume" on very small phones; the long label stays for screen readers */
+  /* "Download resume" becomes "Resume" on phones, so the button never wraps beside the icon buttons;
+     the long label stays for screen readers */
   .lbl-short {
     display: none;
   }
-  @media (max-width: 360px) {
+  @media (max-width: 420px) {
     .lbl-long {
       position: absolute;
       width: 1px;
