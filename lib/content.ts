@@ -167,7 +167,6 @@ export const projects: Project[] = [
       "React",
       "TypeScript",
       "TanStack Query",
-      "Zustand",
       "Tailwind CSS",
       "Python",
       "FastAPI",

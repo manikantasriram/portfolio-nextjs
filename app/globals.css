@@ -109,7 +109,7 @@
   }
   @media (min-width: 721px) {
     body {
-      padding-bottom: 28px; /* room for the status bar */
+      padding-bottom: 32px; /* room for the status bar */
     }
   }
   h1,
@@ -146,7 +146,7 @@
   /* 1240px: fills laptops and leaves sensible margins on wide monitors; paragraphs keep their own
      reading widths (max-width in em), so lines stay comfortable */
   .wrap {
-    max-width: 1240px;
+    max-width: 1320px; /* wider column on large screens; phones and tablets keep their side padding */
     margin-inline: auto;
     padding-left: max(24px, env(safe-area-inset-left));
     padding-right: max(24px, env(safe-area-inset-right));
@@ -214,12 +214,10 @@
   .kick b {
     color: var(--acc);
     font-weight: 400;
-    margin-right: 6px;
+    margin-right: 8px;
   }
   .ext {
     display: inline-block;
-    padding: 12px 0;
-    margin: -12px 0;
     color: var(--acc);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -238,7 +236,7 @@
     z-index: 50;
     background: var(--ink);
     color: var(--bg);
-    padding: 12px 18px;
+    padding: 12px 16px;
     border-radius: 10px;
     font-weight: 700;
     transition: top 0.2s;
@@ -309,7 +307,7 @@
       gap: 0;
     }
     .links a {
-      padding: 0 7px;
+      padding: 0 8px;
     }
   }
   .links a:hover,
@@ -334,7 +332,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -1px;
+    bottom: 0;
     height: 2px;
     background: var(--acc);
     transform-origin: 0 50%;
@@ -437,9 +435,6 @@
       font-size: var(--fs-md);
     }
     .links .pill {
-      box-sizing: content-box;
-      margin-left: -10px;
-      padding-right: 20px;
       border-radius: 10px;
     }
   }
@@ -449,7 +444,7 @@
     position: relative;
     isolation: isolate;
     /* bottom + the next section's 48px top = the same 96px rhythm as between sections */
-    padding: clamp(28px, 5vw, 64px) 0 clamp(32px, 4vw, 48px);
+    padding: clamp(32px, 5vw, 64px) 0 clamp(32px, 4vw, 48px);
   }
   .hero-grid {
     --mx: 72%;
@@ -546,7 +541,7 @@
     display: inline-flex;
     width: 32px;
     height: 32px;
-    top: -9px;
+    top: 0;
     right: 4px;
   }
   .stk-3 svg {
@@ -585,7 +580,7 @@
       height: 32px;
     }
     .stk-1 {
-      top: -12px;
+      top: 0;
       right: 240px;
     }
     .stk-2 {
@@ -657,7 +652,7 @@
     }
   }
   .hero .kick {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .kick .cmd {
     display: inline-block;
@@ -670,8 +665,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: 18px 36px;
-    margin-bottom: clamp(32px, 4.5vw, 52px);
+    gap: 16px 32px;
+    margin-bottom: clamp(32px, 4.5vw, 48px);
   }
   .name {
     font-size: var(--d1);
@@ -681,8 +676,7 @@
   .name span {
     display: block;
     overflow: hidden;
-    padding: 0.04em 0.06em 0.08em 0;
-    margin-bottom: -0.06em;
+    padding: 0.04em 0.06em 0.02em 0;
   }
   .name b {
     display: inline-block;
@@ -705,7 +699,7 @@
   @media (min-width: 1200px) {
     .hero > .wrap {
       display: grid;
-      grid-template-columns: minmax(620px, 1fr) minmax(0, 520px);
+      grid-template-columns: minmax(620px, 1fr) minmax(0, 560px);
       grid-template-areas:
         "kick card"
         "top  card"
@@ -750,7 +744,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     min-height: 48px;
     padding: 0 24px;
     border-radius: 999px;
@@ -801,7 +795,7 @@
     position: absolute;
     bottom: calc(100% + 10px);
     left: 50%;
-    padding: 5px 9px;
+    padding: 4px 8px;
     border-radius: 7px;
     font: var(--fs-xs) / 1 var(--f-mono);
     white-space: nowrap;
@@ -881,7 +875,7 @@
   .bar {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     padding: 0 16px;
     height: 42px;
     border-bottom: 1px solid var(--line);
@@ -908,7 +902,7 @@
   .tab-atom {
     width: 15px;
     height: 15px;
-    margin-right: 7px;
+    margin-right: 8px;
     color: var(--re);
   }
   .tab-atom ellipse {
@@ -916,7 +910,7 @@
   }
   .code {
     margin: 0;
-    padding: 16px 0 18px;
+    padding: 16px 0 16px;
     font: 0.84rem/1.75 var(--f-mono);
     white-space: pre;
     overflow-x: auto;
@@ -926,7 +920,7 @@
     display: block;
     min-height: 1.75em;
     counter-increment: l;
-    padding-right: 18px;
+    padding-right: 16px;
   }
   .code .l::before {
     content: counter(l);
@@ -963,7 +957,7 @@
     display: grid;
     gap: 4px;
     margin: 0;
-    padding: 14px 20px 16px;
+    padding: 16px 16px 16px;
     border-top: 1px solid var(--line);
     font-family: var(--f-mono), ui-monospace, monospace;
     font-size: 13px;
@@ -1002,14 +996,14 @@
     contain-intrinsic-size: auto 900px;
   }
   .sh {
-    margin-bottom: clamp(24px, 3vw, 36px);
+    margin-bottom: clamp(24px, 3vw, 32px);
   }
   /* section header */
   .hunk {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: clamp(14px, 2vw, 24px);
+    gap: 8px;
+    margin-bottom: clamp(16px, 2vw, 24px);
     font: var(--fs-xs) / 1 var(--f-mono);
     color: var(--c);
     white-space: nowrap;
@@ -1044,7 +1038,7 @@
     font-size: var(--d2);
     line-height: 1.06;
     letter-spacing: -0.035em;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     overflow: hidden;
     padding-bottom: 0.1em;
   }
@@ -1054,6 +1048,8 @@
   }
 
   /* About */
+  /* About: text and portrait share one top edge (the "# 3+ years" line lines up with the portrait card),
+     and the portrait is sized close to the text block so neither column outweighs the other */
   .about {
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.8fr);
@@ -1063,7 +1059,7 @@
   .tenure {
     font: var(--fs-sm) / 1.5 var(--f-mono);
     color: var(--mute);
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
   .tenure b {
     color: var(--acc);
@@ -1071,12 +1067,12 @@
     margin-right: 4px;
   }
   .statement {
-    font: 500 clamp(1.3rem, 1.5vw + 0.9rem, 2rem) / 1.34 var(--f-head);
+    font: 500 clamp(1.3rem, 1.5vw + 0.9rem, 2rem) / 1.25 var(--f-head);
     letter-spacing: -0.02em;
     text-wrap: pretty;
   }
   .subhead {
-    margin: clamp(40px, 5vw, 64px) 0 clamp(20px, 2.5vw, 28px);
+    margin: clamp(40px, 5vw, 64px) 0 clamp(16px, 2.5vw, 32px);
     font-size: clamp(1.5rem, 1.6vw + 1rem, 2rem);
     letter-spacing: -0.03em;
     line-height: 1.1;
@@ -1090,7 +1086,7 @@
   }
   .portrait {
     width: 100%;
-    max-width: 320px;
+    max-width: 280px;
     justify-self: end;
     border: 1px solid var(--line);
     border-radius: var(--r);
@@ -1105,7 +1101,7 @@
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    padding: 0 14px;
+    padding: 0 16px;
     height: 38px;
     align-items: center;
     border-bottom: 1px solid var(--line);
@@ -1138,7 +1134,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-bottom: 36px;
+    margin-bottom: 32px;
     font: var(--fs-xs) / 1 var(--f-mono);
   }
   .gcmd {
@@ -1155,7 +1151,7 @@
     align-items: center;
     gap: 8px;
     min-height: 32px;
-    padding: 0 10px;
+    padding: 0 8px;
     border-radius: 8px;
     border: 1px solid var(--line);
     color: var(--mute);
@@ -1197,7 +1193,7 @@
   @media (hover: none) {
     .gf {
       min-height: 40px;
-      padding: 0 14px;
+      padding: 0 16px;
     }
   }
   /* phones: drop the command prefix (as in the photo filters) so the chips fit on one row */
@@ -1290,12 +1286,12 @@
     display: inline-flex;
     align-items: center;
     font: var(--fs-xs) / 1 var(--f-mono);
-    padding: 6px 10px;
+    padding: 8px 8px;
     border-radius: 999px;
     background: color-mix(in srgb, var(--col) 12%, transparent);
     /* mix in some ink so the label stays readable on the tinted pill */
     color: color-mix(in srgb, var(--col) 70%, var(--ink));
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .ref.branch {
     --col: var(--br);
@@ -1311,13 +1307,13 @@
     font-size: clamp(1.5rem, 1.6vw + 1rem, 2rem);
     letter-spacing: -0.03em;
     line-height: 1.1;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
   .g-meta h4 {
     margin-bottom: 4px;
   }
   .cl {
-    margin-top: 20px;
+    margin-top: 16px;
     display: grid;
     gap: 2px;
   }
@@ -1327,7 +1323,7 @@
     gap: 4px 12px;
     align-items: baseline;
     padding: 8px 12px;
-    margin: 0 -12px;
+    margin: 0;
     border-radius: 10px;
     transition: background-color 0.25s;
   }
@@ -1428,7 +1424,7 @@
     background: var(--acc);
   }
   .g-init {
-    padding-top: 5px;
+    padding-top: 4px;
     font: var(--fs-xs) / 1.6 var(--f-mono);
     color: var(--c);
   }
@@ -1475,9 +1471,9 @@
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 18px clamp(24px, 4vw, 48px);
+    gap: 16px clamp(24px, 4vw, 48px);
     align-items: start;
-    padding: clamp(22px, 4vw, 44px);
+    padding: clamp(24px, 4vw, 48px);
     border: 1px solid var(--line);
     border-radius: 24px;
     background: var(--surface);
@@ -1524,7 +1520,7 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 12px;
-    padding: 5px 10px;
+    padding: 4px 8px;
     border-radius: 999px;
     font: var(--fs-xs) / 1 var(--f-mono);
     /* mix in some ink so the text stays readable on the tinted pill */
@@ -1555,7 +1551,7 @@
   .pbuilt {
     display: inline-flex;
     align-items: center;
-    padding: 5px 10px;
+    padding: 4px 8px;
     border-radius: 999px;
     font: var(--fs-xs) / 1 var(--f-mono);
     color: color-mix(in srgb, #d97757 82%, var(--ink));
@@ -1564,13 +1560,13 @@
   .plinks {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 20px;
-    margin-top: 18px;
+    gap: 8px 16px;
+    margin-top: 16px;
   }
   .plinks a {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     font-size: var(--fs-sm);
     font-weight: 700;
     color: var(--acc);
@@ -1600,7 +1596,7 @@
   }
   /* card rhythm: status 12px, description, logos 20px below it, links 18px below those */
   .pbody > .pstack {
-    margin-top: 20px;
+    margin-top: 16px;
   }
   /* outlined project number */
   .pidx b {
@@ -1633,10 +1629,10 @@
   /* (.pbody prefix: these must win over the base .pstack sizes further down this file) */
   @media (max-width: 899px) {
     .pbody .pstack .orbs {
-      padding-left: 10px;
+      padding-left: 6px;
     }
     .pbody .pstack .orb {
-      margin-left: -10px;
+      margin-left: -6px;
     }
     .pbody .pstack .orb-ic {
       width: 48px;
@@ -1702,10 +1698,10 @@
   /* scoped to .sg so these win over the base Skills rules, which come later in this file */
   @media (min-width: 900px) {
     .sg .orbs {
-      padding-left: 12px;
+      padding-left: 6px;
     }
     .sg .orb {
-      margin-left: -12px;
+      margin-left: -6px;
     }
     .sg .orb-ic {
       width: 56px;
@@ -1724,13 +1720,13 @@
       font-size: 0.62rem;
     }
     .sgroups .sg h3 {
-      padding-top: 47px; /* keeps the key level with the middle of the larger logos */
+      padding-top: 48px; /* keeps the key level with the middle of the larger logos */
     }
     .pstack .orbs {
-      padding-left: 10px;
+      padding-left: 6px;
     }
     .pstack .orb {
-      margin-left: -10px;
+      margin-left: -6px;
     }
     .pstack .orb-ic {
       width: 48px;
@@ -1757,7 +1753,7 @@
      stack and links on the right, so there is no empty half and lines stay a readable length. */
   @media (min-width: 900px) {
     .pbody {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); /* stack column wide enough for 13 logos on one line */
       grid-template-areas:
         "tags tags"
         "desc stack"
@@ -1793,11 +1789,11 @@
   .appr {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    gap: 16px;
   }
   .appr li {
     position: relative;
-    padding: 24px 24px 26px;
+    padding: 24px 24px 24px;
     border: 1px solid var(--line);
     border-radius: 20px;
     background: var(--surface);
@@ -1848,7 +1844,7 @@
     display: block;
     font: var(--fs-xs) / 1 var(--f-mono);
     color: var(--c);
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     transition: color 0.3s;
   }
   .appr li:hover .num {
@@ -1872,7 +1868,7 @@
   @media (max-width: 560px) {
     .appr {
       grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
+      gap: 16px;
     }
   }
 
@@ -1882,10 +1878,10 @@
     display: grid;
     grid-template-columns: var(--gutter) minmax(0, 1fr);
     gap: 12px 32px;
-    padding: 14px 0 18px;
+    padding: 16px 0 16px;
   }
   .sg h3 {
-    padding-top: 43px; /* lines up with the middle of the logos */
+    padding-top: 40px; /* lines up with the middle of the logos */
     font: 400 var(--fs-sm) / 1.4 var(--f-mono);
     letter-spacing: 0;
     color: var(--p);
@@ -1902,12 +1898,17 @@
   .orbs {
     display: flex;
     flex-wrap: wrap;
-    row-gap: 14px;
-    padding: 30px 0 0 10px; /* room for the name label above */
+    row-gap: 16px;
+    padding: 32px 0 0 6px; /* room for the name label above; the left 6px offsets the overlap */
+  }
+  /* a label of the last logo in a row must not push the page wider than the screen */
+  .sgroups,
+  .pstack {
+    overflow-x: clip;
   }
   .orb {
     position: relative;
-    margin-left: -10px;
+    margin-left: -6px; /* gentle overlap: the logos read as one set, each stays legible */
     border-radius: 50%;
     outline: none;
     cursor: default;
@@ -1946,7 +1947,7 @@
     position: absolute;
     bottom: calc(100% + 10px);
     left: 50%;
-    padding: 5px 9px;
+    padding: 4px 8px;
     border-radius: 7px;
     white-space: nowrap;
     font: var(--fs-xs) / 1 var(--f-mono);
@@ -2005,7 +2006,7 @@
     .sg {
       grid-template-columns: minmax(0, 1fr);
       row-gap: 0;
-      padding: 20px 0 16px;
+      padding: 16px 0 16px;
     }
     .sg h3 {
       padding-top: 0;
@@ -2059,7 +2060,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px 24px;
-    margin-bottom: clamp(16px, 1.6vw, 20px);
+    margin-bottom: clamp(16px, 1.6vw, 16px);
   }
   .fl {
     /* take the free space, so the chips never collapse into one per line next to the counter */
@@ -2068,10 +2069,10 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
   }
   .fl-cmd {
-    margin-right: 6px;
+    margin-right: 8px;
     font: var(--fs-xs) / 1 var(--f-mono);
     color: var(--c);
     white-space: nowrap;
@@ -2079,8 +2080,8 @@
   .fl-chip {
     display: inline-flex;
     align-items: baseline;
-    gap: 5px;
-    padding: 6px 11px;
+    gap: 4px;
+    padding: 8px 12px;
     border-radius: 999px;
     border: 1px solid var(--line);
     font: var(--fs-xs) / 1 var(--f-mono);
@@ -2122,8 +2123,7 @@
       align-items: center;
     }
     .plinks a {
-      padding-block: 10px;
-      margin-block: -10px;
+      min-height: 44px;
     }
   }
   .fl-chip:focus-visible {
@@ -2134,7 +2134,7 @@
   .reel-count {
     display: none;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     font: var(--fs-xs) / 1 var(--f-mono);
     color: var(--c);
   }
@@ -2166,12 +2166,12 @@
     --edge: max(24px, calc(50cqw - 620px + 32px));
     display: flex;
     align-items: flex-start;
-    gap: clamp(28px, 4vw, 64px);
-    margin-inline: calc(50% - 50cqw);
-    padding: 4px var(--edge) 8px;
+    gap: clamp(32px, 4vw, 64px);
+    margin-inline: 0;
+    padding: 4px 0 8px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--edge);
+    scroll-padding-inline: 0;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
   }
@@ -2197,7 +2197,7 @@
   }
   .reel.pinned .reel-count {
     flex: none;
-    padding-top: 9px;
+    padding-top: 8px;
   }
   .reel.pinned .reel-track {
     overflow: visible;
@@ -2252,7 +2252,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 5px 9px;
+    padding: 4px 8px;
     border-radius: 999px;
     font: var(--fs-xs) / 1 var(--f-mono);
     color: #09090b;
@@ -2328,7 +2328,7 @@
   /* caption can't widen the frame */
   .shot figcaption {
     display: grid;
-    gap: 5px;
+    gap: 4px;
     width: 0;
     min-width: 100%;
     padding: 16px 2px 0;
@@ -2361,7 +2361,7 @@
   }
   .end-links {
     display: grid;
-    gap: clamp(22px, 3vw, 36px);
+    gap: clamp(24px, 3vw, 32px);
   }
   .reel-end a {
     display: grid;
@@ -2378,7 +2378,7 @@
     align-items: center;
     gap: 0.3em;
     width: fit-content;
-    padding-bottom: 6px;
+    padding-bottom: 8px;
     font: 700 clamp(1.75rem, 2.4vw + 0.9rem, 3rem) / 1.05 var(--f-head);
     letter-spacing: -0.035em;
     white-space: nowrap;
@@ -2527,8 +2527,8 @@
       overflow-x: auto;
       scrollbar-width: none;
       overscroll-behavior-x: contain;
-      margin-inline: -24px;
-      padding: 4px 24px;
+      margin-inline: 0;
+      padding: 4px 0;
       mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
     }
     .fl::-webkit-scrollbar {
@@ -2562,7 +2562,7 @@
     }
     .shot figcaption {
       gap: 4px;
-      padding-top: 10px;
+      padding-top: 8px;
     }
     .shot figcaption b {
       font-size: var(--fs-sm);
@@ -2622,7 +2622,7 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 14px clamp(16px, 3vw, 32px);
+    padding: 16px clamp(16px, 3vw, 32px);
     border-bottom: 1px solid var(--line);
     background: color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter: blur(10px);
@@ -2632,7 +2632,7 @@
   .pv-back {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     color: var(--acc);
   }
   .pv-path {
@@ -2647,7 +2647,7 @@
     grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
     gap: clamp(24px, 4vw, 56px);
     align-items: center;
-    padding: clamp(20px, 3vw, 40px) clamp(16px, 3vw, 32px);
+    padding: clamp(16px, 3vw, 40px) clamp(16px, 3vw, 32px);
   }
   .pv-stage {
     display: grid;
@@ -2677,7 +2677,7 @@
   }
   .pv-info {
     display: grid;
-    gap: 14px;
+    gap: 16px;
     align-content: center;
   }
   .pv-tag {
@@ -2696,9 +2696,9 @@
   }
   .pv-meta {
     display: grid;
-    gap: 6px;
-    margin: 6px 0;
-    padding: 14px 0;
+    gap: 8px;
+    margin: 8px 0;
+    padding: 16px 0;
     border-block: 1px solid var(--line);
     font: var(--fs-xs) / 1.4 var(--f-mono);
   }
@@ -2716,19 +2716,19 @@
   .pv-cta {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
   }
   .pv-nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 6px;
+    gap: 8px;
+    margin-top: 8px;
   }
   .pv-nav a {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 12px 14px;
+    gap: 8px;
+    padding: 12px 16px;
     border: 1px solid var(--line);
     border-radius: 12px;
     font-size: var(--fs-sm);
@@ -2753,7 +2753,7 @@
   .pv-ig {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     width: fit-content;
     font-size: var(--fs-sm);
     color: var(--mute);
@@ -2813,7 +2813,7 @@
     font-size: clamp(1.4rem, 1.6vw + 0.95rem, 2rem);
     letter-spacing: -0.03em;
     line-height: 1.12;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .edu h4 {
     margin-bottom: 4px;
@@ -2851,8 +2851,8 @@
   .mq-item {
     display: inline-flex;
     align-items: center;
-    gap: 18px;
-    padding-right: 18px;
+    gap: 16px;
+    padding-right: 16px;
     font: 500 0.8125rem / 1 var(--f-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -2865,14 +2865,14 @@
 
   /* Contact */
   .contact .kick {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .big-mask {
     overflow: hidden;
     padding-bottom: 0.1em;
   }
   .contact .cta {
-    margin-top: 28px;
+    margin-top: 32px;
   }
 
   /* Contact headline (replaces the giant address; the form is the main action) */
@@ -2901,7 +2901,7 @@
   }
   .cmail a {
     color: var(--acc);
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
@@ -2992,10 +2992,10 @@
   /* Contact form: a card like the project cards; labels above fields, 48px tall inputs */
   .cform {
     display: grid;
-    gap: 18px;
+    gap: 16px;
     max-width: 720px;
     margin-top: 32px;
-    padding: clamp(22px, 4vw, 36px);
+    padding: clamp(24px, 4vw, 32px);
     border: 1px solid var(--line);
     border-radius: 24px;
     background: var(--surface);
@@ -3008,7 +3008,7 @@
   .cf-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 16px;
   }
   @media (max-width: 560px) {
     .cf-row {
@@ -3018,7 +3018,7 @@
   .cf-field {
     display: grid;
     align-content: start; /* an error under one field must not stretch its neighbour's input */
-    gap: 7px;
+    gap: 8px;
   }
   .cf-field label {
     font: 500 var(--fs-sm) / 1.3 var(--f-body);
@@ -3028,7 +3028,7 @@
   .cf-field textarea {
     width: 100%;
     min-height: 48px;
-    padding: 12px 14px;
+    padding: 12px 16px;
     border: 1px solid var(--line);
     border-radius: 12px;
     background: var(--bg);
@@ -3070,7 +3070,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 18px;
+    gap: 12px 16px;
   }
   .cf-foot .btn:disabled {
     opacity: 0.6;
@@ -3085,7 +3085,7 @@
   .cf-ok {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     color: color-mix(in srgb, var(--ok) 85%, var(--ink));
   }
   .cf-ok svg {
@@ -3125,12 +3125,12 @@
   }
   .foot-term {
     font: var(--fs-sm) / 1.4 var(--f-mono);
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .foot-term b {
     color: var(--acc);
     font-weight: 400;
-    margin-right: 6px;
+    margin-right: 8px;
   }
   .foot-row {
     display: flex;
@@ -3142,7 +3142,7 @@
   .footer a {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     min-height: 44px;
     transition: color 0.2s;
   }
@@ -3179,12 +3179,12 @@
   }
   .sb > span {
     display: flex;
-    gap: 18px;
+    gap: 16px;
   }
   .sb span span {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
   }
   .sb svg {
     width: 12px;
@@ -3198,7 +3198,7 @@
       display: flex;
     }
     .footer {
-      padding-bottom: 60px; /* 28px status bar + 32px */
+      padding-bottom: 64px; /* 28px status bar + 32px */
     }
   }
 }
