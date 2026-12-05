@@ -20,7 +20,7 @@ export const site = {
   resume: "/Manikanta_Sriram_Resume.pdf",
   resumeFile: "Manikanta_Sriram_Resume.pdf",
   ogImage: "/og.png",
-  photo: "/images/manikanta-sriram-480.webp",
+  photo: "/images/manikanta-sriram-portrait-480.webp",
 };
 
 /** Sections in page order. The nav, section headers and status bar all read from this. */

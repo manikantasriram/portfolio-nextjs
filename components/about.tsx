@@ -30,13 +30,13 @@ export function About() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={site.photo}
-              srcSet="/images/manikanta-sriram-240.webp 240w, /images/manikanta-sriram-480.webp 480w"
+              srcSet="/images/manikanta-sriram-portrait-240.webp 240w, /images/manikanta-sriram-portrait-480.webp 480w"
               width={480}
               height={480}
               sizes="(max-width: 720px) 60vw, 300px"
               loading="lazy"
               decoding="async"
-              alt="Manikanta Sriram, full stack developer in Hyderabad, in a navy blazer"
+              alt="Manikanta Sriram, React and full stack Python developer in Hyderabad, in a black blazer"
             />
           </div>
         </figure>
