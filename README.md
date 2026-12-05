@@ -2,7 +2,7 @@
 
 Source for my personal site, [manikantasriram.vercel.app](https://manikantasriram.vercel.app).
 
-I'm a full stack developer in Hyderabad. The site is styled like a code editor with a React theme: each section is a file and a JSX component (`<About />` in `about.md`, `<Projects />` in `projects.tsx`), the hero shows a `Developer.tsx` component with small floating React stickers, my work history is drawn as a `git log --graph`, and a status bar at the bottom shows which file you're reading as you scroll. React cyan (`#61DAFB`) is the second accent alongside blue.
+I'm a React developer and full stack Python developer in Hyderabad: React and TypeScript on the frontend, Python, FastAPI and PostgreSQL behind it. The site is styled like a code editor with a React theme: each section is a file and a JSX component (`<About />` in `about.md`, `<Projects />` in `projects.tsx`), the hero shows a `Developer.tsx` component with small floating React stickers, my work history is drawn as a `git log --graph`, and a status bar at the bottom shows which file you're reading as you scroll. React cyan (`#61DAFB`) is the second accent alongside blue, and the favicon is a curly-braces `{•}` mark.
 
 ## Featured projects
 
@@ -10,8 +10,8 @@ Both are live, with demo accounts on their sign-in pages.
 
 | Project | What it is | Links |
 | ------- | ---------- | ----- |
-| **NexusFlow** | Multi-tenant B2B project and document intelligence SaaS: organisations with owner, admin and member roles, a keyboard-accessible Kanban board with optimistic updates, and documents that are summarised and turned into tasks. React, TypeScript, TanStack Query, FastAPI, PostgreSQL, Redis, Docker, GitHub Actions. | [Live demo](https://nexusflow-manikanta.vercel.app) · [Source](https://github.com/manikantasriram/nexusflow) |
-| **Hotel Rate & Booking Manager** | Hotels, room types, rate plans and bookings with admin and staff roles, sortable data grids and a row lock that stops two people booking the last room. React, TypeScript, TanStack Query, FastAPI, PostgreSQL, Docker. | [Live demo](https://hotel-booking-manager.vercel.app) · [Source](https://github.com/manikantasriram/hotel-booking-manager) |
+| **NexusFlow** | Multi-tenant B2B SaaS for projects, tasks and documents. React 19 and TypeScript with TanStack Query, Zustand, React Hook Form and Zod; FastAPI, Pydantic v2, SQLAlchemy 2 and Alembic on PostgreSQL with Redis caching, tenant-isolated queries, refresh-token rotation and 89 automated tests in GitHub Actions CI. | [Live demo](https://nexusflow-manikanta.vercel.app) · [Source](https://github.com/manikantasriram/nexusflow) |
+| **Hotel Rate & Booking Manager** | Rooms, rate plans and bookings with admin and staff roles. React 19, TypeScript, TanStack Query and TanStack Table on a documented FastAPI and PostgreSQL REST API, with JWT auth, optimistic updates and a row-level lock that prevents double-booking. | [Live demo](https://hotel-booking-manager.vercel.app) · [Source](https://github.com/manikantasriram/hotel-booking-manager) |
 | **Strider** *(built with Claude Code)* | Native Windows 10/11 scrolling window manager: windows on one horizontal strip, stacks and tabs, a screen-filling bento grid, and FancyZones-style zones new in v1.2. Built entirely with Claude Code; Rust, Win32, Tauri, React. 100 unit tests and 73 end-to-end checks. | Source available on request |
 
 The demo APIs run on Render's free plan, which sleeps when idle, so the first request after a quiet spell can take up to a minute.
@@ -38,14 +38,14 @@ The demo APIs run on Render's free plan, which sleeps when idle, so the first re
 
 | Section    | Contents |
 | ---------- | -------- |
-| Hero       | Name, tagline, resume download, a `Developer.tsx` code card written as a JSX component, and small floating React stickers (`useState()`, `<Suspense />`, `props` and an atom) that stay clear of the text at every screen size |
-| About      | Background, portrait and six "How I build" principles |
+| Hero       | Name, tagline (React frontends, Python and FastAPI behind them), resume download, a `Developer.tsx` code card written as a JSX component, and small floating React stickers that stay clear of the text at every screen size |
+| About      | A short React and full stack Python summary beside the portrait (sharing one top edge), and six "How I build" principles |
 | Experience | Work history as a commit graph that draws itself as you scroll, filterable by `feat`, `perf` and `fix` |
-| Projects   | Each project's description, tech stack (logo and name chips), live demo and source links |
+| Projects   | Full-width cards: a short technical description on the left, the tech stack logos (one line from 1280px) with live demo and source links on the right |
 | Skills     | Tools grouped by area as overlapping logos; hover or focus a logo to see its name |
 | Education  | Degree and college |
 | Frames     | My photography as a horizontal reel with tag filters, ending with a link to my Instagram |
-| Contact    | Email (with a copy button), resume, LinkedIn and GitHub |
+| Contact    | "Open to hire. Joining immediately.", the contact form, email with a copy button, resume, LinkedIn and GitHub |
 
 Every photo also has its own page at `/photos/<slug>` with the full-size original, a download button, previous and next links, and keyboard shortcuts (← and → to browse, Esc to go back). Opening a photo from the reel and going back returns you to the same frame.
 
@@ -207,7 +207,7 @@ The target is WCAG 2.2 AA, checked with axe-core, Lighthouse and a keyboard walk
 
 ## Performance
 
-Lighthouse on the production build scores 99 to 100 for performance on mobile and 100 on desktop, with 100 for accessibility, best practices and SEO.
+Lighthouse on the production build scores 99 to 100 for performance on desktop and 100 for accessibility and SEO. Mobile runs under Lighthouse's CPU throttle and swings with the test machine's load, so builds are compared by the median of repeated alternating runs rather than one score. Skill logos are cached for 7 days. Next.js 16.5 was benchmarked and not adopted yet because it measured slower than 16.4.
 
 - The hero animates with CSS only, so it shows on first paint. The tagline is the largest paint, and its fade starts at opacity 0.01 because Chrome doesn't count a paint at 0.
 - GSAP isn't in the first-load JavaScript. It downloads after your first interaction, and ScrollTrigger waits until the page stops scrolling before it measures.
@@ -226,5 +226,7 @@ Lighthouse on the production build scores 99 to 100 for performance on mobile an
 After a deploy that changes content, submitting the sitemap again in Search Console gets Google to recrawl it sooner.
 
 ## Design
+
+Layout follows a 4/8px spacing grid, with a 1320px content column on large screens. Body text is DM Sans, headings Space Grotesk, and code DM Mono.
 
 The colours, fonts, type scale, spacing and components are documented in [design/DESIGN.md](design/DESIGN.md), with the same values as data in [design/tokens.json](design/tokens.json). `npm run tokens:check` fails if the colours there drift from `app/globals.css`; CI runs it on every push.
