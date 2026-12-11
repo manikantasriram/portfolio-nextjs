@@ -2648,9 +2648,12 @@
     row-gap: 16px;
     padding: 32px 0 0 6px; /* room for the name label above; the left 6px offsets the overlap */
   }
-  /* a label of the last logo in a row must not push the page wider than the screen */
+  /* A label of the last logo in a row must not push the page wider than the screen. The clip sits on
+     the tile or card, not on the logo row: a hovered logo grows and gets a 5px ring, about 8px past
+     its edge, and the card's padding gives it room where the row's 6px would cut the first logo. */
   .bt,
-  .pstack {
+  .prow,
+  .fpart {
     overflow-x: clip;
   }
   .orb {
