@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Send } from "lucide-react";
+import { Check, LoaderCircle, Send } from "lucide-react";
 import { useState } from "react";
 import { site } from "@/lib/site";
 
@@ -136,9 +136,13 @@ export function ContactForm() {
       <input type="checkbox" name="botcheck" className="cf-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
       <div className="cf-foot">
-        <button type="submit" className="btn main" disabled={status === "sending"}>
+        <button type="submit" className="btn main" disabled={status === "sending"} aria-busy={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send message"}
-          {status !== "sending" && <Send className="i-out" strokeWidth={2} aria-hidden="true" />}
+          {status === "sending" ? (
+            <LoaderCircle className="cf-spin" strokeWidth={2} aria-hidden="true" />
+          ) : (
+            <Send className="i-out" strokeWidth={2} aria-hidden="true" />
+          )}
         </button>
         <p className="cf-status" role="status" aria-live="polite">
           {status === "sent" && (

@@ -6,13 +6,18 @@ I'm a React developer and full stack Python developer in Hyderabad: React and Ty
 
 ## Featured projects
 
-Both are live, with demo accounts on their sign-in pages.
+**[Strider](https://striderwm.vercel.app)** leads the Projects section: a scrolling window manager for Windows 10 and 11 that I designed, built, tested and launched end to end with Claude Code. It is a paid product (v2.0.6, 14-day free trial) with its own website.
+
+- **Windows app:** a pure-Rust layout engine on documented Win32 APIs (no DLL injection) and a Tauri 2 + React 19 settings app. 153 unit tests, 139 end-to-end checks across 15 suites, 0% CPU at idle and 19 MB of memory.
+- **Product website:** a Next.js static site with an interactive strip demo, a 3D hero (Three.js), regional pricing and checkout.
+- **Links:** [website](https://striderwm.vercel.app) · [release notes](https://striderwm.vercel.app/release-notes/). The app's source is available on request.
+
+The two full stack builds below are live, with demo accounts on their sign-in pages.
 
 | Project | What it is | Links |
 | ------- | ---------- | ----- |
 | **NexusFlow** | Multi-tenant B2B SaaS for projects, tasks and documents. React 19 and TypeScript with TanStack Query, Zustand, React Hook Form and Zod; FastAPI, Pydantic v2, SQLAlchemy 2 and Alembic on PostgreSQL with Redis caching, tenant-isolated queries, refresh-token rotation and 89 automated tests in GitHub Actions CI. | [Live demo](https://nexusflow-manikanta.vercel.app) · [Source](https://github.com/manikantasriram/nexusflow) |
 | **Hotel Rate & Booking Manager** | Rooms, rate plans and bookings with admin and staff roles. React 19, TypeScript, TanStack Query and TanStack Table on a documented FastAPI and PostgreSQL REST API, with JWT auth, optimistic updates and a row-level lock that prevents double-booking. | [Live demo](https://hotel-booking-manager.vercel.app) · [Source](https://github.com/manikantasriram/hotel-booking-manager) |
-| **Strider** *(built with Claude Code)* | Native Windows 10/11 scrolling window manager: windows on one horizontal strip, stacks and tabs, a screen-filling bento grid, and FancyZones-style zones new in v1.2. Built entirely with Claude Code; Rust, Win32, Tauri, React. 100 unit tests and 73 end-to-end checks. | Source available on request |
 
 The demo APIs run on Render's free plan, which sleeps when idle, so the first request after a quiet spell can take up to a minute.
 
@@ -38,14 +43,14 @@ The demo APIs run on Render's free plan, which sleeps when idle, so the first re
 
 | Section    | Contents |
 | ---------- | -------- |
-| Hero       | Name, tagline (React frontends, Python and FastAPI behind them), resume download, a `Developer.tsx` code card written as a JSX component, and small floating React stickers that stay clear of the text at every screen size |
-| About      | A short React and full stack Python summary beside the portrait (sharing one top edge), and six "How I build" principles |
-| Experience | Work history as a commit graph that draws itself as you scroll, filterable by `feat`, `perf` and `fix` |
-| Projects   | Full-width cards: a short technical description on the left, the tech stack logos (one line from 1280px) with live demo and source links on the right |
-| Skills     | Tools grouped by area as overlapping logos; hover or focus a logo to see its name |
+| Hero       | `$ whoami`, name, tagline (React frontends, Python and FastAPI behind them), three buttons (Download resume, View projects, Get in touch), a `Developer.tsx` code card whose first line lists the shipped projects, and small floating React stickers that stay clear of the text at every screen size |
+| About      | Tenure line (3+ years of production UI for global hospitality brands), a short React and full stack Python summary beside the portrait (sharing one top edge), and six "How I build" principles |
+| Experience | Work history as a commit graph that draws itself as you scroll, filterable by `feat`, `perf` and `fix`. Cendyn leads with the React component library and live CRM/API data work |
+| Projects   | A filter bar (All · Systems & Desktop · Full-Stack SaaS), then 01 Strider as the featured card: the "Built with Claude" sticker on its corner, a small animated model of the window strip (windows slide into focus while the dot island follows; still for reduced motion), key numbers, website and release-notes buttons, and the app and website stacks side by side. Then 02 NexusFlow and 03 Hotel Rate & Booking Manager as full-width cards, each showing its six main tools as logos (the full stack is in the description). Every card ends with a closed "Architecture & engineering trade-offs" drawer: the hardest technical challenge and the key performance or reliability metric, all taken from each project's own README |
+| Skills     | A bento grid of three tiers, each tile with its JSON-style key, a one-line summary, a tool count and overlapping logos: `core_stack` across the top (React, TypeScript, Next.js, TanStack Query, Tailwind CSS, Python, FastAPI, PostgreSQL, Redis) with its summary and logos on one line, then `systems_testing_devops` (Rust, Tauri, Win32 API, Docker, GitHub Actions, Pytest, Vitest, Jest) beside `design_ai_workflow` (Figma, Motion / GSAP, Photoshop, Claude Code, Grok Build). A logo's name opens below it on hover, focus or tap, so it never covers the key or summary. One column under 900px |
 | Education  | Degree and college |
-| Frames     | My photography as a horizontal reel with tag filters, ending with a link to my Instagram |
-| Contact    | "Open to hire. Joining immediately.", the contact form, email with a copy button, resume, LinkedIn and GitHub |
+| Frames     | My photography as a horizontal reel with tag filters, ending with a link to my Instagram. Each frame opens a full-size page with ← / → for the previous and next photo and Esc to go back; every image is lazy-loaded with its width and height set |
+| Contact    | "Open to hire. Joining immediately.", the contact form (checked in the browser, with a spinner while sending and a success or error message), email with a copy button, resume, LinkedIn and GitHub |
 
 Every photo also has its own page at `/photos/<slug>` with the full-size original, a download button, previous and next links, and keyboard shortcuts (← and → to browse, Esc to go back). Opening a photo from the reel and going back returns you to the same frame.
 
@@ -227,6 +232,6 @@ After a deploy that changes content, submitting the sitemap again in Search Cons
 
 ## Design
 
-Layout follows a 4/8px spacing grid, with a 1320px content column on large screens. Body text is DM Sans, headings Space Grotesk, and code DM Mono.
+Layout follows a 4/8px spacing grid, with a 1320px content column on large screens. Body text is DM Sans, headings Space Grotesk, and code DM Mono. Every section is checked from 250px wide phones to 2560px screens with no sideways scrolling; under 340px the side padding narrows to 16px and the name in the nav can take two lines.
 
 The colours, fonts, type scale, spacing and components are documented in [design/DESIGN.md](design/DESIGN.md), with the same values as data in [design/tokens.json](design/tokens.json). `npm run tokens:check` fails if the colours there drift from `app/globals.css`; CI runs it on every push.

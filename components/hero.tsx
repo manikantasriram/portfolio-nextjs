@@ -1,4 +1,4 @@
-import { ArrowDownRight, Download } from "lucide-react";
+import { ArrowDown, ArrowDownRight, Download } from "lucide-react";
 import { HeroBackdrop, ReactAtom } from "@/components/hero-backdrop";
 import { HeroDecor } from "@/components/hero-decor";
 import { hero } from "@/lib/content";
@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 type Token = [text: string, cls?: string];
 
 const developerTsx: Token[][] = [
-  [["// React developer · full stack Python", "cc"]],
+  [["// shipped: Strider · NexusFlow · Hotel Manager", "cc"]],
   [["export const ", "k"], ["Developer", "p"], [" = () => ("]],
   [["  "], ["<", "tg"], ["Engineer", "re"], [" "], ["openToWork", "p"]],
   [["    "], ["name", "p"], ["="], ['"Manikanta Sriram"', "s"]],
@@ -64,6 +64,9 @@ export function Hero() {
               <a className="btn main" href={site.resume} download={site.resumeFile} data-magnetic="">
                 Download resume <Download className="i-down" strokeWidth={2} aria-hidden="true" />
               </a>
+              <a className="btn" href="#projects" data-magnetic="">
+                View projects <ArrowDown className="i-down" strokeWidth={2} aria-hidden="true" />
+              </a>
               <a className="btn" href="#contact" data-magnetic="">
                 Get in touch <ArrowDownRight className="i-out" strokeWidth={2} aria-hidden="true" />
               </a>
@@ -96,12 +99,6 @@ export function Hero() {
                 </span>
               ))}
             </pre>
-            <p className="out" aria-hidden="true">
-              <span>
-                <b className="k">$</b> npm run dev
-              </span>
-              <span className="ok">✓ compiled · React UI + Python API</span>
-            </p>
           </div>
         </div>
       </div>

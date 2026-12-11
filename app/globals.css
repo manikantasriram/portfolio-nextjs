@@ -284,6 +284,19 @@
       display: none;
     }
   }
+  /* the smallest phones (under 340px): narrower side padding, and the name may take two lines so
+     it fits beside the theme and menu buttons */
+  @media (max-width: 339px) {
+    .wrap {
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+    }
+    .logo {
+      white-space: normal;
+      line-height: 1.1;
+      font-size: var(--fs-sm);
+    }
+  }
   .links {
     position: relative;
     display: flex;
@@ -953,19 +966,6 @@
   .code .re {
     color: var(--re);
   }
-  .editor .out {
-    display: grid;
-    gap: 4px;
-    margin: 0;
-    padding: 16px 16px 16px;
-    border-top: 1px solid var(--line);
-    font-family: var(--f-mono), ui-monospace, monospace;
-    font-size: 13px;
-    color: var(--mute);
-  }
-  .editor .out .ok {
-    color: var(--s);
-  }
   .code .cc {
     color: var(--c);
     font-style: italic;
@@ -978,9 +978,6 @@
     .code .l::before {
       width: 1.4em;
       margin-right: 0.9em;
-    }
-    .editor .out {
-      font-size: 0.75rem;
     }
   }
 
@@ -1552,8 +1549,8 @@
     display: inline-flex;
     align-items: center;
     padding: 4px 8px;
-    border-radius: 999px;
-    font: var(--fs-xs) / 1 var(--f-mono);
+    border-radius: 12px; /* a rounded block if the text wraps on a narrow phone */
+    font: var(--fs-xs) / 1.3 var(--f-mono);
     color: color-mix(in srgb, #d97757 82%, var(--ink));
     background: color-mix(in srgb, #d97757 13%, transparent);
   }
@@ -1695,33 +1692,32 @@
   /* Desktop: larger logos. Skills 56px circles with 28px marks, project stacks 48px with 24px marks
      (logo glyphs in the 24-32px range read clearly). The overlap scales with them; phones keep the
      smaller sizes above. */
-  /* scoped to .sg so these win over the base Skills rules, which come later in this file */
-  @media (min-width: 900px) {
-    .sg .orbs {
+  /* scoped to .bt so these win over the base Skills rules, which come later in this file */
+  @media (min-width: 1280px) {
+    .bt .orbs {
       padding-left: 6px;
     }
-    .sg .orb {
+    .bt .orb {
       margin-left: -6px;
     }
-    .sg .orb-ic {
+    .bt .orb-ic {
       width: 56px;
       height: 56px;
     }
-    .sg .orb-ic > img,
-    .sg .orb-ic > svg,
-    .sg .orb-ic > .bd {
+    .bt .orb-ic > img,
+    .bt .orb-ic > svg,
+    .bt .orb-ic > .bd {
       width: 28px;
       height: 28px;
     }
-    .sg .orb-ic > .bd {
+    .bt .orb-ic > .bd {
       font-size: 0.75rem;
     }
-    .sg .orb-ic > .bd.small {
+    .bt .orb-ic > .bd.small {
       font-size: 0.62rem;
     }
-    .sgroups .sg h3 {
-      padding-top: 48px; /* keeps the key level with the middle of the larger logos */
-    }
+  }
+  @media (min-width: 900px) {
     .pstack .orbs {
       padding-left: 6px;
     }
@@ -1757,7 +1753,8 @@
       grid-template-areas:
         "tags tags"
         "desc stack"
-        "desc links";
+        "desc links"
+        "arch arch";
       column-gap: clamp(32px, 4vw, 64px);
       align-items: start;
     }
@@ -1781,6 +1778,570 @@
     /* the logos can wrap here: 40px between rows (as main) so a first-row label never covers the next row */
     .pstack .orbs {
       row-gap: 40px;
+    }
+  }
+
+  /* Featured project (Strider): a wider card above the others, with the "Built with Claude" sticker,
+     a small animated model of the strip, key numbers and the app and website stacks.
+     Wide screens: text left, the strip right, both stacks below. Phones and tablets: one column. */
+  .spot {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-areas:
+      "head screen"
+      "body screen"
+      "parts parts"
+      "arch arch";
+    gap: 24px clamp(32px, 4vw, 64px);
+    align-items: start;
+    margin-bottom: clamp(24px, 4vw, 40px);
+    padding: clamp(24px, 4vw, 48px);
+    border: 1px solid color-mix(in srgb, var(--acc) 35%, var(--line));
+    border-radius: 24px;
+    background:
+      radial-gradient(70% 60% at 0% 0%, color-mix(in srgb, #d97757 10%, transparent), transparent 70%),
+      radial-gradient(60% 60% at 100% 100%, color-mix(in srgb, var(--acc) 10%, transparent), transparent 70%),
+      var(--surface);
+    box-shadow:
+      0 -12px 40px -28px var(--odrop),
+      0 30px 60px -40px var(--odrop);
+  }
+  .spot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--acc) 10%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .spot:hover::before {
+    opacity: 1;
+  }
+  .spot > * {
+    position: relative; /* above the glow */
+  }
+  /* the sticker, slapped on the card's top-right corner */
+  .spot > .spot-badge {
+    position: absolute;
+    z-index: 3;
+    top: clamp(-32px, -2.4vw, -16px);
+    right: clamp(16px, 3vw, 40px);
+    width: clamp(80px, 9vw, 128px);
+    height: auto;
+    rotate: 10deg;
+    filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.3));
+    transition:
+      rotate 0.5s var(--ease),
+      scale 0.5s var(--ease);
+  }
+  @media (hover: hover) {
+    .spot:hover > .spot-badge {
+      rotate: 2deg;
+      scale: 1.06;
+    }
+  }
+  .spot-head {
+    grid-area: head;
+  }
+  .spot-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 16px;
+    font: var(--fs-xs) / 1.4 var(--f-mono);
+    color: var(--c);
+  }
+  .spot-star {
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: var(--bg);
+    background: var(--acc);
+    font-weight: 500;
+  }
+  .spot h3 {
+    font-size: clamp(2.25rem, 5vw + 1rem, 5rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    background: linear-gradient(100deg, var(--ink) 30%, var(--acc) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.06em; /* room for descenders inside the clipped gradient */
+  }
+  .spot-tag {
+    margin: 8px 0 16px;
+    font: 500 clamp(1.125rem, 1vw + 0.8rem, 1.375rem) / 1.35 var(--f-head);
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .spot .ptags {
+    margin-bottom: 0;
+  }
+  .spot-body {
+    grid-area: body;
+    container-type: inline-size; /* the numbers below lay out by this column's width */
+  }
+  .spot-desc {
+    max-width: 40em;
+    color: var(--mute);
+  }
+  .spot-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .spot-stats > div {
+    display: flex;
+    flex-direction: column-reverse; /* number first on screen, label first for screen readers */
+    justify-content: flex-end; /* in a reversed column this pins the number to the top, so every
+                                  number lines up even when a label wraps to two lines */
+    gap: 4px;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+  }
+  .spot-stats dd {
+    font: 700 clamp(1.375rem, 1.2vw + 0.9rem, 1.875rem) / 1.1 var(--f-head);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  @container (min-width: 480px) {
+    .spot-stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @container (max-width: 279px) {
+    .spot-stats > div {
+      padding: 12px;
+    }
+    .spot-stats dd {
+      font-size: 1.25rem;
+    }
+  }
+  @container (max-width: 199px) {
+    .spot-stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .spot-stats dt {
+    font: var(--fs-xs) / 1.3 var(--f-mono);
+    color: var(--mute);
+  }
+  .spot-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .spot-cta .btn {
+    font-size: var(--fs-sm);
+    padding-block: 8px;
+    text-align: center;
+  }
+  .spot-cta .btn:hover .i-out {
+    transform: translate(2px, -2px);
+  }
+  .spot-note {
+    margin-top: 16px;
+    font: var(--fs-xs) / 1.5 var(--f-mono);
+    color: var(--c);
+  }
+
+  /* the strip: five windows side by side, sliding so each takes its turn in the middle with the focus
+     ring, the others dimmed, and the dot island's pill following along, as in the app. Always dark,
+     like a desktop. Sizes are in container units so it scales with the card. */
+  .spot-screen {
+    grid-area: screen;
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    background:
+      radial-gradient(90% 80% at 20% 0%, rgba(96, 165, 250, 0.28), transparent 60%),
+      radial-gradient(80% 70% at 100% 100%, rgba(217, 119, 87, 0.22), transparent 60%),
+      linear-gradient(160deg, #0d1424, #070a12);
+    box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
+  }
+  .sx-strip {
+    position: absolute;
+    top: 7cqw;
+    bottom: 13cqw;
+    left: 0;
+    display: flex;
+    gap: 3cqw;
+    translate: 24cqw 0;
+    animation: sx-pan 14s var(--ease) infinite;
+  }
+  .sx-win {
+    --wc: #61dafb;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    width: 52cqw;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.6cqw;
+    background: #141b2c;
+    opacity: 0.45;
+    animation: sx-focus 14s var(--ease) infinite;
+    animation-delay: calc(var(--i) * 2.8s);
+  }
+  .sx-win:nth-child(1) { --i: 0; }
+  .sx-win:nth-child(2) { --i: 1; --wc: #a78bfa; width: 36cqw; }
+  .sx-win:nth-child(3) { --i: 2; --wc: #4ade80; background: #0b1017; }
+  .sx-win:nth-child(4) { --i: 3; --wc: #fbbf24; width: 36cqw; }
+  .sx-win:nth-child(5) { --i: 4; --wc: #d97757; }
+  .sx-bar {
+    display: flex;
+    gap: 1cqw;
+    padding: 1.6cqw 2cqw;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .sx-bar i {
+    width: 1.3cqw;
+    height: 1.3cqw;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .sx-body {
+    display: grid;
+    align-content: start;
+    gap: 2cqw;
+    padding: 3cqw 2.6cqw;
+  }
+  .sx-body i {
+    height: 1.7cqw;
+    border-radius: 1cqw;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .sx-body i:nth-child(1) { width: 62%; background: color-mix(in srgb, var(--wc) 75%, transparent); }
+  .sx-body i:nth-child(2) { width: 88%; }
+  .sx-body i:nth-child(3) { width: 48%; background: color-mix(in srgb, var(--wc) 40%, transparent); }
+  .sx-body i:nth-child(4) { width: 74%; }
+  /* the browser window shows a picture block instead of a first line */
+  .sx-win[data-kind="web"] .sx-body i:nth-child(1) {
+    width: 100%;
+    height: 12cqw;
+    border-radius: 1.2cqw;
+  }
+  .sx-island {
+    position: absolute;
+    left: 50%;
+    bottom: 4cqw;
+    translate: -50% 0;
+    display: flex;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(10, 14, 24, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .sx-island i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .sx-island b {
+    position: absolute;
+    top: 6px;
+    left: 6px; /* centred on the first dot: 10px padding - 4px */
+    width: 14px;
+    height: 6px;
+    border-radius: 999px;
+    background: #fff;
+    animation: sx-pill 14s var(--ease) infinite;
+  }
+  @keyframes sx-pan {
+    0%, 16% { translate: 24cqw 0; }
+    20%, 36% { translate: -23cqw 0; }
+    40%, 56% { translate: -70cqw 0; }
+    60%, 76% { translate: -117cqw 0; }
+    80%, 96% { translate: -164cqw 0; }
+    100% { translate: 24cqw 0; }
+  }
+  @keyframes sx-focus {
+    0%, 16% {
+      opacity: 1;
+      box-shadow: 0 0 0 2px #60a5fa, 0 0 32px -4px rgba(96, 165, 250, 0.55);
+    }
+    20%, 100% {
+      opacity: 0.45;
+      box-shadow: none;
+    }
+  }
+  @keyframes sx-pill {
+    0%, 16% { translate: 0 0; }
+    20%, 36% { translate: 14px 0; }
+    40%, 56% { translate: 28px 0; }
+    60%, 76% { translate: 42px 0; }
+    80%, 96% { translate: 56px 0; }
+    100% { translate: 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sx-strip,
+    .sx-win,
+    .sx-island b {
+      animation: none;
+    }
+    .sx-strip {
+      translate: -23cqw 0;
+    }
+    .sx-island b {
+      translate: 14px 0;
+    }
+    .sx-win:nth-child(2) {
+      opacity: 1;
+      box-shadow: 0 0 0 2px #60a5fa;
+    }
+    .spot > .spot-badge {
+      transition: none;
+    }
+  }
+
+  /* the app and the website, side by side under the card's text */
+  .spot-parts {
+    grid-area: parts;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .fpart {
+    min-width: 0;
+    padding: clamp(16px, 2.4vw, 24px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--bg);
+  }
+  .fpart h4 {
+    font: 700 1.25rem / 1.2 var(--f-head);
+    letter-spacing: -0.025em;
+  }
+  .fpart > p {
+    margin-top: 8px;
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--mute);
+  }
+  .fpart .pstack {
+    margin-top: 16px;
+    padding-bottom: 32px; /* room for the name label, which opens below the logo */
+  }
+  /* the orbs sit on the panel's page colour, so their separating ring uses it */
+  .fpart .pstack .orb-ic {
+    box-shadow:
+      0 0 0 3px var(--bg),
+      inset -3px -4px 8px var(--osh),
+      0 8px 14px -10px var(--odrop);
+  }
+  .fpart .pstack .orb:hover .orb-ic,
+  .fpart .pstack .orb:is(:focus-visible, [data-on]) .orb-ic {
+    box-shadow:
+      0 0 0 3px var(--bg),
+      0 0 0 5px var(--acc),
+      0 12px 18px -10px var(--odrop);
+  }
+  /* wide screens: the strip fills the height of the text beside it */
+  @media (min-width: 1280px) {
+    .spot-screen {
+      align-self: stretch;
+      aspect-ratio: auto;
+      min-height: 320px;
+    }
+  }
+  /* small laptops and large tablets: the strip beside the heading, the text full width below */
+  @media (min-width: 900px) and (max-width: 1279px) {
+    .spot {
+      grid-template-areas:
+        "head screen"
+        "body body"
+        "parts parts"
+        "arch arch";
+    }
+    .spot-screen {
+      align-self: center;
+    }
+  }
+  @media (max-width: 899px) {
+    .spot {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "head" "screen" "body" "parts" "arch";
+    }
+    /* keep the first line clear of the sticker */
+    .spot-eyebrow {
+      padding-right: clamp(72px, 16vw, 112px);
+    }
+    .spot-parts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 400px) {
+    .spot {
+      padding: 20px 16px;
+    }
+    /* a little more overlap so a six-logo stack stays on one row down to 320px */
+    .fpart .pstack .orbs {
+      padding-left: 8px;
+    }
+    .fpart .pstack .orb {
+      margin-left: -8px;
+    }
+    .spot-cta .btn {
+      flex: 1 1 100%;
+      padding-inline: 16px;
+    }
+  }
+
+  /* project number and the filter bar */
+  .spot-num {
+    font: 700 var(--fs-sm) / 1 var(--f-head);
+    letter-spacing: -0.02em;
+    color: var(--acc);
+  }
+  .pfilter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: clamp(32px, 4vw, 48px);
+    font: var(--fs-xs) / 1 var(--f-mono);
+  }
+  .pf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px; /* comfortable touch target */
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--mute);
+    font: inherit;
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+  .pf-btn span[aria-hidden] {
+    color: var(--c);
+  }
+  .pf-btn:hover {
+    border-color: var(--acc);
+    color: var(--ink);
+  }
+  .pf-btn[aria-pressed="true"] {
+    border-color: transparent;
+    color: var(--bg);
+    background: var(--ink);
+  }
+  .pf-btn[aria-pressed="true"] span[aria-hidden] {
+    color: inherit;
+    opacity: 0.7;
+  }
+  .pf-btn:focus-visible,
+  .arch summary:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 3px;
+  }
+  /* a filter hides the cards of other categories */
+  .pf-list[data-filter="systems"] [data-cat="saas"],
+  .pf-list[data-filter="saas"] [data-cat="systems"] {
+    display: none;
+  }
+  .pf-list[data-filter="systems"] .spot {
+    margin-bottom: 0;
+  }
+
+  /* "Architecture & engineering trade-offs" drawer inside each project card */
+  .spot-arch {
+    grid-area: arch;
+  }
+  .pbody > .arch {
+    justify-self: stretch;
+    margin-top: 32px;
+  }
+  /* placed in the card's named "arch" row only where the card has a grid template (from 900px);
+     a named area without a template would add an extra column on phones */
+  @media (min-width: 900px) {
+    .pbody > .arch {
+      grid-area: arch;
+    }
+  }
+  .arch {
+    border-top: 1px solid var(--line);
+  }
+  .arch summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+    padding-top: 16px;
+    list-style: none;
+    cursor: pointer;
+    font: 500 var(--fs-sm) / 1.4 var(--f-mono);
+    color: var(--ink);
+    border-radius: 6px;
+  }
+  .arch summary::-webkit-details-marker {
+    display: none;
+  }
+  .arch summary:hover {
+    color: var(--acc);
+  }
+  .arch-chev {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s var(--ease);
+  }
+  .arch[open] .arch-chev {
+    transform: rotate(180deg);
+  }
+  .arch dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 16px;
+  }
+  .arch dl > div {
+    min-width: 0;
+    padding: clamp(16px, 2vw, 24px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+  }
+  .arch dt {
+    margin-bottom: 8px;
+    font: var(--fs-xs) / 1.4 var(--f-mono);
+    color: var(--acc);
+  }
+  .arch dd {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--mute);
+  }
+  @media (max-width: 720px) {
+    .arch dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arch-chev {
+      transition: none;
     }
   }
 
@@ -1872,28 +2433,214 @@
     }
   }
 
-  /* Skills: overlapping logos per group; the name shows on hover or keyboard focus */
-  .sg {
-    position: relative;
+  /* Skills: a bento grid of three tiers, one tile each, with overlapping logos (name on hover or focus).
+     Wide screens: the core stack across the top, then systems/testing/DevOps beside design and AI.
+     Under 900px: one column. */
+  .bento {
     display: grid;
-    grid-template-columns: var(--gutter) minmax(0, 1fr);
-    gap: 12px 32px;
-    padding: 16px 0 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "co co"
+      "sy ai";
+    gap: 16px;
   }
-  .sg h3 {
-    padding-top: 40px; /* lines up with the middle of the logos */
+  .bt {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(16px, 2.4vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 24px 48px -36px var(--odrop);
+    transition: border-color 0.3s;
+  }
+  .bt:hover,
+  .bt:has(.orb:is(:focus-visible, [data-on])) {
+    border-color: color-mix(in srgb, var(--acc) 40%, var(--line));
+  }
+  /* cursor glow, as on the project and "How I build" cards (motion-scenes.ts sets --mx / --my) */
+  .bt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--acc) 10%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .bt:hover::before {
+    opacity: 1;
+  }
+  .bt > * {
+    position: relative; /* above the glow */
+  }
+  .bt[data-tile="core_stack"] {
+    grid-area: co;
+  }
+  .bt[data-tile="systems_testing_devops"] {
+    grid-area: sy;
+  }
+  .bt[data-tile="design_ai_workflow"] {
+    grid-area: ai;
+  }
+  /* the large tile: a React-cyan wash in its corner, so it reads first */
+  .bt[data-tile="core_stack"] {
+    background:
+      radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--re) 9%, transparent), transparent 55%),
+      var(--surface);
+  }
+  .bt-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .bt h3 {
+    min-width: 0;
     font: 400 var(--fs-sm) / 1.4 var(--f-mono);
     letter-spacing: 0;
     color: var(--p);
     overflow-wrap: anywhere;
   }
-  .sg h3 .skey {
+  .bt h3 .skey {
     transition: color 0.3s;
   }
   /* highlight the key while one of its tools is hovered or focused */
-  .sg:has(.orb:hover) h3 .skey,
-  .sg:has(.orb:is(:focus-visible, [data-on])) h3 .skey {
+  .bt:has(.orb:hover) h3 .skey,
+  .bt:has(.orb:is(:focus-visible, [data-on])) h3 .skey {
     color: var(--acc);
+  }
+  .bt-count {
+    flex: none;
+    font: var(--fs-xs) / 1 var(--f-mono);
+    color: var(--c);
+  }
+  .bt-blurb {
+    max-width: 36em;
+    margin-top: 8px;
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: var(--mute);
+  }
+  .bt[data-tile="core_stack"] .bt-blurb {
+    font: 500 clamp(1.125rem, 1vw + 0.75rem, 1.375rem) / 1.35 var(--f-head);
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  /* Logos follow the summary closely and sit at the bottom of the tile, so tiles in one row line up.
+     A logo's name label opens BELOW it (arrow pointing up), into the tile's bottom padding, so it
+     never covers the key or the summary. The label needs about 30px: the tile's 32px desktop
+     padding holds it; on phones (16px padding) the row adds the difference. */
+  .bt .orbs {
+    margin-top: auto;
+    padding-top: 24px;
+    padding-bottom: calc(32px - clamp(16px, 2.4vw, 32px));
+    row-gap: 40px; /* if a group wraps, room for a label between the rows */
+  }
+  .bt .orb-name {
+    bottom: auto;
+    top: calc(100% + 8px);
+    translate: calc(-50% + var(--dx, 0px)) -6px;
+  }
+  .bt .orb:hover .orb-name,
+  .bt .orb:is(:focus-visible, [data-on]) .orb-name {
+    translate: calc(-50% + var(--dx, 0px)) 0;
+  }
+  .bt .orb-name::after {
+    top: auto;
+    bottom: 100%;
+    border-top-color: transparent;
+    border-bottom-color: var(--ink);
+  }
+  /* the orbs sit on the tile's surface, so their separating ring uses that colour */
+  .bt .orb-ic {
+    box-shadow:
+      0 0 0 3px var(--surface),
+      inset -3px -4px 8px var(--osh),
+      0 8px 14px -10px var(--odrop);
+  }
+  .bt .orb:hover .orb-ic,
+  .bt .orb:is(:focus-visible, [data-on]) .orb-ic {
+    box-shadow:
+      0 0 0 3px var(--surface),
+      0 0 0 5px var(--acc),
+      0 12px 18px -10px var(--odrop);
+  }
+  /* wide screens: the core tile puts its summary and its logos on one line */
+  @media (min-width: 900px) {
+    .bt[data-tile="core_stack"] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "head head"
+        "blurb orbs";
+      gap: 16px 32px;
+      align-items: center;
+    }
+    .bt[data-tile="core_stack"] .bt-head {
+      grid-area: head;
+    }
+    .bt[data-tile="core_stack"] .bt-blurb {
+      grid-area: blurb;
+      margin-top: 0;
+    }
+    .bt[data-tile="core_stack"] .orbs {
+      grid-area: orbs;
+      margin-top: 0;
+      padding-top: 0; /* centred on the summary's line */
+    }
+  }
+  @media (max-width: 899px) {
+    .bento {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "co" "sy" "ai";
+    }
+  }
+  @media (max-width: 720px) {
+    .bento {
+      gap: 12px;
+    }
+    .bt .orbs {
+      padding-top: 20px;
+      padding-left: 8px;
+    }
+    .bt .orb {
+      margin-left: -8px;
+    }
+    .bt .orb-ic {
+      width: 42px;
+      height: 42px;
+    }
+    .bt .orb-ic > img,
+    .bt .orb-ic > svg,
+    .bt .orb-ic > .bd {
+      width: 21px;
+      height: 21px;
+    }
+    /* the nine-logo core stack: a touch smaller, so it stays on one row from 375px */
+    .bt[data-tile="core_stack"] .orbs {
+      padding-left: 10px;
+    }
+    .bt[data-tile="core_stack"] .orb {
+      margin-left: -10px;
+    }
+    .bt[data-tile="core_stack"] .orb-ic {
+      width: 40px;
+      height: 40px;
+    }
+    .bt[data-tile="core_stack"] .orb-ic > img,
+    .bt[data-tile="core_stack"] .orb-ic > svg,
+    .bt[data-tile="core_stack"] .orb-ic > .bd {
+      width: 20px;
+      height: 20px;
+    }
   }
   .orbs {
     display: flex;
@@ -1902,7 +2649,7 @@
     padding: 32px 0 0 6px; /* room for the name label above; the left 6px offsets the overlap */
   }
   /* a label of the last logo in a row must not push the page wider than the screen */
-  .sgroups,
+  .bt,
   .pstack {
     overflow-x: clip;
   }
@@ -2000,22 +2747,6 @@
     .orb:hover .orb-ic,
     .orb:is(:focus-visible, [data-on]) .orb-ic {
       transform: none;
-    }
-  }
-  @media (max-width: 720px) {
-    .sg {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 0;
-      padding: 16px 0 16px;
-    }
-    .sg h3 {
-      padding-top: 0;
-    }
-    /* room above the logos for the label, clear of the key; if a group wraps (smallest phones),
-       room between the rows too */
-    .sg .orbs {
-      padding-top: 40px;
-      row-gap: 40px;
     }
   }
   .bd {
@@ -2864,6 +3595,19 @@
   }
 
   /* Contact */
+  .cf-spin {
+    animation: cf-spin 0.8s linear infinite;
+  }
+  @keyframes cf-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cf-spin {
+      animation-duration: 2.4s;
+    }
+  }
   .contact .kick {
     margin-bottom: 8px;
   }

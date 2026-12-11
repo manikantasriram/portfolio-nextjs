@@ -38,7 +38,7 @@ export default function Home() {
           </Suspense>
         </Section>
 
-        <Section id="projects" comment="// React + Python full stack builds · two live, with demo logins">
+        <Section id="projects" comment="// a shipped Windows app and its website · plus React + Python full stack builds with demo logins">
           <ProjectList />
         </Section>
 

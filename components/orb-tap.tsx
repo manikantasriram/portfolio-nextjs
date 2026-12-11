@@ -14,14 +14,15 @@ export function OrbTap() {
   useEffect(() => {
     const fit = (orb: Element) => {
       const name = orb.querySelector<HTMLElement>(".orb-name");
-      const box = orb.closest(".pbody, .sg");
+      const box = orb.closest(".pbody, .fpart, .bt");
       if (!name || !box || !(orb instanceof HTMLElement)) return;
       // from the logo's centre and the label's width (offsetWidth ignores the slide-in transform)
       const o = orb.getBoundingClientRect();
       const b = box.getBoundingClientRect();
       const left = o.left + o.width / 2 - name.offsetWidth / 2;
       const right = left + name.offsetWidth;
-      const dx = Math.max(b.left - left, 0) + Math.min(b.right - right, 0);
+      // keep 4px clear of the box edge (its border, and rounding of the label width)
+      const dx = Math.max(b.left + 4 - left, 0) + Math.min(b.right - 4 - right, 0);
       orb.style.setProperty("--dx", `${Math.round(dx)}px`);
     };
     const orbOf = (t: EventTarget | null) => (t instanceof Element ? t.closest(".orb") : null);

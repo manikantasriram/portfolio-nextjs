@@ -6,7 +6,7 @@ export const hero = {
 } as const;
 
 export const about = {
-  tenure: "3+ years of production experience · React · TypeScript · Python",
+  tenure: "3+ years of production UI for global hospitality brands",
   background:
     "React and TypeScript developer with three years of production UI for global hospitality brands at Cendyn. On the backend, I build Python REST APIs with FastAPI and PostgreSQL.",
 } as const;
@@ -48,24 +48,24 @@ export const experience: Role[] = [
         text: "Built a reusable library of React and TypeScript components and HTML/SASS templates, cutting new-template build time by an estimated 25%.",
       },
       {
-        hash: "7b21d4a",
-        type: "feat",
-        text: "Turned Figma and Adobe XD designs into responsive, pixel-accurate, cross-browser UI in close loops with designers, product managers and QA.",
-      },
-      {
         hash: "e19a7b3",
         type: "feat",
-        text: "Wired 300+ CRM rate and room-type codes into templates with conditional rendering, JSON payloads and third-party API data.",
+        text: "Bound 300+ live CRM rate, inventory and room-type codes into dynamic UI with JSON payloads, conditional rendering and third-party API data.",
       },
       {
         hash: "a3f9c1e",
         type: "feat",
-        text: "Shipped 20+ UI and email template projects every month for global hospitality brands, owning each from requirements to production release.",
+        text: "Shipped 20+ production UI releases every month for global hospitality brands, owning each from requirements to release.",
+      },
+      {
+        hash: "7b21d4a",
+        type: "feat",
+        text: "Turned Figma designs into responsive, accessible, pixel-accurate UI in close loops with designers, product managers and QA.",
       },
       {
         hash: "2d64c8b",
         type: "fix",
-        text: "Fixed recurring Outlook and MSO rendering bugs and responsive layout regressions on a subscription preference center.",
+        text: "Hardened cross-client rendering at enterprise scale: fixed recurring Outlook/MSO and responsive layout regressions on a subscription preference center.",
       },
     ],
   },
@@ -95,7 +95,7 @@ export const experience: Role[] = [
   },
   {
     company: "Gadgetbytes",
-    title: "Freelance Video Editor",
+    title: "Freelance Video & Motion Editor",
     dates: "Feb 2022 – Apr 2024",
     link: { href: "https://www.instagram.com/gadgetbytes/", label: "@gadgetbytes on Instagram" },
     ref: { label: "freelance", tone: "main" },
@@ -133,66 +133,93 @@ export interface Project {
   /** Shown as a tag next to the status, e.g. how the project was built. */
   builtWith?: string;
   links?: { demo?: string; code?: string };
+  category: ProjectCategory;
+  /** Shown in the card's "Architecture & engineering trade-offs" drawer. */
+  tradeoffs: { challenge: string; metric: string };
 }
 
+export type ProjectCategory = "systems" | "saas";
+export const projectCategories: { id: ProjectCategory; label: string }[] = [
+  { id: "systems", label: "Systems & Desktop" },
+  { id: "saas", label: "Full-Stack SaaS" },
+];
+
 export const projects: Project[] = [
-  {
-    name: "Hotel Rate & Booking Manager",
-    description:
-      "Rooms, rate plans and bookings for hotel teams, with admin and staff roles. A React 19, TypeScript and TanStack Query frontend on a documented FastAPI and PostgreSQL REST API, with JWT auth, optimistic updates and a row-level lock that prevents double-booking.",
-    stack: [
-      "React",
-      "TypeScript",
-      "TanStack Query",
-      "Tailwind CSS",
-      "Python",
-      "FastAPI",
-      "SQLAlchemy",
-      "PostgreSQL",
-      "Docker",
-      "Pytest",
-      "Vitest",
-    ],
-    status: "live",
-    links: {
-      demo: "https://hotel-booking-manager.vercel.app",
-      code: "https://github.com/manikantasriram/hotel-booking-manager",
-    },
-  },
   {
     name: "NexusFlow — Multi-Tenant B2B Project & Document Intelligence SaaS",
     description:
       "Multi-tenant SaaS for projects, tasks and documents. React with TanStack Query, Zustand and Zod on a FastAPI, Pydantic and PostgreSQL backend, with tenant-isolated queries, Redis caching, refresh-token rotation and 89 automated tests in CI.",
-    stack: [
-      "React",
-      "TypeScript",
-      "TanStack Query",
-      "Tailwind CSS",
-      "Python",
-      "FastAPI",
-      "SQLAlchemy",
-      "PostgreSQL",
-      "Redis",
-      "Docker",
-      "Pytest",
-      "Vitest",
-      "GitHub Actions",
-    ],
+    stack: ["React", "TypeScript", "TanStack Query", "FastAPI", "PostgreSQL", "Redis"],
     status: "live",
     links: {
       demo: "https://nexusflow-manikanta.vercel.app",
       code: "https://github.com/manikantasriram/nexusflow",
     },
+    category: "saas",
+    tradeoffs: {
+      challenge:
+        "Tenant isolation and safe sessions. Every query is scoped to the organization in the URL, and refresh tokens rotate with reuse detection: a token seen twice after a 10-second grace window revokes its whole family. Board moves use fractional positions, so a move writes one row and the optimistic order matches the server.",
+      metric:
+        "89 automated tests in CI (49 API, 40 web) against real PostgreSQL and Redis; an outsider gets 404 on every read and write in another organization.",
+    },
   },
   {
-    name: "Strider — Scrolling Window Manager for Windows",
+    name: "Hotel Rate & Booking Manager",
     description:
-      "Native Windows 10/11 scrolling window manager, built with Claude Code. A pure-Rust layout engine on the Win32 API and a Tauri + React settings app, with 100 unit tests and 73 end-to-end checks.",
-    stack: ["Claude Code", "Rust", "Win32 API", "Tauri", "React", "Motion"],
-    status: "released",
-    builtWith: "Built with Claude Code",
+      "Rooms, rate plans and bookings for hotel teams, with admin and staff roles. A React 19, TypeScript and TanStack Query frontend on a documented FastAPI and PostgreSQL REST API, with JWT auth, optimistic updates and a row-level lock that prevents double-booking.",
+    stack: ["React", "TypeScript", "TanStack Query", "FastAPI", "PostgreSQL", "Docker"],
+    status: "live",
+    links: {
+      demo: "https://hotel-booking-manager.vercel.app",
+      code: "https://github.com/manikantasriram/hotel-booking-manager",
+    },
+    category: "saas",
+    tradeoffs: {
+      challenge:
+        "Two staff booking the last room at the same moment. POST /api/bookings opens with SELECT … FOR UPDATE on the room type, so the second request waits for the first to commit, then sees it and gets 409 sold out. Availability is the busiest night of the stay, found with a sweep over check-in and check-out events rather than counting overlaps.",
+      metric:
+        "35 automated tests (25 pytest, 10 Vitest) covering availability, sold-out and back-to-back stays, roles and validation; cancelling updates the table instantly and rolls back if the server refuses.",
+    },
   },
 ];
+
+/** The featured project, shown above the others: a shipped product with a website and a Windows app. */
+export const featuredProject = {
+  name: "Strider",
+  tagline: "A scrolling window manager for Windows 10 and 11",
+  version: "2.0.6",
+  description:
+    "Your windows sit side by side on one endless horizontal strip, and you move along it with the keyboard, mouse wheel or touchpad. Stacks and tabs, a screen-filling bento grid, FancyZones-style zones and session restore. Designed, built, tested and launched end to end with Claude Code, and on sale with a 14-day free trial.",
+  stats: [
+    { value: "153", label: "unit tests" },
+    { value: "139", label: "end-to-end checks" },
+    { value: "0%", label: "CPU at idle" },
+    { value: "19 MB", label: "memory in use" },
+  ],
+  parts: [
+    {
+      title: "Windows app",
+      text: "A pure-Rust layout engine on documented Win32 APIs, with no DLL injection, and a Tauri 2 + React 19 settings app.",
+      stack: ["Claude Code", "Rust", "Win32 API", "Tauri", "React", "Motion"],
+    },
+    {
+      title: "Product website",
+      text: "A Next.js static site with an interactive strip demo, a 3D hero, regional pricing and checkout.",
+      stack: ["Next.js", "React", "TypeScript", "Three.js", "Motion", "Vercel"],
+    },
+  ],
+  category: "systems" as ProjectCategory,
+  tradeoffs: {
+    challenge:
+      "Moving other apps' windows smoothly without touching their code. Strider uses documented Win32 APIs only (no DLL injection), parks off-screen windows just outside the visible area instead of minimising them, computes every layout in a pure Rust engine and glides windows on its own animation clock synced to DwmFlush at 60–144 Hz.",
+    metric:
+      "0 late frames out of 456 while six windows glide, 0% CPU at idle, 19 MB of memory, and a 600-action stress run with no memory or handle growth. 153 unit tests and 139 end-to-end checks across 15 suites on release builds.",
+  },
+  links: {
+    site: "https://striderwm.vercel.app",
+    notes: "https://striderwm.vercel.app/release-notes/",
+  },
+};
 
 export const approach = [
   {
@@ -245,79 +272,58 @@ const badge = (text: string, color: string, bg: string, small = false): SkillIco
   small,
 });
 
-export const skillGroups: { title: string; skills: Skill[] }[] = [
+export const skillGroups: { title: string; key: string; blurb: string; skills: Skill[] }[] = [
   {
-    title: "Frontend",
+    title: "Core production stack",
+    key: "core_stack",
+    blurb: "What I ship to production: typed React frontends on Python APIs.",
     skills: [
       { name: "React", icon: icon("react") },
       { name: "TypeScript", icon: icon("typescript") },
-      { name: "JavaScript", icon: icon("javascript") },
-      { name: "HTML5", icon: icon("html5") },
-      { name: "CSS3", icon: icon("css3") },
+      { name: "Next.js", icon: icon("nextjs", true) },
+      { name: "TanStack Query", icon: icon("tanstack") },
       { name: "Tailwind CSS", icon: icon("tailwindcss") },
-      { name: "Material UI", icon: icon("materialui") },
-    ],
-  },
-  {
-    title: "Backend and data",
-    skills: [
       { name: "Python", icon: icon("python") },
       { name: "FastAPI", icon: icon("fastapi") },
       { name: "PostgreSQL", icon: icon("postgresql") },
       { name: "Redis", icon: icon("redis") },
-      { name: "GraphQL", icon: icon("graphql") },
-      { name: "Docker", icon: icon("docker") },
     ],
   },
   {
-    title: "Testing and workflow",
+    title: "Systems, testing and DevOps",
+    key: "systems_testing_devops",
+    blurb: "Native desktop code, containers, and the tests that gate every release.",
     skills: [
-      { name: "Git", icon: icon("git") },
-      { name: "GitHub", icon: icon("github", true) },
-      { name: "Vercel", icon: icon("vercel", true) },
-      { name: "Jest", icon: icon("jest") },
+      { name: "Rust", icon: icon("rust", true) },
+      { name: "Tauri", icon: icon("tauri") },
+      { name: "Win32 API", icon: icon("windows") },
+      { name: "Docker", icon: icon("docker") },
+      { name: "GitHub Actions", icon: icon("github", true) },
       { name: "Pytest", icon: icon("pytest") },
-      { name: "Postman", icon: icon("postman") },
-      { name: "Jira", icon: icon("jira") },
-      { name: "Azure DevOps", icon: icon("azuredevops") },
+      { name: "Vitest", icon: icon("vitest") },
+      { name: "Jest", icon: icon("jest") },
     ],
   },
   {
-    title: "Design and creative",
+    title: "Design and AI workflow",
+    key: "design_ai_workflow",
+    blurb: "Figma and motion for the craft, AI pair-programming for the pace. Strider was built with Claude Code.",
     skills: [
       { name: "Figma", icon: icon("figma") },
-      { name: "Adobe XD", icon: badge("Xd", "#FF61F6", "#470137") },
+      { name: "Motion / GSAP", icon: icon("motion", true) },
       { name: "Photoshop", icon: badge("Ps", "#31A8FF", "#001E36") },
-      { name: "Illustrator", icon: badge("Ai", "#FF9A00", "#330000") },
-      { name: "Premiere Pro", icon: badge("Pr", "#EA77FF", "#00005B") },
-      { name: "After Effects", icon: badge("Ae", "#9999FF", "#00005B") },
-      { name: "Photopea", icon: badge("Pp", "#7FD1FF", "#18253A") },
-    ],
-  },
-  {
-    title: "AI tools",
-    skills: [
-      { name: "Claude", icon: { kind: "inline", mark: "claude" } },
-      { name: "ChatGPT", icon: icon("chatgpt", true) },
-      { name: "Cursor", icon: { kind: "inline", mark: "cursor" } },
-      { name: "Ollama", icon: icon("ollama", true) },
+      { name: "Claude Code", icon: icon("claude") },
+      { name: "Grok Build", icon: icon("grok", true) },
     ],
   },
 ];
 
 /** Tools that appear in project stacks but not in the Skills section. */
 const stackOnlyIcons: Record<string, SkillIcon> = {
-  // Official marks: Claude from Simple Icons (CC0), the rest from Devicon (MIT).
-  "Claude Code": icon("claude"),
-  Rust: icon("rust", true),
-  "Win32 API": icon("windows"),
-  Tauri: icon("tauri"),
+  // Official marks from Devicon (MIT); Three.js from its own logo.
   Motion: icon("motion", true),
-  "TanStack Query": icon("tanstack"),
-  Zustand: icon("zustand"),
-  SQLAlchemy: icon("sqlalchemy"),
-  Vitest: icon("vitest"),
-  "GitHub Actions": icon("github", true),
+  Vercel: icon("vercel", true),
+  "Three.js": icon("threejs", true),
 };
 
 /** The logo for a tool named in a project's stack: the Skills icon if there is one, else a badge. */

@@ -538,7 +538,7 @@ function interactions() {
   }
 
   // a soft accent glow that follows the cursor across each project card (CSS reads --mx / --my)
-  $$(".prow, .appr li").forEach((card) => {
+  $$(".prow, .appr li, .bt, .spot").forEach((card) => {
     listen(card, "pointermove", (e) => {
       const r = card.getBoundingClientRect();
       card.style.setProperty("--mx", `${e.clientX - r.left}px`);

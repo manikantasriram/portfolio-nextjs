@@ -2,24 +2,38 @@ import { skillGroups } from "@/lib/content";
 import { OrbTap } from "./orb-tap";
 import { SkillMark } from "./skill-mark";
 
-/** JSON-style key for a group title: "Backend and data" -> "backend_and_data". */
-const key = (title: string) => title.toLowerCase().replace(/\s+/g, "_");
-
-/** Each group's tools as overlapping logos; the name shows on hover or focus. */
+/**
+ * Skills as a bento grid of three tiers: the core production stack across the top, then
+ * systems/testing/DevOps beside design and AI workflow. Each tile has its JSON-style key, a
+ * one-line summary and the tools as overlapping logos; a logo's name shows on hover, focus or tap.
+ */
 export function SkillsGrid() {
   return (
-    <div className="sgroups">
+    <div className="bento">
       <OrbTap />
       {skillGroups.map((group) => (
-        <div key={group.title} className="sg" data-stagger="">
-          <i className="rule" aria-hidden="true" data-line="" />
-          <h3 data-item="">
-            <span className="skey" aria-hidden="true">
-              &quot;{key(group.title)}&quot;:
+        <section
+          key={group.title}
+          className="bt"
+          data-tile={group.key}
+          data-stagger=""
+          aria-labelledby={`sk-${group.key}`}
+        >
+          <header className="bt-head" data-item="">
+            <h3 id={`sk-${group.key}`}>
+              <span className="skey" aria-hidden="true">
+                &quot;{group.key}&quot;:
+              </span>
+              <span className="sr-only">{group.title}</span>
+            </h3>
+            <span className="bt-count" aria-hidden="true">
+              {String(group.skills.length).padStart(2, "0")}
             </span>
-            <span className="sr-only">{group.title}</span>
-          </h3>
-          <ul className="orbs" aria-label={group.title}>
+          </header>
+          <p className="bt-blurb" data-item="">
+            {group.blurb}
+          </p>
+          <ul className="orbs" aria-label={`${group.title} tools`}>
             {group.skills.map((s, j) => (
               <li
                 key={s.name}
@@ -35,7 +49,7 @@ export function SkillsGrid() {
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       ))}
     </div>
   );
