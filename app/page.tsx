@@ -1,3 +1,4 @@
+import { GlassLink } from "@/components/glass";
 import { Download } from "lucide-react";
 import { Suspense } from "react";
 import { About } from "@/components/about";
@@ -77,8 +78,9 @@ export default function Home() {
               </p>
             </div>
             <div className="cta" data-stagger="">
-              <a
+              <GlassLink
                 className="btn main"
+                material="tinted"
                 href={site.resume}
                 download={site.resumeFile}
                 data-item=""
@@ -90,9 +92,9 @@ export default function Home() {
                   Resume
                 </span>
                 <Download className="i-down" strokeWidth={2} aria-hidden="true" />
-              </a>
+              </GlassLink>
               {/* icon-only: the visible name lives in the tooltip, the accessible name in sr-only text */}
-              <a
+              <GlassLink
                 className="btn icon"
                 href={site.linkedin}
                 target="_blank"
@@ -103,8 +105,8 @@ export default function Home() {
               >
                 <LinkedInIcon />
                 <span className="sr-only">LinkedIn (opens in a new tab)</span>
-              </a>
-              <a
+              </GlassLink>
+              <GlassLink
                 className="btn icon"
                 href={site.github}
                 target="_blank"
@@ -115,7 +117,7 @@ export default function Home() {
               >
                 <GitHubIcon />
                 <span className="sr-only">GitHub (opens in a new tab)</span>
-              </a>
+              </GlassLink>
             </div>
           </div>
         </Section>

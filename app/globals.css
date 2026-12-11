@@ -4172,3 +4172,39 @@
 .theme-switching *::after {
   transition: none !important;
 }
+
+/* Liquid glass (components/glass.tsx), outside any layer on purpose: the glass components bring
+   Tailwind utilities for their own sizes, and these keep the site's button geometry over them.
+   Once a button is drawn as glass the library clears its background and border; a clear-glass
+   button keeps its ink text on hover (the glass itself swells under the pointer). */
+.btn.lg-glass {
+  height: auto;
+  min-height: 48px;
+  padding: 0 24px;
+  gap: 8px;
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+.btn.lg-glass svg {
+  width: 17px;
+  height: 17px;
+}
+.btn.icon.lg-glass {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+}
+.btn.icon.lg-glass svg {
+  width: 20px;
+  height: 20px;
+}
+/* clear glass sits on the plain page colour, so ink text always reads (the library would pick
+   white or black from the backdrop it last sampled, which can lag a theme switch) */
+.btn.lg-glass:not(.main),
+.btn.lg-glass:not(.main):hover {
+  color: var(--ink);
+}
+.pf-glass .pf-count {
+  color: var(--c);
+  font-weight: 500;
+}

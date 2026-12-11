@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { ChevronDown } from "lucide-react";
 import { featuredProject as fp, projectCategories, projects, stackIcon, type Project } from "@/lib/content";
 import { BuiltWithClaudeBadge } from "./claude-badge";
+import { GlassLink } from "./glass";
 import { ProjectFilter } from "./project-filter";
 import { SkillMark } from "./skill-mark";
 
@@ -120,12 +121,14 @@ function FeaturedProject() {
           ))}
         </dl>
         <p className="spot-cta">
-          <OutLink className="btn main" href={fp.links.site}>
-            Visit the website
-          </OutLink>
-          <OutLink className="btn" href={fp.links.notes}>
-            Release notes
-          </OutLink>
+          <GlassLink className="btn main" material="tinted" href={fp.links.site} target="_blank" rel="noopener noreferrer">
+            Visit the website <span className="sr-only">(opens in a new tab)</span>
+            <ArrowUpRight className="i-out" strokeWidth={2} aria-hidden="true" />
+          </GlassLink>
+          <GlassLink className="btn" href={fp.links.notes} target="_blank" rel="noopener noreferrer">
+            Release notes <span className="sr-only">(opens in a new tab)</span>
+            <ArrowUpRight className="i-out" strokeWidth={2} aria-hidden="true" />
+          </GlassLink>
         </p>
         <p className="spot-note">Source code for the Windows app is available on request.</p>
       </div>

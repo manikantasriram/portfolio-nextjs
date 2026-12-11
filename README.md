@@ -64,6 +64,7 @@ The site has a light and a dark theme. It follows your OS setting on the first v
 | UI         | React 19, TypeScript in strict mode |
 | Styling    | Tailwind CSS 4 and hand-written CSS with design tokens for both themes |
 | Animation  | CSS for the hero, the floating stickers and simple reveals, GSAP 3 with ScrollTrigger and SplitText for the scroll scenes |
+| Liquid glass | [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (MIT, copied into `components/liquid-glass`) for the hero, Strider and Contact buttons and the project filter. `components/glass.tsx` loads it after the page has painted and the browser is idle, so the first paint is the plain buttons; without WebGL2 or with reduced motion the plain buttons stay. Phones under 560px keep the wrapping filter buttons |
 | Icons      | lucide-react, plus SVG logos in `public/skills` |
 | Fonts      | Space Grotesk, DM Sans and DM Mono, self-hosted through `next/font` |
 | Images     | sharp, which generates the WebP copies of each photo |
