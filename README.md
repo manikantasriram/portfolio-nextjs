@@ -236,3 +236,7 @@ After a deploy that changes content, submitting the sitemap again in Search Cons
 Layout follows a 4/8px spacing grid, with a 1320px content column on large screens. Body text is DM Sans, headings Space Grotesk, and code DM Mono. Every section is checked from 250px wide phones to 2560px screens with no sideways scrolling; under 340px the side padding narrows to 16px and the name in the nav can take two lines.
 
 The colours, fonts, type scale, spacing and components are documented in [design/DESIGN.md](design/DESIGN.md), with the same values as data in [design/tokens.json](design/tokens.json). `npm run tokens:check` fails if the colours there drift from `app/globals.css`; CI runs it on every push.
+
+## Copyright
+
+© Manikanta Sriram. All rights reserved. The code is public so you can read how the site is built; the text, photos, resume and design are not licensed for reuse. Liquid Glass UI in `components/liquid-glass` keeps its own MIT license (`components/liquid-glass/LICENSE`).
