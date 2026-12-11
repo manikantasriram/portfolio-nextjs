@@ -36,12 +36,6 @@ export function Hero() {
       <HeroBackdrop />
       <div className="wrap">
         <HeroDecor />
-        <p className="kick" aria-hidden="true">
-          <b>$</b>
-          <span className="cmd">whoami</span>
-          <span className="caret" />
-        </p>
-
         <div className="hero-top">
           <h1 className="name" aria-label={site.name}>
             <span>

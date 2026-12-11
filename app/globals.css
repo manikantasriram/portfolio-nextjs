@@ -664,13 +664,6 @@
       right: 60px;
     }
   }
-  .hero .kick {
-    margin-bottom: 8px;
-  }
-  .kick .cmd {
-    display: inline-block;
-    vertical-align: bottom;
-  }
   .lead > span {
     display: block;
   }
@@ -714,14 +707,10 @@
       display: grid;
       grid-template-columns: minmax(620px, 1fr) minmax(0, 560px);
       grid-template-areas:
-        "kick card"
         "top  card"
         "lead card";
       column-gap: 48px;
       align-items: start;
-    }
-    .hero .kick {
-      grid-area: kick;
     }
     .hero-top {
       grid-area: top;
@@ -3975,14 +3964,6 @@
       transform: translateY(118%);
     }
   }
-  @keyframes type {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
   @keyframes underline {
     from {
       background-size: 0% 0.14em;
@@ -4024,12 +4005,6 @@
     to {
       translate: 0 -6px;
     }
-  }
-  .hero .kick {
-    animation: fade 0.25s linear backwards;
-  }
-  .kick .cmd {
-    animation: type 0.4s steps(6) 0.1s backwards;
   }
   .name b {
     animation: rise 0.95s var(--ease) calc(var(--i) * 30ms + 0.12s) backwards;
