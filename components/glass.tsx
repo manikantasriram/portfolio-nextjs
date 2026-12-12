@@ -23,6 +23,8 @@ let loading: Promise<Loaded | null> | null = null;
 
 function canDrawGlass() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  // Reduce Transparency asks for solid surfaces, so the plain buttons stay
+  if (window.matchMedia("(prefers-reduced-transparency: reduce)").matches) return false;
   // Mouse and trackpad devices only. The glass mostly answers hover, which touch screens can't do,
   // and drawing its lenses forces layout: about 0.5s of main-thread work on a mid-range phone
   // (Chrome DevTools trace, 4x CPU), against under 0.1s on a laptop.

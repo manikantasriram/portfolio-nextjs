@@ -55,7 +55,8 @@ Windows sit side by side on one endless horizontal strip that you move along wit
 | Area | What's done |
 | ---- | ----------- |
 | **Performance** | 99–100 Lighthouse performance on desktop. The hero is CSS-only, so it paints with no JavaScript. GSAP and the WebGL "liquid glass" load only after first paint and idle. Below-the-fold sections render lazily with `content-visibility`, and photos are served as sized WebP |
-| **Accessibility** | Targets WCAG 2.2 AA, checked with axe-core, Lighthouse and a keyboard walk in both themes: a skip link, visible focus rings, 4.5:1 contrast, and full support for `prefers-reduced-motion` and no-JavaScript |
+| **Accessibility** | Targets WCAG 2.2 AA, checked with axe-core, Lighthouse and a keyboard walk in both themes: a skip link, visible focus rings, 4.5:1 contrast, and full support for `prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast: more` and no-JavaScript. Hover effects run on mouse and trackpad devices only, so nothing sticks after a tap |
+| **Motion** | Tuned against Emil Kowalski's animation standards and Apple's Human Interface Guidelines: a strong ease-out curve for everything that enters or reacts, an ease-in-out curve for movement across the screen, interface motion at or under 300ms, press feedback on every button, and the mobile menu icon animated with transforms only |
 | **Responsive** | Every section is checked from 250px phones to 2560px screens, in both themes, with zero horizontal overflow |
 | **Security** | A strict Content-Security-Policy, HSTS with preload, framing blocked, a locked-down Permissions-Policy and `security.txt` |
 | **Quality gates** | Strict TypeScript, ESLint and a design-token check run in GitHub Actions on every push and pull request; Vercel refuses to deploy a build that fails typecheck or lint |

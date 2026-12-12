@@ -39,7 +39,12 @@
   --d1: clamp(3.25rem, 17vw, 8rem);
   --d2: clamp(2rem, 4.2vw + 0.8rem, 3.5rem);
   --d3: clamp(1.6rem, 2.4vw + 0.8rem, 2.6rem);
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* motion: --ease is a strong ease-out for anything entering or answering the pointer;
+     --ease-move is ease-in-out for something travelling across the screen (the nav pill) */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  /* press feedback on buttons: quick and small, so a tap feels answered */
+  --press: 0.16s var(--ease);
   --r: 16px;
   /* shared left column for Skills and Education */
   --gutter: 220px;
@@ -74,7 +79,6 @@
     --fs-md: 1rem;
   }
 }
-
 
 @theme inline {
   --color-bg: var(--bg);
@@ -224,8 +228,10 @@
     text-decoration-thickness: 1px;
     transition: text-decoration-thickness 0.2s;
   }
-  .ext:hover {
-    text-decoration-thickness: 2px;
+  @media (hover: hover) and (pointer: fine) {
+    .ext:hover {
+      text-decoration-thickness: 2px;
+    }
   }
 
   /* skip link */
@@ -271,14 +277,17 @@
     color: var(--re);
     font-family: var(--f-mono);
     font-weight: 400;
-    transition: transform 0.4s var(--ease);
+    transition: transform 0.25s var(--ease);
   }
-  .logo:hover i:first-child {
-    transform: translateX(-3px);
+  @media (hover: hover) and (pointer: fine) {
+    .logo:hover i:first-child {
+      transform: translateX(-3px);
+    }
+    .logo:hover i:last-child {
+      transform: translateX(3px);
+    }
   }
-  .logo:hover i:last-child {
-    transform: translateX(3px);
-  }
+
   @media (max-width: 400px) {
     .logo i {
       display: none;
@@ -337,9 +346,9 @@
     pointer-events: none;
     opacity: 0;
     transition:
-      transform 0.55s var(--ease),
-      width 0.55s var(--ease),
-      opacity 0.25s;
+      transform 0.3s var(--ease-move),
+      width 0.3s var(--ease-move),
+      opacity 0.2s;
   }
   .progress {
     position: absolute;
@@ -362,15 +371,22 @@
     display: grid;
     place-items: center;
     transition:
-      transform 0.5s var(--ease),
+      transform 0.3s var(--ease),
+      scale var(--press),
       border-color 0.2s;
   }
-  .ib:hover {
-    border-color: var(--acc);
+  .ib:active {
+    scale: 0.92;
   }
-  .theme-btn:hover {
-    transform: rotate(25deg);
+  @media (hover: hover) and (pointer: fine) {
+    .ib:hover {
+      border-color: var(--acc);
+    }
+    .theme-btn:hover {
+      transform: rotate(25deg);
+    }
   }
+
   .theme-btn .moon {
     display: none;
   }
@@ -391,22 +407,20 @@
     height: 2px;
     border-radius: 2px;
     background: currentColor;
-    transition:
-      transform 0.35s var(--ease),
-      top 0.35s var(--ease);
+    /* both bars sit at 20px and move with transform only, so the cross never triggers layout */
+    top: 20px;
+    transition: transform 0.25s var(--ease);
   }
   .burger i:first-child {
-    top: 17px;
+    transform: translateY(-3px);
   }
   .burger i:last-child {
-    top: 24px;
+    transform: translateY(4px);
   }
   .burger[aria-expanded="true"] i:first-child {
-    top: 20px;
     transform: rotate(45deg);
   }
   .burger[aria-expanded="true"] i:last-child {
-    top: 20px;
     transform: rotate(-45deg);
   }
   @media (max-width: 860px) {
@@ -756,32 +770,42 @@
     transition:
       background-color 0.25s,
       border-color 0.25s,
-      color 0.25s;
+      color 0.25s,
+      scale var(--press);
+  }
+  .btn:active {
+    scale: 0.97;
   }
   .btn.main {
     background: var(--ink);
     color: var(--bg);
   }
-  .btn:not(.main):hover {
-    background: var(--ink);
-    color: var(--bg);
+  @media (hover: hover) and (pointer: fine) {
+    .btn:not(.main):hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .btn.main:hover {
+      background: var(--acc);
+      border-color: var(--acc);
+      color: #fff;
+    }
+    [data-theme="dark"] .btn.main:hover {
+      color: var(--bg);
+    }
   }
-  .btn.main:hover {
-    background: var(--acc);
-    border-color: var(--acc);
-    color: #fff;
-  }
-  [data-theme="dark"] .btn.main:hover {
-    color: var(--bg);
-  }
+
   .btn svg {
     width: 17px;
     height: 17px;
     transition: transform 0.3s var(--ease);
   }
-  .btn:hover .i-down {
-    transform: translateY(2px);
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover .i-down {
+      transform: translateY(2px);
+    }
   }
+
   /* round icon-only button (LinkedIn, GitHub); the name shows as a tooltip on hover or keyboard focus */
   .btn.icon {
     position: relative;
@@ -810,32 +834,41 @@
       opacity 0.2s,
       translate 0.3s var(--ease);
   }
-  .btn.icon:hover::after,
   .btn.icon:focus-visible::after {
     opacity: 1;
     translate: -50% 0;
   }
-  .btn.icon:hover svg {
-    transform: scale(1.12);
+  @media (hover: hover) and (pointer: fine) {
+    /* on touch screens a tap would leave the tooltip stuck on */
+    .btn.icon:hover::after {
+      opacity: 1;
+      translate: -50% 0;
+    }
+    .btn.icon:hover svg {
+      transform: scale(1.12);
+    }
+    .btn:hover .i-out {
+      transform: translate(2px, -2px);
+    }
+    .btn:hover .i-out.lucide-arrow-down-right {
+      transform: translate(2px, 2px);
+    }
   }
-  .btn:hover .i-out {
-    transform: translate(2px, -2px);
-  }
-  .btn:hover .i-out.lucide-arrow-down-right {
-    transform: translate(2px, 2px);
-  }
+
   .btn.copy[data-copied="true"] {
     border-color: var(--ok);
     color: var(--ok);
     background: color-mix(in srgb, var(--ok) 10%, transparent);
   }
   .btn .i-pop {
-    animation: pop 0.35s var(--ease);
+    animation: pop 0.3s var(--ease);
   }
+  /* the copied tick grows in from 80%, not from nothing */
   @keyframes pop {
     from {
-      transform: scale(0.4);
+      transform: scale(0.8);
       opacity: 0;
+      filter: blur(2px);
     }
   }
   @media (max-width: 560px) {
@@ -1164,10 +1197,13 @@
     color: var(--c);
     font-size: 0.75rem;
   }
-  .gf:hover {
-    border-color: var(--t);
-    color: var(--ink);
+  @media (hover: hover) and (pointer: fine) {
+    .gf:hover {
+      border-color: var(--t);
+      color: var(--ink);
+    }
   }
+
   .gf[aria-pressed="true"] {
     border-color: transparent;
     color: var(--t);
@@ -1313,9 +1349,12 @@
     border-radius: 10px;
     transition: background-color 0.25s;
   }
-  .cmt:hover {
-    background: color-mix(in srgb, var(--acc) 7%, transparent);
+  @media (hover: hover) and (pointer: fine) {
+    .cmt:hover {
+      background: color-mix(in srgb, var(--acc) 7%, transparent);
+    }
   }
+
   .cmt > * {
     transition:
       opacity 0.3s,
@@ -1328,9 +1367,12 @@
     font: var(--fs-xs) var(--f-mono);
     color: var(--c);
   }
-  .cmt:hover .h {
-    color: var(--acc);
+  @media (hover: hover) and (pointer: fine) {
+    .cmt:hover .h {
+      color: var(--acc);
+    }
   }
+
   .ty {
     font: 500 0.75rem/1 var(--f-mono);
     padding: 4px 8px;
@@ -1356,7 +1398,7 @@
   }
   /* Hover: highlight the commit, fade its siblings. Transforms and opacity only. */
   /* [data-item] belongs to the scroll reveal, so hover animates the children instead */
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .cmt {
       position: relative;
     }
@@ -1397,7 +1439,7 @@
       box-shadow: 0 0 0 9px color-mix(in srgb, var(--br) 14%, transparent);
     }
   }
-  @media (hover: hover) and (prefers-reduced-motion: reduce) {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
     .cmt:hover > * {
       transform: none;
     }
@@ -1484,9 +1526,12 @@
     transition: opacity 0.4s;
     pointer-events: none;
   }
-  .prow:hover::before {
-    opacity: 1;
+  @media (hover: hover) and (pointer: fine) {
+    .prow:hover::before {
+      opacity: 1;
+    }
   }
+
   .prow > * {
     position: relative; /* above the glow */
   }
@@ -1560,17 +1605,23 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
-  .plinks a:hover {
-    text-decoration-thickness: 2px;
+  @media (hover: hover) and (pointer: fine) {
+    .plinks a:hover {
+      text-decoration-thickness: 2px;
+    }
   }
+
   .plinks svg {
     width: 15px;
     height: 15px;
     transition: transform 0.3s var(--ease);
   }
-  .plinks a:hover svg {
-    transform: translate(2px, -2px);
+  @media (hover: hover) and (pointer: fine) {
+    .plinks a:hover svg {
+      transform: translate(2px, -2px);
+    }
   }
+
   /* one column at every size: status, description, stack logos, then links */
   .prow h3 {
     grid-column: 1 / -1;
@@ -1724,7 +1775,7 @@
       height: 24px;
     }
   }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .prow:hover h3 {
       color: var(--acc);
     }
@@ -1810,9 +1861,12 @@
     transition: opacity 0.4s;
     pointer-events: none;
   }
-  .spot:hover::before {
-    opacity: 1;
+  @media (hover: hover) and (pointer: fine) {
+    .spot:hover::before {
+      opacity: 1;
+    }
   }
+
   .spot > * {
     position: relative; /* above the glow */
   }
@@ -1830,7 +1884,7 @@
       rotate 0.5s var(--ease),
       scale 0.5s var(--ease);
   }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .spot:hover > .spot-badge {
       rotate: 2deg;
       scale: 1.06;
@@ -1940,9 +1994,12 @@
     padding-block: 8px;
     text-align: center;
   }
-  .spot-cta .btn:hover .i-out {
-    transform: translate(2px, -2px);
+  @media (hover: hover) and (pointer: fine) {
+    .spot-cta .btn:hover .i-out {
+      transform: translate(2px, -2px);
+    }
   }
+
   .spot-note {
     margin-top: 16px;
     font: var(--fs-xs) / 1.5 var(--f-mono);
@@ -2227,10 +2284,13 @@
   .pf-btn span[aria-hidden] {
     color: var(--c);
   }
-  .pf-btn:hover {
-    border-color: var(--acc);
-    color: var(--ink);
+  @media (hover: hover) and (pointer: fine) {
+    .pf-btn:hover {
+      border-color: var(--acc);
+      color: var(--ink);
+    }
   }
+
   .pf-btn[aria-pressed="true"] {
     border-color: transparent;
     color: var(--bg);
@@ -2288,9 +2348,12 @@
   .arch summary::-webkit-details-marker {
     display: none;
   }
-  .arch summary:hover {
-    color: var(--acc);
+  @media (hover: hover) and (pointer: fine) {
+    .arch summary:hover {
+      color: var(--acc);
+    }
   }
+
   .arch-chev {
     flex: none;
     width: 18px;
@@ -2351,9 +2414,12 @@
     overflow: hidden;
     transition: border-color 0.3s;
   }
-  .appr li:hover {
-    border-color: color-mix(in srgb, var(--acc) 40%, var(--line));
+  @media (hover: hover) and (pointer: fine) {
+    .appr li:hover {
+      border-color: color-mix(in srgb, var(--acc) 40%, var(--line));
+    }
   }
+
   /* glow that follows the cursor (interactions() in motion-scenes.ts sets --mx / --my) */
   .appr li::after {
     content: "";
@@ -2368,9 +2434,12 @@
     transition: opacity 0.4s;
     pointer-events: none;
   }
-  .appr li:hover::after {
-    opacity: 1;
+  @media (hover: hover) and (pointer: fine) {
+    .appr li:hover::after {
+      opacity: 1;
+    }
   }
+
   .appr li > * {
     position: relative; /* above the glow */
   }
@@ -2387,9 +2456,12 @@
     transform-origin: 0 50%;
     transition: transform 0.5s var(--ease);
   }
-  .appr li:hover::before {
-    transform: none;
+  @media (hover: hover) and (pointer: fine) {
+    .appr li:hover::before {
+      transform: none;
+    }
   }
+
   .appr .num {
     display: block;
     font: var(--fs-xs) / 1 var(--f-mono);
@@ -2397,9 +2469,12 @@
     margin-bottom: 16px;
     transition: color 0.3s;
   }
-  .appr li:hover .num {
-    color: var(--acc);
+  @media (hover: hover) and (pointer: fine) {
+    .appr li:hover .num {
+      color: var(--acc);
+    }
   }
+
   .appr h4 {
     font: 700 1.25rem/1.2 var(--f-head);
     letter-spacing: -0.025em;
@@ -2464,9 +2539,12 @@
     transition: opacity 0.4s;
     pointer-events: none;
   }
-  .bt:hover::before {
-    opacity: 1;
+  @media (hover: hover) and (pointer: fine) {
+    .bt:hover::before {
+      opacity: 1;
+    }
   }
+
   .bt > * {
     position: relative; /* above the glow */
   }
@@ -2726,7 +2804,7 @@
     opacity: 1;
     translate: calc(-50% + var(--dx, 0px)) 0;
   }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .orbs:hover .orb:not(:hover) .orb-ic {
       opacity: 0.55;
     }
@@ -2822,11 +2900,14 @@
     font-size: 0.75rem;
     color: var(--c);
   }
-  .fl-chip:hover {
-    color: var(--ink);
-    border-color: color-mix(in srgb, var(--acc) 45%, transparent);
-    transform: translateY(-2px);
+  @media (hover: hover) and (pointer: fine) {
+    .fl-chip:hover {
+      color: var(--ink);
+      border-color: color-mix(in srgb, var(--acc) 45%, transparent);
+      transform: translateY(-2px);
+    }
   }
+
   .fl-chip[aria-pressed="true"] {
     color: var(--bg);
     background: var(--acc);
@@ -3065,9 +3146,12 @@
     letter-spacing: -0.01em;
     transition: color 0.25s;
   }
-  .shot-link:hover figcaption b {
-    color: var(--acc);
+  @media (hover: hover) and (pointer: fine) {
+    .shot-link:hover figcaption b {
+      color: var(--acc);
+    }
   }
+
   .cap-t {
     font-size: var(--fs-sm);
     line-height: 1.55;
@@ -3158,10 +3242,13 @@
       opacity 0.25s,
       transform 0.3s var(--ease);
   }
-  .rn-btn:hover:not(:disabled) {
-    border-color: var(--acc);
-    color: var(--acc);
+  @media (hover: hover) and (pointer: fine) {
+    .rn-btn:hover:not(:disabled) {
+      border-color: var(--acc);
+      color: var(--acc);
+    }
   }
+
   .rn-btn:active:not(:disabled) {
     transform: scale(0.92);
   }
@@ -3464,10 +3551,13 @@
     justify-content: flex-end;
     text-align: right;
   }
-  .pv-nav a:hover {
-    border-color: var(--acc);
-    transform: translateY(-2px);
+  @media (hover: hover) and (pointer: fine) {
+    .pv-nav a:hover {
+      border-color: var(--acc);
+      transform: translateY(-2px);
+    }
   }
+
   .pv-nav small {
     display: block;
     font: var(--fs-xs) / 1.4 var(--f-mono);
@@ -3663,10 +3753,13 @@
     width: 15px;
     height: 15px;
   }
-  .copy-ic:hover {
-    color: var(--acc);
-    border-color: var(--acc);
+  @media (hover: hover) and (pointer: fine) {
+    .copy-ic:hover {
+      color: var(--acc);
+      border-color: var(--acc);
+    }
   }
+
   .copy-ic:focus-visible {
     outline: 2px solid var(--acc);
     outline-offset: 2px;
@@ -3778,10 +3871,13 @@
     min-height: 132px;
     resize: vertical;
   }
-  .cf-field input:hover,
-  .cf-field textarea:hover {
-    border-color: color-mix(in srgb, var(--mute) 45%, var(--line));
+  @media (hover: hover) and (pointer: fine) {
+    .cf-field input:hover,
+    .cf-field textarea:hover {
+      border-color: color-mix(in srgb, var(--mute) 45%, var(--line));
+    }
   }
+
   .cf-field input:focus-visible,
   .cf-field textarea:focus-visible {
     outline: none;
@@ -3885,11 +3981,13 @@
   .footer a span {
     transition: transform 0.3s var(--ease);
   }
-  .footer a:hover {
-    color: var(--ink);
-  }
-  .footer a:hover span {
-    transform: translateY(-3px);
+  @media (hover: hover) and (pointer: fine) {
+    .footer a:hover {
+      color: var(--ink);
+    }
+    .footer a:hover span {
+      transform: translateY(-3px);
+    }
   }
 
   /* Status bar (desktop) */
@@ -4157,6 +4255,28 @@
   }
   .hero-grid {
     transition: none;
+  }
+}
+
+/* Reduce Transparency (macOS, iOS, Windows "transparency effects" off): the blurred bars go solid */
+@media (prefers-reduced-transparency: reduce) {
+  .nav,
+  .pv-bar {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Increase Contrast: darker hairlines and secondary text in both themes */
+@media (prefers-contrast: more) {
+  :root {
+    --mute: #3f3f46;
+    --line: #a1a1aa;
+  }
+  :root[data-theme="dark"] {
+    --mute: #d4d4d8;
+    --line: #71717a;
   }
 }
 

@@ -77,4 +77,8 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 - Every control at least 24px, and 40px on touch screens.
 - A visible focus ring on everything interactive.
 - With `prefers-reduced-motion`, nothing animates and nothing is hidden.
+- Motion: things entering or answering the pointer use `--ease` (a strong ease-out); something travelling across the screen uses `--ease-move`. Interface motion stays at or under 300ms; scroll reveals and marketing moments may run longer. Nothing grows from zero: the smallest entrance scale is 0.8.
+- Buttons answer a press: `.btn` shrinks to 0.97 and the round icon buttons to 0.92, in 160ms (`--press`).
+- Hover effects apply on mouse and trackpad devices only (`@media (hover: hover) and (pointer: fine)`), so a tap on a phone never leaves a hover state or tooltip stuck on.
+- With Reduce Transparency, the blurred nav and photo bars turn solid and the liquid glass stays off. With Increase Contrast, secondary text and hairlines darken in both themes.
 - Links that open a new tab (LinkedIn, GitHub, the live demo, source code and Instagram) say so to screen readers.
