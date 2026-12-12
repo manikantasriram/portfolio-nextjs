@@ -136,7 +136,7 @@ To preview the production build the way Vercel serves it, run `npm run build`, t
 app/                  layout, home page, global styles, photo pages, 404, sitemap and robots
 components/           one file per section, plus the nav, footer, status bar, theme toggle and structured data
   liquid-glass/       Liquid Glass UI (MIT), copied in as its README asks
-  glass.tsx           loads the glass after first paint; plain buttons without WebGL2 or with reduced motion
+  glass.tsx           loads the glass after first paint, on mouse and trackpad devices; plain buttons on touch screens, without WebGL2 or with reduced motion
 lib/
   content.ts          all the text: about, experience, projects, skills, education and photos
   site.ts             name, links, resume path and the ordered list of sections
