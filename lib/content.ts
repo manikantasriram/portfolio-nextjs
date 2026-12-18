@@ -187,37 +187,38 @@ export const projects: Project[] = [
 export const featuredProject = {
   name: "Strider",
   tagline: "A scrolling window manager for Windows 10 and 11",
-  version: "2.0.6",
+  version: "1.0.0 · Build 2",
   description:
-    "Your windows sit side by side on one endless horizontal strip, and you move along it with the keyboard, mouse wheel or touchpad. Stacks and tabs, a screen-filling bento grid, FancyZones-style zones and session restore. Designed, built, tested and launched end to end with Claude Code, and on sale with a 14-day free trial.",
+    "Give each app room to breathe. Strider puts your windows side by side on a horizontal strip you can move through with the keyboard, mouse or touchpad. Split two apps with Quick Pair, see everything in Bento Grid, or save a workspace to pick up later. Build 2 adds a live split preview and lets you send a window to an empty monitor.",
   stats: [
-    { value: "153", label: "unit tests" },
-    { value: "139", label: "end-to-end checks" },
-    { value: "0%", label: "CPU at idle" },
-    { value: "19 MB", label: "memory in use" },
+    { value: "7 days", label: "free trial" },
+    { value: "$12", label: "one-time licence for one PC" },
+    { value: "x64", label: "Windows 10 and 11" },
+    { value: "6 hr", label: "between automatic update checks" },
   ],
   parts: [
     {
       title: "Windows app",
-      text: "A pure-Rust layout engine on documented Win32 APIs, with no DLL injection, and a Tauri 2 + React 19 settings app.",
-      stack: ["Claude Code", "Rust", "Win32 API", "Tauri", "React", "Motion"],
+      text: "The Rust layout engine calculates window positions per display. Win32 moves the windows, the native tray keeps shortcuts active, and a Tauri 2 + React 19 interface handles settings and workspaces.",
+      stack: ["Rust", "Win32 API", "Tauri", "React", "Vite", "Motion"],
     },
     {
       title: "Product website",
-      text: "A Next.js static site with an interactive strip demo, a 3D hero, regional pricing and checkout.",
-      stack: ["Next.js", "React", "TypeScript", "Three.js", "Motion", "Vercel"],
+      text: "A statically exported Next.js site with a Three.js strip demo, GSAP animations, installer downloads and Dodo Payments checkout.",
+      stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "GSAP", "Vercel"],
     },
   ],
   category: "systems" as ProjectCategory,
   tradeoffs: {
     challenge:
-      "Moving other apps' windows smoothly without touching their code. Strider uses documented Win32 APIs only (no DLL injection), parks off-screen windows just outside the visible area instead of minimising them, computes every layout in a pure Rust engine and glides windows on its own animation clock synced to DwmFlush at 60–144 Hz.",
+      "Keep other apps responsive without modifying them. The Rust engine calculates geometry and focus separately from the Win32 calls that move windows, while a separate tray host keeps tiling active when Settings closes.",
     metric:
-      "0 late frames out of 456 while six windows glide, 0% CPU at idle, 19 MB of memory, and a 600-action stress run with no memory or handle growth. 153 unit tests and 139 end-to-end checks across 15 suites on release builds.",
+      "Update checks run at startup and every six hours. The updater verifies a signed manifest and the installer checksum before applying an update. The standalone installer is not publisher-signed and can still trigger a Windows warning.",
   },
   links: {
     site: "https://striderwm.vercel.app",
     notes: "https://striderwm.vercel.app/release-notes/",
+    engineering: "https://striderwm.vercel.app/engineering/",
   },
 };
 
@@ -324,6 +325,8 @@ const stackOnlyIcons: Record<string, SkillIcon> = {
   Motion: icon("motion", true),
   Vercel: icon("vercel", true),
   "Three.js": icon("threejs", true),
+  GSAP: icon("gsap"),
+  Vite: icon("vite"),
 };
 
 /** The logo for a tool named in a project's stack: the Skills icon if there is one, else a badge. */
