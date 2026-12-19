@@ -52,10 +52,13 @@ for (const url of photoUrls) {
   const scripts = [...page.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
   assert.ok(scripts.some((match) => {
     const data = JSON.parse(match[1]);
-    return data["@type"] === "ImageObject" && data.contentUrl && data.creator?.name;
+    return data["@type"] === "ImageObject" && data.contentUrl && data.creator?.name && data.license?.endsWith("/photography-license") && data.acquireLicensePage?.endsWith("/photography-license");
   }), `Missing ImageObject schema for ${slug}`);
 }
 // Verify every sitemap URL resolves to an exported page with crawlable metadata.
+const licensePage = read("photography-license.html");
+assertMatch(licensePage, /<title>[^<]*Photography Licensing[^<]*<\/title>/i, "Licensing page title missing");
+assertMatch(licensePage, /<link[^>]+rel="canonical"[^>]+href="[^"]*\/photography-license"/i, "Licensing page canonical missing");
 const sitemapUrls = [...sitemap.matchAll(/<loc>(https?:\/\/[^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
 assert.ok(sitemapUrls.length >= photoUrls.length + 1, "Sitemap missing homepage or photo URLs");
 const canonicalSet = new Set();
