@@ -38,6 +38,7 @@ export function Hero() {
       <div className="wrap">
         <HeroDecor />
         <div className="hero-top">
+          <p className="hero-kicker" aria-hidden="true"><span className="hero-kicker-dot" /> PORTFOLIO / 2026 <span className="hero-kicker-rule" /></p>
           <h1 className="name" aria-label={site.name}>
             <span>
               <Letters text={site.firstName} from={0} />
@@ -74,6 +75,7 @@ export function Hero() {
           </div>
 
           <div className="editor">
+            <div className="editor-accent" aria-hidden="true" />
             <div className="bar" aria-hidden="true">
               <i />
               <i />
