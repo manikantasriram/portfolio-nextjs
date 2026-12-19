@@ -47,27 +47,27 @@ export const experience: Role[] = [
       {
         hash: "5c8e0f2",
         type: "perf",
-        text: "Developed reusable responsive HTML/SASS email templates and UI components, standardizing layouts and accelerating delivery across CRM campaigns.",
+        text: "Built a reusable library of React and TypeScript components and HTML/SASS templates, cutting new-template build time by an estimated 25%.",
       },
       {
         hash: "e19a7b3",
         type: "feat",
-        text: "Implemented dynamic CRM content using property-level rules, conditional rendering and hospitality data fields to personalize guest communications.",
+        text: "Bound 300+ live CRM rate, inventory and room-type codes into dynamic UI with JSON payloads, conditional rendering and third-party API data.",
       },
       {
         hash: "a3f9c1e",
         type: "feat",
-        text: "Delivered production-ready email and web assets for hospitality clients, coordinating requirements, implementation, cross-client QA and release.",
+        text: "Shipped 20+ production UI releases every month for global hospitality brands, owning each from requirements to release.",
       },
       {
         hash: "7b21d4a",
         type: "feat",
-        text: "Translated design specifications into responsive HTML/CSS interfaces, collaborating with designers, account teams and QA on visual consistency.",
+        text: "Turned Figma designs into responsive, accessible, pixel-accurate UI in close loops with designers, product managers and QA.",
       },
       {
         hash: "2d64c8b",
         type: "fix",
-        text: "Debugged Outlook/MSO rendering issues, responsive email layouts and subscription-preference experiences across major email clients.",
+        text: "Hardened cross-client rendering at enterprise scale: fixed recurring Outlook/MSO and responsive layout regressions on a subscription preference center.",
       },
     ],
   },
