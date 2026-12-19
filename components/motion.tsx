@@ -36,6 +36,7 @@ export function Motion() {
     let disposeScenes: (() => void) | undefined;
     let requested = false;
     let stopped = false;
+    const staggerTimers = new Set<ReturnType<typeof setTimeout>>();
     const waiting = new Set<HTMLElement>();
 
     /** Runs `run` once the page has not scrolled for a quarter of a second. */
@@ -95,7 +96,11 @@ export function Motion() {
           item.style.transitionDelay = `${i * 55}ms`;
           item.classList.add("in");
           // remove the delay so it doesn't slow down hover transitions
-          setTimeout(() => (item.style.transitionDelay = ""), 1400 + i * 55);
+          const timer = setTimeout(() => {
+            item.style.transitionDelay = "";
+            staggerTimers.delete(timer);
+          }, 1400 + i * 55);
+          staggerTimers.add(timer);
         });
       } else {
         el.classList.add("in");
@@ -122,6 +127,9 @@ export function Motion() {
       if (onSettleScroll) window.removeEventListener("scroll", onSettleScroll);
       stopListeningForIntent();
       io.disconnect();
+      waiting.clear();
+      staggerTimers.forEach((timer) => clearTimeout(timer));
+      staggerTimers.clear();
       disposeScenes?.();
     };
     // reduced motion switched on mid-visit: stop and show everything
