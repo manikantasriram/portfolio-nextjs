@@ -28,7 +28,7 @@
   --osh: rgba(37, 99, 235, 0.12);
   --odrop: rgba(9, 9, 11, 0.35);
 
-  --f-head: var(--font-space-grotesk), "DM Sans", system-ui, sans-serif;
+  --f-head: var(--font-dm-sans), system-ui, sans-serif;
   --f-body: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -122,7 +122,8 @@
     font-family: var(--f-head);
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
   }
   h3 {
     font-size: 1.17em;
