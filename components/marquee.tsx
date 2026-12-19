@@ -1,8 +1,8 @@
 const items = [
   "React developer",
-  "Full stack Python developer",
+  "Python / FastAPI developer",
   "React · TypeScript · Python · FastAPI · PostgreSQL",
-  "Hyderabad · Remote",
+  "3+ years · CRM & UI engineering",
 ];
 
 /**
@@ -13,7 +13,7 @@ export function Marquee() {
   return (
     <div className="mq" data-scene="marquee">
       <p className="sr-only">
-        React developer and full stack Python developer: React, TypeScript, Python, FastAPI and PostgreSQL, based in Hyderabad and working remotely.
+        Frontend developer experienced in React, TypeScript, CRM and responsive UI, with Python, FastAPI and PostgreSQL projects. Based in Hyderabad and open to remote roles.
       </p>
       <div className="mq-row" aria-hidden="true">
         <div className="mq-track">

@@ -43,7 +43,7 @@ export default function Home() {
           <ProjectList />
         </Section>
 
-        <Section id="skills" comment="// React and TypeScript on the front · Python and FastAPI behind">
+        <Section id="skills" comment="// React · TypeScript · responsive UI · Python · FastAPI · PostgreSQL">
           <SkillsGrid />
         </Section>
 
@@ -64,7 +64,7 @@ export default function Home() {
             </p>
             {/* headline instead of the giant address: the form is the main action now */}
             <div className="big-mask" data-scene="email">
-              <h3 className="ctitle">Open to hire. Joining immediately.</h3>
+              <h3 className="ctitle">Let’s build reliable, user-focused software.</h3>
             </div>
             <div data-reveal="">
               <ContactForm />

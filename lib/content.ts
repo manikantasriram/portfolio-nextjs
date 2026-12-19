@@ -2,7 +2,7 @@
 
 export const hero = {
   /** The middle phrase is underlined. */
-  tagline: ["Production React frontends.", "Python and FastAPI behind them.", "One developer, UI to API."],
+  tagline: ["React & TypeScript frontends.", "Python & FastAPI backends.", "From UI to API."],
 } as const;
 
 export const about = {
@@ -12,7 +12,7 @@ export const about = {
 } as const;
 
 export const contact = {
-  availability: "open to React developer and full stack Python developer roles · Hyderabad or remote · immediate joiner",
+  availability: "open to frontend and Python full-stack engineering roles · Hyderabad or remote · available immediately",
 } as const;
 
 export type CommitType = "feat" | "perf" | "fix";
@@ -47,27 +47,27 @@ export const experience: Role[] = [
       {
         hash: "5c8e0f2",
         type: "perf",
-        text: "Built a reusable library of React and TypeScript components and HTML/SASS templates, cutting new-template build time by an estimated 25%.",
+        text: "Developed reusable responsive HTML/SASS email templates and UI components, standardizing layouts and accelerating delivery across CRM campaigns.",
       },
       {
         hash: "e19a7b3",
         type: "feat",
-        text: "Bound 300+ live CRM rate, inventory and room-type codes into dynamic UI with JSON payloads, conditional rendering and third-party API data.",
+        text: "Implemented dynamic CRM content using property-level rules, conditional rendering and hospitality data fields to personalize guest communications.",
       },
       {
         hash: "a3f9c1e",
         type: "feat",
-        text: "Shipped 20+ production UI releases every month for global hospitality brands, owning each from requirements to release.",
+        text: "Delivered production-ready email and web assets for hospitality clients, coordinating requirements, implementation, cross-client QA and release.",
       },
       {
         hash: "7b21d4a",
         type: "feat",
-        text: "Turned Figma designs into responsive, accessible, pixel-accurate UI in close loops with designers, product managers and QA.",
+        text: "Translated design specifications into responsive HTML/CSS interfaces, collaborating with designers, account teams and QA on visual consistency.",
       },
       {
         hash: "2d64c8b",
         type: "fix",
-        text: "Hardened cross-client rendering at enterprise scale: fixed recurring Outlook/MSO and responsive layout regressions on a subscription preference center.",
+        text: "Debugged Outlook/MSO rendering issues, responsive email layouts and subscription-preference experiences across major email clients.",
       },
     ],
   },
@@ -229,27 +229,27 @@ export const featuredProject = {
 export const approach = [
   {
     title: "Accessible by default",
-    text: "Semantic HTML, keyboard support and visible focus, WCAG-aware.",
+    text: "Semantic HTML, accessible interaction patterns, keyboard navigation and visible focus states.",
   },
   {
     title: "Reliable across browsers",
-    text: "Responsive UI tested across browsers and email clients.",
+    text: "Cross-browser layouts and email-client compatibility, including Outlook and mobile rendering.",
   },
   {
     title: "Reusable components",
-    text: "Composable React components that keep new screens fast to ship.",
+    text: "Reusable components, consistent design tokens and maintainable frontend architecture.",
   },
   {
     title: "Typed and tested",
-    text: "TypeScript, Jest, React Testing Library and Pytest in CI.",
+    text: "TypeScript-driven development, component testing and CI checks to reduce regressions.",
   },
   {
     title: "Owned end to end",
-    text: "From requirements to release and production support.",
+    text: "Requirements analysis, implementation, QA validation and release handoff.",
   },
   {
     title: "Clear communication",
-    text: "Trade-offs explained plainly to design, QA and product.",
+    text: "Documented implementation decisions and clear collaboration with design, QA and stakeholders.",
   },
 ];
 
@@ -281,7 +281,7 @@ export const skillGroups: { title: string; key: string; blurb: string; skills: S
   {
     title: "Core production stack",
     key: "core_stack",
-    blurb: "What I ship to production: typed React frontends on Python APIs.",
+    blurb: "Frontend engineering with React and TypeScript, plus Python API development.",
     skills: [
       { name: "React", icon: icon("react") },
       { name: "TypeScript", icon: icon("typescript") },
@@ -297,7 +297,7 @@ export const skillGroups: { title: string; key: string; blurb: string; skills: S
   {
     title: "Systems, testing and DevOps",
     key: "systems_testing_devops",
-    blurb: "Native desktop code, containers, and the tests that gate every release.",
+    blurb: "Desktop development, CI workflows, automated testing and deployment tooling.",
     skills: [
       { name: "Rust", icon: icon("rust", true) },
       { name: "Tauri", icon: icon("tauri") },
@@ -312,7 +312,7 @@ export const skillGroups: { title: string; key: string; blurb: string; skills: S
   {
     title: "Design and AI workflow",
     key: "design_ai_workflow",
-    blurb: "Figma and motion for the craft, AI pair-programming for the pace. Strider was built with Claude Code.",
+    blurb: "UI design, motion graphics and AI-assisted development workflows.",
     skills: [
       { name: "Figma", icon: icon("figma") },
       { name: "Motion / GSAP", icon: icon("motion", true) },
