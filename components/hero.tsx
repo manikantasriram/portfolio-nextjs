@@ -55,14 +55,15 @@ export function Hero() {
                 {first} <span className="mark">{marked}</span> {last}
               </span>
             </p>
-            <GlassLink
-              className="btn mt-6 mb-5 inline-flex items-center gap-2"
+            <a
+              className="hero-availability"
               href="#contact"
-              aria-label="Available to join immediately for frontend and full-stack developer roles — get in touch"
+              aria-label="Available immediately — contact me about opportunities"
             >
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--ok)]" aria-hidden="true" />
-              Available to join immediately · Open to opportunities
-            </GlassLink>
+              <span className="hero-availability-dot" aria-hidden="true" />
+              <span>Available immediately · Open to opportunities</span>
+              <ArrowDownRight size={14} strokeWidth={2} aria-hidden="true" />
+            </a>
             <div className="cta">
               {/* plain buttons in the first paint; drawn as liquid glass once the page is idle (glass.tsx) */}
               <GlassLink className="btn main" material="tinted" href={site.resume} download={site.resumeFile} data-magnetic="">
