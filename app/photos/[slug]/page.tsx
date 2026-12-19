@@ -72,6 +72,8 @@ export default async function PhotoPage({ params }: Params) {
     creator: { "@type": "Person", name: site.name, url: site.url },
     creditText: site.name,
     copyrightNotice: `© ${site.name}`,
+    license: `${site.url}/photography-license`,
+    acquireLicensePage: `${site.url}/photography-license`,
   };
 
   return (
