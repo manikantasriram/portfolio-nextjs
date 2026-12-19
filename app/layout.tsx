@@ -1,17 +1,10 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, DM_Sans, Space_Grotesk } from "next/font/google";
+import { DM_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
 import "./globals.css";
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -20,10 +13,17 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const dmMono = DM_Mono({
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-dm-mono",
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     type: "profile",
     url: "/",
     siteName: site.name,
-    title: "Manikanta Sriram | React & Full Stack Python Developer",
+    title: site.title,
     description: site.shortDescription,
     locale: "en_IN",
     firstName: "Manikanta",
@@ -77,8 +77,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Manikanta Sriram | React & Full Stack Python Developer",
-    description: "React and TypeScript frontends, Python and FastAPI backends. Hyderabad or remote, immediate joiner.",
+    title: site.title,
+    description: site.shortDescription,
     images: [site.ogImage],
   },
   formatDetection: { telephone: false },
@@ -109,7 +109,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${dmSans.variable} ${dmMono.variable}`}
+      className={`${spaceGrotesk.variable} ${dmSans.variable} ${jetBrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

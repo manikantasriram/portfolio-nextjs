@@ -4,16 +4,16 @@
 
 I build production React frontends and the Python APIs behind them: React and TypeScript on the client, FastAPI and PostgreSQL on the server. I have 3+ years of production UI experience shipping for global hospitality brands at Cendyn, and I've launched a paid Windows desktop app end to end. Based in Hyderabad, open to React and full stack Python roles, on-site or remote, and available to join immediately.
 
-This repository is the source of my portfolio: a Next.js 16 static site designed like a code editor, built to the same standard I'd hold production work to (strict TypeScript, CI on every push, WCAG 2.2 AA, a strict security policy and 99–100 Lighthouse scores on desktop).
+This repository is the source of my portfolio: a Next.js 16 static site designed like a code editor, built to the same standard I'd hold production work to (strict TypeScript, CI on every push, WCAG 2.2 AA, a strict security policy and performance-focused rendering).
 
 ---
 
 ## Featured work
 
 ### 01 · Strider: a scrolling window manager for Windows 10 and 11
-**Shipped, paid product** · v2.0.6 · [Website](https://striderwm.vercel.app) · [Release notes](https://striderwm.vercel.app/release-notes/) · source available on request
+**Shipped, paid product** · v1.0.0 · Build 2 · [Website](https://striderwm.vercel.app) · [Release notes](https://striderwm.vercel.app/release-notes/) · source available on request
 
-Windows sit side by side on one endless horizontal strip that you move along with the keyboard, mouse wheel or touchpad, with stacks and tabs, a screen-filling bento grid, FancyZones-style zones and session restore. Designed, built, tested and launched end to end with Claude Code.
+Windows sit side by side on one endless horizontal strip that you move along with the keyboard, mouse wheel or touchpad, with stacks and tabs, a screen-filling bento grid, FancyZones-style zones and session restore. Designed, built and tested as a standalone Windows utility.
 
 - **Systems engineering:** a pure-Rust layout engine on documented Win32 APIs (no DLL injection), with windows parked off-screen instead of minimised and an animation clock synced to the display (60–144 Hz)
 - **Desktop UI:** a Tauri 2 + React 19 settings app
@@ -46,7 +46,7 @@ Windows sit side by side on one endless horizontal strip that you move along wit
 | ---- | ----- |
 | **Core production stack** | React · TypeScript · Next.js · TanStack Query · Tailwind CSS · Python · FastAPI · PostgreSQL · Redis |
 | **Systems, testing and DevOps** | Rust · Tauri · Win32 API · Docker · GitHub Actions · Pytest · Vitest · Jest |
-| **Design and AI workflow** | Figma · Motion / GSAP · Photoshop · Claude Code · Grok Build |
+| **Design and AI workflow** | Figma · Motion / GSAP · Photoshop |
 
 ---
 
@@ -54,10 +54,10 @@ Windows sit side by side on one endless horizontal strip that you move along wit
 
 | Area | What's done |
 | ---- | ----------- |
-| **Performance** | 99–100 Lighthouse performance on desktop. The hero is CSS-only, so it paints with no JavaScript. GSAP and the WebGL "liquid glass" load only after first paint and idle. Below-the-fold sections render lazily with `content-visibility`, and photos are served as sized WebP |
+| **Performance** | Performance-focused rendering; verify current Lighthouse scores against deployed builds. The hero is CSS-only, so it paints with no JavaScript. GSAP and the WebGL "liquid glass" load only after first paint and idle. Below-the-fold sections render lazily with `content-visibility`, and photos are served as sized WebP |
 | **Accessibility** | Targets WCAG 2.2 AA, checked with axe-core, Lighthouse and a keyboard walk in both themes: a skip link, visible focus rings, 4.5:1 contrast, and full support for `prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast: more` and no-JavaScript. Hover effects run on mouse and trackpad devices only, so nothing sticks after a tap |
 | **Motion** | Tuned against Emil Kowalski's animation standards and Apple's Human Interface Guidelines: a strong ease-out curve for everything that enters or reacts, an ease-in-out curve for movement across the screen, interface motion at or under 300ms, press feedback on every button, and the mobile menu icon animated with transforms only |
-| **Responsive** | Every section is checked from 250px phones to 2560px screens, in both themes, with zero horizontal overflow |
+| **Responsive** | Responsive layouts designed for narrow phones through wide monitors; browser testing is required before claiming zero overflow |
 | **Security** | A strict Content-Security-Policy, HSTS with preload, framing blocked, a locked-down Permissions-Policy and `security.txt` |
 | **Quality gates** | Strict TypeScript, ESLint and a design-token check run in GitHub Actions on every push and pull request; Vercel refuses to deploy a build that fails typecheck or lint |
 | **Design system** | Colours, type, spacing and components are documented in [design/DESIGN.md](design/DESIGN.md) and kept as W3C tokens in [design/tokens.json](design/tokens.json), on a 4/8px spacing grid |
@@ -72,7 +72,7 @@ Windows sit side by side on one endless horizontal strip that you move along wit
 | **Hero** | Name, tagline and three actions (resume, projects, contact) beside a `Developer.tsx` code card, with floating React stickers |
 | **About** | A short summary beside the portrait, and six "How I build" principles |
 | **Experience** | Work history drawn as a `git log --graph` that draws itself as you scroll, filterable by `feat`, `perf` and `fix` |
-| **Projects** | A category filter, Strider as the featured card (a "Built with Claude" sticker, an animated preview, key numbers and both stacks), then NexusFlow and Hotel Manager. Every card has an "Architecture & engineering trade-offs" drawer |
+| **Projects** | A category filter, Strider as the featured card (an animated preview, key numbers and both stacks), then NexusFlow and Hotel Manager. Every card has an "Architecture & engineering trade-offs" drawer |
 | **Skills** | A three-tier bento grid of tool logos; hover, focus or tap a logo for its name |
 | **Frames** | My photography as a filterable horizontal reel. Each photo has its own page with ← / → / Esc navigation |
 | **Contact** | A validated contact form, email with one-click copy, the resume, LinkedIn and GitHub |
@@ -89,7 +89,7 @@ The site has light and dark themes. It follows the OS setting on the first visit
 | UI | React 19, TypeScript (strict) |
 | Styling | Tailwind CSS 4 and hand-written CSS with design tokens for both themes |
 | Motion | CSS for the hero and reveals; GSAP 3 (ScrollTrigger, SplitText) for scroll scenes; [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) for glass buttons and the project filter |
-| Assets | lucide-react icons, SVG skill logos, self-hosted Space Grotesk, DM Sans and DM Mono, WebP photos generated with sharp |
+| Assets | lucide-react icons, SVG skill logos, DM Sans and DM Mono, WebP photos generated with sharp |
 | Contact form | Web3Forms |
 | Hosting | Vercel, with Web Analytics and Speed Insights (no cookies) |
 | CI | GitHub Actions |

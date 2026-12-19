@@ -27,10 +27,13 @@ export function HeroBackdrop() {
       y = e.clientY;
       if (!frame) frame = requestAnimationFrame(apply);
     };
-    window.addEventListener("pointermove", onMove, { passive: true });
+    // The decorative backdrop has pointer-events: none; listen on its hero parent.
+    const hero = el.closest<HTMLElement>(".hero");
+    if (!hero) return;
+    hero.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("pointermove", onMove);
+      hero.removeEventListener("pointermove", onMove);
     };
   }, []);
 

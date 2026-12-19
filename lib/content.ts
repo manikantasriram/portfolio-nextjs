@@ -6,9 +6,9 @@ export const hero = {
 } as const;
 
 export const about = {
-  tenure: "3+ years of production UI for global hospitality brands",
+  tenure: "3+ years of production UI · Available to join immediately",
   background:
-    "React and TypeScript developer with three years of production UI for global hospitality brands at Cendyn. On the backend, I build Python REST APIs with FastAPI and PostgreSQL.",
+    "React and TypeScript developer with 3+ years of production UI experience supporting global hospitality brands at Cendyn. I also build Python REST APIs using FastAPI and PostgreSQL. I’m available to join immediately and open to frontend and Python full-stack opportunities.",
 } as const;
 
 export const contact = {
@@ -25,6 +25,7 @@ export interface Commit {
 
 export interface Role {
   company: string;
+  website?: string;
   title: string;
   dates: string;
   /** Plain location text, or a link shown after the dates. */
@@ -37,6 +38,7 @@ export interface Role {
 export const experience: Role[] = [
   {
     company: "Cendyn",
+    website: "https://www.cendyn.com/",
     title: "Software Engineer, HTML Specialist",
     dates: "Apr 2023 – Jul 2026",
     location: "Hyderabad, India",
@@ -71,6 +73,7 @@ export const experience: Role[] = [
   },
   {
     company: "Ascent Business Technology Inc",
+    website: "https://www.ascentbusiness.com/",
     title: "Jr. UI/UX Designer",
     dates: "Oct 2022 – Nov 2022",
     location: "Hyderabad, India",
@@ -95,9 +98,10 @@ export const experience: Role[] = [
   },
   {
     company: "Gadgetbytes",
+    website: "https://www.instagram.com/gadgetbytes/",
+    location: "Hyderabad, India",
     title: "Freelance Video & Motion Editor",
     dates: "Feb 2022 – Apr 2024",
-    link: { href: "https://www.instagram.com/gadgetbytes/", label: "@gadgetbytes on Instagram" },
     ref: { label: "freelance", tone: "main" },
     commits: [
       {

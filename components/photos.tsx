@@ -109,6 +109,14 @@ export function PhotoSheet() {
     if (next === tag) return;
     const track = trackRef.current;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // A filtered-out photo must never retain keyboard focus.
+    if (track?.contains(document.activeElement)) {
+      const activeElement = document.activeElement as HTMLElement;
+      if (activeElement.closest(".shot")) {
+        const controls = track.parentElement?.querySelector<HTMLElement>(".fl-chip[aria-pressed=\"true\"]");
+        controls?.focus();
+      }
+    }
     setActive(0);
     if (!track) return setTag(next);
     swapping.current = true;
@@ -188,6 +196,8 @@ export function PhotoSheet() {
                 className="shot"
                 data-reveal=""
                 data-hidden={on ? undefined : ""}
+                inert={!on}
+                aria-hidden={!on}
                 data-active={at === active ? "" : undefined}
                 style={{ "--ar": `${p.full.width} / ${p.full.height}` } as React.CSSProperties}
               >
