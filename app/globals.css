@@ -1525,6 +1525,31 @@
       0 30px 60px -40px var(--odrop);
     transform-origin: 50% 0%;
   }
+  /* Project-card feedback stays on paint-only properties: no transform conflict with GSAP. */
+  .prow,
+  .spot {
+    transition: border-color 220ms var(--ease), box-shadow 220ms var(--ease);
+  }
+  .prow:focus-within,
+  .spot:focus-within {
+    border-color: var(--acc);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 18%, transparent),
+      0 30px 60px -40px var(--odrop);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .prow:hover,
+    .spot:hover {
+      border-color: color-mix(in srgb, var(--acc) 55%, var(--line));
+      box-shadow: 0 32px 64px -40px var(--odrop);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .prow,
+    .spot {
+      transition: none;
+    }
+  }
+
   /* soft accent glow that follows the cursor (interactions() in motion-scenes.ts sets --mx / --my).
      Rounded itself, so the card needs no overflow clipping and a logo's name label can show in full. */
   .prow::before {
