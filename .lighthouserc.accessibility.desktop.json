@@ -1,0 +1,26 @@
+{
+  "ci": {
+    "collect": {
+      "numberOfRuns": 3,
+      "settings": {
+        "chromeFlags": "--no-sandbox --headless",
+        "preset": "desktop"
+      },
+      "url": [
+        "http://localhost:4173/"
+      ],
+      "startServerCommand": "npx --yes serve@14.2.5 out --listen 4173 --no-clipboard",
+      "startServerReadyPattern": "Accepting connections"
+    },
+    "assert": {
+      "assertions": {
+        "categories:accessibility": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ]
+      }
+    }
+  }
+}
