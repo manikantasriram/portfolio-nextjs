@@ -55,4 +55,31 @@ for (const url of photoUrls) {
     return data["@type"] === "ImageObject" && data.contentUrl && data.creator?.name;
   }), `Missing ImageObject schema for ${slug}`);
 }
+// Verify every sitemap URL resolves to an exported page with crawlable metadata.
+const sitemapUrls = [...sitemap.matchAll(/<loc>(https?:\/\/[^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
+assert.ok(sitemapUrls.length >= photoUrls.length + 1, "Sitemap missing homepage or photo URLs");
+const canonicalSet = new Set();
+for (const url of sitemapUrls) {
+  assert.equal(url.protocol, "https:", `Non-HTTPS sitemap URL: ${url.href}`);
+  const slugPath = url.pathname.replace(/^\/+|\/+$/g, "");
+  const candidates = slugPath ? [join(slugPath, "index.html"), slugPath + ".html"] : ["index.html"];
+  const exported = candidates.find((candidate) => existsSync(join(out, candidate)));
+  assert.ok(exported, `Sitemap URL has no exported HTML: ${url.href}`);
+  const page = read(exported);
+  assert.ok(!/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(page), `Sitemap includes noindex page: ${url.href}`);
+  const canonical = page.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i)?.[1];
+  assert.ok(canonical, `Missing canonical: ${url.href}`);
+  assert.equal(new URL(canonical).pathname.replace(/\/$/, ""), url.pathname.replace(/\/$/, ""), `Canonical path mismatch: ${url.href}`);
+  assert.ok(!canonicalSet.has(canonical), `Duplicate canonical: ${canonical}`);
+  canonicalSet.add(canonical);
+  for (const [label, pattern] of [
+    ["description", /<meta[^>]+name="description"[^>]+content="[^"]+"/i],
+    ["Open Graph title", /<meta[^>]+property="og:title"[^>]+content="[^"]+"/i],
+    ["Open Graph description", /<meta[^>]+property="og:description"[^>]+content="[^"]+"/i],
+    ["Open Graph image", /<meta[^>]+property="og:image"[^>]+content="[^"]+"/i],
+    ["Twitter card", /<meta[^>]+name="twitter:card"[^>]+content="summary_large_image"/i],
+  ]) assertMatch(page, pattern, `Missing ${label}: ${url.href}`);
+}
+assertMatch(robots, /User-agent:\s*\*/i, "Robots.txt missing wildcard crawler rule");
+assertMatch(robots, /Allow:\s*\//i, "Robots.txt missing crawl allowance");
 console.log(`Static SEO checks passed: homepage metadata, structured data, sitemap, robots, OG image, and ${photoUrls.length} photography pages.`);
