@@ -4413,20 +4413,37 @@
   pointer-events: none;
 }
 
-/* Availability is plain text, with deliberate breathing room below the headline. */
+/* Informational terminal-style availability badge. */
 .hero .hero-availability {
   display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
   align-items: center;
   gap: 8px;
   margin: 20px 0 16px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
+  padding: 5px 10px;
+  border: 1px solid rgba(74, 222, 128, 0.24);
+  border-radius: 6px;
+  background: rgba(34, 197, 94, 0.1);
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  color: var(--ink);
-  font: 500 clamp(0.72rem, 1.2vw, 0.82rem) / 1.4 var(--f-body);
+  color: #86efac;
+  font: 500 clamp(0.72rem, 1.2vw, 0.82rem) / 1.4 var(--f-mono, monospace);
+  text-decoration: none;
   cursor: default;
+}
+[data-theme="light"] .hero .hero-availability {
+  background: rgba(22, 163, 74, 0.09);
+  border-color: rgba(21, 128, 61, 0.24);
+  color: #166534;
+}
+.hero .hero-availability:hover { text-decoration: none; }
+.hero .hero-availability-dot {
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.13);
+}
+[data-theme="light"] .hero .hero-availability-dot {
+  background: #15803d;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
 }
