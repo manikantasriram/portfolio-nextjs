@@ -4147,16 +4147,8 @@
   .name b {
     animation: rise 0.95s var(--ease) calc(var(--i) * 30ms + 0.12s) backwards;
   }
-  /* The tagline is the LCP element. Chrome ignores paints at opacity 0, so start just above it. */
-  @keyframes lead-in {
-    from {
-      opacity: 0.01;
-      translate: 0 18px;
-    }
-  }
-  .lead > span {
-    animation: lead-in 0.8s var(--ease) backwards;
-  }
+  /* Keep the above-the-fold tagline visible immediately for fast LCP.
+     Entrance animation here delays the browser's largest text paint. */
   .mark {
     animation: underline 0.8s var(--ease) 0.8s backwards;
   }
