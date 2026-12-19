@@ -4360,3 +4360,34 @@
   color: var(--c);
   font-weight: 500;
 }
+
+/* Compact, clearly linked availability indicator below the hero tagline. */
+.hero-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin: 10px 0 16px;
+  padding: 4px 0;
+  color: var(--ink);
+  font: 500 clamp(0.72rem, 1.2vw, 0.82rem) / 1.4 var(--f-body);
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.hero-availability:hover { text-decoration: underline; }
+.hero-availability-dot {
+  display: inline-block;
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 15%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes availability-blink {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 15%, transparent); }
+    50% { opacity: 0.4; box-shadow: 0 0 0 6px transparent; }
+  }
+  .hero-availability-dot { animation: availability-blink 2s ease-in-out infinite; }
+}
