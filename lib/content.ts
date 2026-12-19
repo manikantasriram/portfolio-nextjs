@@ -6,9 +6,9 @@ export const hero = {
 } as const;
 
 export const about = {
-  tenure: "3+ years of production UI for global hospitality brands",
+  tenure: "3+ years of production UI · Available to join immediately",
   background:
-    "React and TypeScript developer with three years of production UI for global hospitality brands at Cendyn. On the backend, I build Python REST APIs with FastAPI and PostgreSQL.",
+    "I’m Manikanta Sriram, a React and TypeScript developer with 3+ years of production UI experience supporting global hospitality brands at Cendyn. I also build Python REST APIs using FastAPI and PostgreSQL. I’m available to join immediately and open to frontend and Python full-stack opportunities.",
 } as const;
 
 export const contact = {
