@@ -27,10 +27,11 @@ export function HeroBackdrop() {
       y = e.clientY;
       if (!frame) frame = requestAnimationFrame(apply);
     };
-    window.addEventListener("pointermove", onMove, { passive: true });
+    // Limit pointer tracking to the hero instead of processing movement across the entire page.
+    el.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointermove", onMove);
     };
   }, []);
 
