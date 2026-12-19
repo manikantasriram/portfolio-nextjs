@@ -4,8 +4,11 @@
       "staticDistDir": "./out",
       "numberOfRuns": 3,
       "settings": {
-          "chromeFlags": "--no-sandbox --headless"
-      }
+        "chromeFlags": "--no-sandbox --headless"
+      },
+      "url": [
+        "http://localhost/"
+      ]
     },
     "assert": {
       "assertions": {
