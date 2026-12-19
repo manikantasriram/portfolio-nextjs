@@ -86,7 +86,7 @@ function RoleEntry({ role, filter }: { role: Role; filter: Filter }) {
               href={role.website}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Visit ${role.company} official website (opens in a new tab)`}
+              aria-label={`Visit ${role.company} (opens in a new tab)`}
             >
               <span>{role.company}</span>
               <ArrowUpRight
