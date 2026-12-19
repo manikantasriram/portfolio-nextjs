@@ -38,18 +38,18 @@ assertMatch(sitemap, /<loc>https?:\/\/[^<]+<\/loc>/, "Sitemap has no URLs");
 assertMatch(robots, /Sitemap:\s*https?:\/\/\S+\/sitemap\.xml/i, "Robots sitemap reference missing");
 assert.ok(existsSync(join(out, "og.png")), "Open Graph image missing from static output");
 
-// Verify every discoverable photography page has its own indexable metadata and image schema.
-const photoUrls = [...sitemap.matchAll(/<loc>(https?:\\/\\/[^<]+\\/photos\\/[^<]+)<\\/loc>/g)].map((m) => new URL(m[1]));
+// Validate indexable photo detail pages and their image structured data.
+const photoUrls = [...sitemap.matchAll(/<loc>(https?:\/\/[^<]+\/photos\/[^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
 assert.ok(photoUrls.length > 0, "Sitemap is missing photography detail pages");
 for (const url of photoUrls) {
   const slug = url.pathname.split("/").filter(Boolean).at(-1);
   const path = join("photos", slug, "index.html");
   const fallback = join("photos", slug + ".html");
   const page = read(existsSync(join(out, path)) ? path : fallback);
-  assertMatch(page, /<title>[^<]+<\\/title>/i, `Missing title for ${slug}`);
+  assertMatch(page, /<title>[^<]+<\/title>/i, `Missing title for ${slug}`);
   assert.ok(page.includes(`rel="canonical" href="${url.href}"`), `Incorrect canonical for ${slug}`);
-  assertMatch(page, /property="og:image" content="https?:\\/\\/[^"]+"/i, `Missing OG image for ${slug}`);
-  const scripts = [...page.matchAll(/<script[^>]*type="application\\/ld\\+json"[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  assertMatch(page, /property="og:image" content="https?:\/\/[^"]+"/i, `Missing OG image for ${slug}`);
+  const scripts = [...page.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
   assert.ok(scripts.some((match) => {
     const data = JSON.parse(match[1]);
     return data["@type"] === "ImageObject" && data.contentUrl && data.creator?.name;
