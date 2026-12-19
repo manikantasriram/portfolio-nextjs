@@ -36,19 +36,17 @@ function canDrawGlass() {
   }
 }
 
-/** Waits for the load event and an idle moment, then loads the glass modules once for the whole page. */
+/** Load the optional WebGL engine only when a visitor actually interacts with a glass control.
+ * This keeps the large optional bundle and GPU initialization out of initial Lighthouse work. */
 function loadGlass(): Promise<Loaded | null> {
   if (loading) return loading;
-  loading = new Promise<void>((resolve) => {
-    const idle = () =>
-      "requestIdleCallback" in window ? window.requestIdleCallback(() => resolve(), { timeout: 2500 }) : setTimeout(resolve, 600);
-    if (document.readyState === "complete") idle();
-    else window.addEventListener("load", idle, { once: true });
-  }).then(async () => {
-    if (!canDrawGlass()) return null;
-    const [button, tabs] = await Promise.all([import("./liquid-glass/glass-button"), import("./liquid-glass/glass-tabs")]);
-    return { GlassButton: button.GlassButton, GlassTabs: tabs.GlassTabs as Loaded["GlassTabs"] };
-  });
+  loading = Promise.all([
+    import("./liquid-glass/glass-button"),
+    import("./liquid-glass/glass-tabs"),
+  ]).then(([button, tabs]) => ({
+    GlassButton: button.GlassButton,
+    GlassTabs: tabs.GlassTabs as Loaded["GlassTabs"],
+  })).catch(() => null);
   return loading;
 }
 
@@ -57,11 +55,23 @@ export function useGlass(): Loaded | null {
   const [mods, setMods] = useState<Loaded | null>(null);
   useEffect(() => {
     let live = true;
-    loadGlass()
-      .then((m) => live && setMods(m))
-      .catch(() => {});
+    let started = false;
+    const onIntent = (event: Event) => {
+      if (started || !canDrawGlass()) return;
+      // Only load when interacting with a control that can use the effect.
+      const target = event.target;
+      if (!(target instanceof Element) || !target.closest(".btn, .fl-chip, .glass-tabs")) return;
+      started = true;
+      window.removeEventListener("pointerover", onIntent);
+      window.removeEventListener("focusin", onIntent);
+      loadGlass().then((m) => { if (live && m) setMods(m); });
+    };
+    window.addEventListener("pointerover", onIntent, { passive: true });
+    window.addEventListener("focusin", onIntent);
     return () => {
       live = false;
+      window.removeEventListener("pointerover", onIntent);
+      window.removeEventListener("focusin", onIntent);
     };
   }, []);
   return mods;
