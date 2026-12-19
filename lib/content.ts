@@ -98,9 +98,9 @@ export const experience: Role[] = [
   },
   {
     company: "Gadgetbytes",
+    website: "https://www.instagram.com/gadgetbytes/",
     title: "Freelance Video & Motion Editor",
     dates: "Feb 2022 – Apr 2024",
-    link: { href: "https://www.instagram.com/gadgetbytes/", label: "@gadgetbytes on Instagram" },
     ref: { label: "freelance", tone: "main" },
     commits: [
       {
