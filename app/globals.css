@@ -4413,12 +4413,12 @@
   pointer-events: none;
 }
 
-/* Availability is plain, non-interactive text; retain only the glowing dot. */
+/* Availability is plain text, with deliberate breathing room below the headline. */
 .hero .hero-availability {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 8px 0 14px;
+  margin: 20px 0 16px;
   padding: 0;
   border: 0;
   border-radius: 0;
