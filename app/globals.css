@@ -28,9 +28,9 @@
   --osh: rgba(37, 99, 235, 0.12);
   --odrop: rgba(9, 9, 11, 0.35);
 
-  --f-head: var(--font-dm-sans), system-ui, sans-serif;
+  --f-head: var(--font-space-grotesk), system-ui, sans-serif;
   --f-body: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --f-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --fs-xs: 0.8125rem;
   --fs-sm: 0.9375rem;
