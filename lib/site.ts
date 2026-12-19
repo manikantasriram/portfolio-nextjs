@@ -6,7 +6,7 @@ export const site = {
   lastName: "Sriram",
   title: "Manikanta Sriram | React Developer & Full Stack Python Developer",
   description:
-    "React developer and full stack Python developer in Hyderabad. 3+ years in production with React, TypeScript, FastAPI and PostgreSQL. Immediate joiner.",
+    "Manikanta Sriram is a frontend React and TypeScript developer in Hyderabad, India, with 3+ years of production UI experience and Python full-stack projects using FastAPI and PostgreSQL. Explore projects, experience and contact details.",
   shortDescription:
     "React and TypeScript frontends, Python and FastAPI backends. 3+ years in production, Hyderabad or remote, immediate joiner.",
   jobTitle: "React Developer & Full Stack Python Developer",
