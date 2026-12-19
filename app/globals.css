@@ -488,65 +488,6 @@
     /* bottom + the next section's 48px top = the same 96px rhythm as between sections */
     padding: clamp(32px, 5vw, 64px) 0 clamp(32px, 4vw, 48px);
   }
-  /* Premium editorial hero: visual depth without extra JS or image downloads. */
-  .hero::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0 0 auto;
-    height: min(680px, 100%);
-    pointer-events: none;
-    background: radial-gradient(ellipse 48% 56% at 84% 38%, color-mix(in srgb, var(--acc) 9%, transparent), transparent 78%);
-  }
-  .hero-kicker {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: min(100%, 440px);
-    color: var(--mute);
-    font: 500 var(--fs-xs) / 1.3 var(--f-mono);
-    letter-spacing: 0.12em;
-  }
-  .hero-kicker-dot {
-    flex: none;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--acc);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 12%, transparent);
-  }
-  .hero-kicker-rule {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, var(--line), transparent);
-  }
-  .hero .name {
-    max-width: 100%;
-    background: linear-gradient(112deg, var(--ink) 0%, var(--ink) 65%, color-mix(in srgb, var(--ink) 74%, var(--acc)) 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-  }
-  .hero .editor {
-    border-color: color-mix(in srgb, var(--acc) 25%, var(--line));
-    border-radius: 20px;
-    box-shadow: 0 32px 72px -38px var(--odrop), 0 0 0 5px color-mix(in srgb, var(--acc) 4%, transparent);
-  }
-  .editor-accent {
-    position: absolute;
-    z-index: 2;
-    inset: 0 0 auto;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--acc) 42%, var(--re) 72%, transparent);
-    pointer-events: none;
-  }
-  @media (max-width: 560px) {
-    .hero-kicker { letter-spacing: 0.06em; }
-  }
-  @media (forced-colors: active) {
-    .hero .name { color: CanvasText; background: none; }
-    .hero-kicker-dot { border: 1px solid CanvasText; }
-  }
   .hero-grid {
     --mx: 72%;
     --my: 34%;
@@ -762,7 +703,6 @@
     gap: 16px 32px;
     margin-bottom: clamp(32px, 4.5vw, 48px);
   }
-  .hero-top .hero-kicker { flex-basis: 100%; }
   .name {
     font-size: var(--d1);
     line-height: 0.94;
