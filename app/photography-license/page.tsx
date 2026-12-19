@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     description: `Learn how to request permission to reuse photographs by ${site.name}.`,
     url: "/photography-license",
     type: "website",
+    images: [{ url: site.ogImage, width: 1200, height: 630, alt: `${site.name} photography` }],
   },
 };
 
