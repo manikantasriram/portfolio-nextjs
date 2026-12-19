@@ -13,12 +13,19 @@ export function JsonLd() {
         "@type": "Person",
         "@id": personId,
         name: site.name,
+        alternateName: ["Manikanta Sriram", "Manikanta S."],
         givenName: site.firstName,
         familyName: site.lastName,
         url: `${site.url}/`,
         image: `${site.url}${site.photo}`,
         email: `mailto:${site.email}`,
         jobTitle: site.jobTitle,
+        hasOccupation: {
+          "@type": "Occupation",
+          name: "Frontend Developer",
+          occupationLocation: { "@type": "City", name: site.locality },
+          skills: "React, TypeScript, HTML, CSS, JavaScript, Python, FastAPI, PostgreSQL",
+        },
         description:
           "React developer and full stack Python developer in Hyderabad, India: React and TypeScript frontends, Python, FastAPI and PostgreSQL backends, 3+ years in production. Open to hire, immediate joiner.",
         address: {
@@ -47,8 +54,7 @@ export function JsonLd() {
         mainEntity: { "@id": personId },
         about: { "@id": personId },
         primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}${site.ogImage}` },
-        // Google wants a full ISO 8601 date-time here
-        dateModified: new Date().toISOString(),
+
       },
       {
         "@type": "WebSite",
