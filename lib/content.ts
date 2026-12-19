@@ -25,6 +25,7 @@ export interface Commit {
 
 export interface Role {
   company: string;
+  website?: string;
   title: string;
   dates: string;
   /** Plain location text, or a link shown after the dates. */
@@ -37,6 +38,7 @@ export interface Role {
 export const experience: Role[] = [
   {
     company: "Cendyn",
+    website: "https://www.cendyn.com/",
     title: "Software Engineer, HTML Specialist",
     dates: "Apr 2023 – Jul 2026",
     location: "Hyderabad, India",
@@ -71,6 +73,7 @@ export const experience: Role[] = [
   },
   {
     company: "Ascent Business Technology Inc",
+    website: "https://www.ascentbusiness.com/",
     title: "Jr. UI/UX Designer",
     dates: "Oct 2022 – Nov 2022",
     location: "Hyderabad, India",
