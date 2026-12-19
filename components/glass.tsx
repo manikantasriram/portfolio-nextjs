@@ -21,6 +21,8 @@ type Loaded = {
 
 let loading: Promise<Loaded | null> | null = null;
 
+let webglSupported: boolean | undefined;
+
 function canDrawGlass() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   // Reduce Transparency asks for solid surfaces, so the plain buttons stay
@@ -29,9 +31,19 @@ function canDrawGlass() {
   // and drawing its lenses forces layout: about 0.5s of main-thread work on a mid-range phone
   // (Chrome DevTools trace, 4x CPU), against under 0.1s on a laptop.
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return false;
+  // Cache the capability probe: repeated pointerover events must not allocate new GPU contexts.
+  // Release the temporary context immediately rather than leaving it alive until GC.
+  if (webglSupported !== undefined) return webglSupported;
   try {
-    return !!document.createElement("canvas").getContext("webgl2");
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl2");
+    webglSupported = !!gl;
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    canvas.width = 0;
+    canvas.height = 0;
+    return webglSupported;
   } catch {
+    webglSupported = false;
     return false;
   }
 }
