@@ -55,9 +55,9 @@ export function Hero() {
                 {first} <span className="mark">{marked}</span> {last}
               </span>
             </p>
-            <div className="hero-availability" role="status" aria-label="Available now for new opportunities">
+            <div className="hero-availability" role="status" aria-label="Open to Frontend and Python Full-Stack Developer roles">
               <span className="hero-availability-dot" aria-hidden="true" />
-              <span>Available Now</span>
+              <span>Open to Frontend and Python Full-Stack Developer roles</span>
             </div>
             <div className="cta">
               {/* plain buttons in the first paint; drawn as liquid glass once the page is idle (glass.tsx) */}
