@@ -14,7 +14,8 @@ type EnterScene = Parameters<Scenes["enter"]>[0];
 type ScrubScene = Parameters<Scenes["attach"]>[0];
 
 const SCRUB_SCENES = ["graph", "statement", "photos", "marquee"];
-const INTENT_EVENTS = ["pointerdown", "pointermove", "touchstart", "keydown", "wheel", "scroll"] as const;
+// Pointer movement alone should not download GSAP; only deliberate interaction or scroll does.
+const INTENT_EVENTS = ["pointerdown", "touchstart", "keydown", "wheel", "scroll"] as const;
 
 /**
  * CSS reveals via IntersectionObserver for data-reveal / data-stagger / data-line / data-pop.
