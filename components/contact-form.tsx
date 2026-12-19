@@ -122,7 +122,7 @@ export function ContactForm() {
             required
           />
           {errors.email && (
-            <p id="cf-email-err" className="cf-err">
+            <p id="cf-email-err" className="cf-err" role="alert">
               {errors.email}
             </p>
           )}
@@ -133,7 +133,7 @@ export function ContactForm() {
         <label htmlFor="cf-message">Message</label>
         <textarea {...fieldProps("message")} rows={5} maxLength={5000} required />
         {errors.message && (
-          <p id="cf-message-err" className="cf-err">
+          <p id="cf-message-err" className="cf-err" role="alert">
             {errors.message}
           </p>
         )}
