@@ -4391,3 +4391,24 @@
   }
   .hero-availability-dot { animation: availability-blink 2s ease-in-out infinite; }
 }
+
+/* Availability is an informational glass pill, not a navigation control. */
+.hero .hero-availability.btn {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 0;
+  margin: 8px 0 14px;
+  padding: 7px 12px;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: clamp(0.72rem, 1.2vw, 0.82rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  cursor: default;
+  pointer-events: none;
+}
