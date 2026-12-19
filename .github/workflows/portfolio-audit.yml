@@ -30,6 +30,10 @@ jobs:
         run: npx --yes @lhci/cli@0.15.1 collect --config=.lighthouserc.json
       - name: Assert performance and accessibility budgets
         run: npx --yes @lhci/cli@0.15.1 assert --config=.lighthouserc.json
+      - name: Run desktop Lighthouse (three samples)
+        run: npx --yes @lhci/cli@0.15.1 collect --config=.lighthouserc.desktop.json
+      - name: Assert desktop performance budgets
+        run: npx --yes @lhci/cli@0.15.1 assert --config=.lighthouserc.desktop.json
       - name: Upload Lighthouse results
         if: always()
         uses: actions/upload-artifact@v4
