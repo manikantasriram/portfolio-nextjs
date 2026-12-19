@@ -106,7 +106,7 @@ export function ContactForm() {
           <label htmlFor="cf-name">Name</label>
           <input {...fieldProps("name")} type="text" autoComplete="name" maxLength={100} required />
           {errors.name && (
-            <p id="cf-name-err" className="cf-err">
+            <p id="cf-name-err" className="cf-err" role="alert">
               {errors.name}
             </p>
           )}
