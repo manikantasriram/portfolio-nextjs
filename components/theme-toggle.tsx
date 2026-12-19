@@ -27,8 +27,7 @@ export function ThemeToggle() {
         const r = e.currentTarget.getBoundingClientRect();
         toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
       }}
-      aria-label="Dark theme"
-      aria-pressed={theme === null ? undefined : theme === "dark"}
+      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
       title="Toggle light and dark theme"
     >
       {/* render both icons and let CSS pick, so nothing flips on hydration */}

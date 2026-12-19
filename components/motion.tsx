@@ -14,7 +14,8 @@ type EnterScene = Parameters<Scenes["enter"]>[0];
 type ScrubScene = Parameters<Scenes["attach"]>[0];
 
 const SCRUB_SCENES = ["graph", "statement", "photos", "marquee"];
-const INTENT_EVENTS = ["pointerdown", "pointermove", "touchstart", "keydown", "wheel", "scroll"] as const;
+// Pointer movement alone should not download GSAP; only deliberate interaction or scroll does.
+const INTENT_EVENTS = ["pointerdown", "touchstart", "keydown", "wheel", "scroll"] as const;
 
 /**
  * CSS reveals via IntersectionObserver for data-reveal / data-stagger / data-line / data-pop.
@@ -28,6 +29,7 @@ export function Motion() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduce.matches) {
       delete root.dataset.js; // CSS only hides elements while this is set
+      delete root.dataset.lazy;
       return;
     }
 
@@ -35,6 +37,7 @@ export function Motion() {
     let disposeScenes: (() => void) | undefined;
     let requested = false;
     let stopped = false;
+    const staggerTimers = new Set<ReturnType<typeof setTimeout>>();
     const waiting = new Set<HTMLElement>();
 
     /** Runs `run` once the page has not scrolled for a quarter of a second. */
@@ -73,6 +76,7 @@ export function Motion() {
         })
         .catch(() => {
           delete root.dataset.js; // failed to load, just show everything
+          delete root.dataset.lazy;
         });
     }
     INTENT_EVENTS.forEach((type) => window.addEventListener(type, requestScenes, { passive: true }));
@@ -93,7 +97,11 @@ export function Motion() {
           item.style.transitionDelay = `${i * 55}ms`;
           item.classList.add("in");
           // remove the delay so it doesn't slow down hover transitions
-          setTimeout(() => (item.style.transitionDelay = ""), 1400 + i * 55);
+          const timer = setTimeout(() => {
+            item.style.transitionDelay = "";
+            staggerTimers.delete(timer);
+          }, 1400 + i * 55);
+          staggerTimers.add(timer);
         });
       } else {
         el.classList.add("in");
@@ -120,6 +128,9 @@ export function Motion() {
       if (onSettleScroll) window.removeEventListener("scroll", onSettleScroll);
       stopListeningForIntent();
       io.disconnect();
+      waiting.clear();
+      staggerTimers.forEach((timer) => clearTimeout(timer));
+      staggerTimers.clear();
       disposeScenes?.();
     };
     // reduced motion switched on mid-visit: stop and show everything
@@ -127,6 +138,7 @@ export function Motion() {
       if (!reduce.matches) return;
       stop();
       delete root.dataset.js;
+      delete root.dataset.lazy;
     };
     reduce.addEventListener("change", onReduceChange);
 

@@ -4,7 +4,7 @@ import { Check, LoaderCircle, Send } from "lucide-react";
 import { useState } from "react";
 import { site } from "@/lib/site";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error" | "cooldown";
 type Field = "name" | "email" | "message";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -24,10 +24,16 @@ function check(field: Field, value: string): string {
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [lastSentAt, setLastSentAt] = useState(0);
 
   async function onSubmit(e: { preventDefault(): void; currentTarget: HTMLFormElement }) {
     e.preventDefault();
     const form = e.currentTarget;
+    if (status === "sending") return;
+    if (Date.now() - lastSentAt < 30000) {
+      setStatus("cooldown");
+      return;
+    }
     const data = new FormData(form);
     setStatus("idle"); // a new attempt clears the previous "sent" or "error" message
 
@@ -66,6 +72,7 @@ export function ContactForm() {
       const json = (await res.json()) as { success?: boolean };
       if (!res.ok || !json.success) throw new Error("not sent");
       setStatus("sent");
+      setLastSentAt(Date.now());
       form.reset();
     } catch {
       setStatus("error");
@@ -99,7 +106,7 @@ export function ContactForm() {
           <label htmlFor="cf-name">Name</label>
           <input {...fieldProps("name")} type="text" autoComplete="name" maxLength={100} required />
           {errors.name && (
-            <p id="cf-name-err" className="cf-err">
+            <p id="cf-name-err" className="cf-err" role="alert">
               {errors.name}
             </p>
           )}
@@ -115,7 +122,7 @@ export function ContactForm() {
             required
           />
           {errors.email && (
-            <p id="cf-email-err" className="cf-err">
+            <p id="cf-email-err" className="cf-err" role="alert">
               {errors.email}
             </p>
           )}
@@ -126,7 +133,7 @@ export function ContactForm() {
         <label htmlFor="cf-message">Message</label>
         <textarea {...fieldProps("message")} rows={5} maxLength={5000} required />
         {errors.message && (
-          <p id="cf-message-err" className="cf-err">
+          <p id="cf-message-err" className="cf-err" role="alert">
             {errors.message}
           </p>
         )}
@@ -150,6 +157,7 @@ export function ContactForm() {
               <Check strokeWidth={2.4} aria-hidden="true" /> Thanks, your message is on its way. I&apos;ll reply soon.
             </span>
           )}
+          {status === "cooldown" && <span>Please wait 30 seconds before sending another message.</span>}
           {status === "error" && (
             <span className="cf-bad">
               Couldn&apos;t send right now. Please email me at{" "}

@@ -98,7 +98,7 @@ export function Nav() {
             ref={burgerRef}
             type="button"
             className="ib burger"
-            aria-label="Menu"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={open}
             aria-controls="menu"
             onClick={() => setOpen((o) => !o)}
