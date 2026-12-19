@@ -26,6 +26,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Measure JavaScript bundle inventory (raw and gzip)
+        run: node scripts/measure-bundle.mjs
+      - name: Upload JavaScript bundle report
+        uses: actions/upload-artifact@v4
+        with:
+          name: javascript-bundle-report
+          path: bundle-report.json
+          retention-days: 14
       - name: Run Lighthouse on static export (mobile, three samples)
         run: npx --yes @lhci/cli@0.15.1 collect --config=.lighthouserc.json
       - name: Assert performance and accessibility budgets
