@@ -13,9 +13,9 @@ const developerTsx: Token[][] = [
   [["export const ", "k"], ["Developer", "p"], [" = () => ("]],
   [["  "], ["<", "tg"], ["Engineer", "re"], [" "], ["openToWork", "p"]],
   [["    "], ["name", "p"], ["="], ['"Manikanta Sriram"', "s"]],
-  [["    "], ["role", "p"], ["="], ['"React Frontend Developer"', "s"]],
+  [["    "], ["role", "p"], ["="], ['"React + Full Stack Python"', "s"]],
   [["    "], ["frontend", "p"], ["={["], ['"React"', "s"], [", "], ['"TypeScript"', "s"], ["]}"]],
-  [["    "], ["learning", "p"], ["={["], ['"Python"', "s"], [", "], ['"FastAPI"', "s"], ["]}"]],
+  [["    "], ["backend", "p"], ["={["], ['"Python"', "s"], [", "], ['"FastAPI"', "s"], ["]}"]],
   [["    "], ["location", "p"], ["="], ['"Hyderabad, India"', "s"]],
   [["  "], ["/>", "tg"], [");"]],
 ];
