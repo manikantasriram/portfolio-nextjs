@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 export default function PhotographyLicensePage() {
   return (
     <main style={{ maxWidth: 760, margin: "0 auto", padding: "clamp(96px, 12vw, 150px) 24px 80px", lineHeight: 1.7 }}>
-      <a href="/#photos">← Back to photography</a>
+      <Link href="/#photos">← Back to photography</Link>
       <h1 style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", margin: "32px 0 20px" }}>Photography licensing</h1>
       <p>Original photographs published on this website are credited to {site.name} and are protected by copyright. All rights are reserved unless a separate written agreement states otherwise.</p>
       <p>You may view the photographs and share links to their pages. Downloading a photograph does not grant permission to republish, modify, redistribute, sell, or use it commercially.</p>
