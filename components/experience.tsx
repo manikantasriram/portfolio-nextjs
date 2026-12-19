@@ -102,15 +102,16 @@ function RoleEntry({ role, filter }: { role: Role; filter: Filter }) {
         <h4>{role.title}</h4>
         <p className="meta">
           <time>{role.dates}</time>
-          {role.link ? (
-            <a className="ext" href={role.link.href} target="_blank" rel="noopener noreferrer">
-              {role.link.label} <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          ) : (
+          {role.location && (
             <span className="loc">
               <PinIcon className="i-loc" />
               {role.location}
             </span>
+          )}
+          {role.link && (
+            <a className="ext" href={role.link.href} target="_blank" rel="noopener noreferrer">
+              {role.link.label} <span className="sr-only">(opens in a new tab)</span>
+            </a>
           )}
         </p>
       </div>
