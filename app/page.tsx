@@ -64,7 +64,7 @@ export default function Home() {
             </p>
             {/* headline instead of the giant address: the form is the main action now */}
             <div className="big-mask" data-scene="email">
-              <h3 className="ctitle">Let’s build reliable, user-focused software.</h3>
+              <h3 className="ctitle">Open to hire. Joining immediately.</h3>
             </div>
             <div data-reveal="">
               <ContactForm />

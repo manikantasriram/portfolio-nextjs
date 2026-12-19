@@ -98,7 +98,7 @@ export function ContactForm() {
   return (
     <form className="cform" onSubmit={onSubmit} noValidate aria-labelledby="cform-title">
       <h3 id="cform-title" className="cform-title">
-        Discuss a role or project
+        Send me a message
       </h3>
 
       <div className="cf-row">

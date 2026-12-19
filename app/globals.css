@@ -4398,7 +4398,8 @@
   width: fit-content;
   max-width: 100%;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  white-space: nowrap;
   margin: 20px 0 16px;
   padding: 5px 10px;
   border: 1px solid rgba(74, 222, 128, 0.24);
@@ -4408,7 +4409,7 @@
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   color: #86efac;
-  font: 500 clamp(0.72rem, 1.2vw, 0.82rem) / 1.4 var(--f-mono, monospace);
+  font: 500 clamp(0.65rem, 0.9vw, 0.75rem) / 1.4 var(--font-dm-sans), sans-serif;
   text-decoration: none;
   cursor: default;
 }
@@ -4427,8 +4428,9 @@
   box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
 }
 
-/* Allow the longer availability message to wrap on narrow screens. */
-.hero .hero-availability > span:last-child {
-  min-width: 0;
-  overflow-wrap: anywhere;
+.hero .hero-availability-compact { display: none; }
+@media (max-width: 640px) {
+  .hero .hero-availability { font-size: clamp(0.54rem, 2.3vw, 0.68rem); padding-inline: 7px; gap: 5px; }
+  .hero .hero-availability-full { display: none; }
+  .hero .hero-availability-compact { display: inline; }
 }

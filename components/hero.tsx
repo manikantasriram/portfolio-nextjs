@@ -57,7 +57,8 @@ export function Hero() {
             </p>
             <div className="hero-availability">
               <span className="hero-availability-dot" aria-hidden="true" />
-              <span>Open to Frontend and Python Full-Stack Developer roles</span>
+              <span className="hero-availability-full">Open to Work · Frontend & Python Full-Stack · Immediate Joiner</span>
+              <span className="hero-availability-compact">Frontend / Python Full-Stack · Immediate Joiner</span>
             </div>
             <div className="cta">
               {/* plain buttons in the first paint; drawn as liquid glass once the page is idle (glass.tsx) */}
