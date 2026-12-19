@@ -12,6 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: [`${site.url}${site.photo}`, `${site.url}${site.ogImage}`],
     },
+    {
+      url: `${site.url}/photography-license`,
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
     ...photography.photos.map((p) => ({
       url: `${site.url}/photos/${p.slug}`,
       changeFrequency: "yearly" as const,
