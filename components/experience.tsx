@@ -215,9 +215,9 @@ export function ExperienceGraph() {
           <div className="g-meta" data-reveal="">
             <span className="ref">HEAD → next</span>
             <p className="nx">
-              Next commit: React and Python products with your team.{" "}
+              Next chapter: frontend engineering, API integrations and thoughtful product experiences.{" "}
               <a className="ext" href="#contact">
-                Say hello in contact.sh
+                Get in touch
               </a>
             </p>
           </div>
