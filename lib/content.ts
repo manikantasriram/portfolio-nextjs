@@ -12,7 +12,7 @@ export const about = {
 } as const;
 
 export const contact = {
-  availability: "open to frontend and Python full-stack engineering roles · Hyderabad or remote · available immediately",
+  availability: "open to React developer and full stack Python developer roles · Hyderabad or remote · immediate joiner",
 } as const;
 
 export type CommitType = "feat" | "perf" | "fix";
@@ -281,7 +281,7 @@ export const skillGroups: { title: string; key: string; blurb: string; skills: S
   {
     title: "Core production stack",
     key: "core_stack",
-    blurb: "Frontend engineering with React and TypeScript, plus Python API development.",
+    blurb: "What I ship to production: typed React frontends on Python APIs.",
     skills: [
       { name: "React", icon: icon("react") },
       { name: "TypeScript", icon: icon("typescript") },
@@ -297,7 +297,7 @@ export const skillGroups: { title: string; key: string; blurb: string; skills: S
   {
     title: "Systems, testing and DevOps",
     key: "systems_testing_devops",
-    blurb: "Desktop development, CI workflows, automated testing and deployment tooling.",
+    blurb: "Native desktop code, containers, and the tests that gate every release.",
     skills: [
       { name: "Rust", icon: icon("rust", true) },
       { name: "Tauri", icon: icon("tauri") },
@@ -312,7 +312,7 @@ export const skillGroups: { title: string; key: string; blurb: string; skills: S
   {
     title: "Design and AI workflow",
     key: "design_ai_workflow",
-    blurb: "UI design, motion graphics and AI-assisted development workflows.",
+    blurb: "Figma and motion for the craft, AI pair-programming for the pace. Strider was built with Claude Code.",
     skills: [
       { name: "Figma", icon: icon("figma") },
       { name: "Motion / GSAP", icon: icon("motion", true) },
