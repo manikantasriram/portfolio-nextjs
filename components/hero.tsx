@@ -55,7 +55,7 @@ export function Hero() {
                 {first} <span className="mark">{marked}</span> {last}
               </span>
             </p>
-            <div className="hero-availability" role="status" aria-label="Open to Frontend and Python Full-Stack Developer roles">
+            <div className="hero-availability">
               <span className="hero-availability-dot" aria-hidden="true" />
               <span>Open to Frontend and Python Full-Stack Developer roles</span>
             </div>
