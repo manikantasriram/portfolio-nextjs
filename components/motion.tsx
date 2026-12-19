@@ -28,6 +28,7 @@ export function Motion() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduce.matches) {
       delete root.dataset.js; // CSS only hides elements while this is set
+      delete root.dataset.lazy;
       return;
     }
 
@@ -73,6 +74,7 @@ export function Motion() {
         })
         .catch(() => {
           delete root.dataset.js; // failed to load, just show everything
+          delete root.dataset.lazy;
         });
     }
     INTENT_EVENTS.forEach((type) => window.addEventListener(type, requestScenes, { passive: true }));
@@ -127,6 +129,7 @@ export function Motion() {
       if (!reduce.matches) return;
       stop();
       delete root.dataset.js;
+      delete root.dataset.lazy;
     };
     reduce.addEventListener("change", onReduceChange);
 
