@@ -55,15 +55,10 @@ export function Hero() {
                 {first} <span className="mark">{marked}</span> {last}
               </span>
             </p>
-            <a
-              className="hero-availability"
-              href="#contact"
-              aria-label="Available immediately — contact me about opportunities"
-            >
+            <div className="hero-availability btn" role="status" aria-label="Available immediately and open to opportunities">
               <span className="hero-availability-dot" aria-hidden="true" />
               <span>Available immediately · Open to opportunities</span>
-              <ArrowDownRight size={14} strokeWidth={2} aria-hidden="true" />
-            </a>
+            </div>
             <div className="cta">
               {/* plain buttons in the first paint; drawn as liquid glass once the page is idle (glass.tsx) */}
               <GlassLink className="btn main" material="tinted" href={site.resume} download={site.resumeFile} data-magnetic="">
