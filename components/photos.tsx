@@ -188,6 +188,8 @@ export function PhotoSheet() {
                 className="shot"
                 data-reveal=""
                 data-hidden={on ? undefined : ""}
+                inert={!on}
+                aria-hidden={!on}
                 data-active={at === active ? "" : undefined}
                 style={{ "--ar": `${p.full.width} / ${p.full.height}` } as React.CSSProperties}
               >
