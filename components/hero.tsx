@@ -55,7 +55,7 @@ export function Hero() {
                 {first} <span className="mark">{marked}</span> {last}
               </span>
             </p>
-            <div className="hero-availability" aria-label="Open to Work · Frontend and Python Full-Stack · Immediate Joiner">
+            <div className="hero-availability" role="group" aria-label="Open to Work · Frontend and Python Full-Stack · Immediate Joiner">
               <span className="hero-availability-dot" aria-hidden="true" />
               <span className="hero-availability-full" aria-hidden="true">Open to Work · Frontend & Python Full-Stack · Immediate Joiner</span>
               <span className="hero-availability-compact" aria-hidden="true">Frontend / Python Full-Stack · Immediate Joiner</span>
