@@ -4412,3 +4412,21 @@
   cursor: default;
   pointer-events: none;
 }
+
+/* Availability is plain, non-interactive text; retain only the glowing dot. */
+.hero .hero-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--ink);
+  font: 500 clamp(0.72rem, 1.2vw, 0.82rem) / 1.4 var(--f-body);
+  cursor: default;
+}
