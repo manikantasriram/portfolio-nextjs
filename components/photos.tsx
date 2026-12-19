@@ -208,7 +208,8 @@ export function PhotoSheet() {
                       {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are pre-sized */}
                       <img
                         src={`/images/photos/reel/${p.slug}-560.webp`}
-                        srcSet={`/images/photos/reel/${p.slug}-560.webp 1x, /images/photos/reel/${p.slug}-1080.webp 2x`}
+                        srcSet={`/images/photos/reel/${p.slug}-560.webp 560w, /images/photos/reel/${p.slug}-1080.webp 1080w`}
+                        sizes="(max-width: 600px) 46vw, (max-width: 900px) 70vw, 560px"
                         width={p.full.width}
                         height={p.full.height}
                         alt={p.alt}
