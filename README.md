@@ -148,4 +148,4 @@ PageSpeed Insights and Lighthouse provide **point-in-time lab measurements**, no
 
 Security-related response headers, including Content Security Policy, are configured in `vercel.json`. Review external integrations and headers when changing third-party scripts or APIs.
 
-© Manikanta Sriram. All rights reserved. The source is public for technical review; portfolio text, photographs, resume and other personal assets are not licensed for reuse. Retained third-party assets or code remain governed by their respective licenses.
+**License:** This repository is source-available for inspection and technical evaluation; it is **not open source**. Copyright © 2026 Manikanta Sriram. All rights reserved. No permission to copy, redistribute, modify or commercially reuse original materials is granted. See [`LICENSE`](LICENSE) for the full notice. Third-party components and assets retain their respective licenses.
