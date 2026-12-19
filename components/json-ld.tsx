@@ -27,7 +27,7 @@ export function JsonLd() {
           skills: "React, TypeScript, HTML, CSS, JavaScript, Python, FastAPI, PostgreSQL",
         },
         description:
-          "React developer and full stack Python developer in Hyderabad, India: React and TypeScript frontends, Python, FastAPI and PostgreSQL backends, 3+ years in production. Open to hire, immediate joiner.",
+          "React developer and full stack Python developer in Hyderabad, India: React and TypeScript frontends, Python, FastAPI and PostgreSQL backends, 3+ years in production UI. Available to join immediately for frontend and Python full-stack roles.",
         address: {
           "@type": "PostalAddress",
           addressLocality: site.locality,
