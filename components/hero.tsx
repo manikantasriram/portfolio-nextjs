@@ -55,7 +55,7 @@ export function Hero() {
                 {first} <span className="mark">{marked}</span> {last}
               </span>
             </p>
-            <div className="hero-availability btn" role="status" aria-label="Available immediately and open to opportunities">
+            <div className="hero-availability" role="status" aria-label="Available immediately and open to opportunities">
               <span className="hero-availability-dot" aria-hidden="true" />
               <span>Available immediately · Open to opportunities</span>
             </div>
