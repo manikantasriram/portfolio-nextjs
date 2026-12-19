@@ -2,13 +2,13 @@
 
 export const hero = {
   /** The middle phrase is underlined. */
-  tagline: ["Production React frontends.", "Python and FastAPI behind them.", "One developer, UI to API."],
+  tagline: ["React interfaces built for real users.", "Python APIs built for real work.", "From UI to API."],
 } as const;
 
 export const about = {
   tenure: "3+ years of production UI · Available to join immediately",
   background:
-    "React and TypeScript developer with 3+ years of production UI experience supporting global hospitality brands at Cendyn. I also build Python REST APIs using FastAPI and PostgreSQL. I’m available to join immediately and open to frontend and Python full-stack opportunities.",
+    "I’m a React and TypeScript developer with 3+ years of production UI experience supporting global hospitality brands at Cendyn. I also build REST APIs with Python, FastAPI and PostgreSQL. I’m available to join immediately for frontend and Python full-stack roles.",
 } as const;
 
 export const contact = {
@@ -229,27 +229,27 @@ export const featuredProject = {
 export const approach = [
   {
     title: "Accessible by default",
-    text: "Semantic HTML, keyboard support and visible focus, WCAG-aware.",
+    text: "Semantic HTML, keyboard navigation and visible focus states.",
   },
   {
     title: "Reliable across browsers",
-    text: "Responsive UI tested across browsers and email clients.",
+    text: "Responsive interfaces designed to work across browsers and email clients.",
   },
   {
     title: "Reusable components",
-    text: "Composable React components that keep new screens fast to ship.",
+    text: "Composable React components that make new features easier to ship.",
   },
   {
     title: "Typed and tested",
-    text: "TypeScript, Jest, React Testing Library and Pytest in CI.",
+    text: "Typed code and automated tests to catch regressions before release.",
   },
   {
     title: "Owned end to end",
-    text: "From requirements to release and production support.",
+    text: "From requirements and implementation through QA and release.",
   },
   {
     title: "Clear communication",
-    text: "Trade-offs explained plainly to design, QA and product.",
+    text: "Clear technical trade-offs, communicated across design, QA and product.",
   },
 ];
 
