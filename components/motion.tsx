@@ -33,6 +33,9 @@ export function Motion() {
       return;
     }
 
+    // Small touch screens use CSS reveals instead of downloading GSAP, ScrollTrigger and SplitText.
+    // Desktop retains the full scroll-driven animation system.
+    const lightweightMobile = window.matchMedia("(max-width: 600px) and (pointer: coarse)").matches;
     let scenes: Scenes | undefined;
     let disposeScenes: (() => void) | undefined;
     let requested = false;
@@ -60,7 +63,7 @@ export function Motion() {
       INTENT_EVENTS.forEach((type) => window.removeEventListener(type, requestScenes));
 
     function requestScenes() {
-      if (requested) return;
+      if (requested || lightweightMobile) return;
       requested = true;
       stopListeningForIntent();
       import("@/lib/motion-scenes")
@@ -79,10 +82,19 @@ export function Motion() {
           delete root.dataset.lazy;
         });
     }
-    INTENT_EVENTS.forEach((type) => window.addEventListener(type, requestScenes, { passive: true }));
+    if (!lightweightMobile) {
+      INTENT_EVENTS.forEach((type) => window.addEventListener(type, requestScenes, { passive: true }));
+    }
 
     const reveal = (el: HTMLElement) => {
       const scene = el.dataset.scene;
+      if (lightweightMobile && scene) {
+        // Preserve readable content when the optional GSAP scenes are not installed.
+        el.classList.add("in");
+        if (scene === "graph") el.querySelectorAll(".node").forEach((node) => node.classList.add("on"));
+        if (scene === "statement") el.querySelectorAll(".w").forEach((word) => word.classList.add("on"));
+        return;
+      }
       if (scene && SCRUB_SCENES.includes(scene)) {
         // scroll-linked, needs GSAP
         if (scenes) scenes.attach(scene as ScrubScene, el);
