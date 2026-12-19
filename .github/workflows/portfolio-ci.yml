@@ -39,3 +39,5 @@ jobs:
         run: npm run tokens:check
       - name: Build static production site
         run: npm run build
+      - name: Validate generated SEO artifacts
+        run: node scripts/check-seo.mjs
