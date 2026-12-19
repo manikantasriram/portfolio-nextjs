@@ -55,10 +55,14 @@ export function Hero() {
                 {first} <span className="mark">{marked}</span> {last}
               </span>
             </p>
-            <p className="mt-6 mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)]" aria-label="Available to join immediately for frontend and full-stack developer roles">
+            <GlassLink
+              className="btn mt-6 mb-5 inline-flex items-center gap-2"
+              href="#contact"
+              aria-label="Available to join immediately for frontend and full-stack developer roles — get in touch"
+            >
               <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--ok)]" aria-hidden="true" />
               Available to join immediately · Open to opportunities
-            </p>
+            </GlassLink>
             <div className="cta">
               {/* plain buttons in the first paint; drawn as liquid glass once the page is idle (glass.tsx) */}
               <GlassLink className="btn main" material="tinted" href={site.resume} download={site.resumeFile} data-magnetic="">
