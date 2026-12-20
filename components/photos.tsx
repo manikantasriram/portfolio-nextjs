@@ -1,7 +1,7 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import { ArrowUpRight, Info, X } from "lucide-react";
+import { type CSSProperties, useState } from "react";
 import { InstagramIcon } from "@/components/brand-icons";
 import { photography } from "@/lib/content";
 
@@ -33,42 +33,51 @@ export function PhotoSheet() {
       <p className="sr-only" aria-live="polite">
         {tag === "all" ? "Showing all photos" : `Showing ${visible.length} ${tag} photos`}
       </p>
-      <ul className="photo-sheet" data-reveal="" data-mosaic={mosaic} aria-label="Photographs">
-        {visible.map((photo, i) => {
+      <ul className="photo-sheet" data-reveal="" aria-label="Photographs">
+        {visible.map(photo => {
           // The asset suffix is its height. Width descriptors must reflect each portrait's aspect ratio.
           const width = (height: number) => Math.round(height * photo.full.width / photo.full.height);
           const src = `/images/photos/reel/${photo.slug}`;
-          const wide = mosaic && (i === 0 || i === 6);
-          const fullRow = visible.length === 1 || (mosaic ? i === 0 || i === 5 : visible.length === 3 && i === 0);
-          const mobile = fullRow ? "100vw" : "50vw";
-          const desktop = !mosaic && visible.length < 3 ? "50vw, 624px" : wide ? "42vw, 520px" : "34vw, 416px";
+          const ratio = photo.full.width / photo.full.height;
+          const desktop = mosaic ? Math.ceil(100 * ratio / 2.5625) : visible.length === 3 ? 37 : 58;
           return (
-            <li key={photo.slug} className="shot">
+            <li key={photo.slug} className="shot" style={{ "--ratio": ratio } as CSSProperties}>
               <a className="shot-link" href={`/photos/${photo.slug}`}>
                 <figure>
-                  <div className="frame" data-photo={photo.slug}>
+                  <div className="frame">
                     {/* eslint-disable-next-line @next/next/no-img-element -- static WebP variants */}
                     <img
                       src={`${src}-560.webp`}
-                      srcSet={`${src}-560.webp ${width(560)}w, ${src}-1080.webp ${width(1080)}w`}
-                      sizes={`(max-width: 900px) ${mobile}, (max-width: 1320px) ${desktop}`}
+                      srcSet={`${src}-560.webp ${width(560)}w, ${src}-1080.webp ${width(1080)}w, /images/photos/view/${photo.slug}.webp ${photo.full.width}w`}
+                      sizes={`auto, (max-width: 900px) 60vw, (max-width: 1320px) ${desktop}vw, ${Math.ceil(desktop * 12.48)}px`}
                       width={photo.full.width}
                       height={photo.full.height}
                       alt={photo.alt}
                       loading="lazy"
                       decoding="async"
                     />
-                    <span className="cap-n"><span>{photo.number} · </span>{photo.tag}</span>
-                    <span className="frame-open" aria-hidden="true">
-                      <span>full size</span><ArrowUpRight size={16} />
-                    </span>
+                    <span className="vf" aria-hidden="true"><i /><i /><i /><i /></span>
                   </div>
                   <figcaption>
+                    <span className="cap-n">{photo.number}<span> · {photo.tag}</span></span>
+                    <span className="frame-open" aria-hidden="true"><ArrowUpRight size={18} /></span>
                     <b>{photo.title}</b>
                     <span className="cap-t"><span>{photo.caption}</span></span>
                   </figcaption>
                 </figure>
               </a>
+              <button type="button" className="caption-toggle" popoverTarget={`caption-${photo.slug}`}
+                aria-label={`${photo.tag} · Show caption for ${photo.title}`}>
+                <Info size={18} />
+              </button>
+              <div className="caption-panel" popover="auto" id={`caption-${photo.slug}`}
+                role="group" aria-labelledby={`title-${photo.slug}`}>
+                <button type="button" aria-label="Close caption" popoverTarget={`caption-${photo.slug}`}
+                  popoverTargetAction="hide"><X size={20} /></button>
+                <h3 id={`title-${photo.slug}`}>{photo.title}</h3>
+                <p>{photo.caption}</p>
+                <a href={`/photos/${photo.slug}`}>full size <ArrowUpRight size={16} /></a>
+              </div>
             </li>
           );
         })}

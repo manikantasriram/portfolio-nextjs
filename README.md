@@ -39,7 +39,7 @@ The home page is composed in `app/page.tsx` from section-level components. Portf
 
 Project filters and theme switching use client-side React state. Native anchors handle navigation. The marquee scrolls in CSS, including on mobile. `components/motion.tsx` loads the GSAP scenes in `lib/motion-scenes.ts` after interaction on eligible devices.
 
-[Frames](components/photos.tsx) uses a responsive bento grid. The eight-photo collection spans 12 columns on desktop and two columns on smaller screens. Filtered results reflow by count. Each tile opens a full-size page with its original caption. Filters preserve original frame numbers. The Instagram link follows the grid in normal reading order.
+[Frames](components/photos.tsx) uses a responsive bento grid. Rows fit four photos on desktop and two at 900px or below. Tile widths follow the original aspect ratios. Hover or keyboard focus reveals viewfinder brackets and a caption. On touch devices the info button opens a native caption popover. Filtered results reflow by count. Each tile opens a full-size page with its original caption. Filters preserve original frame numbers. The Instagram link follows the grid in normal reading order.
 
 The editor starts in code view. On fine-pointer devices, GSAP tracks the hovered code row unless reduced motion is enabled. Opening the cube control loads either `lib/orbit-three.tsx` (WebGL2 with on-demand rendering) or `lib/orbit-vector.ts` (SVG). Closing the view releases the renderer. See [interaction design](design/DESIGN.md#interaction-design) for motion preferences and keyboard behavior.
 
@@ -52,7 +52,7 @@ The editor starts in code view. On fine-pointer devices, GSAP tracks the hovered
 | `/photography-license` | [License page](app/photography-license/page.tsx) | Describes permitted use of the photographs |
 | `/sitemap.xml`, `/robots.txt` | [Sitemap](app/sitemap.ts) and [robots](app/robots.ts) | Publish canonical routes and crawler directives |
 
-[Root layout](app/layout.tsx) configures Space Grotesk, DM Sans and JetBrains Mono. [Shared site configuration](lib/site.ts) supplies the section order, navigation labels, profile URLs and SEO defaults. [Portfolio data](lib/content.ts) supplies the content rendered by the section components.
+[Root layout](app/layout.tsx) configures Space Grotesk, DM Sans, JetBrains Mono and the marquee’s display face, Anton. [Shared site configuration](lib/site.ts) supplies the section order, navigation labels, profile URLs and SEO defaults. [Portfolio data](lib/content.ts) supplies the content rendered by the section components.
 
 ## Build and test
 

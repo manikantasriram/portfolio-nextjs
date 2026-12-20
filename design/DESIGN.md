@@ -35,8 +35,9 @@ Labels on tinted pills (status badges, branch labels) mix their colour with `--i
 | Space Grotesk | The name, section and project titles, the tagline, the About statement | 400, 500, 600, 700 |
 | DM Sans | Body text, buttons, navigation, captions | 400, 500, 700 |
 | JetBrains Mono | File names, `//` comments, `$` prompts, the code card, chips, the status bar | 400, 500 |
+| Anton | Scrolling announcements above Contact | 400 |
 
-All three are self-hosted through `next/font`.
+All four are self-hosted through `next/font`. Anton is excluded from preload.
 
 | Role | Spec |
 | --- | --- |
@@ -53,7 +54,7 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
 ## Spacing and shape
 
-- The photo bento grid follows the same column as the heading. Above 900px, two mirrored groups mix tall portraits and stacked landscape crops. Smaller screens use two columns with full-width features. Captions expand on hover and focus on larger screens and remain available on each photo page. The Instagram link always follows the grid.
+- The photo bento grid follows the same column as the heading. Rows fit four prints above 900px and two on smaller screens. Each print grows in proportion to its original aspect ratio. The viewfinder animates independently of the uncropped image. Every tile starts with its title. Captions expand on hover or keyboard focus on desktop. On touchscreens the info button opens a caption panel with a full-size link. The marquee is 36px high with a 44px pause target. The Instagram link always follows the grid.
 - Sections have 44 to 80px of padding top and bottom.
 - Gaps step through 8, 12, 16, 24, 32, 48 and 72px.
 - Radii: 16px for cards, 999px for buttons, badges and chips, 5 to 6px for small tags.
