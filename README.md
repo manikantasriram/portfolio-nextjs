@@ -4,18 +4,18 @@ A responsive developer portfolio built with **Next.js 16**, **React 19**, and **
 
 **[Live website](https://manikantasriram.vercel.app/)** · **[GitHub profile](https://github.com/manikantasriram)** · **[LinkedIn](https://linkedin.com/in/manekanttasriram)**
 
-## Overview
+## Quick start
 
-This repository contains the source code for my personal portfolio. It presents professional experience, selected software projects, technical skills, photography, and contact information through a developer-inspired interface.
+Use Node.js 24 or newer with npm. The repository pins Node.js 26 in [`.nvmrc`](.nvmrc). The first build downloads the font files that Next.js serves locally.
 
-The implementation prioritizes:
+```bash
+git clone --branch develop https://github.com/manikantasriram/portfolio-nextjs.git
+cd portfolio-nextjs
+npm ci
+npm run dev
+```
 
-- **Static-first rendering:** Next.js App Router generates deployable HTML and assets; interactive controls hydrate only where required.
-- **Progressive enhancement:** core content and navigation remain usable independently of scroll animation effects.
-- **Responsive design:** layouts adapt from narrow mobile viewports to desktop displays.
-- **Accessibility:** semantic markup, keyboard navigation, visible focus states, and reduced-motion support.
-- **Maintainability:** centralized content, reusable components, design tokens, and automated validation.
-- **Performance:** appropriately sized WebP images and conditional loading of GSAP scenes.
+Open [localhost:3000](http://localhost:3000). No database or local API server is required. For deployment checks, use the [static build and test sequence](#build-and-test).
 
 ## Technology stack
 
@@ -41,63 +41,20 @@ Project filters and theme switching use client-side React state. Native anchors 
 
 The editor starts in code view. Opening the cube control loads either `lib/orbit-three.tsx` (WebGL2 with on-demand rendering) or `lib/orbit-vector.ts` (SVG). Closing the view releases the renderer. See [interaction design](design/DESIGN.md#interaction-design) for motion preferences and keyboard behavior.
 
-### Directory reference
+### Routes and data flow
 
-```text
-app/
-  layout.tsx                 Root layout, fonts, metadata and analytics
-  page.tsx                   Home-page composition
-  globals.css                Global styles, themes and responsive rules
-components/
-  hero.tsx                   Introduction, CTAs and code-editor illustration
-  projects.tsx               Project presentation
-  project-filter.tsx         Accessible, client-side category filtering
-  motion.tsx                 Conditional animation initialization
-  photos.tsx                 Responsive photography gallery
-  contact-form.tsx           Contact form UI
-lib/
-  content.ts                 Portfolio content and structured data
-  site.ts                    Shared site identity, links and routes
-  motion-scenes.ts           GSAP animation definitions
-design/
-  DESIGN.md                  Design-system documentation
-  tokens.json                Design tokens
-scripts/
-  photo-variants.mjs         Image variant generation
-  check-tokens.mjs           Design-token consistency check
-public/                      Resume, images, icons and verification files
-.github/workflows/           CI and automated audits
-next.config.ts               Next.js static-export configuration
-vercel.json                  Build command, headers and cache rules
-```
+| URL | Entry point | Responsibility |
+| --- | --- | --- |
+| `/` | [app/page.tsx](app/page.tsx) | Composes the portfolio sections and renders [JSON-LD](components/json-ld.tsx) |
+| `/photos/[slug]` | [Photo page](app/photos/%5Bslug%5D/page.tsx) | Generates a page for each registered photo with metadata and keyboard navigation |
+| `/photography-license` | [License page](app/photography-license/page.tsx) | Describes permitted use of the photographs |
+| `/sitemap.xml`, `/robots.txt` | [Sitemap](app/sitemap.ts) and [robots](app/robots.ts) | Publish canonical routes and crawler directives |
 
-## Getting started
+[Root layout](app/layout.tsx) configures Space Grotesk, DM Sans and JetBrains Mono. [Shared site configuration](lib/site.ts) supplies the section order, navigation labels, profile URLs and SEO defaults. [Portfolio data](lib/content.ts) supplies the content rendered by the section components.
 
-**Requirements:** Node.js 24 or newer and npm. The repository's `.nvmrc` specifies Node.js 26.
+## Build and test
 
-```bash
-git clone https://github.com/manikantasriram/portfolio-nextjs.git
-cd portfolio-nextjs
-npm ci
-npm run dev
-```
-
-Open **http://localhost:3000**.
-
-### Development commands
-
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the Next.js development server |
-| `npm run typecheck` | Validate TypeScript without emitting files |
-| `npm run lint` | Run ESLint |
-| `npm run tokens:check` | Validate design-token consistency |
-| `npm run build` | Generate the production static export in `out/` |
-| `npm start` | Serve the compressed static export at http://127.0.0.1:4173 |
-| `npm test` | Run Playwright across Chromium, Firefox and WebKit, including axe checks in Chromium |
-| `npm run photos` | Regenerate optimized photography assets |
-
-To inspect the static production output locally:
+Run these commands from the repository root. Rebuild after source changes because the browser tests serve files from `out/` on an ephemeral port.
 
 ```bash
 npm run typecheck
@@ -107,8 +64,12 @@ npm run build
 node scripts/check-seo.mjs
 npx playwright install chromium firefox webkit
 npm test
-npm start
+node scripts/measure-bundle.mjs
 ```
+
+- **Static preview** — Run `npm start` and open [127.0.0.1:4173](http://127.0.0.1:4173). The [preview server](scripts/preview.mjs) uses compression and production headers with HTTPS enforcement omitted for local HTTP.
+- **Browser coverage** — [Playwright](scripts/check-browser.mjs) exercises 18 viewport widths, keyboard navigation, touch controls, reduced motion and mocked form submissions. Chromium also runs axe accessibility checks and checks the script policy on exported pages.
+- **Bundle analysis** — `bundle-report.json` lists raw and gzip sizes for all JavaScript chunks, including deferred chunks. Use the network panel to measure what a visitor actually downloads.
 
 ## Updating content
 
@@ -122,7 +83,21 @@ npm start
 | Photography | `public/images/photos/` and `npm run photos` |
 | Deployment headers and cache behavior | `vercel.json` |
 
-For a new photograph, add its source asset, generate responsive variants with `npm run photos`, and register the item in `lib/content.ts`. Preserve the existing Google Search Console verification file in `public/`.
+### Add a photograph
+
+1. Place a publication-ready JPEG at `public/images/photos/full/<slug>.jpg`. Files under `public/` are accessible by URL. Remove private metadata before adding originals.
+2. Run `npm run photos`. [Sharp](scripts/photo-variants.mjs) writes 560px and 1080px high WebP previews under `reel/`, a full-resolution WebP under `view/` and the 240px profile portrait.
+3. Add the matching slug, title, tag, caption, alt text and original dimensions to `photography.photos` in [lib/content.ts](lib/content.ts). Rebuild and check the gallery, detail route and sitemap.
+
+### Build configuration
+
+| Variable | Behavior |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Overrides the canonical origin. Defaults to the Vercel production domain or the public portfolio URL in [next.config.ts](next.config.ts). |
+| `ENABLE_METRICS` | Set to `1` to include Analytics and Speed Insights when `VERCEL_ENV=production`. |
+| `VERCEL_PREVIEW_FEEDBACK_ENABLED` | Set to `0` on the Vercel Preview environment scoped to `develop` to disable toolbar injection. |
+
+Keep the Google verification file in `public/` and its rewrite in [vercel.json](vercel.json) synchronized.
 
 ## Branching and release workflow
 
@@ -147,21 +122,12 @@ The site restricts third-party scripts. To keep the injected feedback toolbar ou
 
 **Deployment verification:** check the latest commit's GitHub Actions results and Vercel deployment status separately. Historical failed runs remain visible even after newer successful builds.
 
-## Quality and verification
+## Release checks
 
-Before promoting changes, validate the production build and manually exercise:
+[Quality gates](.github/workflows/portfolio-ci.yml) run on pull requests into either long-lived branch and pushes to `develop`. The [Lighthouse workflow](.github/workflows/portfolio-audit.yml) runs on pushes to `develop` or manual dispatch. Inspect the mobile and desktop reports alongside the [mobile](.lighthouserc.json) and [desktop](.lighthouserc.desktop.json) budgets.
 
-1. Navigation, anchor links and keyboard focus.
-2. Project filtering, expandable content and theme persistence.
-3. Contact form submission and external links.
-4. Mobile layouts, touch interactions and reduced-motion behavior.
-5. Image loading and photography navigation.
-6. Browser console errors and deployment response headers.
+After deployment, confirm the deployed commit, canonical URL, résumé download, mobile marquee and photo navigation. Check the browser console for blocked resources. A passing local audit does not verify the hosted response headers.
 
-PageSpeed Insights and Lighthouse provide **point-in-time lab measurements**, not guarantees for every visitor. The latest verified mobile PageSpeed report achieved 100 in Performance, Accessibility, Best Practices and SEO; scores may vary between runs.
+## License
 
-## Security and licensing
-
-Security-related response headers, including Content Security Policy, are configured in `vercel.json`. Review external integrations and headers when changing third-party scripts or APIs.
-
-**License:** This repository is source-available for inspection and technical evaluation; it is **not open source**. Copyright © 2026 Manikanta Sriram. All rights reserved. No permission to copy, redistribute, modify or commercially reuse original materials is granted. See [`LICENSE`](LICENSE) for the full notice. Third-party components and assets retain their respective licenses.
+Copyright © 2026 Manikanta Sriram. All rights reserved. The repository is available for inspection and technical evaluation. See [LICENSE](LICENSE) for reuse restrictions and third-party terms.
