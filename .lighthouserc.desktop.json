@@ -7,10 +7,10 @@
         "preset": "desktop"
       },
       "url": [
-        "http://localhost:4173/"
+        "http://127.0.0.1:4173/"
       ],
-      "startServerCommand": "npx --yes serve@14.2.5 out --listen 4173 --no-clipboard",
-      "startServerReadyPattern": "Accepting connections"
+      "startServerCommand": "npm start",
+      "startServerReadyPattern": "Preview at"
     },
     "assert": {
       "assertions": {
@@ -23,7 +23,8 @@
         "largest-contentful-paint": [
           "error",
           {
-            "maxNumericValue": 2500
+            "maxNumericValue": 2500,
+            "aggregationMethod": "median"
           }
         ],
         "cumulative-layout-shift": [
@@ -36,6 +37,24 @@
           "error",
           {
             "maxNumericValue": 200
+          }
+        ],
+        "categories:accessibility": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "categories:seo": [
+          "error",
+          {
+            "minScore": 1
+          }
+        ],
+        "categories:best-practices": [
+          "error",
+          {
+            "minScore": 1
           }
         ]
       }

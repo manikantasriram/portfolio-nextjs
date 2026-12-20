@@ -2,7 +2,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import { JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -29,57 +28,13 @@ const jetBrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: site.title,
-  description: site.description,
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
-  keywords: [
-    "Manikanta Sriram",
-    "React Developer",
-    "React Developer Hyderabad",
-    "Full Stack Python Developer",
-    "Python Developer Hyderabad",
-    "FastAPI Developer",
-    "Frontend Developer Hyderabad",
-    "TypeScript Developer",
-    "Full Stack Developer Hyderabad",
-    "Immediate joiner",
-    "React",
-    "TypeScript",
-    "Python",
-    "FastAPI",
-    "PostgreSQL",
-  ],
-  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
-  openGraph: {
-    type: "profile",
-    url: "/",
-    siteName: site.name,
-    title: site.title,
-    description: site.shortDescription,
-    locale: "en_IN",
-    firstName: "Manikanta",
-    lastName: "Sriram",
-    images: [
-      {
-        url: site.ogImage,
-        width: 1200,
-        height: 630,
-        alt: "Manikanta Sriram, React developer and full stack Python developer in Hyderabad",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: site.title,
-    description: site.shortDescription,
-    images: [site.ogImage],
   },
   formatDetection: { telephone: false },
   // Search Console verification
@@ -99,9 +54,9 @@ export const viewport: Viewport = {
 /**
  * Runs before first paint: applies the saved (or OS) theme, sets data-js so CSS can hold back animated
  * elements (dropped after 4s as a fallback), and sets data-lazy unless the URL has a hash or the user
- * clicks before hydration.
+ * follows a section link before hydration.
  */
-const themeScript = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.dataset.theme=t;d.style.colorScheme=t;d.dataset.js="1";if(!location.hash){d.dataset.lazy="1";addEventListener("click",function(){delete d.dataset.lazy},{capture:true,once:true})}setTimeout(function(){if(!window.__motionReady){delete d.dataset.js;delete d.dataset.lazy}},4000)})()`;
+const themeScript = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.dataset.theme=t;d.style.colorScheme=t;d.dataset.js="1";if(!location.hash){d.dataset.lazy="1";addEventListener("click",function jump(e){if(e.target.closest?.('a[href^="#"]')){delete d.dataset.lazy;removeEventListener("click",jump,true)}},true)}setTimeout(function(){if(!window.__motionReady){delete d.dataset.js;delete d.dataset.lazy}},4000)})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -113,12 +68,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <JsonLd />
       </head>
       <body>
         {children}
-        <Analytics />
-        <SpeedInsights />
+        {process.env.VERCEL_ENV === "production" && process.env.ENABLE_METRICS === "1" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

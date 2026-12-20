@@ -16,6 +16,7 @@ const listeners = new Set<(s: ScrollState) => void>();
 let targets: HTMLElement[] = [];
 let started = false;
 let frame = 0;
+let resize: ResizeObserver | undefined;
 
 function update() {
   frame = 0;
@@ -42,8 +43,22 @@ function start() {
     .map((s) => document.getElementById(s.id))
     .filter((el): el is HTMLElement => el !== null);
   window.addEventListener("scroll", schedule, { passive: true });
+  resize = new ResizeObserver(schedule);
+  resize.observe(document.body);
   window.addEventListener("resize", schedule);
   schedule();
+}
+
+function unsubscribe(listener: (state: ScrollState) => void) {
+  listeners.delete(listener);
+  if (listeners.size) return;
+  window.removeEventListener("scroll", schedule);
+  window.removeEventListener("resize", schedule);
+  resize?.disconnect();
+  cancelAnimationFrame(frame);
+  frame = 0;
+  targets = [];
+  started = false;
 }
 
 /** Calls `listener` with the current state now and on every scroll frame. Returns an unsubscribe. */
@@ -52,7 +67,7 @@ export function subscribeScroll(listener: (s: ScrollState) => void) {
   start();
   listener(state);
   return () => {
-    listeners.delete(listener);
+    unsubscribe(listener);
   };
 }
 
@@ -66,7 +81,7 @@ function subscribeSection(onChange: () => void) {
   listeners.add(listener);
   start();
   return () => {
-    listeners.delete(listener);
+    unsubscribe(listener);
   };
 }
 

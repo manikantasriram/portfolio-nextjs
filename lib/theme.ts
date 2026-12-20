@@ -19,7 +19,7 @@ export function applyTheme(theme: Theme) {
   syncThemeColor(theme);
 }
 
-export function setTheme(theme: Theme) {
+function setTheme(theme: Theme) {
   applyTheme(theme);
   try {
     localStorage.setItem(STORAGE_KEY, theme);

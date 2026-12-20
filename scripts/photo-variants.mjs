@@ -29,8 +29,8 @@ for (const file of files) {
   console.log(`photo  ${slug}`);
 }
 
-await sharp(join(root, "manikanta-sriram-480.webp"))
+await sharp(join(root, "manikanta-sriram-portrait-480.webp"))
   .resize(240)
   .webp({ quality: 82 })
-  .toFile(join(root, "manikanta-sriram-240.webp"));
+  .toFile(join(root, "manikanta-sriram-portrait-240.webp"));
 console.log("portrait  240px");

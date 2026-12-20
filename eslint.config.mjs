@@ -12,8 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Vendored Liquid Glass UI (MIT), copied verbatim as its README asks; not linted as our code.
-    "components/liquid-glass/**",
   ]),
 ]);
 

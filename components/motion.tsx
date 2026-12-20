@@ -68,6 +68,7 @@ export function Motion() {
       stopListeningForIntent();
       import("@/lib/motion-scenes")
         .then((loaded) => {
+          if (stopped) return;
           // Starting ScrollTrigger mid-scroll cancels a smooth nav jump, so wait until scrolling stops.
           whenScrollSettles(() => {
             if (stopped) return;
@@ -78,6 +79,7 @@ export function Motion() {
           });
         })
         .catch(() => {
+          if (stopped) return;
           delete root.dataset.js; // failed to load, just show everything
           delete root.dataset.lazy;
         });
@@ -134,12 +136,21 @@ export function Motion() {
       .querySelectorAll("[data-reveal], [data-stagger], [data-line], [data-pop], [data-scene]")
       .forEach((el) => io.observe(el));
 
+    const ticker = document.querySelector<HTMLElement>(".mq");
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!stopped) ticker?.toggleAttribute("data-offscreen", !entry.isIntersecting);
+    });
+    if (ticker) visibility.observe(ticker);
+
     const stop = () => {
+      if (stopped) return;
       stopped = true;
       window.clearTimeout(settleTimer);
       if (onSettleScroll) window.removeEventListener("scroll", onSettleScroll);
       stopListeningForIntent();
       io.disconnect();
+      visibility.disconnect();
+      ticker?.removeAttribute("data-offscreen");
       waiting.clear();
       staggerTimers.forEach((timer) => clearTimeout(timer));
       staggerTimers.clear();

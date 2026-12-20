@@ -1,4 +1,4 @@
-import { education, photography, skillGroups } from "@/lib/content";
+import { education, featuredProject, photography, projects, skillGroups } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const personId = `${site.url}/#person`;
@@ -13,21 +13,14 @@ export function JsonLd() {
         "@type": "Person",
         "@id": personId,
         name: site.name,
-        alternateName: ["Manikanta Sriram", "Manikanta S."],
         givenName: site.firstName,
         familyName: site.lastName,
         url: `${site.url}/`,
         image: `${site.url}${site.photo}`,
         email: `mailto:${site.email}`,
-        jobTitle: site.jobTitle,
-        hasOccupation: {
-          "@type": "Occupation",
-          name: "Frontend Developer",
-          occupationLocation: { "@type": "City", name: site.locality },
-          skills: "React, TypeScript, HTML, CSS, JavaScript, Python, FastAPI, PostgreSQL",
-        },
-        description:
-          "React developer and full stack Python developer in Hyderabad, India: React and TypeScript frontends, Python, FastAPI and PostgreSQL backends, 3+ years in production UI. Available to join immediately for frontend and Python full-stack roles.",
+        jobTitle: site.roles,
+        description: site.description,
+        mainEntityOfPage: { "@id": `${site.url}/#profile` },
         address: {
           "@type": "PostalAddress",
           addressLocality: site.locality,
@@ -53,8 +46,25 @@ export function JsonLd() {
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": personId },
         about: { "@id": personId },
-        primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}${site.ogImage}` },
-
+        primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}${site.photo}` },
+        mentions: [
+          {
+            "@type": "CreativeWork",
+            name: featuredProject.name,
+            description: featuredProject.tagline,
+            url: featuredProject.links.site,
+            author: { "@id": personId },
+          },
+          ...projects.map((project) => ({
+            "@type": "SoftwareSourceCode",
+            name: project.name,
+            description: project.description,
+            codeRepository: project.links?.code,
+            url: project.links?.demo,
+            keywords: project.stack,
+            author: { "@id": personId },
+          })),
+        ],
       },
       {
         "@type": "WebSite",

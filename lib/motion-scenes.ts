@@ -5,6 +5,7 @@ import { SplitText } from "gsap/SplitText";
 
 gsap.defaults({ ease: "power3.out", duration: 0.9 });
 
+const cleanup = new Set<() => void>();
 const EASE_OUT = "expo.out";
 /** Where the scroll "playhead" sits in the viewport while the commit graph draws. */
 const PLAYHEAD = "62%";
@@ -212,6 +213,7 @@ function ripple(el: HTMLElement) {
   const split = SplitText.create(el, { type: "chars", tag: "span" });
   const chars = split.chars as HTMLElement[];
   const lifts = chars.map((c) => gsap.quickTo(c, "y", { duration: 0.45, ease: "power3.out" }));
+  const controller = new AbortController();
   const reach = 110;
   el.addEventListener("pointermove", (e) => {
     chars.forEach((c, i) => {
@@ -219,8 +221,12 @@ function ripple(el: HTMLElement) {
       const d = Math.abs(e.clientX - (r.left + r.width / 2));
       lifts[i](-Math.max(0, 1 - d / reach) * 0.22 * r.height);
     });
+  }, { signal: controller.signal });
+  el.addEventListener("pointerleave", () => lifts.forEach((lift) => lift(0)), { signal: controller.signal });
+  cleanup.add(() => {
+    controller.abort();
+    split.revert();
   });
-  el.addEventListener("pointerleave", () => lifts.forEach((lift) => lift(0)));
 }
 
 export function enter(scene: keyof typeof enterScenes, el: HTMLElement) {
@@ -230,33 +236,17 @@ export function enter(scene: keyof typeof enterScenes, el: HTMLElement) {
 // scroll-linked scenes
 
 const scrubScenes = {
-  /**
-   * Announcement ticker: loops on its own, the scroll speeds it up and flips its direction when you scroll
-   * back up, then it eases back to its cruising speed. Pauses while off screen.
-   */
+  /** Ease the CSS ticker out of a fast scroll without overriding its pause control. */
   marquee(band: HTMLElement) {
-    const track = band.querySelector<HTMLElement>(".mq-track");
-    if (!track) return;
-    const loop = gsap.fromTo(
-      track,
-      { xPercent: 0 },
-      { xPercent: -50, duration: 40, ease: "none", repeat: -1, paused: true },
-    );
-    // start deep into the repeats so a negative timeScale has room to run backwards
-    loop.totalTime(loop.duration() * 400);
-
-    const speed = { v: 1 };
-    const apply = () => loop.timeScale(speed.v);
+    const animation = band.querySelector(".mq-track")?.getAnimations()[0];
+    if (!animation) return;
     ScrollTrigger.create({
       trigger: band,
       start: "top bottom",
       end: "bottom top",
-      onToggle: (self) => (self.isActive ? loop.resume() : loop.pause()),
       onUpdate: (self) => {
-        gsap.killTweensOf(speed);
-        speed.v = self.direction * (1 + Math.min(5, Math.abs(self.getVelocity()) / 400));
-        apply();
-        gsap.to(speed, { v: self.direction, duration: 1.4, ease: "power2.out", onUpdate: apply });
+        animation.playbackRate = 1 + Math.min(1.5, Math.abs(self.getVelocity()) / 1200);
+        gsap.to(animation, { playbackRate: 1, duration: 0.85, overwrite: true, ease: "power2.out" });
       },
     });
   },
@@ -316,11 +306,17 @@ const scrubScenes = {
  * progress bar and a bit of parallax/tilt per frame. Phones keep the native swipe strip.
  */
 function photos(reel: HTMLElement) {
-  if (!window.matchMedia("(min-width: 901px)").matches) return;
+  const media = gsap.matchMedia();
+  media.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => pinReel(reel));
+  cleanup.add(() => media.revert());
+}
+
+function pinReel(reel: HTMLElement) {
   const track = reel.querySelector<HTMLElement>(".reel-track");
   if (!track) return;
   const now = reel.querySelector<HTMLElement>(".reel-now");
   const bar = reel.querySelector<HTMLElement>(".reel-bar i");
+  const controller = new AbortController();
   reel.classList.add("pinned");
 
   const distance = () => Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
@@ -359,7 +355,7 @@ function photos(reel: HTMLElement) {
     const inside = window.scrollY >= pin.start - 2;
     ScrollTrigger.refresh();
     if (inside) window.scrollTo({ top: pin.start, behavior: "instant" });
-  });
+  }, { signal: controller.signal });
 
   // The browser can't scroll a pinned, transformed track to the focused photo, so move the page there.
   track.addEventListener("focusin", (e) => {
@@ -374,7 +370,7 @@ function photos(reel: HTMLElement) {
     const progress = x / total;
     window.scrollTo({ top: pin.start + progress * (pin.end - pin.start), behavior: "instant" });
     travel.progress(progress); // don't wait for the scrub
-  });
+  }, { signal: controller.signal });
 
   $$(".shot", track).forEach((shot) => {
     const frame = shot.querySelector<HTMLElement>(".frame");
@@ -401,6 +397,11 @@ function photos(reel: HTMLElement) {
       },
     );
   });
+  return () => {
+    controller.abort();
+    reel.classList.remove("pinned");
+    bar?.style.removeProperty("transform");
+  };
 }
 
 export function attach(scene: keyof typeof scrubScenes | "photos", el: HTMLElement) {
@@ -494,6 +495,16 @@ function interactions() {
     off.push(() => el.removeEventListener(type, fn));
   };
 
+  $$(".arch").forEach((panel) => {
+    listen(panel, "toggle", () => {
+      if (!panel.hasAttribute("open")) return;
+      gsap.fromTo($$("dl > div", panel), { y: 6, opacity: 0.65 }, {
+        y: 0, opacity: 1, duration: 0.22, stagger: 0.045, ease: "power2.out",
+        overwrite: true, clearProps: "transform,opacity",
+      });
+    });
+  });
+
   $$("[data-magnetic]").forEach((el) => {
     const xTo = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3.out" });
     const yTo = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3.out" });
@@ -562,16 +573,25 @@ export function start(): () => void {
 
   // Lazy sections and web fonts both shift the layout, so re-measure when they settle.
   let timer = 0;
+  let disposed = false;
   const refresh = () => {
+    if (disposed) return;
     window.clearTimeout(timer);
     timer = window.setTimeout(() => ScrollTrigger.refresh(true), 200);
   };
+  const projects = document.getElementById("project-results");
+  const resize = new ResizeObserver(refresh);
+  if (projects) resize.observe(projects);
   document.addEventListener("contentvisibilityautostatechange", refresh, true);
   if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(refresh);
 
   return () => {
     window.clearTimeout(timer);
     document.removeEventListener("contentvisibilityautostatechange", refresh, true);
+    disposed = true;
+    resize.disconnect();
+    cleanup.forEach((dispose) => dispose());
+    cleanup.clear();
     stopInteractions();
     ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     gsap.globalTimeline.getChildren(true, true, true).forEach((tween) => tween.kill());

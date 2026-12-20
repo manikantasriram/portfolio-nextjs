@@ -35,10 +35,9 @@
   --fs-xs: 0.8125rem;
   --fs-sm: 0.9375rem;
   --fs-md: 1.0625rem;
-  /* display sizes: the name, section titles, project titles */
+  /* display sizes: the name and section titles */
   --d1: clamp(3.25rem, 17vw, 8rem);
   --d2: clamp(2rem, 4.2vw + 0.8rem, 3.5rem);
-  --d3: clamp(1.6rem, 2.4vw + 0.8rem, 2.6rem);
   /* motion: --ease is a strong ease-out for anything entering or answering the pointer;
      --ease-move is ease-in-out for something travelling across the screen (the nav pill) */
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
@@ -111,7 +110,7 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
+      transition: none !important;
     }
   }
   body {
@@ -237,6 +236,7 @@
   }
   .ext {
     display: inline-block;
+    min-height: 24px;
     color: var(--acc);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -445,6 +445,10 @@
     .links {
       position: absolute;
       top: 64px;
+      max-height: calc(100vh - 64px);
+      max-height: calc(100dvh - 64px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
       left: 0;
       right: 0;
       flex-direction: column;
@@ -466,8 +470,7 @@
       transform: none;
       transition:
         opacity 0.25s,
-        transform 0.25s var(--ease),
-        visibility 0s;
+        transform 0.25s var(--ease);
     }
     .links a {
       width: 100%;
@@ -510,8 +513,7 @@
       mask-image: radial-gradient(260px circle at var(--mx) var(--my), #000, transparent 70%);
     }
   }
-  /* React sticker chips in the hero's empty space. Mobile first: phones get two corner stickers,
-     tablets three, and the full set appears only in the wide two-column hero, clear of all text. */
+  /* Place decorative chips progressively as space opens beside the heading. */
   .hero > .wrap {
     position: relative;
   }
@@ -578,7 +580,7 @@
   .stk-7 {
     --tilt: 4deg;
   }
-  /* phones: atom beside `$ whoami`, </> beside the name's second line */
+  /* Keep stickers in the open space beside the shorter second line. */
   .stk-3 {
     display: inline-flex;
     width: 32px;
@@ -592,8 +594,11 @@
   }
   .stk-1 {
     display: inline-flex;
-    top: calc(40px + 1.3 * var(--d1));
+    top: calc(1.45 * var(--d1));
     right: 4px;
+  }
+  @media (max-width: 499px) {
+    .stk-3 { display: none; }
   }
   @media (min-width: 600px) and (max-width: 899px) {
     .stk-1 {
@@ -623,7 +628,7 @@
     }
     .stk-1 {
       top: 0;
-      right: 240px;
+      right: 152px;
     }
     .stk-2 {
       top: 252px;
@@ -648,7 +653,7 @@
       right: 300px;
     }
     .stk-4 {
-      top: 300px;
+      top: 162px;
       right: 440px;
     }
     .stk-5 {
@@ -922,6 +927,50 @@
       background-color 0.35s,
       border-color 0.35s;
   }
+  .orbit-toggle {
+    position: absolute;
+    top: 0;
+    right: 4px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: var(--mute);
+    border-radius: 8px;
+  }
+  .orbit-toggle[aria-expanded="true"], .orbit-toggle:focus-visible {
+    background: color-mix(in srgb, var(--re) 10%, transparent);
+    color: var(--re);
+  }
+  @media (hover: hover) {
+    .orbit-toggle:hover { color: var(--re); }
+  }
+  @media (scripting: none) {
+    .orbit-toggle { display: none; }
+  }
+  .orbit-stage {
+    position: absolute;
+    inset: 42px 0 0;
+    z-index: 2;
+    color: var(--re);
+    background:
+      radial-gradient(circle, color-mix(in srgb, var(--re) 12%, transparent), transparent 65%),
+      radial-gradient(var(--line) 1px, transparent 1px) center / 16px 16px var(--surface);
+  }
+  .orbit-view, .orbit-view canvas, .orbit-view span {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .orbit-stage > svg, .orbit-view > svg {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 110px;
+    color: var(--re);
+  }
+  .orbit-view:focus-visible, .orbit-toggle:focus-visible { outline-offset: -4px; }
   .bar {
     display: flex;
     align-items: center;
@@ -1008,11 +1057,18 @@
     font-style: italic;
   }
   @media (max-width: 560px) {
-    /* don't go below 12px; the card scrolls sideways on tiny screens instead */
+    /* Keep wrapped code aligned with its line, leaving the gutter clear. */
     .code {
       font-size: 0.75rem;
     }
+    .code .l {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      padding-inline: 2.9em 10px;
+      text-indent: -2.3em;
+    }
     .code .l::before {
+      text-indent: 0;
       width: 1.4em;
       margin-right: 0.9em;
     }
@@ -1031,6 +1087,16 @@
   }
   .sh {
     margin-bottom: clamp(24px, 3vw, 32px);
+  }
+  /* Reserve approximate content heights until the browser measures each section.
+     The auto keyword reuses its real size when it scrolls offscreen again. */
+  @media (max-width: 600px) and (pointer: coarse) {
+    html[data-lazy] #about { contain-intrinsic-height: auto 1900px; }
+    html[data-lazy] #experience { contain-intrinsic-height: auto 2800px; }
+    html[data-lazy] #projects { contain-intrinsic-height: auto 3600px; }
+    html[data-lazy] #education { contain-intrinsic-height: auto 300px; }
+    html[data-lazy] #photos { contain-intrinsic-height: auto 1700px; }
+    html[data-lazy] .footer:not(.ready) { contain-intrinsic-height: auto 90px; }
   }
   /* section header */
   .hunk {
@@ -2317,9 +2383,19 @@
     color: var(--mute);
     font: inherit;
     transition:
+      scale var(--press),
       color 0.2s,
       border-color 0.2s,
       background-color 0.2s;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pf-btn:active { scale: 0.97; }
+    .pf-list[data-filter] [data-cat] {
+      animation: card-enter 280ms var(--ease) backwards;
+    }
+    @keyframes card-enter {
+      from { opacity: 0.5; translate: 0 6px; }
+    }
   }
   .pf-btn span[aria-hidden] {
     color: var(--c);
@@ -2795,7 +2871,7 @@
   }
   .orb-ic > .bd {
     border-radius: 6px;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
   }
   .orb-ic > .bd.small {
     font-size: 0.54rem;
@@ -2813,9 +2889,7 @@
     pointer-events: none;
     opacity: 0;
     translate: calc(-50% + var(--dx, 0px)) 6px;
-    transition:
-      opacity 0.2s,
-      translate 0.35s var(--ease);
+    transition: opacity 0.2s;
   }
   /* label arrow */
   .orb-name::after {
@@ -3003,11 +3077,7 @@
     transform: scaleX(0);
     transform-origin: 0 50%;
   }
-  /* track breaks out of the column; first frame lines up with the text */
   .reel-track {
-    /* matches .wrap: 1240px column, 24px side padding (32px from 721px). cqw is the section's
-       width, which unlike vw leaves out a classic scrollbar, so the first frame sits on the text */
-    --edge: max(24px, calc(50cqw - 620px + 32px));
     display: flex;
     align-items: flex-start;
     gap: clamp(32px, 4vw, 64px);
@@ -3021,11 +3091,6 @@
   }
   .reel-track::-webkit-scrollbar {
     display: none;
-  }
-  @media (min-width: 721px) {
-    .reel-track {
-      --edge: max(32px, calc(50cqw - 620px + 32px));
-    }
   }
   /* Pinned reel (desktop + GSAP). Frame height leaves room for the filters and caption on laptop screens. */
   .reel.pinned {
@@ -3680,26 +3745,75 @@
     }
   }
 
-  /* Announcement ticker before Contact: one slim line on a solid accent strip, like a store's sale bar.
-     Text uses --bg on --acc: 5.2:1 in light mode, 8.6:1 in dark. */
+  /* One continuous track. The browser owns playback, GSAP adjusts speed on desktop. */
   .mq {
-    overflow: hidden;
+    display: flex;
+    align-items: center;
     background: var(--acc);
     color: var(--bg);
   }
   .mq-row {
-    display: flex;
-    align-items: center;
-    height: 38px;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
     white-space: nowrap;
+    mask-image: linear-gradient(90deg, transparent, black 24px, black calc(100% - 24px), transparent);
   }
   .mq-track {
-    display: inline-flex;
-    will-change: transform;
+    display: flex;
+    width: max-content;
   }
   .mq-set {
-    display: inline-flex;
+    display: flex;
     flex: none;
+  }
+  .mq-control {
+    position: relative;
+    display: grid;
+    place-items: center;
+    order: 1;
+    width: 46px;
+    height: 44px;
+  }
+  .mq-control input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .mq-control:focus-within {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+  }
+  .mq-control span {
+    width: 10px;
+    height: 12px;
+    border-inline: 3px solid;
+    pointer-events: none;
+  }
+  .mq-control input:checked + span {
+    width: 0;
+    height: 0;
+    border: 7px solid transparent;
+    border-right: 0;
+    border-left: 11px solid;
+  }
+  @keyframes ticker-slide {
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mq-track { animation: ticker-slide 48s linear infinite; }
+    .mq-control:has(:checked) + .mq-row .mq-track,
+    .mq[data-offscreen] .mq-track { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mq-control, .mq-set + .mq-set, .mq-item:nth-child(n+5) { display: none; }
+    .mq-row { white-space: normal; padding: 12px; mask-image: none; }
+    .mq-track { width: 100%; }
+    .mq-set { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: 10px; }
+    .mq-item { max-width: 100%; text-align: center; }
   }
   .mq-item {
     display: inline-flex;
@@ -4166,6 +4280,11 @@
     animation: slide-in 0.45s var(--ease) calc(0.7s + var(--i) * 60ms) backwards;
   }
 
+  @media (max-width: 640px) {
+    .name b { animation: none; }
+    .hero .cta > *, .hero .editor, .hero .code .l { animation: none; }
+  }
+
   @keyframes menu-in {
     from {
       opacity: 0;
@@ -4174,7 +4293,7 @@
   }
   @media (max-width: 860px) {
     .links[data-open="true"] li a {
-      animation: menu-in 0.4s var(--ease) calc(var(--n) * 40ms) backwards;
+      animation: menu-in 0.25s var(--ease) calc(var(--n) * 22ms) backwards;
     }
   }
 
@@ -4279,7 +4398,7 @@
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
     transition-delay: 0s !important;
   }
   html {
@@ -4325,69 +4444,19 @@
   transition: none !important;
 }
 
-/* Liquid glass (components/glass.tsx), outside any layer on purpose: the glass components bring
-   Tailwind utilities for their own sizes, and these keep the site's button geometry over them.
-   Once a button is drawn as glass the library clears its background and border; a clear-glass
-   button keeps its ink text on hover (the glass itself swells under the pointer). */
-.btn.lg-glass {
-  height: auto;
-  min-height: 48px;
-  padding: 0 24px;
-  gap: 8px;
-  font-size: var(--fs-md);
-  font-weight: 700;
-}
-.btn.lg-glass svg {
-  width: 17px;
-  height: 17px;
-}
-.btn.icon.lg-glass {
-  width: 48px;
-  height: 48px;
-  padding: 0;
-}
-.btn.icon.lg-glass svg {
-  width: 20px;
-  height: 20px;
-}
-/* clear glass sits on the plain page colour, so ink text always reads (the library would pick
-   white or black from the backdrop it last sampled, which can lag a theme switch) */
-.btn.lg-glass:not(.main),
-.btn.lg-glass:not(.main):hover {
-  color: var(--ink);
-}
-.pf-glass .pf-count {
-  color: var(--c);
-  font-weight: 500;
-}
-
-/* Compact, clearly linked availability indicator below the hero tagline. */
-.hero-availability {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  max-width: 100%;
-  margin: 10px 0 16px;
-  padding: 4px 0;
-  color: var(--ink);
-  font: 500 clamp(0.72rem, 1.2vw, 0.82rem) / 1.4 var(--f-body);
-  text-decoration: none;
-  text-underline-offset: 4px;
-}
-.hero-availability:hover { text-decoration: underline; }
 .hero-availability-dot {
   display: inline-block;
   flex: 0 0 8px;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 15%, transparent);
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.13);
 }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes availability-blink {
-    0%, 100% { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 15%, transparent); }
-    50% { opacity: 0.4; box-shadow: 0 0 0 6px transparent; }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
   }
   .hero-availability-dot { animation: availability-blink 2s ease-in-out infinite; }
 }
@@ -4399,8 +4468,8 @@
   max-width: 100%;
   align-items: center;
   gap: 6px;
-  white-space: nowrap;
-  margin: 20px 0 16px;
+  flex-wrap: nowrap;
+  margin: 20px 0 0;
   padding: 5px 10px;
   border: 1px solid rgba(74, 222, 128, 0.24);
   border-radius: 999px;
@@ -4409,7 +4478,8 @@
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   color: #86efac;
-  font: 500 clamp(0.65rem, 0.9vw, 0.75rem) / 1.4 var(--font-dm-sans), sans-serif;
+  font: 500 0.75rem / 1.4 var(--f-body);
+  text-wrap: balance;
   text-decoration: none;
   cursor: default;
 }
@@ -4418,11 +4488,7 @@
   border-color: rgba(21, 128, 61, 0.24);
   color: #166534;
 }
-.hero .hero-availability:hover { text-decoration: none; }
-.hero .hero-availability-dot {
-  background: #4ade80;
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.13);
-}
+
 [data-theme="light"] .hero .hero-availability-dot {
   background: #15803d;
   box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
@@ -4430,7 +4496,11 @@
 
 .hero .hero-availability-compact { display: none; }
 @media (max-width: 640px) {
-  .hero .hero-availability { font-size: clamp(0.54rem, 2.3vw, 0.68rem); padding-inline: 7px; gap: 5px; }
+  .hero .hero-availability { padding-inline: 7px; gap: 5px; }
   .hero .hero-availability-full { display: none; }
-  .hero .hero-availability-compact { display: inline; }
+  .hero .hero-availability-compact { display: inline; letter-spacing: -0.015em; }
+}
+@media (max-width: 350px) {
+  .hero .hero-availability { padding-inline: 6px; }
+  .hero .hero-availability-compact { letter-spacing: -0.04em; }
 }
