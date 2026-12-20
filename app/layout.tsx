@@ -71,7 +71,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         {children}
-        {process.env.VERCEL === "1" && (
+        {process.env.VERCEL_ENV === "production" && process.env.ENABLE_METRICS === "1" && (
           <>
             <Analytics />
             <SpeedInsights />

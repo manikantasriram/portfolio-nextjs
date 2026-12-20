@@ -65,10 +65,14 @@ export function ContactForm() {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         signal: timeout.signal,
+        credentials: "omit",
+        redirect: "error",
+        referrerPolicy: "no-referrer",
+        cache: "no-store",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: site.contactFormKey,
-          subject: `Portfolio message from ${String(data.get("name")).trim()}`,
+          subject: "Portfolio contact request",
           from_name: "Portfolio contact form",
           name: String(data.get("name")).trim(),
           email: String(data.get("email")).trim(),
@@ -76,7 +80,7 @@ export function ContactForm() {
         }),
       });
       const json = (await res.json()) as { success?: boolean };
-      if (!res.ok || !json.success) throw new Error("not sent");
+      if (!res.ok || json.success !== true) throw new Error("not sent");
       setStatus("sent");
       setLastSentAt(Date.now());
       form.reset();

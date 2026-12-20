@@ -133,9 +133,15 @@ Two long-lived branches are maintained:
 
 Use pull requests for review and merge validated changes into `main`. CI runs on pushes and pull requests for both branches.
 
-The primary workflow (`.github/workflows/ci.yml`) installs dependencies with `npm ci`, then runs TypeScript, ESLint, token validation and a production build. Separate Lighthouse workflows perform performance and accessibility audits. These lab audits run against a locally served static export; results can differ from Vercel production because of hosting, compression, throttling and runner conditions. Lighthouse CI checks the median Largest Contentful Paint against a 2.5-second budget across three samples per device. The preview applies the site's response headers except for HTTPS enforcement on loopback. Vercel Analytics and Speed Insights load on Vercel builds only.
+The primary workflow (`.github/workflows/ci.yml`) installs dependencies with `npm ci`, then runs TypeScript, ESLint, token validation and a production build. Separate Lighthouse workflows perform performance and accessibility audits. These lab audits run against a locally served static export; results can differ from Vercel production because of hosting, compression, throttling and runner conditions. Lighthouse CI checks the median Largest Contentful Paint against a 2.5-second budget across three samples per device. The preview applies the site's response headers except for HTTPS enforcement on loopback.
 
 The browser tests intercept Web3Forms requests to exercise validation, retries, success and cooldown without sending mail. Verify inbox delivery separately before release.
+
+### Security and privacy
+
+- `npm run build` runs `scripts/secure-export.mjs` after Next.js exports the site. Each page receives a second Content Security Policy allowing its generated inline scripts by SHA-256 hash. Both the response header and the page policy apply. Serve the exported HTML without rewriting script contents.
+- `vercel.json` blocks framing, native form posts and cross-origin referrers. The React form sends the submitted name, email and message to Web3Forms over HTTPS. It rejects redirects and omits credentials. The recipient key is public. The honeypot and cooldown are browser safeguards. Provider-side abuse protection must be configured separately.
+- Storage is limited by the application to the theme preference and a session flag used for photo navigation. Vercel Analytics and Speed Insights are disabled by default. Only a production build with `ENABLE_METRICS=1` includes them.
 
 The site restricts third-party scripts. To keep the injected feedback toolbar out of `develop` previews, set `VERCEL_PREVIEW_FEEDBACK_ENABLED=0` in Vercel's Preview environment for the `develop` branch and redeploy. Existing preview URLs retain their original setting. See [Vercel's branch configuration](https://vercel.com/docs/vercel-toolbar/managing-toolbar#enable-or-disable-the-toolbar-for-a-specific-branch).
 

@@ -79,7 +79,15 @@ async function check(engine) {
   try {
     // Static exports must expose the complete portfolio before React starts.
     const staticPage = await browser.newPage({ baseURL, javaScriptEnabled: false });
-    await staticPage.goto("/");
+    const response = await staticPage.goto("/");
+    const headers = response.headers();
+    assert.equal(headers["referrer-policy"], "same-origin");
+    assert.equal(headers["x-content-type-options"], "nosniff");
+    assert.match(headers["content-security-policy"], /frame-ancestors 'none'/);
+    assert.match(headers["content-security-policy"], /form-action 'none'/);
+    const policy = await staticPage.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
+    assert.match(policy, /script-src 'self' 'sha256-/);
+    assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
     for (const selector of [".graph", ".pf-list", ".bento", ".shot-link", ".cform"]) {
       assert.ok(await staticPage.locator(selector).first().isVisible(), selector + " requires JS");
     }
@@ -98,8 +106,15 @@ async function check(engine) {
     });
     // Never deliver test mail. Exercise provider failure, retry and rate limiting.
     let attempts = 0;
-    await page.route("https://api.web3forms.com/**", route =>
-      route.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { success: ++attempts > 1 } }));
+    await page.route("https://api.web3forms.com/**", route => {
+      const request = route.request();
+      assert.equal(request.url(), "https://api.web3forms.com/submit");
+      assert.equal(request.method(), "POST");
+      assert.equal(request.headers().referer, undefined);
+      assert.deepEqual(Object.keys(request.postDataJSON()).sort(),
+        ["access_key", "email", "from_name", "message", "name", "subject"]);
+      return route.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { success: ++attempts > 1 } });
+    });
     await page.goto("/");
     await page.waitForFunction(() => window.__motionReady);
     for (const width of [320, 340, 375, 390, 430, 500, 640, 720, 768, 860, 861, 900, 960, 1024, 1100, 1200, 1440, 1920]) {
