@@ -2889,9 +2889,7 @@
     pointer-events: none;
     opacity: 0;
     translate: calc(-50% + var(--dx, 0px)) 6px;
-    transition:
-      opacity 0.2s,
-      translate 0.35s var(--ease);
+    transition: opacity 0.2s;
   }
   /* label arrow */
   .orb-name::after {

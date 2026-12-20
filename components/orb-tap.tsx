@@ -23,6 +23,7 @@ export function OrbTap() {
       const right = left + name.offsetWidth;
       // keep 4px clear of the box edge (its border, and rounding of the label width)
       const dx = Math.max(b.left + 4 - left, 0) + Math.min(b.right - 4 - right, 0);
+      // Apply the lateral correction immediately, before a touch label fades in.
       orb.style.setProperty("--dx", `${Math.round(dx)}px`);
     };
     const orbOf = (t: EventTarget | null) => (t instanceof Element ? t.closest(".orb") : null);
