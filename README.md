@@ -39,7 +39,7 @@ The home page is composed in `app/page.tsx` from section-level components. Portf
 
 Project filters and theme switching use client-side React state. Native anchors handle navigation. The marquee scrolls in CSS, including on mobile. `components/motion.tsx` loads the GSAP scenes in `lib/motion-scenes.ts` after interaction on eligible devices.
 
-[Frames](components/photos.tsx) uses a responsive CSS Grid contact sheet. The first image spans two rows on desktop when at least five photos are visible. Filters preserve original frame numbers. The Instagram link follows the grid in normal reading order.
+[Frames](components/photos.tsx) uses a responsive bento grid. The eight-photo collection spans 12 columns on desktop and two columns on smaller screens. Filtered results reflow by count. Each tile opens a full-size page with its original caption. Filters preserve original frame numbers. The Instagram link follows the grid in normal reading order.
 
 The editor starts in code view. On fine-pointer devices, GSAP tracks the hovered code row unless reduced motion is enabled. Opening the cube control loads either `lib/orbit-three.tsx` (WebGL2 with on-demand rendering) or `lib/orbit-vector.ts` (SVG). Closing the view releases the renderer. See [interaction design](design/DESIGN.md#interaction-design) for motion preferences and keyboard behavior.
 

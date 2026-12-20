@@ -53,7 +53,7 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
 ## Spacing and shape
 
-- The photo contact sheet follows the same column as the section heading. A featured image spans two rows above 900px. Smaller screens use two columns. The Instagram link always follows the grid.
+- The photo bento grid follows the same column as the heading. Above 900px, two mirrored groups mix tall portraits and stacked landscape crops. Smaller screens use two columns with full-width features. Captions expand on hover and focus on larger screens and remain available on each photo page. The Instagram link always follows the grid.
 - Sections have 44 to 80px of padding top and bottom.
 - Gaps step through 8, 12, 16, 24, 32, 48 and 72px.
 - Radii: 16px for cards, 999px for buttons, badges and chips, 5 to 6px for small tags.
