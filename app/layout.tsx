@@ -2,7 +2,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import { JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -29,57 +28,13 @@ const jetBrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: site.title,
-  description: site.description,
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
-  keywords: [
-    "Manikanta Sriram",
-    "React Developer",
-    "React Developer Hyderabad",
-    "Full Stack Python Developer",
-    "Python Developer Hyderabad",
-    "FastAPI Developer",
-    "Frontend Developer Hyderabad",
-    "TypeScript Developer",
-    "Full Stack Developer Hyderabad",
-    "Immediate joiner",
-    "React",
-    "TypeScript",
-    "Python",
-    "FastAPI",
-    "PostgreSQL",
-  ],
-  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
-  openGraph: {
-    type: "profile",
-    url: "/",
-    siteName: site.name,
-    title: site.title,
-    description: site.shortDescription,
-    locale: "en_IN",
-    firstName: "Manikanta",
-    lastName: "Sriram",
-    images: [
-      {
-        url: site.ogImage,
-        width: 1200,
-        height: 630,
-        alt: "Manikanta Sriram, React developer and full stack Python developer in Hyderabad",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: site.title,
-    description: site.shortDescription,
-    images: [site.ogImage],
   },
   formatDetection: { telephone: false },
   // Search Console verification
@@ -113,7 +68,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <JsonLd />
       </head>
       <body>
         {children}
