@@ -248,7 +248,7 @@ export function PhotoSheet() {
             );
           })}
 
-          <li className="reel-end" data-reveal="" data-active={active >= shownCount ? "" : undefined}>
+          <li className="reel-end" data-active={active >= shownCount ? "" : undefined}>
             <div className="end-links">
               <a href={instagram.url} target="_blank" rel="noopener noreferrer me">
                 <span className="end-k">more on Instagram</span>
