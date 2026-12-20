@@ -229,7 +229,7 @@ async function check(engine) {
     await page.keyboard.press("Escape");
     await page.waitForURL(url => url.pathname === "/");
     if (engine === chromium) {
-      // Check the whole contact sheet before enabling reduced motion mid-session.
+      // Check the bento gallery before enabling reduced motion mid-session.
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto("/#photos");
@@ -243,10 +243,12 @@ async function check(engine) {
           return {
             fits: [...shots, footer].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
             below: shots.every(r => r.bottom <= footer.top),
-            featured: shots[0].height > shots[1].height * 1.5,
+            mosaic: shots[0].height > shots[2].height * 1.5 && shots[6].height > shots[7].height * 1.5,
+            noOverlap: shots.every((a, i) => shots.slice(i + 1).every(b =>
+              a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)),
           };
         });
-        assert.deepEqual(bounds, { fits: true, below: true, featured: width > 900 }, "Frames at " + width);
+        assert.deepEqual(bounds, { fits: true, below: true, mosaic: width > 900, noOverlap: true }, "Frames at " + width);
       }
       for (const chip of await page.locator(".fl-chip").all()) {
         await chip.click();

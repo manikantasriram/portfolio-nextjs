@@ -1107,7 +1107,7 @@
     html[data-lazy] #experience { contain-intrinsic-height: auto 2800px; }
     html[data-lazy] #projects { contain-intrinsic-height: auto 3600px; }
     html[data-lazy] #education { contain-intrinsic-height: auto 300px; }
-    html[data-lazy] #photos { contain-intrinsic-height: auto 2100px; }
+    html[data-lazy] #photos { contain-intrinsic-height: auto 2000px; }
     html[data-lazy] .footer:not(.ready) { contain-intrinsic-height: auto 90px; }
   }
   /* section header */
@@ -3040,58 +3040,115 @@
     outline: 2px solid var(--acc);
     outline-offset: 2px;
   }
+  /* The eight-photo selection uses a mirrored pair of mosaics.
+     Filtered sets use the same tiles, with no empty slots. */
   .photo-sheet {
+    --gutter: clamp(10px, 1.25vw, 18px);
+    --inset: clamp(14px, 1.6vw, 24px);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(24px, 2.6vw, 36px) clamp(12px, 1.6vw, 24px);
-    margin-block: 24px 36px;
+    grid-auto-rows: minmax(clamp(230px, 52vw, 440px), auto);
+    gap: var(--gutter);
+    margin-block: 24px var(--gutter);
   }
-  .shot-link, .shot figure {
-    display: block;
-    min-width: 0;
-    color: var(--ink);
-  }
-  .shot figcaption { margin-top: 12px; }
-  .frame {
-    position: relative;
-    overflow: hidden;
-    border-radius: 14px;
-    background: var(--surface);
-    min-height: clamp(170px, 51vw, 420px);
-  }
-  .frame img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
+  .shot:only-child { grid-column: 1 / -1; }
+  .shot-link, .shot figure { display: grid; min-height: 100%; }
+  .shot-link {
     height: 100%;
-    object-fit: cover;
+    border-radius: clamp(16px, 1.75vw, 26px);
+    overflow: hidden;
+    isolation: isolate;
+    color: white;
+    background: #18181b;
   }
-  .frame[data-photo="macaw"] img { object-position: center 14%; }
-  .frame[data-photo="ambedkar-statue"] img { object-position: center 25%; }
-  .frame-open {
+  .shot figure { position: relative; align-items: end; }
+  .frame, .frame img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .frame img { object-fit: cover; }
+  .frame[data-photo="macaw"] img { object-position: center 13%; }
+  .frame[data-photo="ambedkar-statue"] img { object-position: center 26%; }
+  .frame[data-photo="raja-gopuram"] img { object-position: center 18%; }
+  .frame[data-photo="wings"] img { object-position: center 44%; }
+  .frame-open, .cap-n {
     position: absolute;
-    top: 12px;
-    right: 12px;
-    display: flex;
+    top: var(--inset);
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 8px;
-    border-radius: 20px;
-    color: var(--bg);
-    background: var(--ink);
-    font: var(--fs-xs)/1 var(--f-mono);
+    min-height: 32px;
+    padding: 0 11px;
+    border-radius: 24px;
+    background: rgb(0 0 0 / 68%);
+    color: #fff;
+    font: 500 0.75rem/1.3 var(--f-mono);
   }
+  .cap-n { left: var(--inset); gap: 0.5em; }
+  .frame-open { right: var(--inset); padding: 8px; gap: 6px; }
   .frame-open span { display: none; }
-  .shot figcaption { display: grid; gap: 5px; align-content: start; }
-  .cap-n, .end-k { font: var(--fs-xs)/1.4 var(--f-mono); color: var(--mute); }
-  .shot b { font: 700 clamp(1rem, 1.45vw, 1.3rem)/1.2 var(--f-head); letter-spacing: -0.025em; }
-  .cap-t { font-size: var(--fs-sm); line-height: 1.5; color: var(--mute); }
+  .shot figcaption {
+    position: relative;
+    padding: 76px var(--inset) var(--inset);
+    background: linear-gradient(transparent, rgb(0 0 0 / 76%) 76px, rgb(0 0 0 / 88%));
+  }
+  .shot b {
+    display: block;
+    font: 700 clamp(1.15rem, 1.65vw, 1.55rem)/1.12 var(--f-head);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .cap-t { display: grid; grid-template-rows: 0fr; font-size: var(--fs-sm); line-height: 1.45; }
+  .cap-t span { overflow: hidden; }
   .shot-link:focus-visible, .sheet-instagram:focus-visible {
     outline: 3px solid var(--acc);
-    outline-offset: 5px;
-    border-radius: 14px;
+    outline-offset: 4px;
   }
-  .shot-link:is(:hover,:focus-visible) b, .sheet-instagram:is(:hover,:focus-visible) .end-h { color: var(--acc); }
+  .shot-link:is(:hover,:focus-visible) .frame-open { background: white; color: #18181b; }
+  .end-k { font: var(--fs-xs)/1.4 var(--f-mono); color: var(--mute); }
+  .sheet-instagram:is(:hover,:focus-visible) .end-h { color: var(--acc); }
+  @media (min-width: 901px) {
+    .photo-sheet { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .shot:not(:only-child) { grid-column: span 4; }
+    .shot:only-child { grid-column: 3 / 11; min-height: min(66vw, 640px); }
+    .photo-sheet:has(> :nth-child(2):last-child) .shot { grid-column: span 6; }
+    .photo-sheet[data-mosaic="true"] { grid-auto-rows: minmax(clamp(230px, 20vw, 290px), auto); }
+    .photo-sheet[data-mosaic="true"] .shot:is(:first-child,:nth-child(7)) {
+      grid-column: span 5;
+      grid-row: span 2;
+    }
+    .photo-sheet[data-mosaic="true"] .shot:is(:nth-child(2),:nth-child(6)) {
+      grid-column: span 3;
+      grid-row: span 2;
+    }
+    .photo-sheet[data-mosaic="true"] .shot:first-child .frame-open span { display: inline; padding-left: 6px; }
+    .photo-sheet[data-mosaic="true"] .shot:is(:first-child,:nth-child(7)) b, .shot:only-child b {
+      font-size: clamp(1.75rem, 2.65vw, 2.5rem);
+    }
+    .photo-sheet[data-mosaic="true"] .shot:is(:first-child,:nth-child(7)) .cap-t,
+    .shot:only-child .cap-t {
+      grid-template-rows: 1fr;
+      margin-top: 8px;
+    }
+  }
+  @media (hover: hover) and (min-width: 601px) {
+    .shot-link:is(:hover,:focus-visible) .cap-t { grid-template-rows: 1fr; margin-top: 8px; }
+  }
+  @media (max-width: 900px) {
+    .photo-sheet[data-mosaic="true"] .shot:is(:first-child,:nth-child(6)),
+    .photo-sheet:has(> :nth-child(3):last-child) .shot:first-child {
+      grid-column: 1 / -1;
+      min-height: min(80vw, 480px);
+    }
+    .shot:only-child { min-height: min(110vw, 520px); }
+    .photo-sheet[data-mosaic="true"] .shot:first-child b { font-size: clamp(1.5rem, 5vw, 2rem); }
+  }
+  @media (max-width: 600px) {
+    .fl-cmd, .frame-open { display: none; }
+    .fl-chip { padding: 8px; }
+    .photo-sheet { --inset: 10px; }
+    .cap-n { padding: 0 8px; min-height: 24px; }
+    .cap-n span { display: none; }
+    .frame[data-photo="macaw"] img { object-position: center top; }
+    .shot b { font-size: 1rem; }
+    .shot figcaption { padding-bottom: 14px; }
+  }
   .sheet-instagram {
     display: flex;
     gap: clamp(10px, 1.5vw, 22px);
@@ -3105,38 +3162,6 @@
   .sheet-instagram > svg:first-child { width: clamp(24px, 3.2vw, 44px); flex: none; }
   .sheet-instagram > svg:last-child { margin-left: auto; color: var(--acc); flex: none; }
   .end-h { display: block; font: 700 clamp(1rem, 3vw, 2.5rem)/1.2 var(--f-head); letter-spacing: -0.035em; }
-  @media (min-width: 901px) {
-    .photo-sheet { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-    .shot { grid-column: span 4; }
-    .shot:first-child:nth-last-child(2), .shot:first-child:nth-last-child(2) + .shot {
-      grid-column: span 6;
-    }
-    .shot:only-child figure { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 28px; }
-    .shot:only-child { grid-column: 1 / -1; }
-    .shot:only-child .frame { min-height: 480px; }
-    .frame { min-height: clamp(248px, 23vw, 336px); }
-    .photo-sheet[data-featured="true"] .shot:first-child { grid-column: span 6; grid-row: span 2; }
-    .photo-sheet[data-featured="true"] .shot:first-child :is(.shot-link, figure) { height: 100%; }
-    .photo-sheet[data-featured="true"] .shot:first-child figure { display: grid; grid-template-rows: 1fr auto; }
-    .photo-sheet[data-featured="true"] .shot:nth-child(n+2):nth-child(-n+5) { grid-column: span 3; }
-    .photo-sheet[data-featured="true"] .shot:nth-child(-n+5):not(:first-child) .frame { min-height: clamp(200px, 18vw, 270px); }
-    .photo-sheet[data-featured="true"] .shot:first-child b, .shot:only-child b {
-      font-size: clamp(1.6rem, 2.6vw, 2.4rem);
-    }
-    .photo-sheet[data-featured="true"] .shot:first-child .frame-open span { display: inline; padding-left: 6px; }
-  }
-  @media (max-width: 900px) {
-    .shot:only-child { grid-column: 1 / -1; }
-    .shot:only-child .frame { min-height: min(110vw, 520px); }
-  }
-  @media (max-width: 600px) {
-    .fl-cmd { display: none; }
-    .fl-chip { padding: 8px; }
-    .frame-open { top: 8px; right: 8px; padding: 5px; }
-    .frame { border-radius: 10px; }
-    .cap-n { font-size: 0.75rem; }
-    .cap-t { font-size: 0.875rem; }
-  }
   @media (prefers-reduced-motion: no-preference) {
     @keyframes sheet-enter {
       from { opacity: 0.35; transform: translateY(10px); }
@@ -3144,6 +3169,7 @@
     .photo-sheet.in .shot { animation: sheet-enter 0.45s var(--ease) backwards; }
     .photo-sheet.in .shot:nth-child(2n) { animation-delay: 55ms; }
     .photo-sheet.in .shot:nth-child(3n) { animation-delay: 110ms; }
+    .cap-t { transition: grid-template-rows 0.3s var(--ease), margin-top 0.3s var(--ease); }
     .frame img { transition: transform 0.55s var(--ease); }
     .sheet-instagram > svg:last-child { transition: transform 0.25s var(--ease); }
     .sheet-instagram:is(:hover,:focus-visible) > svg:last-child { transform: translate(3px, -3px); }
