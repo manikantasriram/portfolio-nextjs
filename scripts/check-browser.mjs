@@ -62,8 +62,7 @@ async function checkTouch(browser) {
   await page.locator("#skills [data-on]").waitFor();
   await page.locator(".fl-chip").nth(1).tap();
   await page.locator(".fl-chip").first().tap();
-  await page.locator(".reel-track.swapping").waitFor({ state: "detached" });
-  assert.equal(await page.locator(".shot:visible").count(), await page.locator(".shot").count());
+  assert.equal(await page.locator(".shot:visible").count(), Number(await page.locator(".fl-chip sup").first().innerText()));
   assert.equal(await page.locator("#skills [data-on]").count(), 0);
   await page.setViewportSize({ width: 812, height: 375 });
   await page.tap(".burger");
@@ -230,46 +229,36 @@ async function check(engine) {
     await page.keyboard.press("Escape");
     await page.waitForURL(url => url.pathname === "/");
     if (engine === chromium) {
-      // Resize across the pin breakpoint, then enable reduced motion mid-session.
+      // Check the whole contact sheet before enabling reduced motion mid-session.
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto("/#photos");
       await page.reload();
       await page.waitForFunction(() => window.__motionReady);
-      await page.locator(".reel").scrollIntoViewIfNeeded();
-      await page.locator(".reel.pinned").waitFor({ state: "attached" });
-      await page.setViewportSize({ width: 768, height: 900 });
-      await page.locator(".reel.pinned").waitFor({ state: "detached" });
-      await page.setViewportSize({ width: 1440, height: 900 });
-      await page.locator(".reel.pinned").waitFor({ state: "attached" });
-      // On wide desktops the reel is narrower than the viewport. Scroll through
-      // the pin without focusing the link, which would move it into view.
-      await page.setViewportSize({ width: 1920, height: 960 });
-      await page.waitForFunction(() => {
-        const reel = document.querySelector(".reel.pinned");
-        const spacer = reel?.closest(".pin-spacer");
-        const track = reel?.querySelector(".reel-track");
-        return spacer && track && track.clientWidth < innerWidth &&
-          Math.abs(spacer.offsetHeight - reel.offsetHeight - (track.scrollWidth - track.clientWidth)) < 3;
-      });
-      await page.evaluate(() => {
-        const reel = document.querySelector(".reel.pinned");
-        const spacer = reel.closest(".pin-spacer");
-        const top = scrollY + spacer.getBoundingClientRect().bottom - (innerHeight + reel.offsetHeight) / 2;
-        window.scrollTo({ top, behavior: "instant" });
-      });
-      await page.waitForFunction(() => {
-        const end = document.querySelector(".reel-end").getBoundingClientRect();
-        const reel = document.querySelector(".reel").getBoundingClientRect();
-        const handle = document.querySelector(".end-h").getBoundingClientRect();
-        return Math.abs(end.right - reel.right) < 2 && handle.left >= 0 &&
-          handle.right <= innerWidth && handle.top >= 0 && handle.bottom <= innerHeight;
-      });
-      await page.locator(".reel-end a").click({ trial: true });
+      for (const width of [1920, 901, 768, 320, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        const bounds = await page.evaluate(() => {
+          const shots = [...document.querySelectorAll(".frame")].map(el => el.getBoundingClientRect());
+          const footer = document.querySelector(".sheet-instagram").getBoundingClientRect();
+          return {
+            fits: [...shots, footer].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
+            below: shots.every(r => r.bottom <= footer.top),
+            featured: shots[0].height > shots[1].height * 1.5,
+          };
+        });
+        assert.deepEqual(bounds, { fits: true, below: true, featured: width > 900 }, "Frames at " + width);
+      }
+      for (const chip of await page.locator(".fl-chip").all()) {
+        await chip.click();
+        assert.equal(await page.locator(".shot").count(), Number(await chip.locator("sup").innerText()));
+      }
+      await page.locator(".fl-chip").first().click();
+      await page.locator(".sheet-instagram").click({ trial: true });
+      await page.waitForFunction(() => [...document.querySelectorAll(".shot")].every(el =>
+        getComputedStyle(el).opacity === "1"));
       await checkMarquee(page);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.waitForFunction(() => !document.querySelector(".mq-track").getAnimations().length);
-      await page.locator(".reel.pinned").waitFor({ state: "detached" });
     }
     assert.deepEqual(errors, []);
     if (engine !== firefox) await checkTouch(browser);
