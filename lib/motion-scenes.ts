@@ -319,7 +319,9 @@ function pinReel(reel: HTMLElement) {
   const controller = new AbortController();
   reel.classList.add("pinned");
 
-  const distance = () => Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
+  // The reel sits in a centered, max-width column. Align the final card with
+  // that column even when the viewport extends far beyond it.
+  const distance = () => Math.max(0, track.scrollWidth - track.clientWidth);
   const visible = () => $$(".shot:not([data-hidden])", track);
 
   const travel = gsap.to(track, {
@@ -331,7 +333,7 @@ function pinReel(reel: HTMLElement) {
       start: "center center+=18",
       end: () => `+=${distance()}`,
       pin: true,
-      scrub: 0.7,
+      scrub: true,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         if (bar) bar.style.transform = `scaleX(${self.progress})`;
@@ -366,10 +368,10 @@ function pinReel(reel: HTMLElement) {
     const total = distance();
     if (!pin || !item || total <= 0) return;
     const left = item.getBoundingClientRect().left - track.getBoundingClientRect().left;
-    const x = Math.min(total, Math.max(0, left + item.offsetWidth / 2 - document.documentElement.clientWidth / 2));
+    const x = Math.min(total, Math.max(0, left + item.offsetWidth / 2 - track.clientWidth / 2));
     const progress = x / total;
     window.scrollTo({ top: pin.start + progress * (pin.end - pin.start), behavior: "instant" });
-    travel.progress(progress); // don't wait for the scrub
+    travel.progress(progress);
   }, { signal: controller.signal });
 
   $$(".shot", track).forEach((shot) => {

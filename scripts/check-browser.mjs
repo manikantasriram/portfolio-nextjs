@@ -242,6 +242,30 @@ async function check(engine) {
       await page.locator(".reel.pinned").waitFor({ state: "detached" });
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.locator(".reel.pinned").waitFor({ state: "attached" });
+      // On wide desktops the reel is narrower than the viewport. Scroll through
+      // the pin without focusing the link, which would move it into view.
+      await page.setViewportSize({ width: 1920, height: 960 });
+      await page.waitForFunction(() => {
+        const reel = document.querySelector(".reel.pinned");
+        const spacer = reel?.closest(".pin-spacer");
+        const track = reel?.querySelector(".reel-track");
+        return spacer && track && track.clientWidth < innerWidth &&
+          Math.abs(spacer.offsetHeight - reel.offsetHeight - (track.scrollWidth - track.clientWidth)) < 3;
+      });
+      await page.evaluate(() => {
+        const reel = document.querySelector(".reel.pinned");
+        const spacer = reel.closest(".pin-spacer");
+        const top = scrollY + spacer.getBoundingClientRect().bottom - (innerHeight + reel.offsetHeight) / 2;
+        window.scrollTo({ top, behavior: "instant" });
+      });
+      await page.waitForFunction(() => {
+        const end = document.querySelector(".reel-end").getBoundingClientRect();
+        const reel = document.querySelector(".reel").getBoundingClientRect();
+        const handle = document.querySelector(".end-h").getBoundingClientRect();
+        return Math.abs(end.right - reel.right) < 2 && handle.left >= 0 &&
+          handle.right <= innerWidth && handle.top >= 0 && handle.bottom <= innerHeight;
+      });
+      await page.locator(".reel-end a").click({ trial: true });
       await checkMarquee(page);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.waitForFunction(() => !document.querySelector(".mq-track").getAnimations().length);
