@@ -40,11 +40,11 @@ Both families are self-hosted through `next/font`.
 
 | Role | Spec |
 | --- | --- |
-| Name | Plus Jakarta Sans 700, 52 to 128px, line height 0.94, tracking -0.04em |
-| Section title | Plus Jakarta Sans 700, 32 to 56px, tracking -0.03em |
-| Project title | Plus Jakarta Sans 700, 26 to 42px, line height 1.1 |
-| Tagline | Plus Jakarta Sans 700, 24 to 36px, line height 1.18 |
-| About statement | Plus Jakarta Sans 500, 21 to 32px, line height 1.34 |
+| Name | Plus Jakarta Sans 700, 52 to 128px, line height 1, tracking -0.04em |
+| Section title | Plus Jakarta Sans 700, 32 to 56px, line height 1.14, tracking -0.03em |
+| Project title | Plus Jakarta Sans 700, 30 to 48px, line height 1.2 |
+| Tagline | Plus Jakarta Sans 700, 24 to 36px, line height 1.25 |
+| About statement | Plus Jakarta Sans 500, 20 to 30px, line height 1.5 |
 | Body | Plus Jakarta Sans 400, 17px (16px under 720px), line height 1.65 |
 | Small body | Plus Jakarta Sans 400, 15px, line height 1.6 |
 | Labels and code | JetBrains Mono 400, 13 to 15px, never below 12px |
