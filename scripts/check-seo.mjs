@@ -62,8 +62,16 @@ assertMatch(licensePage, /<link[^>]+rel="canonical"[^>]+href="[^"]*\/photography
 const sitemapUrls = [...sitemap.matchAll(/<loc>(https?:\/\/[^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
 assert.ok(sitemapUrls.length >= photoUrls.length + 1, "Sitemap missing homepage or photo URLs");
 const canonicalSet = new Set();
+const origin = new URL(robots.match(/Sitemap:\s*(\S+)/i)[1]).origin;
+assert.ok(sitemapUrls.some(url => url.href === origin + "/"));
+for (const [, src] of sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) {
+  const image = new URL(src);
+  assert.equal(image.origin, origin);
+  assert.ok(existsSync(join(out, image.pathname)), `Missing sitemap image: ${src}`);
+}
 for (const url of sitemapUrls) {
   assert.equal(url.protocol, "https:", `Non-HTTPS sitemap URL: ${url.href}`);
+  assert.equal(url.origin, origin, "Sitemap and robots must use the same origin");
   const slugPath = url.pathname.replace(/^\/+|\/+$/g, "");
   const candidates = slugPath ? [join(slugPath, "index.html"), slugPath + ".html"] : ["index.html"];
   const exported = candidates.find((candidate) => existsSync(join(out, candidate)));
@@ -72,7 +80,12 @@ for (const url of sitemapUrls) {
   assert.ok(!/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(page), `Sitemap includes noindex page: ${url.href}`);
   const canonical = page.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i)?.[1];
   assert.ok(canonical, `Missing canonical: ${url.href}`);
-  assert.equal(new URL(canonical).pathname.replace(/\/$/, ""), url.pathname.replace(/\/$/, ""), `Canonical path mismatch: ${url.href}`);
+  assert.equal(new URL(canonical).href, url.href, `Canonical mismatch: ${url.href}`);
+  const preview = page.match(/property="og:image" content="([^"]+)"/i)?.[1];
+  assert.ok(preview, `Missing social preview: ${url.href}`);
+  const social = new URL(preview);
+  assert.equal(social.origin, origin);
+  assert.ok(existsSync(join(out, social.pathname)), `Missing social preview: ${social}`);
   assert.ok(!canonicalSet.has(canonical), `Duplicate canonical: ${canonical}`);
   canonicalSet.add(canonical);
   for (const [label, pattern] of [

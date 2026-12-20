@@ -81,16 +81,17 @@ export function ContactForm() {
     }
   }
 
-  // re-check a field when it loses focus, but only once it has an error showing
-  const onBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  // Clear corrected errors while typing so blur cannot move the submit button mid-click.
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const f = e.target.name as Field;
-    if (errors[f] !== undefined) setErrors((prev) => ({ ...prev, [f]: check(f, e.target.value) }));
+    if (!errors[f] || check(f, e.target.value)) return;
+    setErrors((prev) => ({ ...prev, [f]: undefined }));
   };
 
   const fieldProps = (f: Field) => ({
     id: `cf-${f}`,
     name: f,
-    onBlur,
+    onChange,
     "aria-invalid": errors[f] ? true : undefined,
     "aria-describedby": errors[f] ? `cf-${f}-err` : undefined,
   });

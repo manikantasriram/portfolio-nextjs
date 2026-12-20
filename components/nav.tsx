@@ -51,23 +51,29 @@ export function Nav() {
 
   useEffect(() => {
     if (!open) return;
+    const focusFrame = requestAnimationFrame(() => {
+      listRef.current?.querySelector("a")?.focus({ preventScroll: true });
+    });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
         burgerRef.current?.focus();
       }
     };
-    const onClick = (e: MouseEvent) => {
+    const onClick = (e: Event) => {
       if (!navRef.current?.contains(e.target as Node)) setOpen(false);
     };
     const desktop = window.matchMedia("(min-width: 861px)");
     const onDesktop = () => desktop.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
+    document.addEventListener("focusin", onClick);
     desktop.addEventListener("change", onDesktop);
     return () => {
+      cancelAnimationFrame(focusFrame);
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("click", onClick);
+      document.removeEventListener("focusin", onClick);
       desktop.removeEventListener("change", onDesktop);
     };
   }, [open]);
@@ -75,7 +81,7 @@ export function Nav() {
   return (
     <nav ref={navRef} className="nav" aria-label="Primary">
       <div className="wrap flex h-16 items-center justify-between gap-3">
-        <a href="#top" className="logo" aria-label="Manikanta Sriram, back to top">
+        <a href="#top" onClick={() => setOpen(false)} className="logo" aria-label="Manikanta Sriram, back to top">
           <i aria-hidden="true">&lt;</i>Manikanta Sriram<i aria-hidden="true"> /&gt;</i>
         </a>
         <div className="flex items-center gap-2">

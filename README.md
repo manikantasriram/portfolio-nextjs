@@ -15,7 +15,7 @@ The implementation prioritizes:
 - **Responsive design:** layouts adapt from narrow mobile viewports to desktop displays.
 - **Accessibility:** semantic markup, keyboard navigation, visible focus states, and reduced-motion support.
 - **Maintainability:** centralized content, reusable components, design tokens, and automated validation.
-- **Performance:** appropriately sized WebP images and conditional loading of GSAP scenes. The previous WebGL liquid-glass runtime is no longer active.
+- **Performance:** appropriately sized WebP images and conditional loading of GSAP scenes.
 
 ## Technology stack
 
@@ -50,7 +50,6 @@ components/
   hero.tsx                   Introduction, CTAs and code-editor illustration
   projects.tsx               Project presentation
   project-filter.tsx         Accessible, client-side category filtering
-  glass.tsx                  Native link wrapper (no WebGL rendering)
   motion.tsx                 Conditional animation initialization
   photos.tsx                 Responsive photography gallery
   contact-form.tsx           Contact form UI
@@ -92,6 +91,8 @@ Open **http://localhost:3000**.
 | `npm run lint` | Run ESLint |
 | `npm run tokens:check` | Validate design-token consistency |
 | `npm run build` | Generate the production static export in `out/` |
+| `npm start` | Serve the compressed static export at http://127.0.0.1:4173 |
+| `npm test` | Run Playwright across Chromium, Firefox and WebKit, including axe checks in Chromium |
 | `npm run photos` | Regenerate optimized photography assets |
 
 To inspect the static production output locally:
@@ -101,7 +102,10 @@ npm run typecheck
 npm run lint
 npm run tokens:check
 npm run build
-npx serve out
+node scripts/check-seo.mjs
+npx playwright install chromium firefox webkit
+npm test
+npm start
 ```
 
 ## Updating content
@@ -127,7 +131,9 @@ Two long-lived branches are maintained:
 
 Use pull requests for review and merge validated changes into `main`. CI runs on pushes and pull requests for both branches.
 
-The primary workflow (`.github/workflows/ci.yml`) installs dependencies with `npm ci`, then runs TypeScript, ESLint, token validation and a production build. Separate Lighthouse workflows perform performance and accessibility audits. These lab audits run against a locally served static export; results can differ from Vercel production because of hosting, compression, throttling and runner conditions. Lighthouse CI records LCP deviations as warnings while preserving the other configured performance and accessibility assertions.
+The primary workflow (`.github/workflows/ci.yml`) installs dependencies with `npm ci`, then runs TypeScript, ESLint, token validation and a production build. Separate Lighthouse workflows perform performance and accessibility audits. These lab audits run against a locally served static export; results can differ from Vercel production because of hosting, compression, throttling and runner conditions. Lighthouse CI checks the median Largest Contentful Paint against a 2.5-second budget across three samples per device. The preview applies the site's response headers except for HTTPS enforcement on loopback. Vercel Analytics and Speed Insights load on Vercel builds only.
+
+The browser tests intercept Web3Forms requests to exercise validation, retries, success and cooldown without sending mail. Verify inbox delivery separately before release.
 
 **Deployment verification:** check the latest commit's GitHub Actions results and Vercel deployment status separately. Historical failed runs remain visible even after newer successful builds.
 

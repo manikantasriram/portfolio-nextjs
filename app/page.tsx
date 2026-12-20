@@ -1,4 +1,3 @@
-import { GlassLink } from "@/components/glass";
 import { Download } from "lucide-react";
 import { Suspense } from "react";
 import { About } from "@/components/about";
@@ -40,11 +39,15 @@ export default function Home() {
         </Section>
 
         <Section id="projects" comment="// a shipped Windows app and its website · plus React + Python full stack builds with demo logins">
-          <ProjectList />
+          <Suspense>
+            <ProjectList />
+          </Suspense>
         </Section>
 
         <Section id="skills" comment="// React · TypeScript · responsive UI · Python · FastAPI · PostgreSQL">
-          <SkillsGrid />
+          <Suspense>
+            <SkillsGrid />
+          </Suspense>
         </Section>
 
         <Section id="education" comment="// git checkout init, where it started">
@@ -52,7 +55,9 @@ export default function Home() {
         </Section>
 
         <Section id="photos" comment="// photography · what I see away from the keyboard">
-          <PhotoSheet />
+          <Suspense>
+            <PhotoSheet />
+          </Suspense>
         </Section>
 
         <Marquee />
@@ -78,9 +83,8 @@ export default function Home() {
               </p>
             </div>
             <div className="cta" data-stagger="">
-              <GlassLink
+              <a
                 className="btn main"
-                material="tinted"
                 href={site.resume}
                 download={site.resumeFile}
                 data-item=""
@@ -92,9 +96,9 @@ export default function Home() {
                   Resume
                 </span>
                 <Download className="i-down" strokeWidth={2} aria-hidden="true" />
-              </GlassLink>
+              </a>
               {/* icon-only: the visible name lives in the tooltip, the accessible name in sr-only text */}
-              <GlassLink
+              <a
                 className="btn icon"
                 href={site.linkedin}
                 target="_blank"
@@ -105,8 +109,8 @@ export default function Home() {
               >
                 <LinkedInIcon />
                 <span className="sr-only">LinkedIn (opens in a new tab)</span>
-              </GlassLink>
-              <GlassLink
+              </a>
+              <a
                 className="btn icon"
                 href={site.github}
                 target="_blank"
@@ -117,7 +121,7 @@ export default function Home() {
               >
                 <GitHubIcon />
                 <span className="sr-only">GitHub (opens in a new tab)</span>
-              </GlassLink>
+              </a>
             </div>
           </div>
         </Section>

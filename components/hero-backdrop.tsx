@@ -10,7 +10,7 @@ export function HeroBackdrop() {
     const el = ref.current;
     if (!el) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let frame = 0;
     let x = 0;
@@ -23,6 +23,7 @@ export function HeroBackdrop() {
       el.style.setProperty("--my", `${y - r.top}px`);
     };
     const onMove = (e: PointerEvent) => {
+      if (reduce.matches) return;
       x = e.clientX;
       y = e.clientY;
       if (!frame) frame = requestAnimationFrame(apply);
