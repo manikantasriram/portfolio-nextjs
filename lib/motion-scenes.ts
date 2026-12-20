@@ -391,6 +391,26 @@ function interactions() {
     off.push(() => el.removeEventListener(type, fn));
   };
 
+  // Delegate to the grid so filtered tiles get the same reveal when they return.
+  const gallery = document.querySelector<HTMLElement>(".photo-sheet");
+  if (gallery) {
+    const revealCaption = (event: FocusEvent | PointerEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLElement>(".shot-link");
+      if (!link || (event.relatedTarget instanceof Node && link.contains(event.relatedTarget))) return;
+      if (event.type === "focusin" && !link.matches(":focus-visible")) return;
+      gsap.fromTo($$(".cap-t > span", link), { opacity: 0, y: 10 }, {
+        opacity: 1, y: 0, duration: 0.36, ease: "power3.out", overwrite: true, clearProps: "opacity,transform",
+      });
+      gsap.fromTo($$(".frame-open svg", link), { x: -3, y: 3 }, {
+        x: 0, y: 0, duration: 0.32, ease: "power3.out", overwrite: true, clearProps: "transform",
+      });
+    };
+    listen(gallery, "pointerover", revealCaption);
+    listen(gallery, "focusin", revealCaption);
+    off.push(() => gsap.set($$(".cap-t > span, .frame-open svg", gallery), { clearProps: "transform,opacity" }));
+  }
+
   $$(".arch").forEach((panel) => {
     listen(panel, "toggle", () => {
       if (!panel.hasAttribute("open")) return;

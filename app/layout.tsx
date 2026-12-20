@@ -1,9 +1,17 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Anton, DM_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
+
+const anton = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-anton",
+  display: "swap",
+  preload: false,
+});
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -64,7 +72,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${dmSans.variable} ${jetBrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${dmSans.variable} ${jetBrainsMono.variable} ${anton.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

@@ -26,6 +26,8 @@ async function checkMarquee(page) {
     return Math.abs(new DOMMatrixReadOnly(transform).m41 - start) > 2;
   }, x);
   const control = page.getByRole("checkbox", { name: "Pause scrolling announcements" });
+  assert.equal((await page.locator(".mq").boundingBox()).height, 36);
+  assert.ok((await control.boundingBox()).height >= 44);
   for (const state of ["paused", "running"]) {
     await control.click();
     await page.waitForFunction(expected =>
@@ -64,6 +66,16 @@ async function checkTouch(browser) {
   await page.locator(".fl-chip").first().tap();
   assert.equal(await page.locator(".shot:visible").count(), Number(await page.locator(".fl-chip sup").first().innerText()));
   assert.equal(await page.locator("#skills [data-on]").count(), 0);
+  for (const tile of await page.locator(".shot").all()) {
+    assert.equal((await tile.locator(".cap-t").boundingBox()).height, 0);
+    await tile.locator(".caption-toggle").tap();
+    const panel = tile.locator(".caption-panel:popover-open");
+    await panel.waitFor();
+    assert.equal(await panel.locator("p").textContent(), await tile.locator(".cap-t").textContent());
+    assert.equal(await panel.locator("a").getAttribute("href"), await tile.locator(".shot-link").getAttribute("href"));
+    await panel.locator("button").tap();
+    await panel.waitFor({ state: "hidden" });
+  }
   await page.setViewportSize({ width: 812, height: 375 });
   await page.tap(".burger");
   await page.tap('#menu a[href="#contact"]');
@@ -238,23 +250,37 @@ async function check(engine) {
       for (const width of [1920, 901, 768, 320, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         const bounds = await page.evaluate(() => {
-          const shots = [...document.querySelectorAll(".frame")].map(el => el.getBoundingClientRect());
+          const tiles = [...document.querySelectorAll(".shot")];
+          const shots = tiles.map(el => el.getBoundingClientRect());
           const footer = document.querySelector(".sheet-instagram").getBoundingClientRect();
           return {
             fits: [...shots, footer].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
             below: shots.every(r => r.bottom <= footer.top),
-            mosaic: shots[0].height > shots[2].height * 1.5 && shots[6].height > shots[7].height * 1.5,
+            columns: tiles.filter(tile => tile.offsetTop === tiles[0].offsetTop).length,
+            uncropped: [...document.querySelectorAll(".frame img")].every(img => {
+              const rect = img.getBoundingClientRect();
+              return getComputedStyle(img).objectFit === "contain" &&
+                Math.abs(rect.width / rect.height - Number(img.getAttribute("width")) / Number(img.getAttribute("height"))) < 0.01;
+            }),
             noOverlap: shots.every((a, i) => shots.slice(i + 1).every(b =>
               a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)),
           };
         });
-        assert.deepEqual(bounds, { fits: true, below: true, mosaic: width > 900, noOverlap: true }, "Frames at " + width);
+        assert.deepEqual(bounds, { fits: true, below: true, columns: width > 900 ? 4 : 2, uncropped: true, noOverlap: true }, "Frames at " + width);
       }
       for (const chip of await page.locator(".fl-chip").all()) {
         await chip.click();
         assert.equal(await page.locator(".shot").count(), Number(await chip.locator("sup").innerText()));
       }
       await page.locator(".fl-chip").first().click();
+      await page.mouse.move(0, 0);
+      for (const tile of await page.locator(".shot").all()) {
+        const caption = tile.locator(".cap-t");
+        await caption.waitFor({ state: "hidden" });
+        await tile.locator(".shot-link").hover();
+        await caption.waitFor({ state: "visible" });
+        await page.mouse.move(0, 0);
+      }
       await page.locator(".sheet-instagram").click({ trial: true });
       await page.waitForFunction(() => [...document.querySelectorAll(".shot")].every(el =>
         getComputedStyle(el).opacity === "1"));
