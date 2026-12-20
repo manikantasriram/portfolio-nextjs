@@ -20,6 +20,14 @@ async function check(engine) {
   const browser = await engine.launch(engine === chromium && process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH } : {});
   try {
+    // Static exports must expose the complete portfolio before React starts.
+    const staticPage = await browser.newPage({ baseURL, javaScriptEnabled: false });
+    await staticPage.goto("/");
+    for (const selector of [".graph", ".pf-list", ".bento", ".shot-link", ".cform"]) {
+      assert.ok(await staticPage.locator(selector).first().isVisible(), selector + " requires JS");
+    }
+    await staticPage.close();
+
     const context = await browser.newContext({ baseURL, reducedMotion: "reduce", colorScheme: "light" });
     const page = await context.newPage();
     page.setDefaultTimeout(15000);
