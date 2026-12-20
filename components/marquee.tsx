@@ -12,10 +12,8 @@ export function Marquee() {
       <p className="sr-only">
         Frontend developer experienced in React, TypeScript, CRM and responsive UI, with Python, FastAPI and PostgreSQL projects. Based in Hyderabad and open to remote roles.
       </p>
-      <label className="mq-control">
-        <input type="checkbox" aria-label="Pause scrolling announcements" />
-        <span aria-hidden="true" />
-      </label>
+      <input className="mq-control" type="checkbox" aria-label="Pause scrolling announcements" />
+      <span className="mq-icon" aria-hidden="true" />
       <div className="mq-row" aria-hidden="true">
         <div className="mq-track">
           {/* two identical sets, each repeated so one set is wider than any screen: a -50% loop is seamless */}

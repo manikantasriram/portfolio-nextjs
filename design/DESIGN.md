@@ -32,28 +32,28 @@ Labels on tinted pills (status badges, branch labels) mix their colour with `--i
 
 | Font | Use | Weights |
 | --- | --- | --- |
-| Space Grotesk | The name, section and project titles, the tagline, the About statement | 400, 500, 600, 700 |
-| DM Sans | Body text, buttons, navigation, captions | 400, 500, 700 |
-| JetBrains Mono | File names, `//` comments, `$` prompts, the code card, chips, the status bar | 400, 500 |
+| Plus Jakarta Sans | The name, section and project titles, the tagline, the About statement | 400, 500, 600, 700 |
+| Plus Jakarta Sans | Body text, buttons, navigation, captions | 400, 500, 700 |
+| JetBrains Mono | File names, `//` comments, `$` prompts, the code card, chips, the status bar, the marquee | 400, 500 |
 
-All three are self-hosted through `next/font`.
+Both families are self-hosted through `next/font`.
 
 | Role | Spec |
 | --- | --- |
-| Name | Space Grotesk 700, 52 to 128px, line height 0.94, tracking -0.04em |
-| Section title | Space Grotesk 700, 32 to 56px, tracking -0.03em |
-| Project title | Space Grotesk 700, 26 to 42px, line height 1.1 |
-| Tagline | Space Grotesk 700, 24 to 36px, line height 1.18 |
-| About statement | Space Grotesk 500, 21 to 32px, line height 1.34 |
-| Body | DM Sans 400, 17px (16px under 720px), line height 1.65 |
-| Small body | DM Sans 400, 15px, line height 1.6 |
+| Name | Plus Jakarta Sans 700, 52 to 128px, line height 1, tracking -0.04em |
+| Section title | Plus Jakarta Sans 700, 32 to 56px, line height 1.14, tracking -0.03em |
+| Project title | Plus Jakarta Sans 700, 30 to 48px, line height 1.2 |
+| Tagline | Plus Jakarta Sans 700, 24 to 36px, line height 1.25 |
+| About statement | Plus Jakarta Sans 500, 20 to 30px, line height 1.5 |
+| Body | Plus Jakarta Sans 400, 17px (16px under 720px), line height 1.65 |
+| Small body | Plus Jakarta Sans 400, 15px, line height 1.6 |
 | Labels and code | JetBrains Mono 400, 13 to 15px, never below 12px |
 
 Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
 ## Spacing and shape
 
-- Content sits in one centred column with 24px side padding; the photo reel breaks out edge to edge.
+- The photo bento grid follows the same column as the heading. The 12-column layout pairs tall prints with stacked tiles. At 900px and below, two full-width prints anchor a two-column grid. Photos fill each tile edge to edge. Hover and keyboard focus reveal viewfinder corners and a horizontal pan with 8% zoom. Reduced motion keeps the image still. Only the title and metadata overlay the photo. Open the tile in a new tab for the original composition and description. The marquee is 36px high with a 44px pause target. The Instagram link always follows the grid.
 - Sections have 44 to 80px of padding top and bottom.
 - Gaps step through 8, 12, 16, 24, 32, 48 and 72px.
 - Radii: 16px for cards, 999px for buttons, badges and chips, 5 to 6px for small tags.
