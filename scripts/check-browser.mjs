@@ -166,6 +166,12 @@ async function check(engine) {
         engine.name() + " overflow at " + width);
       const issues = await page.evaluate(() => {
         const failures = [];
+        const statement = getComputedStyle(document.querySelector(".statement"));
+        if (parseFloat(statement.lineHeight) < 1.49 * parseFloat(statement.fontSize)) failures.push("About line spacing");
+        for (const number of document.querySelectorAll(".pidx b")) {
+          const font = parseFloat(getComputedStyle(number).fontSize);
+          if (number.parentElement.clientHeight < 1.1 * font) failures.push("clipped project " + number.textContent);
+        }
         const badge = document.querySelector(".hero-availability");
         if (parseFloat(getComputedStyle(badge).fontSize) < 12) failures.push("availability size");
         const code = document.querySelector(".code");
