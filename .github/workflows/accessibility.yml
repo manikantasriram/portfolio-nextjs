@@ -16,15 +16,15 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Audit mobile accessibility in Chrome (three samples)
-        run: npx --yes @lhci/cli@0.15.1 collect --config=.lighthouserc.accessibility.json
+        run: npx --yes @lhci/cli@0.18.0 collect --config=.lighthouserc.accessibility.json
       - name: Require 100 mobile accessibility
-        run: npx --yes @lhci/cli@0.15.1 assert --config=.lighthouserc.accessibility.json
+        run: npx --yes @lhci/cli@0.18.0 assert --config=.lighthouserc.accessibility.json
       - name: Audit desktop accessibility in Chrome (three samples)
         if: success()
-        run: npx --yes @lhci/cli@0.15.1 collect --config=.lighthouserc.accessibility.desktop.json
+        run: npx --yes @lhci/cli@0.18.0 collect --config=.lighthouserc.accessibility.desktop.json
       - name: Require 100 desktop accessibility
         if: success()
-        run: npx --yes @lhci/cli@0.15.1 assert --config=.lighthouserc.accessibility.desktop.json
+        run: npx --yes @lhci/cli@0.18.0 assert --config=.lighthouserc.accessibility.desktop.json
       - name: Upload accessibility audit reports
         if: always()
         uses: actions/upload-artifact@v4

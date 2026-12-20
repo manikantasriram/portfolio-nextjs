@@ -1,5 +1,4 @@
 import { Download } from "lucide-react";
-import { Suspense } from "react";
 import { About } from "@/components/about";
 import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
 import { ContactForm } from "@/components/contact-form";
@@ -32,22 +31,15 @@ export default function Home() {
         <About />
 
         <Section id="experience" comment="// git log --graph · newest first">
-          {/* separate Suspense boundary so it hydrates as its own task */}
-          <Suspense>
-            <ExperienceGraph />
-          </Suspense>
+          <ExperienceGraph />
         </Section>
 
         <Section id="projects" comment="// a shipped Windows app and its website · plus React + Python full stack builds with demo logins">
-          <Suspense>
-            <ProjectList />
-          </Suspense>
+          <ProjectList />
         </Section>
 
         <Section id="skills" comment="// React · TypeScript · responsive UI · Python · FastAPI · PostgreSQL">
-          <Suspense>
-            <SkillsGrid />
-          </Suspense>
+          <SkillsGrid />
         </Section>
 
         <Section id="education" comment="// git checkout init, where it started">
@@ -55,9 +47,7 @@ export default function Home() {
         </Section>
 
         <Section id="photos" comment="// photography · what I see away from the keyboard">
-          <Suspense>
-            <PhotoSheet />
-          </Suspense>
+          <PhotoSheet />
         </Section>
 
         <Marquee />
