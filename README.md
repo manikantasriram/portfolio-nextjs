@@ -24,7 +24,7 @@ The implementation prioritizes:
 | Framework | Next.js 16, App Router, static export |
 | UI | React 19, TypeScript |
 | Styling | Tailwind CSS 4, custom CSS, design tokens |
-| Animation | CSS transitions and GSAP / ScrollTrigger for eligible scenes |
+| Animation | CSS, GSAP and ScrollTrigger for page motion. React Three Fiber, Anime.js and Lottie for the optional editor view |
 | Assets | SVG icons, responsive WebP images, Next.js font integration |
 | Contact | Web3Forms |
 | Hosting | Vercel |
@@ -37,7 +37,9 @@ The application uses Next.js static export (`output: "export"` in `next.config.t
 
 The home page is composed in `app/page.tsx` from section-level components. Portfolio content is maintained separately from presentation logic in `lib/content.ts`, while `lib/site.ts` contains shared site metadata and URLs.
 
-Interactive features such as project filtering and theme switching use client-side React state. Motion is isolated in `components/motion.tsx` and `lib/motion-scenes.ts`; heavier scenes are conditionally loaded rather than required for the initial page render. Project links use native anchors, and category filters use accessible buttons instead of the previous WebGL-based controls.
+Project filters and theme switching use client-side React state. Native anchors handle navigation. The marquee scrolls in CSS, including on mobile. `components/motion.tsx` loads the GSAP scenes in `lib/motion-scenes.ts` after interaction on eligible devices.
+
+The editor starts in code view. Opening the cube control loads either `lib/orbit-three.tsx` (WebGL2 with on-demand rendering) or `lib/orbit-vector.ts` (SVG). Closing the view releases the renderer. See [interaction design](design/DESIGN.md#interaction-design) for motion preferences and keyboard behavior.
 
 ### Directory reference
 

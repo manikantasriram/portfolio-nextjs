@@ -20,7 +20,8 @@ export function Nav() {
     () =>
       subscribeScroll(({ progress }) => {
         if (barRef.current) barRef.current.style.transform = `scaleX(${progress})`;
-        if (navRef.current) navRef.current.dataset.stuck = String(progress > 0);
+        const stuck = String(progress > 0);
+        if (navRef.current && navRef.current.dataset.stuck !== stuck) navRef.current.dataset.stuck = stuck;
       }),
     [],
   );

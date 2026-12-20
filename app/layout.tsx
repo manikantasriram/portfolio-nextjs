@@ -54,9 +54,9 @@ export const viewport: Viewport = {
 /**
  * Runs before first paint: applies the saved (or OS) theme, sets data-js so CSS can hold back animated
  * elements (dropped after 4s as a fallback), and sets data-lazy unless the URL has a hash or the user
- * clicks before hydration.
+ * follows a section link before hydration.
  */
-const themeScript = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.dataset.theme=t;d.style.colorScheme=t;d.dataset.js="1";if(!location.hash){d.dataset.lazy="1";addEventListener("click",function(){delete d.dataset.lazy},{capture:true,once:true})}setTimeout(function(){if(!window.__motionReady){delete d.dataset.js;delete d.dataset.lazy}},4000)})()`;
+const themeScript = `(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.dataset.theme=t;d.style.colorScheme=t;d.dataset.js="1";if(!location.hash){d.dataset.lazy="1";addEventListener("click",function jump(e){if(e.target.closest?.('a[href^="#"]')){delete d.dataset.lazy;removeEventListener("click",jump,true)}},true)}setTimeout(function(){if(!window.__motionReady){delete d.dataset.js;delete d.dataset.lazy}},4000)})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

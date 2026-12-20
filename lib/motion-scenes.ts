@@ -236,33 +236,17 @@ export function enter(scene: keyof typeof enterScenes, el: HTMLElement) {
 // scroll-linked scenes
 
 const scrubScenes = {
-  /**
-   * Announcement ticker: loops on its own, the scroll speeds it up and flips its direction when you scroll
-   * back up, then it eases back to its cruising speed. Pauses while off screen.
-   */
+  /** Ease the CSS ticker out of a fast scroll without overriding its pause control. */
   marquee(band: HTMLElement) {
-    const track = band.querySelector<HTMLElement>(".mq-track");
-    if (!track) return;
-    const loop = gsap.fromTo(
-      track,
-      { xPercent: 0 },
-      { xPercent: -50, duration: 40, ease: "none", repeat: -1, paused: true },
-    );
-    // start deep into the repeats so a negative timeScale has room to run backwards
-    loop.totalTime(loop.duration() * 400);
-
-    const speed = { v: 1 };
-    const apply = () => loop.timeScale(speed.v);
+    const animation = band.querySelector(".mq-track")?.getAnimations()[0];
+    if (!animation) return;
     ScrollTrigger.create({
       trigger: band,
       start: "top bottom",
       end: "bottom top",
-      onToggle: (self) => (self.isActive ? loop.resume() : loop.pause()),
       onUpdate: (self) => {
-        gsap.killTweensOf(speed);
-        speed.v = self.direction * (1 + Math.min(5, Math.abs(self.getVelocity()) / 400));
-        apply();
-        gsap.to(speed, { v: self.direction, duration: 1.4, ease: "power2.out", onUpdate: apply });
+        animation.playbackRate = 1 + Math.min(1.5, Math.abs(self.getVelocity()) / 1200);
+        gsap.to(animation, { playbackRate: 1, duration: 0.85, overwrite: true, ease: "power2.out" });
       },
     });
   },
@@ -510,6 +494,16 @@ function interactions() {
     el.addEventListener(type, fn);
     off.push(() => el.removeEventListener(type, fn));
   };
+
+  $$(".arch").forEach((panel) => {
+    listen(panel, "toggle", () => {
+      if (!panel.hasAttribute("open")) return;
+      gsap.fromTo($$("dl > div", panel), { y: 6, opacity: 0.65 }, {
+        y: 0, opacity: 1, duration: 0.22, stagger: 0.045, ease: "power2.out",
+        overwrite: true, clearProps: "transform,opacity",
+      });
+    });
+  });
 
   $$("[data-magnetic]").forEach((el) => {
     const xTo = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3.out" });

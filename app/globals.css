@@ -35,10 +35,9 @@
   --fs-xs: 0.8125rem;
   --fs-sm: 0.9375rem;
   --fs-md: 1.0625rem;
-  /* display sizes: the name, section titles, project titles */
+  /* display sizes: the name and section titles */
   --d1: clamp(3.25rem, 17vw, 8rem);
   --d2: clamp(2rem, 4.2vw + 0.8rem, 3.5rem);
-  --d3: clamp(1.6rem, 2.4vw + 0.8rem, 2.6rem);
   /* motion: --ease is a strong ease-out for anything entering or answering the pointer;
      --ease-move is ease-in-out for something travelling across the screen (the nav pill) */
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
@@ -925,6 +924,50 @@
       background-color 0.35s,
       border-color 0.35s;
   }
+  .orbit-toggle {
+    position: absolute;
+    top: 0;
+    right: 4px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: var(--mute);
+    border-radius: 8px;
+  }
+  .orbit-toggle[aria-expanded="true"], .orbit-toggle:focus-visible {
+    background: color-mix(in srgb, var(--re) 10%, transparent);
+    color: var(--re);
+  }
+  @media (hover: hover) {
+    .orbit-toggle:hover { color: var(--re); }
+  }
+  @media (scripting: none) {
+    .orbit-toggle { display: none; }
+  }
+  .orbit-stage {
+    position: absolute;
+    inset: 42px 0 0;
+    z-index: 2;
+    color: var(--re);
+    background:
+      radial-gradient(circle, color-mix(in srgb, var(--re) 12%, transparent), transparent 65%),
+      radial-gradient(var(--line) 1px, transparent 1px) center / 16px 16px var(--surface);
+  }
+  .orbit-view, .orbit-view canvas, .orbit-view span {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .orbit-stage > svg, .orbit-view > svg {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 110px;
+    color: var(--re);
+  }
+  .orbit-view:focus-visible, .orbit-toggle:focus-visible { outline-offset: -4px; }
   .bar {
     display: flex;
     align-items: center;
@@ -1034,6 +1077,16 @@
   }
   .sh {
     margin-bottom: clamp(24px, 3vw, 32px);
+  }
+  /* Reserve approximate content heights until the browser measures each section.
+     The auto keyword reuses its real size when it scrolls offscreen again. */
+  @media (max-width: 600px) and (pointer: coarse) {
+    html[data-lazy] #about { contain-intrinsic-height: auto 1900px; }
+    html[data-lazy] #experience { contain-intrinsic-height: auto 2800px; }
+    html[data-lazy] #projects { contain-intrinsic-height: auto 3600px; }
+    html[data-lazy] #education { contain-intrinsic-height: auto 300px; }
+    html[data-lazy] #photos { contain-intrinsic-height: auto 1700px; }
+    html[data-lazy] .footer:not(.ready) { contain-intrinsic-height: auto 90px; }
   }
   /* section header */
   .hunk {
@@ -3016,11 +3069,7 @@
     transform: scaleX(0);
     transform-origin: 0 50%;
   }
-  /* track breaks out of the column; first frame lines up with the text */
   .reel-track {
-    /* matches .wrap: 1240px column, 24px side padding (32px from 721px). cqw is the section's
-       width, which unlike vw leaves out a classic scrollbar, so the first frame sits on the text */
-    --edge: max(24px, calc(50cqw - 620px + 32px));
     display: flex;
     align-items: flex-start;
     gap: clamp(32px, 4vw, 64px);
@@ -3034,11 +3083,6 @@
   }
   .reel-track::-webkit-scrollbar {
     display: none;
-  }
-  @media (min-width: 721px) {
-    .reel-track {
-      --edge: max(32px, calc(50cqw - 620px + 32px));
-    }
   }
   /* Pinned reel (desktop + GSAP). Frame height leaves room for the filters and caption on laptop screens. */
   .reel.pinned {
@@ -3693,26 +3737,75 @@
     }
   }
 
-  /* Announcement ticker before Contact: one slim line on a solid accent strip, like a store's sale bar.
-     Text uses --bg on --acc: 5.2:1 in light mode, 8.6:1 in dark. */
+  /* One continuous track. The browser owns playback, GSAP adjusts speed on desktop. */
   .mq {
-    overflow: hidden;
+    display: flex;
+    align-items: center;
     background: var(--acc);
     color: var(--bg);
   }
   .mq-row {
-    display: flex;
-    align-items: center;
-    height: 38px;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
     white-space: nowrap;
+    mask-image: linear-gradient(90deg, transparent, black 24px, black calc(100% - 24px), transparent);
   }
   .mq-track {
-    display: inline-flex;
-    will-change: transform;
+    display: flex;
+    width: max-content;
   }
   .mq-set {
-    display: inline-flex;
+    display: flex;
     flex: none;
+  }
+  .mq-control {
+    position: relative;
+    display: grid;
+    place-items: center;
+    order: 1;
+    width: 46px;
+    height: 44px;
+  }
+  .mq-control input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .mq-control:focus-within {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+  }
+  .mq-control span {
+    width: 10px;
+    height: 12px;
+    border-inline: 3px solid;
+    pointer-events: none;
+  }
+  .mq-control input:checked + span {
+    width: 0;
+    height: 0;
+    border: 7px solid transparent;
+    border-right: 0;
+    border-left: 11px solid;
+  }
+  @keyframes ticker-slide {
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mq-track { animation: ticker-slide 48s linear infinite; }
+    .mq-control:has(:checked) + .mq-row .mq-track,
+    .mq[data-offscreen] .mq-track { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mq-control, .mq-set + .mq-set, .mq-item:nth-child(n+5) { display: none; }
+    .mq-row { white-space: normal; padding: 12px; mask-image: none; }
+    .mq-track { width: 100%; }
+    .mq-set { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: 10px; }
+    .mq-item { max-width: 100%; text-align: center; }
   }
   .mq-item {
     display: inline-flex;
@@ -4354,8 +4447,8 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes availability-blink {
-    0%, 100% { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 15%, transparent); }
-    50% { opacity: 0.4; box-shadow: 0 0 0 6px transparent; }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
   }
   .hero-availability-dot { animation: availability-blink 2s ease-in-out infinite; }
 }

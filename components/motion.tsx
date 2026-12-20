@@ -136,6 +136,12 @@ export function Motion() {
       .querySelectorAll("[data-reveal], [data-stagger], [data-line], [data-pop], [data-scene]")
       .forEach((el) => io.observe(el));
 
+    const ticker = document.querySelector<HTMLElement>(".mq");
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!stopped) ticker?.toggleAttribute("data-offscreen", !entry.isIntersecting);
+    });
+    if (ticker) visibility.observe(ticker);
+
     const stop = () => {
       if (stopped) return;
       stopped = true;
@@ -143,6 +149,8 @@ export function Motion() {
       if (onSettleScroll) window.removeEventListener("scroll", onSettleScroll);
       stopListeningForIntent();
       io.disconnect();
+      visibility.disconnect();
+      ticker?.removeAttribute("data-offscreen");
       waiting.clear();
       staggerTimers.forEach((timer) => clearTimeout(timer));
       staggerTimers.clear();

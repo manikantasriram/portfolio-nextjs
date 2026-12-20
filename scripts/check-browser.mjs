@@ -16,6 +16,63 @@ async function audit(page) {
   assert.deepEqual(violations.map(v => [v.id, v.nodes.slice(0, 4).map(n => n.target)]), []);
 }
 
+async function checkMarquee(page) {
+  const track = page.locator(".mq-track");
+  await page.locator(".mq").scrollIntoViewIfNeeded();
+  const x = await track.evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).m41);
+  await page.waitForFunction(start => {
+    const transform = getComputedStyle(document.querySelector(".mq-track")).transform;
+    return Math.abs(new DOMMatrixReadOnly(transform).m41 - start) > 2;
+  }, x);
+  const control = page.getByRole("checkbox", { name: "Pause scrolling announcements" });
+  for (const state of ["paused", "running"]) {
+    await control.click();
+    await page.waitForFunction(expected =>
+      document.querySelector(".mq-track").getAnimations()[0]?.playState === expected, state);
+  }
+}
+
+async function checkTouch(browser) {
+  const page = await browser.newPage({
+    baseURL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+  });
+  page.setDefaultTimeout(15000);
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("/");
+  await page.waitForFunction(() => window.__motionReady);
+  await page.tap(".orbit-toggle");
+  await page.locator(".orbit-view:enabled").tap();
+  await page.locator(".orbit-view canvas[data-engine], .orbit-view svg path").first().waitFor({ state: "attached" });
+  await page.keyboard.press("Escape");
+  await page.locator('.orbit-toggle[aria-expanded="false"]:focus').waitFor();
+  await checkMarquee(page);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.tap(".burger");
+  await page.tap('#menu a[href="#projects"]');
+  await page.waitForURL("**/#projects");
+  await page.waitForFunction(() => {
+    const top = document.getElementById("projects").getBoundingClientRect().top;
+    return Math.abs(top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)) < 5;
+  });
+  await page.locator(".pf-btn").last().tap();
+  assert.ok(await page.locator("[data-cat]:visible").count());
+  await page.locator("#skills .orb").first().tap();
+  await page.locator("#skills [data-on]").waitFor();
+  await page.locator(".fl-chip").nth(1).tap();
+  await page.locator(".fl-chip").first().tap();
+  await page.locator(".reel-track.swapping").waitFor({ state: "detached" });
+  assert.equal(await page.locator(".shot:visible").count(), await page.locator(".shot").count());
+  assert.equal(await page.locator("#skills [data-on]").count(), 0);
+  await page.setViewportSize({ width: 812, height: 375 });
+  await page.tap(".burger");
+  await page.tap('#menu a[href="#contact"]');
+  await page.waitForURL("**/#contact");
+  await page.locator("#contact").waitFor();
+  assert.deepEqual(errors, []);
+  await page.close();
+}
+
 async function check(engine) {
   const browser = await engine.launch(engine === chromium && process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH } : {});
@@ -26,6 +83,9 @@ async function check(engine) {
     for (const selector of [".graph", ".pf-list", ".bento", ".shot-link", ".cform"]) {
       assert.ok(await staticPage.locator(selector).first().isVisible(), selector + " requires JS");
     }
+    assert.ok(await staticPage.locator(".cform button[type=submit]").isDisabled());
+    assert.equal(await staticPage.locator(".cform").getAttribute("method"), "post");
+    assert.ok(await staticPage.locator('.cmail a[href^="mailto:"]').isVisible());
     await staticPage.close();
 
     const context = await browser.newContext({ baseURL, reducedMotion: "reduce", colorScheme: "light" });
@@ -123,10 +183,13 @@ async function check(engine) {
       await page.locator(".reel.pinned").waitFor({ state: "detached" });
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.locator(".reel.pinned").waitFor({ state: "attached" });
+      await checkMarquee(page);
       await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.waitForFunction(() => !document.querySelector(".mq-track").getAnimations().length);
       await page.locator(".reel.pinned").waitFor({ state: "detached" });
     }
     assert.deepEqual(errors, []);
+    if (engine !== firefox) await checkTouch(browser);
     console.log(engine.name() + " passed");
   } finally {
     await browser.close();
