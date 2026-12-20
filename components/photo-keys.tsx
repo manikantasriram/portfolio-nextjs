@@ -6,26 +6,26 @@ const TRAIL = "photo-trail";
 
 /**
  * ← / → for previous/next photo, Esc to go back.
- * Previous/next replace the history entry, so one step back always returns to the reel, at the
+ * Previous/next replace the history entry, so one step back always returns to the gallery, at the
  * frame the visitor opened. Visitors who arrived from elsewhere go to /#photos instead.
  */
 export function PhotoKeys({ prev, next, back }: { prev: string; next: string; back: string }) {
   useEffect(() => {
-    let fromReel = false;
+    let fromGallery = false;
     try {
       const ref = document.referrer ? new URL(document.referrer) : null;
       if (ref && ref.origin === location.origin) {
-        fromReel =
+        fromGallery =
           ref.pathname === "/" || (ref.pathname.startsWith("/photos/") && sessionStorage.getItem(TRAIL) === "1");
       }
-      sessionStorage.setItem(TRAIL, fromReel ? "1" : "0");
+      sessionStorage.setItem(TRAIL, fromGallery ? "1" : "0");
     } catch {
       /* storage blocked: fall back to plain links */
     }
 
     const swap = (href: string) => window.location.replace(href);
     const goBack = () => {
-      if (fromReel && history.length > 1) history.back();
+      if (fromGallery && history.length > 1) history.back();
       else window.location.assign(back);
     };
 

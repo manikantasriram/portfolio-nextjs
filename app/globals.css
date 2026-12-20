@@ -1008,12 +1008,24 @@
     stroke-width: 1.7;
   }
   .code {
+    position: relative;
+    isolation: isolate;
     margin: 0;
     padding: 16px 0 16px;
     font: 0.84rem/1.75 var(--f-mono);
     white-space: pre;
     overflow-x: auto;
     counter-reset: l;
+  }
+  .code-highlight {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1.75em;
+    z-index: -1;
+    opacity: 0;
+    border-left: 3px solid var(--re);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--re) 12%, transparent), transparent);
+    pointer-events: none;
   }
   .code .l {
     display: block;
@@ -1095,7 +1107,7 @@
     html[data-lazy] #experience { contain-intrinsic-height: auto 2800px; }
     html[data-lazy] #projects { contain-intrinsic-height: auto 3600px; }
     html[data-lazy] #education { contain-intrinsic-height: auto 300px; }
-    html[data-lazy] #photos { contain-intrinsic-height: auto 1700px; }
+    html[data-lazy] #photos { contain-intrinsic-height: auto 2100px; }
     html[data-lazy] .footer:not(.ready) { contain-intrinsic-height: auto 90px; }
   }
   /* section header */
@@ -2948,17 +2960,7 @@
     filter: invert(1);
   }
 
-  /* Photos reel */
-  #photos {
-    overflow-x: clip;
-    /* lets the reel measure the section width (cqw) instead of the viewport (vw) */
-    container-type: inline-size;
-  }
-  .reel {
-    /* same height for every frame, width follows the photo */
-    --fh: min(56vh, 540px);
-    position: relative;
-  }
+  /* Photography contact sheet */
   #photos .sh {
     margin-bottom: clamp(24px, 2.6vw, 32px);
   }
@@ -2969,17 +2971,7 @@
     line-height: 1.6;
     color: var(--mute);
   }
-  .reel-tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 24px;
-    margin-bottom: clamp(16px, 1.6vw, 16px);
-  }
   .fl {
-    /* take the free space, so the chips never collapse into one per line next to the counter */
-    flex: 1 1 auto;
     min-width: 0;
     display: flex;
     flex-wrap: wrap;
@@ -3048,480 +3040,117 @@
     outline: 2px solid var(--acc);
     outline-offset: 2px;
   }
-  /* counter + progress line (pinned only) */
-  .reel-count {
-    display: none;
-    align-items: center;
-    gap: 8px;
-    font: var(--fs-xs) / 1 var(--f-mono);
-    color: var(--c);
+  .photo-sheet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 2.6vw, 36px) clamp(12px, 1.6vw, 24px);
+    margin-block: 24px 36px;
   }
-  .reel.pinned .reel-count {
-    display: flex;
-  }
-  .reel-now {
+  .shot-link, .shot figure {
+    display: block;
+    min-width: 0;
     color: var(--ink);
   }
-  .reel-bar {
-    position: relative;
-    width: 72px;
-    height: 1px;
-    margin-left: 4px;
-    overflow: hidden;
-    background: var(--line);
-  }
-  .reel-bar i {
-    position: absolute;
-    inset: 0;
-    background: var(--acc);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-  }
-  .reel-track {
-    display: flex;
-    align-items: flex-start;
-    gap: clamp(32px, 4vw, 64px);
-    margin-inline: 0;
-    padding: 4px 0 8px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 0;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-  .reel-track::-webkit-scrollbar {
-    display: none;
-  }
-  /* Pinned reel (desktop + GSAP). Frame height leaves room for the filters and caption on laptop screens. */
-  .reel.pinned {
-    --fh: clamp(220px, calc(100vh - 440px), 500px);
-  }
-  .reel.pinned .reel-tools {
-    flex-wrap: nowrap;
-    align-items: flex-start;
-  }
-  .reel.pinned .fl {
-    flex: 1;
-    min-width: 0;
-  }
-  .reel.pinned .reel-count {
-    flex: none;
-    padding-top: 8px;
-  }
-  .reel.pinned .reel-track {
-    overflow: visible;
-    scroll-snap-type: none;
-    will-change: transform;
-  }
-  /* filter change cross-fade */
-  .reel-track {
-    transition: opacity 0.3s ease;
-  }
-  .reel-track.swapping {
-    opacity: 0;
-    transition-duration: 0.2s;
-  }
-  .shot {
-    flex: none;
-    scroll-snap-align: start;
-  }
-  .shot[data-hidden] {
-    display: none;
-  }
-  .shot-link {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-    outline: none;
-  }
-  .shot figure {
-    display: flex;
-    flex-direction: column;
-    width: fit-content;
-  }
+  .shot figcaption { margin-top: 12px; }
   .frame {
     position: relative;
     overflow: hidden;
-    height: var(--fh);
-    aspect-ratio: var(--ar, 4 / 5);
     border-radius: 14px;
-    background: var(--line);
+    background: var(--surface);
+    min-height: clamp(170px, 51vw, 420px);
   }
-  .frame > img {
-    display: block;
+  .frame img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: scale 0.9s var(--ease);
   }
-  .open {
+  .frame[data-photo="macaw"] img { object-position: center 14%; }
+  .frame[data-photo="ambedkar-statue"] img { object-position: center 25%; }
+  .frame-open {
     position: absolute;
     top: 12px;
     right: 12px;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 4px 8px;
-    border-radius: 999px;
-    font: var(--fs-xs) / 1 var(--f-mono);
-    color: #09090b;
-    background: rgba(255, 255, 255, 0.88);
-    opacity: 0;
-    translate: 0 -6px;
-    transition:
-      opacity 0.3s,
-      translate 0.45s var(--ease);
-  }
-  /* corner brackets on hover/focus */
-  .vf {
-    position: absolute;
-    inset: 14px;
-    pointer-events: none;
-    opacity: 0;
-    scale: 1.08;
-    transition:
-      opacity 0.3s,
-      scale 0.5s var(--ease);
-  }
-  .vf i {
-    position: absolute;
-    width: 22px;
-    height: 22px;
-    border: 2px solid #fff;
-  }
-  .vf i:nth-child(1) {
-    top: 0;
-    left: 0;
-    border-right: 0;
-    border-bottom: 0;
-    border-top-left-radius: 6px;
-  }
-  .vf i:nth-child(2) {
-    top: 0;
-    right: 0;
-    border-left: 0;
-    border-bottom: 0;
-    border-top-right-radius: 6px;
-  }
-  .vf i:nth-child(3) {
-    bottom: 0;
-    left: 0;
-    border-right: 0;
-    border-top: 0;
-    border-bottom-left-radius: 6px;
-  }
-  .vf i:nth-child(4) {
-    bottom: 0;
-    right: 0;
-    border-left: 0;
-    border-top: 0;
-    border-bottom-right-radius: 6px;
-  }
-  .shot-link:hover .vf,
-  .shot-link:focus-visible .vf {
-    opacity: 1;
-    scale: 1;
-  }
-  .shot-link:hover .frame > img,
-  .shot-link:focus-visible .frame > img {
-    scale: 1.04;
-  }
-  .shot-link:hover .open,
-  .shot-link:focus-visible .open {
-    opacity: 1;
-    translate: none;
-  }
-  .shot-link:focus-visible .frame {
-    box-shadow: 0 0 0 2px var(--acc);
-  }
-  /* caption can't widen the frame */
-  .shot figcaption {
-    display: grid;
-    gap: 4px;
-    width: 0;
-    min-width: 100%;
-    padding: 16px 2px 0;
-  }
-  .cap-n {
-    font: var(--fs-xs) / 1 var(--f-mono);
-    color: var(--acc);
-  }
-  .shot figcaption b {
-    font: 700 var(--fs-md) / 1.3 var(--f-head);
-    letter-spacing: -0.01em;
-    transition: color 0.25s;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .shot-link:hover figcaption b {
-      color: var(--acc);
-    }
-  }
-
-  .cap-t {
-    font-size: var(--fs-sm);
-    line-height: 1.55;
-    color: var(--mute);
-  }
-  /* end card */
-  .reel-end {
-    flex: none;
     display: flex;
     align-items: center;
-    height: var(--fh);
-    padding: 0 clamp(24px, 8vw, 120px) 0 clamp(8px, 2vw, 24px);
-    scroll-snap-align: end;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 20px;
+    color: var(--bg);
+    background: var(--ink);
+    font: var(--fs-xs)/1 var(--f-mono);
   }
-  .end-links {
-    display: grid;
-    gap: clamp(24px, 3vw, 32px);
+  .frame-open span { display: none; }
+  .shot figcaption { display: grid; gap: 5px; align-content: start; }
+  .cap-n, .end-k { font: var(--fs-xs)/1.4 var(--f-mono); color: var(--mute); }
+  .shot b { font: 700 clamp(1rem, 1.45vw, 1.3rem)/1.2 var(--f-head); letter-spacing: -0.025em; }
+  .cap-t { font-size: var(--fs-sm); line-height: 1.5; color: var(--mute); }
+  .shot-link:focus-visible, .sheet-instagram:focus-visible {
+    outline: 3px solid var(--acc);
+    outline-offset: 5px;
+    border-radius: 14px;
   }
-  .reel-end a {
-    display: grid;
-    gap: 12px;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .end-k {
-    font: var(--fs-xs) / 1 var(--f-mono);
-    color: var(--c);
-  }
-  .end-h {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3em;
-    width: fit-content;
-    padding-bottom: 8px;
-    font: 700 clamp(1.75rem, 2.4vw + 0.9rem, 3rem) / 1.05 var(--f-head);
-    letter-spacing: -0.035em;
-    white-space: nowrap;
-    background: linear-gradient(var(--acc), var(--acc)) 0 100% / 0 1px no-repeat;
-    transition: background-size 0.7s var(--ease);
-  }
-  /* Instagram mark before the handle */
-  .end-h > svg {
-    flex: none;
-    width: 0.8em;
-    height: 0.8em;
-  }
-  .end-go {
-    color: var(--acc);
-    transition: transform 0.5s var(--ease);
-  }
-  .reel-end a:hover .end-h,
-  .reel-end a:focus-visible .end-h {
-    background-size: 100% 1px;
-  }
-  .reel-end a:hover .end-go,
-  .reel-end a:focus-visible .end-go {
-    transform: translate(5px, -5px);
-  }
-  .reel-end a:focus-visible {
-    outline: 2px solid var(--acc);
-    outline-offset: 6px;
-    border-radius: 4px;
-  }
-  /* Touch / non-pinned: prev/next controls under the strip */
-  .reel-nav {
+  .shot-link:is(:hover,:focus-visible) b, .sheet-instagram:is(:hover,:focus-visible) .end-h { color: var(--acc); }
+  .sheet-instagram {
     display: flex;
+    gap: clamp(10px, 1.5vw, 22px);
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-top: 8px;
-  }
-  .reel.pinned .reel-nav {
-    display: none;
-  }
-  .rn-btn {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+    padding: clamp(14px, 2.2vw, 32px);
+    background: var(--surface);
     border: 1px solid var(--line);
-    color: var(--ink);
-    background: transparent;
-    cursor: pointer;
-    transition:
-      border-color 0.25s,
-      color 0.25s,
-      opacity 0.25s,
-      transform 0.3s var(--ease);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .rn-btn:hover:not(:disabled) {
-      border-color: var(--acc);
-      color: var(--acc);
-    }
-  }
-
-  .rn-btn:active:not(:disabled) {
-    transform: scale(0.92);
-  }
-  .rn-btn:disabled {
-    opacity: 0.3;
-    cursor: default;
-  }
-  .rn-btn:focus-visible {
-    outline: 2px solid var(--acc);
-    outline-offset: 2px;
-  }
-  .rn-count {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font: var(--fs-xs) / 1 var(--f-mono);
-    color: var(--c);
-  }
-  .rn-num {
-    flex: none;
-    white-space: nowrap;
-  }
-  .rn-count b {
-    display: inline-block;
-    min-width: 2ch;
-    font-weight: 500;
+    border-radius: 16px;
     color: var(--ink);
   }
-  .rn-bar {
-    position: relative;
-    width: clamp(64px, 28vw, 160px);
-    height: 2px;
-    overflow: hidden;
-    border-radius: 2px;
-    background: var(--line);
-  }
-  .rn-bar i {
-    position: absolute;
-    inset: 0;
-    background: var(--acc);
-    transform-origin: 0 50%;
-    transition: transform 0.45s var(--ease);
-  }
-  /* dim everything except the active frame */
-  .reel:not(.pinned) .shot .frame {
-    transition: opacity 0.4s var(--ease);
-  }
-  /* dim the image only so caption contrast stays intact */
-  .reel:not(.pinned) .shot:not([data-active]) .frame {
-    opacity: 0.45;
-  }
-  /* one-time swipe hint */
-  @keyframes reel-nudge {
-    0%,
-    100% {
-      translate: 0;
+  .sheet-instagram > svg:first-child { width: clamp(24px, 3.2vw, 44px); flex: none; }
+  .sheet-instagram > svg:last-child { margin-left: auto; color: var(--acc); flex: none; }
+  .end-h { display: block; font: 700 clamp(1rem, 3vw, 2.5rem)/1.2 var(--f-head); letter-spacing: -0.035em; }
+  @media (min-width: 901px) {
+    .photo-sheet { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .shot { grid-column: span 4; }
+    .shot:first-child:nth-last-child(2), .shot:first-child:nth-last-child(2) + .shot {
+      grid-column: span 6;
     }
-    45% {
-      translate: -56px;
+    .shot:only-child figure { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 28px; }
+    .shot:only-child { grid-column: 1 / -1; }
+    .shot:only-child .frame { min-height: 480px; }
+    .frame { min-height: clamp(248px, 23vw, 336px); }
+    .photo-sheet[data-featured="true"] .shot:first-child { grid-column: span 6; grid-row: span 2; }
+    .photo-sheet[data-featured="true"] .shot:first-child :is(.shot-link, figure) { height: 100%; }
+    .photo-sheet[data-featured="true"] .shot:first-child figure { display: grid; grid-template-rows: 1fr auto; }
+    .photo-sheet[data-featured="true"] .shot:nth-child(n+2):nth-child(-n+5) { grid-column: span 3; }
+    .photo-sheet[data-featured="true"] .shot:nth-child(-n+5):not(:first-child) .frame { min-height: clamp(200px, 18vw, 270px); }
+    .photo-sheet[data-featured="true"] .shot:first-child b, .shot:only-child b {
+      font-size: clamp(1.6rem, 2.6vw, 2.4rem);
     }
-  }
-  .reel-track.nudge > li {
-    animation: reel-nudge 1.2s var(--ease) both;
+    .photo-sheet[data-featured="true"] .shot:first-child .frame-open span { display: inline; padding-left: 6px; }
   }
   @media (max-width: 900px) {
-    .reel {
-      --fh: min(52vh, 460px);
-    }
+    .shot:only-child { grid-column: 1 / -1; }
+    .shot:only-child .frame { min-height: min(110vw, 520px); }
   }
   @media (max-width: 600px) {
-    .reel {
-      /* capped by width too so the next photo peeks in */
-      --fh: min(54vh, 104vw, 420px);
-    }
-    .fl-cmd {
-      display: none;
-    }
-    .fl-chip {
-      flex: none;
-      padding: 8px 12px;
-    }
-    /* phones: one swipeable row of chips running edge to edge, faded at the right to hint at more */
-    .fl {
-      flex: 1 1 100%;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      overscroll-behavior-x: contain;
-      margin-inline: 0;
-      padding: 4px 0;
-      mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
-    }
-    .fl::-webkit-scrollbar {
-      display: none;
-    }
-    /* phones: a 2-column grid instead of the swipe strip, so every photo is visible at once */
-    .reel-track {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px 12px;
-      margin-inline: 0;
-      padding: 0;
-      overflow: visible;
-      scroll-snap-type: none;
-    }
-    .reel-track.nudge > li {
-      animation: none;
-    }
-    .shot figure {
-      width: 100%;
-    }
-    /* one shape for every tile keeps the grid rows even; the photo page shows the full frame */
-    .reel .frame {
-      height: auto;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      border-radius: 10px;
-    }
-    .reel:not(.pinned) .shot:not([data-active]) .frame {
-      opacity: 1;
-    }
-    .shot figcaption {
-      gap: 4px;
-      padding-top: 8px;
-    }
-    .shot figcaption b {
-      font-size: var(--fs-sm);
-    }
-    /* "01 · architecture" stays on one line in a narrow tile */
-    .cap-n {
-      font-size: 0.75rem;
-      white-space: nowrap;
-    }
-    .cap-t,
-    .reel .open {
-      display: none;
-    }
-    /* the Instagram link closes the grid across both columns */
-    .reel-end {
-      grid-column: 1 / -1;
-      height: auto;
-      padding: 24px 0 0;
-      border-top: 1px solid var(--line);
-    }
-    .end-h {
-      font-size: clamp(1.5rem, 6vw, 2rem);
-    }
-    /* arrow sits beside the handle instead of on its own line */
-    .reel-end a {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-    }
-    .end-k {
-      grid-column: 1 / -1;
-    }
-    .reel-nav {
-      display: none;
-    }
+    .fl-cmd { display: none; }
+    .fl-chip { padding: 8px; }
+    .frame-open { top: 8px; right: 8px; padding: 5px; }
+    .frame { border-radius: 10px; }
+    .cap-n { font-size: 0.75rem; }
+    .cap-t { font-size: 0.875rem; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .frame > img,
-    .vf {
-      transition: none;
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes sheet-enter {
+      from { opacity: 0.35; transform: translateY(10px); }
     }
-    .shot-link:hover .frame > img,
-    .shot-link:focus-visible .frame > img {
-      scale: none;
+    .photo-sheet.in .shot { animation: sheet-enter 0.45s var(--ease) backwards; }
+    .photo-sheet.in .shot:nth-child(2n) { animation-delay: 55ms; }
+    .photo-sheet.in .shot:nth-child(3n) { animation-delay: 110ms; }
+    .frame img { transition: transform 0.55s var(--ease); }
+    .sheet-instagram > svg:last-child { transition: transform 0.25s var(--ease); }
+    .sheet-instagram:is(:hover,:focus-visible) > svg:last-child { transform: translate(3px, -3px); }
+    @media (hover: hover) {
+      .shot-link:hover .frame img { transform: scale(1.045); }
     }
+    .shot-link:focus-visible .frame img { transform: scale(1.045); }
   }
 
   /* Photo page */
@@ -4323,28 +3952,6 @@
   }
   html[data-js] [data-line].in {
     scale: 1 1;
-  }
-
-  /* photos fade in from greyscale */
-  html[data-js] .shot img {
-    filter: grayscale(1) brightness(1.25) contrast(0.85);
-    transition:
-      filter 1.6s ease 0.25s,
-      scale 0.9s var(--ease);
-  }
-  html[data-js] .shot.in img {
-    filter: none;
-  }
-  html[data-js] .shot figcaption {
-    opacity: 0;
-    translate: 0 12px;
-    transition:
-      opacity 0.7s var(--ease) 0.35s,
-      translate 0.7s var(--ease) 0.35s;
-  }
-  html[data-js] .shot.in figcaption {
-    opacity: 1;
-    translate: none;
   }
 
   html[data-js] [data-pop] {

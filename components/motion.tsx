@@ -13,7 +13,7 @@ type Scenes = typeof import("@/lib/motion-scenes");
 type EnterScene = Parameters<Scenes["enter"]>[0];
 type ScrubScene = Parameters<Scenes["attach"]>[0];
 
-const SCRUB_SCENES = ["graph", "statement", "photos", "marquee"];
+const SCRUB_SCENES = ["graph", "statement", "marquee"];
 // Pointer movement alone should not download GSAP; only deliberate interaction or scroll does.
 const INTENT_EVENTS = ["pointerdown", "touchstart", "keydown", "wheel", "scroll"] as const;
 
@@ -59,8 +59,11 @@ export function Motion() {
       settleTimer = window.setTimeout(done, 250);
     };
 
-    const stopListeningForIntent = () =>
+    const editor = document.querySelector<HTMLElement>(".hero .code");
+    const stopListeningForIntent = () => {
       INTENT_EVENTS.forEach((type) => window.removeEventListener(type, requestScenes));
+      editor?.removeEventListener("pointerenter", requestScenes);
+    };
 
     function requestScenes() {
       if (requested || lightweightMobile) return;
@@ -85,6 +88,7 @@ export function Motion() {
         });
     }
     if (!lightweightMobile) {
+      editor?.addEventListener("pointerenter", requestScenes, { passive: true });
       INTENT_EVENTS.forEach((type) => window.addEventListener(type, requestScenes, { passive: true }));
     }
 

@@ -85,6 +85,7 @@ export function Hero() {
               </span>
             </div>
             <pre className="code" aria-hidden="true">
+              <span className="code-highlight" />
               {developerTsx.map((tokens, i) => (
                 <span key={i} className="l" style={{ "--i": i } as React.CSSProperties}>
                   {tokens.map(([text, cls], j) =>

@@ -301,113 +301,7 @@ const scrubScenes = {
   },
 };
 
-/**
- * Photo reel. On wide screens it pins and vertical scroll moves the track sideways, with a counter,
- * progress bar and a bit of parallax/tilt per frame. Phones keep the native swipe strip.
- */
-function photos(reel: HTMLElement) {
-  const media = gsap.matchMedia();
-  media.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => pinReel(reel));
-  cleanup.add(() => media.revert());
-}
-
-function pinReel(reel: HTMLElement) {
-  const track = reel.querySelector<HTMLElement>(".reel-track");
-  if (!track) return;
-  const now = reel.querySelector<HTMLElement>(".reel-now");
-  const bar = reel.querySelector<HTMLElement>(".reel-bar i");
-  const controller = new AbortController();
-  reel.classList.add("pinned");
-
-  // The reel sits in a centered, max-width column. Align the final card with
-  // that column even when the viewport extends far beyond it.
-  const distance = () => Math.max(0, track.scrollWidth - track.clientWidth);
-  const visible = () => $$(".shot:not([data-hidden])", track);
-
-  const travel = gsap.to(track, {
-    x: () => -distance(),
-    ease: "none",
-    scrollTrigger: {
-      trigger: reel,
-      // centre between the 64px nav and the 28px status bar
-      start: "center center+=18",
-      end: () => `+=${distance()}`,
-      pin: true,
-      scrub: true,
-      invalidateOnRefresh: true,
-      onUpdate: (self) => {
-        if (bar) bar.style.transform = `scaleX(${self.progress})`;
-        if (now) {
-          const count = visible().length;
-          now.textContent = String(Math.min(count, Math.round(self.progress * (count - 1)) + 1)).padStart(2, "0");
-        }
-      },
-    },
-  });
-
-  // This pin is created after the page-wide triggers further down the page, so put every trigger back
-  // in page order; otherwise the ones below would be measured without the pin's extra scroll length.
-  ScrollTrigger.sort();
-
-  // The filter changed the reel's length. ScrollTrigger ignores synthetic resize events, so refresh
-  // here and jump back to the start of the pin if we're inside it.
-  const pin = travel.scrollTrigger;
-  reel.addEventListener("reel:change", () => {
-    if (!pin) return;
-    const inside = window.scrollY >= pin.start - 2;
-    ScrollTrigger.refresh();
-    if (inside) window.scrollTo({ top: pin.start, behavior: "instant" });
-  }, { signal: controller.signal });
-
-  // The browser can't scroll a pinned, transformed track to the focused photo, so move the page there.
-  track.addEventListener("focusin", (e) => {
-    const target = e.target as HTMLElement;
-    // keyboard only: a mouse click also focuses the link, and moving the page mid-click cancels it
-    if (!target.matches(":focus-visible")) return;
-    const item = target.closest<HTMLElement>(".shot, .reel-end");
-    const total = distance();
-    if (!pin || !item || total <= 0) return;
-    const left = item.getBoundingClientRect().left - track.getBoundingClientRect().left;
-    const x = Math.min(total, Math.max(0, left + item.offsetWidth / 2 - track.clientWidth / 2));
-    const progress = x / total;
-    window.scrollTo({ top: pin.start + progress * (pin.end - pin.start), behavior: "instant" });
-    travel.progress(progress);
-  }, { signal: controller.signal });
-
-  $$(".shot", track).forEach((shot) => {
-    const frame = shot.querySelector<HTMLElement>(".frame");
-    const img = frame?.querySelector<HTMLImageElement>(":scope > img");
-    if (!frame || !img) return;
-    gsap.fromTo(
-      img,
-      { xPercent: -6, scale: 1.14 },
-      {
-        xPercent: 6,
-        scale: 1.14,
-        ease: "none",
-        scrollTrigger: { trigger: shot, containerAnimation: travel, start: "left right", end: "right left", scrub: true },
-      },
-    );
-    gsap.fromTo(
-      frame,
-      { rotate: 2.5, y: 24 },
-      {
-        rotate: 0,
-        y: 0,
-        ease: "none",
-        scrollTrigger: { trigger: shot, containerAnimation: travel, start: "left right", end: "left 55%", scrub: true },
-      },
-    );
-  });
-  return () => {
-    controller.abort();
-    reel.classList.remove("pinned");
-    bar?.style.removeProperty("transform");
-  };
-}
-
-export function attach(scene: keyof typeof scrubScenes | "photos", el: HTMLElement) {
-  if (scene === "photos") return photos(el);
+export function attach(scene: keyof typeof scrubScenes, el: HTMLElement) {
   scrubScenes[scene](el);
 }
 
@@ -463,7 +357,7 @@ function velocitySkew() {
   if (!titles.length) return;
   gsap.set(titles, { transformOrigin: "0% 50%", force3D: true });
   const skewTo = gsap.quickSetter(titles, "skewY", "deg");
-  const clamp = gsap.utils.clamp(-7, 7);
+  const clamp = gsap.utils.clamp(-2, 2);
   const lean = { skew: 0 };
 
   ScrollTrigger.create({
@@ -525,10 +419,29 @@ function interactions() {
   // these use x / y / rotationY, separate from the scroll-linked yPercent / rotationX, so both combine
   const hero = document.querySelector<HTMLElement>(".hero");
   if (hero) {
+    // Follow syntax rows without moving the text or measuring on every mouse move.
+    const code = hero.querySelector<HTMLElement>(".code");
+    const highlight = code?.querySelector<HTMLElement>(".code-highlight");
+    if (code && highlight) {
+      const select = (line: HTMLElement) => {
+        gsap.to(highlight, {
+          y: line.offsetTop, height: line.offsetHeight, opacity: 1,
+          duration: 0.22, ease: "power3.out", overwrite: true,
+        });
+      };
+      for (const line of $$(".l", code)) {
+        listen(line, "pointerenter", () => select(line));
+        if (line.matches(":hover")) select(line);
+      }
+      listen(code, "pointerleave", () => {
+        gsap.to(highlight, { opacity: 0, duration: 0.18, overwrite: true });
+      });
+      off.push(() => highlight.removeAttribute("style"));
+    }
     const layers = [
       { sel: ".hero-grid", x: -26, y: -18, turn: 0 },
       { sel: ".hero-top", x: 12, y: 6, turn: 0 },
-      { sel: ".editor", x: 24, y: 16, turn: 5 },
+      { sel: ".editor", x: 12, y: 8, turn: 3 },
     ].flatMap((layer) =>
       $$(layer.sel, hero).map((el) => ({
         ...layer,
@@ -601,6 +514,5 @@ export function start(): () => void {
       "[data-scene], [data-scene] *, .hero-top, .hero-grid, .name b, .editor, .lead, .hero .cta, [data-magnetic]",
       { clearProps: "all" },
     );
-    $$(".reel.pinned").forEach((reel) => reel.classList.remove("pinned"));
   };
 }
