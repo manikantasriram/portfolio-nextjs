@@ -1,6 +1,6 @@
-import { GlassLink } from "@/components/glass";
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
 import { Download } from "lucide-react";
-import { Suspense } from "react";
 import { About } from "@/components/about";
 import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
 import { ContactForm } from "@/components/contact-form";
@@ -20,12 +20,43 @@ import { StatusBar } from "@/components/status-bar";
 import { contact } from "@/lib/content";
 import { site } from "@/lib/site";
 
+export const metadata: Metadata = {
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: site.name,
+    title: site.title,
+    description: site.shortDescription,
+    locale: "en_IN",
+    firstName: site.firstName,
+    lastName: site.lastName,
+    images: [
+      {
+        url: site.ogImage,
+        width: 1200,
+        height: 630,
+        alt: site.title,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.shortDescription,
+    images: [site.ogImage],
+  },
+};
+
 export default function Home() {
   return (
     <>
       <a className="skip" href="#top">
         Skip to content
       </a>
+      <JsonLd />
       <Nav />
 
       <main id="top" tabIndex={-1} className="outline-none">
@@ -33,10 +64,7 @@ export default function Home() {
         <About />
 
         <Section id="experience" comment="// git log --graph · newest first">
-          {/* separate Suspense boundary so it hydrates as its own task */}
-          <Suspense>
-            <ExperienceGraph />
-          </Suspense>
+          <ExperienceGraph />
         </Section>
 
         <Section id="projects" comment="// a shipped Windows app and its website · plus React + Python full stack builds with demo logins">
@@ -78,9 +106,8 @@ export default function Home() {
               </p>
             </div>
             <div className="cta" data-stagger="">
-              <GlassLink
+              <a
                 className="btn main"
-                material="tinted"
                 href={site.resume}
                 download={site.resumeFile}
                 data-item=""
@@ -92,9 +119,9 @@ export default function Home() {
                   Resume
                 </span>
                 <Download className="i-down" strokeWidth={2} aria-hidden="true" />
-              </GlassLink>
+              </a>
               {/* icon-only: the visible name lives in the tooltip, the accessible name in sr-only text */}
-              <GlassLink
+              <a
                 className="btn icon"
                 href={site.linkedin}
                 target="_blank"
@@ -105,8 +132,8 @@ export default function Home() {
               >
                 <LinkedInIcon />
                 <span className="sr-only">LinkedIn (opens in a new tab)</span>
-              </GlassLink>
-              <GlassLink
+              </a>
+              <a
                 className="btn icon"
                 href={site.github}
                 target="_blank"
@@ -117,7 +144,7 @@ export default function Home() {
               >
                 <GitHubIcon />
                 <span className="sr-only">GitHub (opens in a new tab)</span>
-              </GlassLink>
+              </a>
             </div>
           </div>
         </Section>

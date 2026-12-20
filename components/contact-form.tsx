@@ -1,11 +1,16 @@
 "use client";
 
 import { Check, LoaderCircle, Send } from "lucide-react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error" | "cooldown";
 type Field = "name" | "email" | "message";
+
+// Keep the submit control disabled until React can intercept the request.
+const subscribe = () => () => {};
+const client = () => true;
+const server = () => false;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -22,6 +27,7 @@ function check(field: Field, value: string): string {
  * The access key is public by design (it can only send to my inbox). Spam: a hidden honeypot field.
  */
 export function ContactForm() {
+  const hydrated = useSyncExternalStore(subscribe, client, server);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [lastSentAt, setLastSentAt] = useState(0);
@@ -59,10 +65,14 @@ export function ContactForm() {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         signal: timeout.signal,
+        credentials: "omit",
+        redirect: "error",
+        referrerPolicy: "no-referrer",
+        cache: "no-store",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: site.contactFormKey,
-          subject: `Portfolio message from ${String(data.get("name")).trim()}`,
+          subject: "Portfolio contact request",
           from_name: "Portfolio contact form",
           name: String(data.get("name")).trim(),
           email: String(data.get("email")).trim(),
@@ -70,7 +80,7 @@ export function ContactForm() {
         }),
       });
       const json = (await res.json()) as { success?: boolean };
-      if (!res.ok || !json.success) throw new Error("not sent");
+      if (!res.ok || json.success !== true) throw new Error("not sent");
       setStatus("sent");
       setLastSentAt(Date.now());
       form.reset();
@@ -81,22 +91,23 @@ export function ContactForm() {
     }
   }
 
-  // re-check a field when it loses focus, but only once it has an error showing
-  const onBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  // Clear corrected errors while typing so blur cannot move the submit button mid-click.
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const f = e.target.name as Field;
-    if (errors[f] !== undefined) setErrors((prev) => ({ ...prev, [f]: check(f, e.target.value) }));
+    if (!errors[f] || check(f, e.target.value)) return;
+    setErrors((prev) => ({ ...prev, [f]: undefined }));
   };
 
   const fieldProps = (f: Field) => ({
     id: `cf-${f}`,
     name: f,
-    onBlur,
+    onChange,
     "aria-invalid": errors[f] ? true : undefined,
     "aria-describedby": errors[f] ? `cf-${f}-err` : undefined,
   });
 
   return (
-    <form className="cform" onSubmit={onSubmit} noValidate aria-labelledby="cform-title">
+    <form method="post" className="cform" onSubmit={onSubmit} noValidate aria-labelledby="cform-title">
       <h3 id="cform-title" className="cform-title">
         Send me a message
       </h3>
@@ -143,7 +154,7 @@ export function ContactForm() {
       <input type="checkbox" name="botcheck" className="cf-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
       <div className="cf-foot">
-        <button type="submit" className="btn main" disabled={status === "sending"} aria-busy={status === "sending"}>
+        <button type="submit" className="btn main" disabled={!hydrated || status === "sending"} aria-busy={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send message"}
           {status === "sending" ? (
             <LoaderCircle className="cf-spin" strokeWidth={2} aria-hidden="true" />

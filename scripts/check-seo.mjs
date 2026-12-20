@@ -27,6 +27,22 @@ const graphs = jsonLdScripts.flatMap((match) => {
 for (const type of ["Person", "ProfilePage", "WebSite"]) {
   assert.ok(graphs.some((node) => node["@type"] === type && node["@id"]), `Missing structured data: ${type}`);
 }
+const profile = graphs.find(node => node["@type"] === "ProfilePage");
+const person = graphs.find(node => node["@type"] === "Person");
+assert.equal(profile.mainEntity["@id"], person["@id"]);
+assert.equal(person.mainEntityOfPage["@id"], profile["@id"]);
+assert.equal(person.name, "Manikanta Sriram");
+const homeTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1];
+for (const role of ["React Developer", "Python Full Stack Developer"]) {
+  assert.ok(homeTitle.includes(role) && person.jobTitle.includes(role), `Missing portfolio role: ${role}`);
+}
+assert.ok(profile.mentions.some(work => work.codeRepository), "Missing linked project repositories");
+for (const work of profile.mentions) {
+  assert.equal(work.author["@id"], person["@id"]);
+  for (const link of [work.url, work.codeRepository].filter(Boolean)) {
+    assert.ok(html.includes(`href="${link}"`), `Project URL missing from page: ${link}`);
+  }
+}
 const ids = new Set(graphs.map((node) => node["@id"]));
 for (const node of graphs) {
   for (const field of ["mainEntity", "isPartOf", "publisher"]) {
@@ -62,17 +78,40 @@ assertMatch(licensePage, /<link[^>]+rel="canonical"[^>]+href="[^"]*\/photography
 const sitemapUrls = [...sitemap.matchAll(/<loc>(https?:\/\/[^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
 assert.ok(sitemapUrls.length >= photoUrls.length + 1, "Sitemap missing homepage or photo URLs");
 const canonicalSet = new Set();
+const titles = new Set();
+const origin = new URL(robots.match(/Sitemap:\s*(\S+)/i)[1]).origin;
+assert.ok(sitemapUrls.some(url => url.href === origin + "/"));
+for (const [, src] of sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) {
+  const image = new URL(src);
+  assert.equal(image.origin, origin);
+  assert.ok(existsSync(join(out, image.pathname)), `Missing sitemap image: ${src}`);
+}
 for (const url of sitemapUrls) {
   assert.equal(url.protocol, "https:", `Non-HTTPS sitemap URL: ${url.href}`);
+  assert.equal(url.origin, origin, "Sitemap and robots must use the same origin");
   const slugPath = url.pathname.replace(/^\/+|\/+$/g, "");
   const candidates = slugPath ? [join(slugPath, "index.html"), slugPath + ".html"] : ["index.html"];
   const exported = candidates.find((candidate) => existsSync(join(out, candidate)));
   assert.ok(exported, `Sitemap URL has no exported HTML: ${url.href}`);
   const page = read(exported);
+  const title = page.match(/<title>([^<]+)<\/title>/i)?.[1];
+  assert.ok(title && !titles.has(title), `Missing or duplicate title: ${url.href}`);
+  titles.add(title);
+  assert.equal(page.match(/property="og:title" content="([^"]+)"/i)?.[1], title);
+  assert.equal(page.match(/name="twitter:title" content="([^"]+)"/i)?.[1], title);
+  assert.equal(new URL(page.match(/property="og:url" content="([^"]+)"/i)?.[1]).href, url.href);
+  if (url.pathname !== "/") {
+    assert.ok(!page.includes('"@type":"ProfilePage"'), `Profile schema leaked onto ${url.href}`);
+  }
   assert.ok(!/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(page), `Sitemap includes noindex page: ${url.href}`);
   const canonical = page.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i)?.[1];
   assert.ok(canonical, `Missing canonical: ${url.href}`);
-  assert.equal(new URL(canonical).pathname.replace(/\/$/, ""), url.pathname.replace(/\/$/, ""), `Canonical path mismatch: ${url.href}`);
+  assert.equal(new URL(canonical).href, url.href, `Canonical mismatch: ${url.href}`);
+  const preview = page.match(/property="og:image" content="([^"]+)"/i)?.[1];
+  assert.ok(preview, `Missing social preview: ${url.href}`);
+  const social = new URL(preview);
+  assert.equal(social.origin, origin);
+  assert.ok(existsSync(join(out, social.pathname)), `Missing social preview: ${social}`);
   assert.ok(!canonicalSet.has(canonical), `Duplicate canonical: ${canonical}`);
   canonicalSet.add(canonical);
   for (const [label, pattern] of [

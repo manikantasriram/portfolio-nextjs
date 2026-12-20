@@ -1,6 +1,6 @@
+import { OrbitToggle } from "./orbit-toggle";
 import { ArrowDown, ArrowDownRight, Download } from "lucide-react";
 import { HeroBackdrop, ReactAtom } from "@/components/hero-backdrop";
-import { GlassLink } from "@/components/glass";
 import { HeroDecor } from "@/components/hero-decor";
 import { hero } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -61,20 +61,20 @@ export function Hero() {
               <span className="hero-availability-compact" aria-hidden="true">Frontend / Python Full-Stack · Immediate Joiner</span>
             </div>
             <div className="cta">
-              {/* plain buttons in the first paint; drawn as liquid glass once the page is idle (glass.tsx) */}
-              <GlassLink className="btn main" material="tinted" href={site.resume} download={site.resumeFile} data-magnetic="">
+              <a className="btn main" href={site.resume} download={site.resumeFile} data-magnetic="">
                 Download resume <Download className="i-down" strokeWidth={2} aria-hidden="true" />
-              </GlassLink>
-              <GlassLink className="btn" href="#projects" data-magnetic="">
+              </a>
+              <a className="btn" href="#projects" data-magnetic="">
                 View projects <ArrowDown className="i-down" strokeWidth={2} aria-hidden="true" />
-              </GlassLink>
-              <GlassLink className="btn" href="#contact" data-magnetic="">
+              </a>
+              <a className="btn" href="#contact" data-magnetic="">
                 Get in touch <ArrowDownRight className="i-out" strokeWidth={2} aria-hidden="true" />
-              </GlassLink>
+              </a>
             </div>
           </div>
 
           <div className="editor">
+            <OrbitToggle />
             <div className="bar" aria-hidden="true">
               <i />
               <i />
