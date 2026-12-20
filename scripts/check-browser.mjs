@@ -102,7 +102,7 @@ async function check(engine) {
       route.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { success: ++attempts > 1 } }));
     await page.goto("/");
     await page.waitForFunction(() => window.__motionReady);
-    for (const width of [320, 375, 430, 640, 768, 860, 861, 1024, 1440]) {
+    for (const width of [320, 340, 375, 390, 430, 500, 640, 720, 768, 860, 861, 900, 960, 1024, 1100, 1200, 1440, 1920]) {
       await page.setViewportSize({ width, height: 800 });
       await page.evaluate(async () => {
         await document.fonts.ready;
@@ -110,6 +110,24 @@ async function check(engine) {
       });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         engine.name() + " overflow at " + width);
+      const issues = await page.evaluate(() => {
+        const failures = [];
+        const badge = document.querySelector(".hero-availability");
+        if (parseFloat(getComputedStyle(badge).fontSize) < 12) failures.push("availability size");
+        const code = document.querySelector(".code");
+        if (code.scrollWidth > code.clientWidth + 1) failures.push("code overflow");
+        const content = [...document.querySelectorAll(".name b, .lead, .editor, .hero-availability, .cta .btn")]
+          .map(el => el.getBoundingClientRect());
+        for (const sticker of document.querySelectorAll(".stk")) {
+          if (!sticker.offsetWidth) continue;
+          const s = sticker.getBoundingClientRect();
+          if (content.some(r => r.left < s.right && r.right > s.left && r.top < s.bottom && r.bottom > s.top)) {
+            failures.push(sticker.className);
+          }
+        }
+        return failures;
+      });
+      assert.deepEqual(issues, [], engine.name() + " hero layout at " + width + ": " + issues);
     }
     assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')]
       .filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.href)), []);
