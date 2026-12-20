@@ -3040,7 +3040,7 @@
     outline: 2px solid var(--acc);
     outline-offset: 2px;
   }
-  /* Two mirrored bento groups. Wide tiles pair a portrait with a side label. */
+  /* Two mirrored bento groups. Full portraits sit above a soft edge fill from the same file. */
   .photo-sheet {
     --gutter: clamp(10px, 1.25vw, 18px);
     display: grid;
@@ -3050,28 +3050,27 @@
     margin-block: 24px var(--gutter);
   }
   .shot {
-    --mat: #354558;
+    --inset: clamp(12px, 1.6vw, 24px);
     position: relative;
     min-width: 0;
     container-type: inline-size;
     border-radius: clamp(16px, 1.75vw, 26px);
     color: white;
-    background: radial-gradient(ellipse at 30% 15%, var(--mat), #101115 85%);
+    background: #18181b;
   }
-  .shot:nth-child(3n+1) { --mat: #624931; }
-  .shot:nth-child(3n+2) { --mat: #324f4c; }
   .shot:only-child { grid-column: 1 / -1; min-height: min(140vw, 650px); }
   .shot-link, .shot figure { display: grid; height: 100%; border-radius: inherit; }
-  .shot-link { padding: clamp(8px, 1vw, 14px); }
-  .shot figure { grid-template-rows: minmax(150px, 1fr) auto; }
-  .frame { position: relative; }
-  .frame img {
+  .shot-link { overflow: hidden; isolation: isolate; }
+  .shot figure { position: relative; align-items: end; }
+  .frame { z-index: -1; }
+  .frame, .frame img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
   }
+  .frame-fill { object-fit: cover; filter: blur(14px); scale: 1.16; }
+  .frame-photo { object-fit: contain; }
   @media (min-width: 901px) {
     .photo-sheet { grid-template-columns: repeat(12, minmax(0, 1fr)); }
     .shot:not(:only-child) { grid-column: span 4; }
@@ -3086,20 +3085,11 @@
       grid-column: span 3;
       grid-row: span 2;
     }
-    .photo-sheet[data-mosaic="true"] .shot:is(:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(8)) figure {
-      grid-template-columns: 52% 1fr;
-      grid-template-rows: 1fr;
-      align-items: center;
-      gap: 4px;
-    }
-    .photo-sheet[data-mosaic="true"] .frame { height: 100%; }
-    .photo-sheet[data-mosaic="true"] .shot:is(:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(8)) .cap-n {
-      position: static;
-    }
   }
   .vf {
     position: absolute;
-    inset: clamp(8px, 1vw, 14px);
+    inset: 7px;
+    z-index: 1;
     pointer-events: none;
     opacity: 0;
     filter: drop-shadow(0 1px 2px rgb(0 0 0 / 55%));
@@ -3117,20 +3107,34 @@
   .vf i:nth-child(3) { bottom: 0; right: 0; rotate: 180deg; }
   .vf i:last-child { bottom: 0; left: 0; rotate: 270deg; }
   .shot-link:is(:hover,:focus-visible) .vf, .shot:has(:popover-open) .vf { opacity: 1; }
-  .shot figcaption { padding: 6px 8px 40px; }
-  .cap-n { position: absolute; bottom: 14px; left: 14px; color: #ddd; font: 500 0.75rem/1.4 var(--f-mono); }
-  .frame-open, .caption-toggle {
+  .shot figcaption {
+    padding: 84px var(--inset) var(--inset);
+    background: linear-gradient(transparent, rgb(0 0 0 / 73%) 84px, rgb(0 0 0 / 88%));
+  }
+  .cap-n, .frame-open, .caption-toggle {
     position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 44px;
-    height: 44px;
+    top: var(--inset);
     display: grid;
     place-items: center;
-    border-radius: 50%;
+    border-radius: 24px;
+    background: rgb(0 0 0 / 72%);
     color: white;
   }
-  @container (max-width: 164px) { .cap-n span { display: none; } }
+  .cap-n {
+    left: var(--inset);
+    display: flex;
+    gap: 0.45em;
+    padding: 0 10px;
+    min-height: 32px;
+    font: 500 0.75rem/1.4 var(--f-mono);
+  }
+  .frame-open, .caption-toggle {
+    right: var(--inset);
+    width: 32px;
+    height: 32px;
+  }
+  .caption-toggle::before { content: ""; position: absolute; inset: -6px; }
+  @container (max-width: 224px) { .cap-n span { display: none; } }
   @container (min-width: 420px) { .shot-link b { font-size: 1.65rem; } }
   .shot b {
     display: block;
@@ -3196,8 +3200,7 @@
   @media (max-width: 600px) {
     .fl-cmd { display: none; }
     .fl-chip { padding: 8px; }
-    .shot figcaption { padding-inline: 3px; }
-    .cap-n { left: 10px; }
+    .shot { --inset: 10px; }
   }
   .sheet-instagram {
     display: flex;
@@ -3224,7 +3227,7 @@
     .photo-sheet.in .shot:nth-child(2n) { animation-delay: 55ms; }
     .photo-sheet.in .shot:nth-child(3n) { animation-delay: 110ms; }
     .cap-t { transition: grid-template-rows 0.3s var(--ease), margin-top 0.3s var(--ease); }
-    .vf { scale: 1.07; transition: opacity 0.25s, scale 0.42s var(--ease); }
+    .vf { scale: 0.94; transition: opacity 0.25s, scale 0.42s var(--ease); }
     .shot-link:is(:hover,:focus-visible) .vf, .shot:has(:popover-open) .vf { scale: 1; }
     .sheet-instagram > svg:last-child { transition: transform 0.25s var(--ease); }
     .sheet-instagram:is(:hover,:focus-visible) > svg:last-child { transform: translate(3px, -3px); }
