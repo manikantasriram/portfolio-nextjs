@@ -19,6 +19,9 @@ jobs:
         run: npx --yes @lhci/cli@0.18.0 collect --config=.lighthouserc.accessibility.json
       - name: Require 100 mobile accessibility
         run: npx --yes @lhci/cli@0.18.0 assert --config=.lighthouserc.accessibility.json
+      - name: Save mobile results before desktop collection resets the report directory
+        if: always() && hashFiles('.lighthouseci/*.json') != ''
+        run: mv .lighthouseci mobile-reports
       - name: Audit desktop accessibility in Chrome (three samples)
         if: success()
         run: npx --yes @lhci/cli@0.18.0 collect --config=.lighthouserc.accessibility.desktop.json
@@ -30,6 +33,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: accessibility-lighthouse-reports
-          path: .lighthouseci/
+          path: |
+            mobile-reports/
+            .lighthouseci/
           include-hidden-files: true
           retention-days: 14

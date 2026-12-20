@@ -38,6 +38,9 @@ jobs:
         run: npx --yes @lhci/cli@0.18.0 collect --config=.lighthouserc.json
       - name: Assert performance and accessibility budgets
         run: npx --yes @lhci/cli@0.18.0 assert --config=.lighthouserc.json
+      - name: Save mobile results before desktop collection resets the report directory
+        if: always() && hashFiles('.lighthouseci/*.json') != ''
+        run: mv .lighthouseci mobile-reports
       - name: Run desktop Lighthouse (three samples)
         run: npx --yes @lhci/cli@0.18.0 collect --config=.lighthouserc.desktop.json
       - name: Assert desktop performance budgets
@@ -47,7 +50,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lighthouse-reports
-          path: .lighthouseci/
+          path: |
+            mobile-reports/
+            .lighthouseci/
           if-no-files-found: warn
           include-hidden-files: true
           retention-days: 14
