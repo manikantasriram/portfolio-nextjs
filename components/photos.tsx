@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Info, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { InstagramIcon } from "@/components/brand-icons";
 import { photography } from "@/lib/content";
@@ -52,7 +52,7 @@ export function PhotoSheet() {
           } as const;
           return (
             <li key={photo.slug} className="shot">
-              <a className="shot-link" href={`/photos/${photo.slug}`}>
+              <a className="shot-link" href={`/photos/${photo.slug}`} target="_blank" rel="noopener noreferrer">
                 <figure>
                   <div className="frame" data-photo={photo.slug}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- static WebP variants */}
@@ -63,22 +63,10 @@ export function PhotoSheet() {
                     <span className="cap-n">{photo.number}<span> · {photo.tag}</span></span>
                     <span className="frame-open" aria-hidden="true"><ArrowUpRight size={18} /></span>
                     <b>{photo.title}</b>
-                    <span className="cap-t"><span>{photo.caption}</span></span>
+                    <span className="sr-only">(opens in a new tab)</span>
                   </figcaption>
                 </figure>
               </a>
-              <button type="button" className="caption-toggle" popoverTarget={`caption-${photo.slug}`}
-                aria-label={`${photo.tag} · Show caption for ${photo.title}`}>
-                <Info size={18} />
-              </button>
-              <div className="caption-panel" popover="auto" id={`caption-${photo.slug}`}
-                role="group" aria-labelledby={`title-${photo.slug}`}>
-                <button type="button" aria-label="Close caption" popoverTarget={`caption-${photo.slug}`}
-                  popoverTargetAction="hide"><X size={20} /></button>
-                <h3 id={`title-${photo.slug}`}>{photo.title}</h3>
-                <p>{photo.caption}</p>
-                <a href={`/photos/${photo.slug}`}>full size <ArrowUpRight size={16} /></a>
-              </div>
             </li>
           );
         })}

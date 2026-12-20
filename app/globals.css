@@ -3114,12 +3114,12 @@
   .vf i:nth-child(2) { top: 0; right: 0; rotate: 90deg; }
   .vf i:nth-child(3) { bottom: 0; right: 0; rotate: 180deg; }
   .vf i:last-child { bottom: 0; left: 0; rotate: 270deg; }
-  .shot-link:is(:hover,:focus-visible) .vf, .shot:has(:popover-open) .vf { opacity: 1; }
+  .shot-link:is(:hover,:focus-visible) .vf { opacity: 1; }
   .shot figcaption {
     padding: 84px var(--inset) var(--inset);
     background: linear-gradient(transparent, rgb(0 0 0 / 73%) 84px, rgb(0 0 0 / 88%));
   }
-  .cap-n, .frame-open, .caption-toggle {
+  .cap-n, .frame-open {
     position: absolute;
     top: var(--inset);
     display: grid;
@@ -3136,12 +3136,11 @@
     min-height: 32px;
     font: 500 0.75rem/1.4 var(--f-mono);
   }
-  .frame-open, .caption-toggle {
+  .frame-open {
     right: var(--inset);
     width: 32px;
     height: 32px;
   }
-  .caption-toggle::before { content: ""; position: absolute; inset: -6px; }
   @container (max-width: 224px) { .cap-n span { display: none; } }
   @container (min-width: 420px) { .shot-link b { font-size: 1.65rem; } }
   .shot b {
@@ -3152,52 +3151,12 @@
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
-  .cap-t { display: grid; grid-template-rows: 0fr; font-size: var(--fs-sm); line-height: 1.45; color: #ddd; }
-  .cap-t span { overflow: hidden; }
-  .caption-toggle:focus-visible { outline: 2px solid white; outline-offset: -5px; }
   .shot-link:focus-visible, .sheet-instagram:focus-visible {
     outline: 3px solid var(--acc);
     outline-offset: 4px;
   }
   .sheet-instagram:is(:hover,:focus-visible) .end-h { color: var(--acc); }
   .end-k { font: var(--fs-xs)/1.4 var(--f-mono); color: var(--mute); }
-  .caption-toggle, .caption-panel { display: none; }
-  .caption-panel:popover-open { display: block; }
-  @media (hover: hover) and (pointer: fine) and (min-width: 601px) {
-    .shot-link:is(:hover,:focus-visible) .cap-t { grid-template-rows: 1fr; margin-top: 8px; }
-  }
-  @media (max-width: 600px), (any-pointer: coarse), (hover: none) {
-    @supports selector(:popover-open) {
-      .frame-open { display: none; }
-      .caption-toggle { display: grid; }
-    }
-  }
-  .caption-panel {
-    position: fixed;
-    inset: auto 0 max(16px, env(safe-area-inset-bottom));
-    margin-inline: auto;
-    width: min(28rem, 92vw);
-    max-height: 80dvh;
-    overflow: auto;
-    padding: 20px 20px 10px;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: var(--bg);
-    color: var(--ink);
-    box-shadow: 0 12px 48px rgb(0 0 0 / 24%);
-  }
-  .caption-panel::backdrop { background: rgb(0 0 0 / 32%); }
-  .caption-panel h3 { font: 700 1.25rem/1.2 var(--f-head); padding-right: 32px; }
-  .caption-panel p { color: var(--mute); margin-top: 10px; }
-  .caption-panel button, .caption-panel a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 44px;
-  }
-  .caption-panel button { position: absolute; top: 8px; right: 8px; width: 44px; }
-  .caption-panel a { color: var(--acc); font: 500 var(--fs-xs)/1 var(--f-mono); }
   @media (max-width: 900px) {
     .photo-sheet[data-mosaic="true"] .shot:is(:first-child,:nth-child(6)),
     .photo-sheet:has(> :nth-child(3):last-child) .shot:first-child {
@@ -3224,19 +3183,21 @@
   .sheet-instagram > svg:last-child { margin-left: auto; color: var(--acc); flex: none; }
   .end-h { display: block; font: 700 clamp(1rem, 3vw, 2.5rem)/1.2 var(--f-head); letter-spacing: -0.035em; }
   @media (prefers-reduced-motion: no-preference) {
-    @keyframes caption-enter {
-      from { opacity: 0; transform: translateY(14px); }
-    }
-    .caption-panel:popover-open { animation: caption-enter 0.24s var(--ease); }
     @keyframes sheet-enter {
       from { opacity: 0.35; transform: scale(0.98); }
     }
     .photo-sheet.in .shot { animation: sheet-enter 0.45s var(--ease) backwards; }
     .photo-sheet.in .shot:nth-child(2n) { animation-delay: 55ms; }
     .photo-sheet.in .shot:nth-child(3n) { animation-delay: 110ms; }
-    .cap-t { transition: grid-template-rows 0.3s var(--ease), margin-top 0.3s var(--ease); }
+    .frame-photo { transition: transform 0.65s var(--ease); }
+    .shot { --pan: 2%; }
+    .shot:nth-child(even) { --pan: -2%; }
+    .shot-link:focus-visible .frame-photo { transform: translateX(var(--pan)) scale(1.08); }
+    @media (hover: hover) and (pointer: fine) {
+      .shot-link:hover .frame-photo { transform: translateX(var(--pan)) scale(1.08); }
+    }
     .vf { scale: 0.94; transition: opacity 0.25s, scale 0.42s var(--ease); }
-    .shot-link:is(:hover,:focus-visible) .vf, .shot:has(:popover-open) .vf { scale: 1; }
+    .shot-link:is(:hover,:focus-visible) .vf { scale: 1; }
     .sheet-instagram > svg:last-child { transition: transform 0.25s var(--ease); }
     .sheet-instagram:is(:hover,:focus-visible) > svg:last-child { transform: translate(3px, -3px); }
   }

@@ -37,6 +37,19 @@ async function checkMarquee(page) {
   }
 }
 
+async function openPhoto(page, touch = false) {
+  const link = page.locator(".shot-link:visible").first();
+  const original = page.url();
+  const href = await link.getAttribute("href");
+  const [tab] = await Promise.all([page.waitForEvent("popup"), touch ? link.tap() : link.click()]);
+  await tab.waitForURL(url => url.pathname === href);
+  await tab.locator(".pv-cap").waitFor();
+  assert.ok((await tab.locator(".pv-cap").innerText()).trim());
+  assert.equal(page.url(), original);
+  assert.equal(await page.locator(".shot .cap-t, .caption-panel").count(), 0);
+  return tab;
+}
+
 async function checkTouch(browser) {
   const page = await browser.newPage({
     baseURL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
@@ -68,16 +81,8 @@ async function checkTouch(browser) {
   await page.locator(".fl-chip").first().tap();
   assert.equal(await page.locator(".shot:visible").count(), Number(await page.locator(".fl-chip sup").first().innerText()));
   assert.equal(await page.locator("#skills [data-on]").count(), 0);
-  for (const tile of await page.locator(".shot").all()) {
-    assert.equal((await tile.locator(".cap-t").boundingBox()).height, 0);
-    await tile.locator(".caption-toggle").tap();
-    const panel = tile.locator(".caption-panel:popover-open");
-    await panel.waitFor();
-    assert.equal(await panel.locator("p").textContent(), await tile.locator(".cap-t").textContent());
-    assert.equal(await panel.locator("a").getAttribute("href"), await tile.locator(".shot-link").getAttribute("href"));
-    await panel.locator("button").tap();
-    await panel.waitFor({ state: "hidden" });
-  }
+  const mobilePhoto = await openPhoto(page, true);
+  await mobilePhoto.close();
   await page.setViewportSize({ width: 812, height: 375 });
   await page.tap(".burger");
   await page.tap('#menu a[href="#contact"]');
@@ -239,15 +244,16 @@ async function check(engine) {
     const tag = page.locator(".fl-chip").nth(1);
     await tag.click();
     assert.equal(await page.locator(".shot:visible").count(), Number(await tag.locator("sup").innerText()));
-    await page.locator(".shot-link:visible").first().click();
-    await page.waitForURL("**/photos/*");
-    const photo = page.url();
-    await page.waitForLoadState("networkidle");
-    await page.keyboard.press("ArrowRight");
-    await page.waitForURL(url => url.pathname.startsWith("/photos/") && url.href !== photo);
-    await page.waitForLoadState("networkidle");
-    await page.keyboard.press("Escape");
-    await page.waitForURL(url => url.pathname === "/");
+    const tab = await openPhoto(page);
+    const photo = tab.url();
+    await tab.waitForLoadState("networkidle");
+    await tab.keyboard.press("ArrowRight");
+    await tab.waitForURL(url => url.pathname.startsWith("/photos/") && url.href !== photo);
+    await tab.waitForLoadState("networkidle");
+    await tab.keyboard.press("Escape");
+    await tab.waitForURL(url => url.pathname === "/");
+    await tab.close();
+    assert.equal(await tag.getAttribute("aria-pressed"), "true");
     if (engine === chromium) {
       // Check the bento gallery before enabling reduced motion mid-session.
       await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -286,10 +292,11 @@ async function check(engine) {
       await page.locator(".fl-chip").first().click();
       await page.mouse.move(0, 0);
       for (const tile of await page.locator(".shot").all()) {
-        const caption = tile.locator(".cap-t");
-        await caption.waitFor({ state: "hidden" });
         await tile.locator(".shot-link").hover();
-        await caption.waitFor({ state: "visible" });
+        await page.waitForFunction(img => {
+          const matrix = new DOMMatrixReadOnly(getComputedStyle(img).transform);
+          return matrix.a > 1.01 && Math.abs(matrix.e) > 0.1;
+        }, await tile.locator(".frame-photo").elementHandle());
         await page.mouse.move(0, 0);
       }
       await page.locator(".sheet-instagram").click({ trial: true });
