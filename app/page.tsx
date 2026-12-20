@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
 import { Download } from "lucide-react";
 import { About } from "@/components/about";
 import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
@@ -18,12 +20,43 @@ import { StatusBar } from "@/components/status-bar";
 import { contact } from "@/lib/content";
 import { site } from "@/lib/site";
 
+export const metadata: Metadata = {
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: site.name,
+    title: site.title,
+    description: site.shortDescription,
+    locale: "en_IN",
+    firstName: site.firstName,
+    lastName: site.lastName,
+    images: [
+      {
+        url: site.ogImage,
+        width: 1200,
+        height: 630,
+        alt: site.title,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.shortDescription,
+    images: [site.ogImage],
+  },
+};
+
 export default function Home() {
   return (
     <>
       <a className="skip" href="#top">
         Skip to content
       </a>
+      <JsonLd />
       <Nav />
 
       <main id="top" tabIndex={-1} className="outline-none">

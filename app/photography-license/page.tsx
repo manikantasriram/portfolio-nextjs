@@ -6,7 +6,15 @@ export const metadata: Metadata = {
   title: `Photography Licensing | ${site.name}`,
   description: `Copyright and licensing information for original photographs by ${site.name}. Contact the photographer to request permission for reuse.`,
   alternates: { canonical: "/photography-license" },
+  twitter: {
+    card: "summary_large_image",
+    title: `Photography Licensing | ${site.name}`,
+    description: `Learn how to request permission to reuse photographs by ${site.name}.`,
+    images: [site.ogImage],
+  },
   openGraph: {
+    siteName: site.name,
+    locale: "en_IN",
     title: `Photography Licensing | ${site.name}`,
     description: `Learn how to request permission to reuse photographs by ${site.name}.`,
     url: "/photography-license",
