@@ -103,11 +103,18 @@ export function PhotoSheet() {
   }, []);
 
   const swapping = useRef(false);
+  const swapTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(swapTimer.current), []);
 
   /** Fade out, swap the set, reset to the first frame, fade back in. */
   const pick = (next: string) => {
-    if (next === tag) return;
     const track = trackRef.current;
+    window.clearTimeout(swapTimer.current);
+    if (next === tag) {
+      swapping.current = false;
+      track?.classList.remove("swapping");
+      return;
+    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // A filtered-out photo must never retain keyboard focus.
     if (track?.contains(document.activeElement)) {
@@ -121,7 +128,8 @@ export function PhotoSheet() {
     if (!track) return setTag(next);
     swapping.current = true;
     track.classList.add("swapping");
-    window.setTimeout(() => setTag(next), reduce ? 0 : 200);
+    if (reduce) setTag(next);
+    else swapTimer.current = window.setTimeout(() => setTag(next), 160);
   };
 
   useLayoutEffect(() => {
@@ -137,12 +145,13 @@ export function PhotoSheet() {
       track.style.scrollSnapType = "none";
       track.scrollLeft = 0;
     }
-    requestAnimationFrame(() => {
+    const frame = requestAnimationFrame(() => {
       track.scrollLeft = track.closest(".reel.pinned") ? track.scrollLeft : 0;
       track.style.scrollSnapType = "";
       measureActive(); // no scroll event if we're already at 0
       track.classList.remove("swapping");
     });
+    return () => cancelAnimationFrame(frame);
   }, [tag, measureActive]);
 
   let slot = 0;

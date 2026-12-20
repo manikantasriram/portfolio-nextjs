@@ -41,3 +41,7 @@ jobs:
         run: npm run build
       - name: Validate generated SEO artifacts
         run: node scripts/check-seo.mjs
+      - name: Install browsers for regression tests
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Check keyboard navigation, responsive layouts and form behavior
+        run: npm test

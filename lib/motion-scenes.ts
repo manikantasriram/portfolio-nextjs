@@ -5,6 +5,7 @@ import { SplitText } from "gsap/SplitText";
 
 gsap.defaults({ ease: "power3.out", duration: 0.9 });
 
+const cleanup = new Set<() => void>();
 const EASE_OUT = "expo.out";
 /** Where the scroll "playhead" sits in the viewport while the commit graph draws. */
 const PLAYHEAD = "62%";
@@ -212,6 +213,7 @@ function ripple(el: HTMLElement) {
   const split = SplitText.create(el, { type: "chars", tag: "span" });
   const chars = split.chars as HTMLElement[];
   const lifts = chars.map((c) => gsap.quickTo(c, "y", { duration: 0.45, ease: "power3.out" }));
+  const controller = new AbortController();
   const reach = 110;
   el.addEventListener("pointermove", (e) => {
     chars.forEach((c, i) => {
@@ -219,8 +221,12 @@ function ripple(el: HTMLElement) {
       const d = Math.abs(e.clientX - (r.left + r.width / 2));
       lifts[i](-Math.max(0, 1 - d / reach) * 0.22 * r.height);
     });
+  }, { signal: controller.signal });
+  el.addEventListener("pointerleave", () => lifts.forEach((lift) => lift(0)), { signal: controller.signal });
+  cleanup.add(() => {
+    controller.abort();
+    split.revert();
   });
-  el.addEventListener("pointerleave", () => lifts.forEach((lift) => lift(0)));
 }
 
 export function enter(scene: keyof typeof enterScenes, el: HTMLElement) {
@@ -316,11 +322,17 @@ const scrubScenes = {
  * progress bar and a bit of parallax/tilt per frame. Phones keep the native swipe strip.
  */
 function photos(reel: HTMLElement) {
-  if (!window.matchMedia("(min-width: 901px)").matches) return;
+  const media = gsap.matchMedia();
+  media.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => pinReel(reel));
+  cleanup.add(() => media.revert());
+}
+
+function pinReel(reel: HTMLElement) {
   const track = reel.querySelector<HTMLElement>(".reel-track");
   if (!track) return;
   const now = reel.querySelector<HTMLElement>(".reel-now");
   const bar = reel.querySelector<HTMLElement>(".reel-bar i");
+  const controller = new AbortController();
   reel.classList.add("pinned");
 
   const distance = () => Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
@@ -359,7 +371,7 @@ function photos(reel: HTMLElement) {
     const inside = window.scrollY >= pin.start - 2;
     ScrollTrigger.refresh();
     if (inside) window.scrollTo({ top: pin.start, behavior: "instant" });
-  });
+  }, { signal: controller.signal });
 
   // The browser can't scroll a pinned, transformed track to the focused photo, so move the page there.
   track.addEventListener("focusin", (e) => {
@@ -374,7 +386,7 @@ function photos(reel: HTMLElement) {
     const progress = x / total;
     window.scrollTo({ top: pin.start + progress * (pin.end - pin.start), behavior: "instant" });
     travel.progress(progress); // don't wait for the scrub
-  });
+  }, { signal: controller.signal });
 
   $$(".shot", track).forEach((shot) => {
     const frame = shot.querySelector<HTMLElement>(".frame");
@@ -401,6 +413,11 @@ function photos(reel: HTMLElement) {
       },
     );
   });
+  return () => {
+    controller.abort();
+    reel.classList.remove("pinned");
+    bar?.style.removeProperty("transform");
+  };
 }
 
 export function attach(scene: keyof typeof scrubScenes | "photos", el: HTMLElement) {
@@ -562,16 +579,25 @@ export function start(): () => void {
 
   // Lazy sections and web fonts both shift the layout, so re-measure when they settle.
   let timer = 0;
+  let disposed = false;
   const refresh = () => {
+    if (disposed) return;
     window.clearTimeout(timer);
     timer = window.setTimeout(() => ScrollTrigger.refresh(true), 200);
   };
+  const projects = document.getElementById("project-results");
+  const resize = new ResizeObserver(refresh);
+  if (projects) resize.observe(projects);
   document.addEventListener("contentvisibilityautostatechange", refresh, true);
   if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(refresh);
 
   return () => {
     window.clearTimeout(timer);
     document.removeEventListener("contentvisibilityautostatechange", refresh, true);
+    disposed = true;
+    resize.disconnect();
+    cleanup.forEach((dispose) => dispose());
+    cleanup.clear();
     stopInteractions();
     ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     gsap.globalTimeline.getChildren(true, true, true).forEach((tween) => tween.kill());

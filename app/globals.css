@@ -111,7 +111,7 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
+      transition: none !important;
     }
   }
   body {
@@ -445,6 +445,10 @@
     .links {
       position: absolute;
       top: 64px;
+      max-height: calc(100vh - 64px);
+      max-height: calc(100dvh - 64px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
       left: 0;
       right: 0;
       flex-direction: column;
@@ -466,8 +470,7 @@
       transform: none;
       transition:
         opacity 0.25s,
-        transform 0.25s var(--ease),
-        visibility 0s;
+        transform 0.25s var(--ease);
     }
     .links a {
       width: 100%;
@@ -2317,9 +2320,19 @@
     color: var(--mute);
     font: inherit;
     transition:
+      scale var(--press),
       color 0.2s,
       border-color 0.2s,
       background-color 0.2s;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pf-btn:active { scale: 0.97; }
+    .pf-list[data-filter] [data-cat] {
+      animation: card-enter 280ms var(--ease) backwards;
+    }
+    @keyframes card-enter {
+      from { opacity: 0.5; translate: 0 6px; }
+    }
   }
   .pf-btn span[aria-hidden] {
     color: var(--c);
@@ -4166,6 +4179,11 @@
     animation: slide-in 0.45s var(--ease) calc(0.7s + var(--i) * 60ms) backwards;
   }
 
+  @media (max-width: 640px) {
+    .name b { animation: none; }
+    .hero .cta > *, .hero .editor, .hero .code .l { animation: none; }
+  }
+
   @keyframes menu-in {
     from {
       opacity: 0;
@@ -4174,7 +4192,7 @@
   }
   @media (max-width: 860px) {
     .links[data-open="true"] li a {
-      animation: menu-in 0.4s var(--ease) calc(var(--n) * 40ms) backwards;
+      animation: menu-in 0.25s var(--ease) calc(var(--n) * 22ms) backwards;
     }
   }
 
@@ -4279,7 +4297,7 @@
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
     transition-delay: 0s !important;
   }
   html {
@@ -4325,56 +4343,6 @@
   transition: none !important;
 }
 
-/* Liquid glass (components/glass.tsx), outside any layer on purpose: the glass components bring
-   Tailwind utilities for their own sizes, and these keep the site's button geometry over them.
-   Once a button is drawn as glass the library clears its background and border; a clear-glass
-   button keeps its ink text on hover (the glass itself swells under the pointer). */
-.btn.lg-glass {
-  height: auto;
-  min-height: 48px;
-  padding: 0 24px;
-  gap: 8px;
-  font-size: var(--fs-md);
-  font-weight: 700;
-}
-.btn.lg-glass svg {
-  width: 17px;
-  height: 17px;
-}
-.btn.icon.lg-glass {
-  width: 48px;
-  height: 48px;
-  padding: 0;
-}
-.btn.icon.lg-glass svg {
-  width: 20px;
-  height: 20px;
-}
-/* clear glass sits on the plain page colour, so ink text always reads (the library would pick
-   white or black from the backdrop it last sampled, which can lag a theme switch) */
-.btn.lg-glass:not(.main),
-.btn.lg-glass:not(.main):hover {
-  color: var(--ink);
-}
-.pf-glass .pf-count {
-  color: var(--c);
-  font-weight: 500;
-}
-
-/* Compact, clearly linked availability indicator below the hero tagline. */
-.hero-availability {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  max-width: 100%;
-  margin: 10px 0 16px;
-  padding: 4px 0;
-  color: var(--ink);
-  font: 500 clamp(0.72rem, 1.2vw, 0.82rem) / 1.4 var(--f-body);
-  text-decoration: none;
-  text-underline-offset: 4px;
-}
-.hero-availability:hover { text-decoration: underline; }
 .hero-availability-dot {
   display: inline-block;
   flex: 0 0 8px;
@@ -4399,7 +4367,7 @@
   max-width: 100%;
   align-items: center;
   gap: 6px;
-  white-space: nowrap;
+  flex-wrap: nowrap;
   margin: 20px 0 16px;
   padding: 5px 10px;
   border: 1px solid rgba(74, 222, 128, 0.24);
@@ -4418,7 +4386,7 @@
   border-color: rgba(21, 128, 61, 0.24);
   color: #166534;
 }
-.hero .hero-availability:hover { text-decoration: none; }
+
 .hero .hero-availability-dot {
   background: #4ade80;
   box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.13);

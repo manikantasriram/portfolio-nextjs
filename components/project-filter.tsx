@@ -17,6 +17,8 @@ export function ProjectFilter({ categories, total, children }: Props) {
   const [filter, setFilter] = useState<ProjectCategory | "all">("all");
   const options = [{ id: "all" as const, label: "All", count: total }, ...categories];
 
+  const selected = options.find((option) => option.id === filter) ?? options[0];
+
   return (
     <>
       <div className="pfilter" role="group" aria-label="Filter projects by category">
@@ -25,6 +27,7 @@ export function ProjectFilter({ categories, total, children }: Props) {
             key={o.id}
             type="button"
             className="pf-btn"
+            aria-controls="project-results"
             aria-pressed={filter === o.id}
             onClick={() => setFilter(o.id)}
           >
@@ -36,7 +39,10 @@ export function ProjectFilter({ categories, total, children }: Props) {
           </button>
         ))}
       </div>
-      <div className="pf-list" data-filter={filter}>
+      <p className="sr-only" role="status" aria-atomic="true">
+        {selected.label} · {selected.count} of {total} projects
+      </p>
+      <div id="project-results" className="pf-list" data-filter={filter}>
         {children}
       </div>
     </>

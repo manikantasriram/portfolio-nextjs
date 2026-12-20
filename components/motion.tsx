@@ -68,6 +68,7 @@ export function Motion() {
       stopListeningForIntent();
       import("@/lib/motion-scenes")
         .then((loaded) => {
+          if (stopped) return;
           // Starting ScrollTrigger mid-scroll cancels a smooth nav jump, so wait until scrolling stops.
           whenScrollSettles(() => {
             if (stopped) return;
@@ -78,6 +79,7 @@ export function Motion() {
           });
         })
         .catch(() => {
+          if (stopped) return;
           delete root.dataset.js; // failed to load, just show everything
           delete root.dataset.lazy;
         });
@@ -135,6 +137,7 @@ export function Motion() {
       .forEach((el) => io.observe(el));
 
     const stop = () => {
+      if (stopped) return;
       stopped = true;
       window.clearTimeout(settleTimer);
       if (onSettleScroll) window.removeEventListener("scroll", onSettleScroll);
