@@ -3041,7 +3041,7 @@
     outline: 2px solid var(--acc);
     outline-offset: 2px;
   }
-  /* Two mirrored bento groups. Full portraits sit above a soft edge fill from the same file. */
+  /* Two mirrored bento groups. Frame the subject within each full-bleed crop. */
   .photo-sheet {
     --gutter: clamp(10px, 1.25vw, 18px);
     display: grid;
@@ -3070,8 +3070,15 @@
     width: 100%;
     height: 100%;
   }
-  .frame-fill { object-fit: cover; filter: blur(14px); scale: 1.16; }
-  .frame-photo { object-fit: contain; }
+  .frame-photo { object-fit: cover; }
+  .frame[data-photo="macaw"] img { object-position: center 13%; }
+  .frame[data-photo="ambedkar-statue"] img { object-position: center 26%; }
+  .frame[data-photo="raja-gopuram"] img { object-position: center 18%; }
+  .frame[data-photo="wings"] img { object-position: center 44%; }
+  .frame[data-photo="charminar"] img { object-position: center 20%; }
+  @media (max-width: 600px) {
+    .frame[data-photo="macaw"] img { object-position: center top; }
+  }
   @media (min-width: 901px) {
     .photo-sheet { grid-template-columns: repeat(12, minmax(0, 1fr)); }
     .shot:not(:only-child) { grid-column: span 4; }

@@ -53,7 +53,7 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
 ## Spacing and shape
 
-- The photo bento grid follows the same column as the heading. The 12-column layout pairs tall prints with stacked tiles. At 900px and below, two full-width prints anchor a two-column grid. The viewfinder animates independently of the uncropped image. Every tile starts with its title. Captions expand on hover or keyboard focus on desktop. On touchscreens the info button opens a caption panel with a full-size link. The marquee is 36px high with a 44px pause target. The Instagram link always follows the grid.
+- The photo bento grid follows the same column as the heading. The 12-column layout pairs tall prints with stacked tiles. At 900px and below, two full-width prints anchor a two-column grid. Photos fill each tile edge to edge. The viewfinder animates without zooming the photo. The detail page shows the complete composition. Every tile starts with its title. Captions expand on hover or keyboard focus on desktop. On touchscreens the info button opens a caption panel with a full-size link. The marquee is 36px high with a 44px pause target. The Instagram link always follows the grid.
 - Sections have 44 to 80px of padding top and bottom.
 - Gaps step through 8, 12, 16, 24, 32, 48 and 72px.
 - Radii: 16px for cards, 999px for buttons, badges and chips, 5 to 6px for small tags.
