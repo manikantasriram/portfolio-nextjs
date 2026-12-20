@@ -19,7 +19,7 @@ async function audit(page) {
 
 async function checkMarquee(page) {
   const track = page.locator(".mq-track");
-  await page.locator(".mq").scrollIntoViewIfNeeded();
+  await page.locator(".mq").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
   const x = await track.evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).m41);
   await page.waitForFunction(start => {
     const transform = getComputedStyle(document.querySelector(".mq-track")).transform;
@@ -29,7 +29,9 @@ async function checkMarquee(page) {
   assert.equal((await page.locator(".mq").boundingBox()).height, 36);
   assert.ok((await control.boundingBox()).height >= 44);
   for (const state of ["paused", "running"]) {
-    await control.click();
+    if (await page.evaluate(() => matchMedia("(pointer: coarse)").matches)) await control.tap();
+    else await control.click();
+    assert.equal(await control.isChecked(), state === "paused");
     await page.waitForFunction(expected =>
       document.querySelector(".mq-track").getAnimations()[0]?.playState === expected, state);
   }
@@ -256,17 +258,20 @@ async function check(engine) {
           return {
             fits: [...shots, footer].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
             below: shots.every(r => r.bottom <= footer.top),
-            columns: tiles.filter(tile => tile.offsetTop === tiles[0].offsetTop).length,
+            mosaic: innerWidth > 900
+              ? tiles[0].offsetHeight > tiles[2].offsetHeight * 1.5 && tiles[6].offsetHeight > tiles[7].offsetHeight * 1.5
+              : tiles[0].offsetWidth > tiles[1].offsetWidth * 1.5 && tiles[5].offsetWidth > tiles[6].offsetWidth * 1.5,
             uncropped: [...document.querySelectorAll(".frame img")].every(img => {
               const rect = img.getBoundingClientRect();
               return getComputedStyle(img).objectFit === "contain" &&
-                Math.abs(rect.width / rect.height - Number(img.getAttribute("width")) / Number(img.getAttribute("height"))) < 0.01;
+                rect.width > 0 && rect.height > 0 && getComputedStyle(img).transform === "none" &&
+                img.offsetWidth <= img.parentElement.clientWidth && img.offsetHeight <= img.parentElement.clientHeight;
             }),
             noOverlap: shots.every((a, i) => shots.slice(i + 1).every(b =>
               a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)),
           };
         });
-        assert.deepEqual(bounds, { fits: true, below: true, columns: width > 900 ? 4 : 2, uncropped: true, noOverlap: true }, "Frames at " + width);
+        assert.deepEqual(bounds, { fits: true, below: true, mosaic: true, uncropped: true, noOverlap: true }, "Frames at " + width);
       }
       for (const chip of await page.locator(".fl-chip").all()) {
         await chip.click();
