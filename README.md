@@ -137,6 +137,8 @@ The primary workflow (`.github/workflows/ci.yml`) installs dependencies with `np
 
 The browser tests intercept Web3Forms requests to exercise validation, retries, success and cooldown without sending mail. Verify inbox delivery separately before release.
 
+The site restricts third-party scripts. To keep the injected feedback toolbar out of `develop` previews, set `VERCEL_PREVIEW_FEEDBACK_ENABLED=0` in Vercel's Preview environment for the `develop` branch and redeploy. Existing preview URLs retain their original setting. See [Vercel's branch configuration](https://vercel.com/docs/vercel-toolbar/managing-toolbar#enable-or-disable-the-toolbar-for-a-specific-branch).
+
 **Deployment verification:** check the latest commit's GitHub Actions results and Vercel deployment status separately. Historical failed runs remain visible even after newer successful builds.
 
 ## Quality and verification

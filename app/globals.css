@@ -236,6 +236,7 @@
   }
   .ext {
     display: inline-block;
+    min-height: 24px;
     color: var(--acc);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -512,8 +513,7 @@
       mask-image: radial-gradient(260px circle at var(--mx) var(--my), #000, transparent 70%);
     }
   }
-  /* React sticker chips in the hero's empty space. Mobile first: phones get two corner stickers,
-     tablets three, and the full set appears only in the wide two-column hero, clear of all text. */
+  /* Place decorative chips progressively as space opens beside the heading. */
   .hero > .wrap {
     position: relative;
   }
@@ -580,7 +580,7 @@
   .stk-7 {
     --tilt: 4deg;
   }
-  /* phones: atom beside `$ whoami`, </> beside the name's second line */
+  /* Keep stickers in the open space beside the shorter second line. */
   .stk-3 {
     display: inline-flex;
     width: 32px;
@@ -594,8 +594,11 @@
   }
   .stk-1 {
     display: inline-flex;
-    top: calc(40px + 1.3 * var(--d1));
+    top: calc(1.45 * var(--d1));
     right: 4px;
+  }
+  @media (max-width: 499px) {
+    .stk-3 { display: none; }
   }
   @media (min-width: 600px) and (max-width: 899px) {
     .stk-1 {
@@ -625,7 +628,7 @@
     }
     .stk-1 {
       top: 0;
-      right: 240px;
+      right: 152px;
     }
     .stk-2 {
       top: 252px;
@@ -650,7 +653,7 @@
       right: 300px;
     }
     .stk-4 {
-      top: 300px;
+      top: 162px;
       right: 440px;
     }
     .stk-5 {
@@ -1054,11 +1057,18 @@
     font-style: italic;
   }
   @media (max-width: 560px) {
-    /* don't go below 12px; the card scrolls sideways on tiny screens instead */
+    /* Keep wrapped code aligned with its line, leaving the gutter clear. */
     .code {
       font-size: 0.75rem;
     }
+    .code .l {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      padding-inline: 2.9em 10px;
+      text-indent: -2.3em;
+    }
     .code .l::before {
+      text-indent: 0;
       width: 1.4em;
       margin-right: 0.9em;
     }
@@ -2861,7 +2871,7 @@
   }
   .orb-ic > .bd {
     border-radius: 6px;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
   }
   .orb-ic > .bd.small {
     font-size: 0.54rem;
@@ -4442,8 +4452,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 15%, transparent);
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.13);
 }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes availability-blink {
@@ -4461,7 +4471,7 @@
   align-items: center;
   gap: 6px;
   flex-wrap: nowrap;
-  margin: 20px 0 16px;
+  margin: 20px 0 0;
   padding: 5px 10px;
   border: 1px solid rgba(74, 222, 128, 0.24);
   border-radius: 999px;
@@ -4470,7 +4480,8 @@
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   color: #86efac;
-  font: 500 clamp(0.65rem, 0.9vw, 0.75rem) / 1.4 var(--font-dm-sans), sans-serif;
+  font: 500 0.75rem / 1.4 var(--f-body);
+  text-wrap: balance;
   text-decoration: none;
   cursor: default;
 }
@@ -4480,10 +4491,6 @@
   color: #166534;
 }
 
-.hero .hero-availability-dot {
-  background: #4ade80;
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.13);
-}
 [data-theme="light"] .hero .hero-availability-dot {
   background: #15803d;
   box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
@@ -4491,7 +4498,11 @@
 
 .hero .hero-availability-compact { display: none; }
 @media (max-width: 640px) {
-  .hero .hero-availability { font-size: clamp(0.54rem, 2.3vw, 0.68rem); padding-inline: 7px; gap: 5px; }
+  .hero .hero-availability { padding-inline: 7px; gap: 5px; }
   .hero .hero-availability-full { display: none; }
-  .hero .hero-availability-compact { display: inline; }
+  .hero .hero-availability-compact { display: inline; letter-spacing: -0.015em; }
+}
+@media (max-width: 350px) {
+  .hero .hero-availability { padding-inline: 6px; }
+  .hero .hero-availability-compact { letter-spacing: -0.04em; }
 }
