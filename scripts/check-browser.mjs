@@ -261,9 +261,13 @@ async function check(engine) {
             mosaic: innerWidth > 900
               ? tiles[0].offsetHeight > tiles[2].offsetHeight * 1.5 && tiles[6].offsetHeight > tiles[7].offsetHeight * 1.5
               : tiles[0].offsetWidth > tiles[1].offsetWidth * 1.5 && tiles[5].offsetWidth > tiles[6].offsetWidth * 1.5,
-            uncropped: [...document.querySelectorAll(".frame img")].every(img => {
+            uncropped: [...document.querySelectorAll(".frame-photo")].every(img => {
               const rect = img.getBoundingClientRect();
-              return getComputedStyle(img).objectFit === "contain" &&
+              const fill = img.parentElement.querySelector(".frame-fill");
+              const tile = img.closest(".shot");
+              return getComputedStyle(fill).objectFit === "cover" && fill.getAttribute("aria-hidden") === "true" &&
+                img.offsetWidth === tile.clientWidth && img.offsetHeight === tile.clientHeight &&
+                getComputedStyle(img).objectFit === "contain" &&
                 rect.width > 0 && rect.height > 0 && getComputedStyle(img).transform === "none" &&
                 img.offsetWidth <= img.parentElement.clientWidth && img.offsetHeight <= img.parentElement.clientHeight;
             }),
