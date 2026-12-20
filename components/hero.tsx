@@ -1,3 +1,4 @@
+import { OrbitToggle } from "./orbit-toggle";
 import { ArrowDown, ArrowDownRight, Download } from "lucide-react";
 import { HeroBackdrop, ReactAtom } from "@/components/hero-backdrop";
 import { HeroDecor } from "@/components/hero-decor";
@@ -73,6 +74,7 @@ export function Hero() {
           </div>
 
           <div className="editor">
+            <OrbitToggle />
             <div className="bar" aria-hidden="true">
               <i />
               <i />

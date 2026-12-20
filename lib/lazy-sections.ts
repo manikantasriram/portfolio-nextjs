@@ -5,7 +5,7 @@
  */
 
 /** Renders every section now and switches the lazy mode off for good. */
-export function renderAllSections() {
+function renderAllSections() {
   delete document.documentElement.dataset.lazy;
 }
 
@@ -13,6 +13,14 @@ export function renderAllSections() {
 function renderSectionsWhenIdle() {
   const root = document.documentElement;
   if (!root.dataset.lazy) return () => {};
+
+  // Mobile uses native content-visibility until an anchor jump requires exact offsets.
+  // Rendering every section on load competes with first paint and hydration on slower phones.
+  const phone = window.matchMedia("(max-width: 600px) and (pointer: coarse)");
+  if (phone.matches) {
+    phone.addEventListener("change", renderAllSections, { once: true });
+    return () => phone.removeEventListener("change", renderAllSections);
+  }
 
   const queue = Array.from(document.querySelectorAll<HTMLElement>(".sec, .footer"));
   const hasIdle = typeof window.requestIdleCallback === "function";
@@ -72,7 +80,7 @@ function hasArrived(target: HTMLElement) {
  * Call right before scrolling to a section. Uses a timer instead of `scrollend` because a scroll
  * that's cancelled before it moves never fires that event.
  */
-export function prepareJump(id: string) {
+function prepareJump(id: string) {
   renderAllSections();
   stopWatching();
   if (!id || id === "top") return;

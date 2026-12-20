@@ -17,7 +17,7 @@ export const contact = {
 
 export type CommitType = "feat" | "perf" | "fix";
 
-export interface Commit {
+interface Commit {
   hash: string;
   type: CommitType;
   text: string;

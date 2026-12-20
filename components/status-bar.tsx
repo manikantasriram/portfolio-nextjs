@@ -15,7 +15,9 @@ export function StatusBar() {
   useEffect(
     () =>
       subscribeScroll(({ progress }) => {
-        if (lineRef.current) lineRef.current.textContent = `Ln ${1 + Math.round(progress * 230)}, Col 1`;
+        if (!lineRef.current || window.innerWidth < 721) return;
+        const label = `Ln ${1 + Math.round(progress * 230)}, Col 1`;
+        if (lineRef.current.textContent !== label) lineRef.current.textContent = label;
       }),
     [],
   );

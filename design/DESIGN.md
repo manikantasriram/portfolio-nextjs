@@ -32,9 +32,9 @@ Labels on tinted pills (status badges, branch labels) mix their colour with `--i
 
 | Font | Use | Weights |
 | --- | --- | --- |
-| Space Grotesk | The name, section and project titles, the tagline, the About statement | 500, 700 |
+| Space Grotesk | The name, section and project titles, the tagline, the About statement | 400, 500, 600, 700 |
 | DM Sans | Body text, buttons, navigation, captions | 400, 500, 700 |
-| DM Mono | File names, `//` comments, `$` prompts, the code card, chips, the status bar | 400, 500 |
+| JetBrains Mono | File names, `//` comments, `$` prompts, the code card, chips, the status bar | 400, 500 |
 
 All three are self-hosted through `next/font`.
 
@@ -47,7 +47,7 @@ All three are self-hosted through `next/font`.
 | About statement | Space Grotesk 500, 21 to 32px, line height 1.34 |
 | Body | DM Sans 400, 17px (16px under 720px), line height 1.65 |
 | Small body | DM Sans 400, 15px, line height 1.6 |
-| Labels and code | DM Mono 400, 13 to 15px, never below 12px |
+| Labels and code | JetBrains Mono 400, 13 to 15px, never below 12px |
 
 Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
@@ -65,10 +65,16 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 - **Section header:** number and file name, a hairline rule, the title, then a `//` comment.
 - **Editor card:** 16px radius, a 42px tab bar with the file name underlined in `--acc`, syntax colours from the `--k --s --p --n --c` tokens.
 - **Commit graph:** `main` in `--acc` and the freelance branch in `--br`; each commit has a hash, a type tag and the message.
-- **Photo tags and commit filters:** DM Mono 13px chips; the selected photo tag fills with `--acc`.
+- **Photo tags and commit filters:** JetBrains Mono 13px chips; the selected photo tag fills with `--acc`.
 - **Status badges:** pill with a dot, `--ok` for live and `--warn` for in progress.
 - **Tech stack chips:** logo and name in a bordered pill.
 - **Skill logos:** overlapping 48px circles; hover or keyboard focus lifts one 4px, scales it 1.12 times, adds an `--acc` ring and shows its name.
+
+## Interaction design
+
+- The marquee uses two equal groups on a single CSS track inside a clipped viewport. A native checkbox pauses playback. GSAP adds a short speed boost on desktop. Reduced motion shows a single static list.
+- The editor defaults to code. The cube button loads an interactive React symbol on demand. React Three Fiber renders frames during rotation and resize. Anime.js drives the rotation. Browsers without WebGL2 load a separate Lottie SVG animation. Escape returns focus to the toggle.
+- The marquee, disclosure, split headings and pointer spotlight are local implementations inspired by Magic UI, Animate UI, React Bits and Aceternity UI. The scroll transitions draw on Awwwards examples. Native controls remain usable without the animation layer.
 
 ## Rules
 
@@ -80,5 +86,5 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 - Motion: things entering or answering the pointer use `--ease` (a strong ease-out); something travelling across the screen uses `--ease-move`. Interface motion stays at or under 300ms; scroll reveals and marketing moments may run longer. Nothing grows from zero: the smallest entrance scale is 0.8.
 - Buttons answer a press: `.btn` shrinks to 0.97 and the round icon buttons to 0.92, in 160ms (`--press`).
 - Hover effects apply on mouse and trackpad devices only (`@media (hover: hover) and (pointer: fine)`), so a tap on a phone never leaves a hover state or tooltip stuck on.
-- With Reduce Transparency, the blurred nav and photo bars turn solid and the liquid glass stays off. With Increase Contrast, secondary text and hairlines darken in both themes.
+- With Reduce Transparency, the blurred nav and photo bars turn solid. With Increase Contrast, secondary text and hairlines darken in both themes.
 - Links that open a new tab (LinkedIn, GitHub, the live demo, source code and Instagram) say so to screen readers.

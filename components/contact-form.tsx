@@ -1,11 +1,16 @@
 "use client";
 
 import { Check, LoaderCircle, Send } from "lucide-react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error" | "cooldown";
 type Field = "name" | "email" | "message";
+
+// Keep the submit control disabled until React can intercept the request.
+const subscribe = () => () => {};
+const client = () => true;
+const server = () => false;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -22,6 +27,7 @@ function check(field: Field, value: string): string {
  * The access key is public by design (it can only send to my inbox). Spam: a hidden honeypot field.
  */
 export function ContactForm() {
+  const hydrated = useSyncExternalStore(subscribe, client, server);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [lastSentAt, setLastSentAt] = useState(0);
@@ -97,7 +103,7 @@ export function ContactForm() {
   });
 
   return (
-    <form className="cform" onSubmit={onSubmit} noValidate aria-labelledby="cform-title">
+    <form method="post" className="cform" onSubmit={onSubmit} noValidate aria-labelledby="cform-title">
       <h3 id="cform-title" className="cform-title">
         Send me a message
       </h3>
@@ -144,7 +150,7 @@ export function ContactForm() {
       <input type="checkbox" name="botcheck" className="cf-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
       <div className="cf-foot">
-        <button type="submit" className="btn main" disabled={status === "sending"} aria-busy={status === "sending"}>
+        <button type="submit" className="btn main" disabled={!hydrated || status === "sending"} aria-busy={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send message"}
           {status === "sending" ? (
             <LoaderCircle className="cf-spin" strokeWidth={2} aria-hidden="true" />
