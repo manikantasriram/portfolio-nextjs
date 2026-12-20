@@ -39,7 +39,9 @@ The home page is composed in `app/page.tsx` from section-level components. Portf
 
 Project filters and theme switching use client-side React state. Native anchors handle navigation. The marquee scrolls in CSS, including on mobile. `components/motion.tsx` loads the GSAP scenes in `lib/motion-scenes.ts` after interaction on eligible devices.
 
-The editor starts in code view. Opening the cube control loads either `lib/orbit-three.tsx` (WebGL2 with on-demand rendering) or `lib/orbit-vector.ts` (SVG). Closing the view releases the renderer. See [interaction design](design/DESIGN.md#interaction-design) for motion preferences and keyboard behavior.
+[Frames](components/photos.tsx) uses a responsive bento grid. Two mirrored groups share a 12-column grid on desktop. At 900px and below, two full-width portraits alternate with paired tiles. Each tile uses one responsive WebP with `object-fit: cover` and subject-specific focal points. A bottom gradient keeps overlaid titles readable. Hover or keyboard focus reveals viewfinder brackets and a horizontal pan with a slight zoom. Reduced motion disables the pan and zoom. Filtered results reflow by count. Each tile opens the full photo and its caption in a new tab. Filters preserve original frame numbers. The Instagram link follows the grid in normal reading order.
+
+The editor starts in code view. On fine-pointer devices, GSAP tracks the hovered code row unless reduced motion is enabled. Opening the cube control loads either `lib/orbit-three.tsx` (WebGL2 with on-demand rendering) or `lib/orbit-vector.ts` (SVG). Closing the view releases the renderer. See [interaction design](design/DESIGN.md#interaction-design) for motion preferences and keyboard behavior.
 
 ### Routes and data flow
 
@@ -50,7 +52,7 @@ The editor starts in code view. Opening the cube control loads either `lib/orbit
 | `/photography-license` | [License page](app/photography-license/page.tsx) | Describes permitted use of the photographs |
 | `/sitemap.xml`, `/robots.txt` | [Sitemap](app/sitemap.ts) and [robots](app/robots.ts) | Publish canonical routes and crawler directives |
 
-[Root layout](app/layout.tsx) configures Space Grotesk, DM Sans and JetBrains Mono. [Shared site configuration](lib/site.ts) supplies the section order, navigation labels, profile URLs and SEO defaults. [Portfolio data](lib/content.ts) supplies the content rendered by the section components.
+[Root layout](app/layout.tsx) configures Plus Jakarta Sans for headings and body copy and JetBrains Mono for code, tags, metadata and the marquee. [Shared site configuration](lib/site.ts) supplies the section order, navigation labels, profile URLs and SEO defaults. [Portfolio data](lib/content.ts) supplies the content rendered by the section components.
 
 ## Build and test
 
