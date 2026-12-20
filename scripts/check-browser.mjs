@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { globSync } from "node:fs";
 import { once } from "node:events";
 import { chromium, firefox, webkit } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
@@ -73,10 +74,35 @@ async function checkTouch(browser) {
   await page.close();
 }
 
+// Check each exported document with its own inline script hashes.
+async function checkScriptPolicies(browser) {
+  const page = await browser.newPage({ baseURL, reducedMotion: "reduce" });
+  const violations = [];
+  await page.exposeFunction("reportPolicyViolation", (url, directive) => {
+    violations.push({ url, directive });
+  });
+  await page.addInitScript(() => {
+    document.addEventListener("securitypolicyviolation", event => {
+      window.reportPolicyViolation(location.pathname, event.effectiveDirective);
+    });
+  });
+  try {
+    for (const path of globSync("**/*.html", { cwd: "out" })) {
+      if (/^google[0-9a-f]+\.html$/.test(path)) continue;
+      await page.goto("/" + path.replaceAll("\\", "/"), { waitUntil: "networkidle" });
+      assert.equal(await page.locator('meta[http-equiv="Content-Security-Policy"]').count(), 1, path);
+      assert.deepEqual(violations, []);
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function check(engine) {
   const browser = await engine.launch(engine === chromium && process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH } : {});
   try {
+    if (engine === chromium) await checkScriptPolicies(browser);
     // Static exports must expose the complete portfolio before React starts.
     const staticPage = await browser.newPage({ baseURL, javaScriptEnabled: false });
     const response = await staticPage.goto("/");
