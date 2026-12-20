@@ -41,7 +41,6 @@ export function PhotoSheet() {
           const wide = mosaic && (i === 0 || i === 6);
           const desktop = !mosaic && visible.length < 3 ? 50 : wide ? 42 : 34;
           const mobile = visible.length === 1 || (mosaic ? i === 0 || i === 5 : visible.length === 3 && i === 0) ? 100 : 50;
-          // Share responsive candidates so the decorative edge fill reuses the selected WebP.
           const image = {
             src: `${src}-560.webp`,
             srcSet: `${src}-560.webp ${width(560)}w, ${src}-1080.webp ${width(1080)}w, /images/photos/view/${photo.slug}.webp ${photo.full.width}w`,
@@ -55,9 +54,7 @@ export function PhotoSheet() {
             <li key={photo.slug} className="shot">
               <a className="shot-link" href={`/photos/${photo.slug}`}>
                 <figure>
-                  <div className="frame">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- static WebP variants */}
-                    <img {...image} className="frame-fill" alt="" aria-hidden="true" />
+                  <div className="frame" data-photo={photo.slug}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- static WebP variants */}
                     <img {...image} className="frame-photo" alt={photo.alt} />
                   </div>
