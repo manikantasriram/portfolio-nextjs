@@ -87,7 +87,7 @@ function RoleEntry({ role, filter }: { role: Role; filter: Filter }) {
   );
 }
 
-/** Experience as a git log --graph. The animation is the "graph" scene in motion-scenes.ts. */
+/** Experience as a git log --graph. The animation is the "graph" scene in scroll-scenes.ts. */
 export function ExperienceGraph() {
   const [filter, setFilter] = useState<Filter>("all");
   const [geo, setGeo] = useState<Geometry | null>(null);

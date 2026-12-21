@@ -9,7 +9,8 @@ declare global {
   }
 }
 
-type Scenes = typeof import("@/lib/motion-scenes");
+type Scenes = ReturnType<typeof import("@/lib/motion-scenes").start>;
+type ScrollScenes = ReturnType<typeof import("@/lib/scroll-scenes").start>;
 type EnterScene = Parameters<Scenes["enter"]>[0];
 type ScrubScene = Parameters<Scenes["attach"]>[0];
 
@@ -33,11 +34,9 @@ export function Motion() {
       return;
     }
 
-    // Small touch screens use CSS reveals instead of downloading GSAP, ScrollTrigger and SplitText.
-    // Desktop retains the full scroll-driven animation system.
+    // Phones keep CSS entrances and only load scroll effects on the first scroll.
     const lightweightMobile = window.matchMedia("(max-width: 600px) and (pointer: coarse)").matches;
-    let scenes: Scenes | undefined;
-    let disposeScenes: (() => void) | undefined;
+    let scenes: Scenes | ScrollScenes | undefined;
     let requested = false;
     let stopped = false;
     const staggerTimers = new Set<ReturnType<typeof setTimeout>>();
@@ -66,18 +65,18 @@ export function Motion() {
     };
 
     function requestScenes() {
-      if (requested || lightweightMobile) return;
+      if (requested || stopped) return;
       requested = true;
       stopListeningForIntent();
-      import("@/lib/motion-scenes")
+      const load = lightweightMobile ? import("@/lib/scroll-scenes") : import("@/lib/motion-scenes");
+      load
         .then((loaded) => {
           if (stopped) return;
           // Starting ScrollTrigger mid-scroll cancels a smooth nav jump, so wait until scrolling stops.
           whenScrollSettles(() => {
             if (stopped) return;
-            disposeScenes = loaded.start();
-            scenes = loaded;
-            waiting.forEach((el) => loaded.attach(el.dataset.scene as ScrubScene, el));
+            scenes = loaded.start();
+            for (const el of waiting) scenes.attach(el.dataset.scene as ScrubScene, el);
             waiting.clear();
           });
         })
@@ -87,28 +86,24 @@ export function Motion() {
           delete root.dataset.lazy;
         });
     }
-    if (!lightweightMobile) {
+    if (lightweightMobile) {
+      window.addEventListener("scroll", requestScenes, { passive: true });
+      if (window.scrollY > 0) requestScenes();
+    } else {
       editor?.addEventListener("pointerenter", requestScenes, { passive: true });
       INTENT_EVENTS.forEach((type) => window.addEventListener(type, requestScenes, { passive: true }));
     }
 
     const reveal = (el: HTMLElement) => {
       const scene = el.dataset.scene;
-      if (lightweightMobile && scene) {
-        // Preserve readable content when the optional GSAP scenes are not installed.
-        el.classList.add("in");
-        if (scene === "graph") el.querySelectorAll(".node").forEach((node) => node.classList.add("on"));
-        if (scene === "statement") el.querySelectorAll(".w").forEach((word) => word.classList.add("on"));
-        return;
-      }
       if (scene && SCRUB_SCENES.includes(scene)) {
         // scroll-linked, needs GSAP
         if (scenes) scenes.attach(scene as ScrubScene, el);
         else {
           waiting.add(el);
-          requestScenes();
+          if (!lightweightMobile) requestScenes();
         }
-      } else if (scene && scenes) {
+      } else if (scene && scenes && "enter" in scenes) {
         scenes.enter(scene as EnterScene, el);
       } else if (el.hasAttribute("data-stagger")) {
         el.querySelectorAll<HTMLElement>("[data-item]").forEach((item, i) => {
@@ -158,7 +153,7 @@ export function Motion() {
       waiting.clear();
       staggerTimers.forEach((timer) => clearTimeout(timer));
       staggerTimers.clear();
-      disposeScenes?.();
+      scenes?.dispose();
     };
     // reduced motion switched on mid-visit: stop and show everything
     const onReduceChange = () => {

@@ -59,6 +59,21 @@ async function checkTouch(browser) {
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/");
   await page.waitForFunction(() => window.__motionReady);
+  // Keep the scroll-linked scenes separate from desktop-only entrances.
+  await page.locator(".statement").evaluate(el =>
+    scrollBy({ top: el.getBoundingClientRect().top - innerHeight * 0.55, behavior: "instant" }));
+  await page.waitForFunction(() => {
+    const lit = document.querySelectorAll(".statement .w.on").length;
+    return lit > 0 && lit < document.querySelectorAll(".statement .w").length;
+  });
+  await page.locator(".graph").evaluate(el =>
+    scrollBy({ top: el.getBoundingClientRect().top + el.offsetHeight / 2 - innerHeight * 0.62, behavior: "instant" }));
+  await page.waitForFunction(() => {
+    const line = document.querySelector(".g-line");
+    const progress = line && parseFloat(getComputedStyle(line).strokeDashoffset);
+    return progress > 0 && progress < 1 && document.querySelector(".graph .node.on");
+  });
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await page.tap(".orbit-toggle");
   await page.locator(".orbit-view:enabled").tap();
   await page.locator(".orbit-view canvas[data-engine], .orbit-view svg path").first().waitFor({ state: "attached" });
@@ -67,7 +82,15 @@ async function checkTouch(browser) {
   await checkMarquee(page);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.tap(".burger");
+  await page.waitForSelector("#menu:modal");
+  assert.ok(await page.locator("#menu").evaluate(menu =>
+    menu.scrollWidth <= menu.clientWidth && [...menu.querySelectorAll("a, button")].every(el =>
+      el.offsetHeight >= 44 && el.offsetWidth >= 44)));
+  assert.equal(await page.locator("#menu ul a").count(), 7);
+  assert.equal(await page.locator("#menu [download]").getAttribute("href"),
+    await page.locator(".hero [download]").getAttribute("href"));
   await page.tap('#menu a[href="#projects"]');
+  await page.waitForSelector("#menu", { state: "hidden" });
   await page.waitForURL("**/#projects");
   await page.waitForFunction(() => {
     const top = document.getElementById("projects").getBoundingClientRect().top;
@@ -233,6 +256,9 @@ async function check(engine) {
     await page.setViewportSize({ width: 740, height: 320 });
     await page.locator(".burger").press("Enter");
     await page.waitForSelector('#menu a[href="#about"]:focus');
+    await page.keyboard.press("Tab");
+    await page.waitForSelector('#menu a[href="#experience"]:focus');
+    if (engine === chromium) await audit(page);
     await page.keyboard.press("Escape");
     await page.waitForSelector('.burger[aria-expanded="false"]:focus');
     await page.locator(".burger").click();
@@ -271,6 +297,8 @@ async function check(engine) {
     assert.equal(attempts, 2);
 
     const company = page.locator("#experience .company-link").first();
+    const skills = await page.locator("#skills .orb-name").allTextContents();
+    assert.ok(!skills.includes("Rust") && !skills.includes("Tauri"));
     const about = await page.locator("#about").textContent();
     assert.doesNotMatch(about, /Sri Vasavi|immediate|NexusFlow/i);
     assert.match(about, /React frontend/);
