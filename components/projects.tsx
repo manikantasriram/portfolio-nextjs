@@ -84,29 +84,31 @@ function FeaturedProject() {
       </header>
 
       <div className="spot-screen" aria-hidden="true" data-item="">
-        <div className="sx-strip">
-          {STRIP.map((kind) => (
-            <span key={kind} className="sx-win" data-kind={kind}>
-              <span className="sx-bar">
-                <i />
-                <i />
-                <i />
+        <div className="spot-preview">
+          <div className="sx-strip">
+            {STRIP.map((kind) => (
+              <span key={kind} className="sx-win" data-kind={kind}>
+                <span className="sx-bar">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="sx-body">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
               </span>
-              <span className="sx-body">
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
-            </span>
-          ))}
+            ))}
+          </div>
+          <span className="sx-island">
+            {STRIP.map((kind) => (
+              <i key={kind} />
+            ))}
+            <b />
+          </span>
         </div>
-        <span className="sx-island">
-          {STRIP.map((kind) => (
-            <i key={kind} />
-          ))}
-          <b />
-        </span>
       </div>
 
       <div className="spot-body" data-item="">

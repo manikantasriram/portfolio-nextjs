@@ -1,5 +1,6 @@
+import { InstitutionLink } from "@/components/institution-link";
 import { Section } from "@/components/section";
-import { about, approach } from "@/lib/content";
+import { about, approach, education } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export function About() {
@@ -17,6 +18,9 @@ export function About() {
                 {word}{" "}
               </span>
             ))}
+          </p>
+          <p className="about-school">
+            <InstitutionLink name={education.school} href={education.website} />
           </p>
         </div>
 

@@ -81,6 +81,15 @@ async function checkTouch(browser) {
   await page.locator(".fl-chip").first().tap();
   assert.equal(await page.locator(".shot:visible").count(), Number(await page.locator(".fl-chip sup").first().innerText()));
   assert.equal(await page.locator("#skills [data-on]").count(), 0);
+  const sheet = page.locator(".photo-sheet");
+  await sheet.evaluate(el => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
+  await page.waitForFunction(() => {
+    const grid = document.querySelector(".photo-sheet");
+    return grid.scrollLeft > 0 && grid.scrollWidth - grid.clientWidth - grid.scrollLeft < 2;
+  });
+  await page.locator(".fl-chip").nth(1).tap();
+  await page.locator(".fl-chip").first().tap();
+  assert.equal(await sheet.evaluate(el => el.scrollLeft), 0);
   const mobilePhoto = await openPhoto(page, true);
   await mobilePhoto.close();
   await page.setViewportSize({ width: 812, height: 375 });
@@ -171,6 +180,18 @@ async function check(engine) {
         engine.name() + " overflow at " + width);
       const issues = await page.evaluate(() => {
         const failures = [];
+        if (innerWidth <= 600) {
+          for (const wrap of document.querySelectorAll(".wrap")) {
+            const box = wrap.getBoundingClientRect();
+            const css = getComputedStyle(wrap);
+            const left = box.left + parseFloat(css.paddingLeft);
+            const right = innerWidth - box.right + parseFloat(css.paddingRight);
+            if (Math.abs(left - right) > 1) failures.push("uneven gutters");
+          }
+          const left = selector => document.querySelector(selector).getBoundingClientRect().left;
+          if (left("#about-title") !== left(".statement")) failures.push("About alignment");
+          if (innerWidth <= 560 && left(".g-meta h3") !== left(".cl .msg")) failures.push("timeline alignment");
+        }
         const statement = getComputedStyle(document.querySelector(".statement"));
         if (parseFloat(statement.lineHeight) < 1.49 * parseFloat(statement.fontSize)) failures.push("About line spacing");
         for (const number of document.querySelectorAll(".pidx b")) {
@@ -241,6 +262,14 @@ async function check(engine) {
     await page.getByText(/Please wait 30 seconds/).waitFor();
     assert.equal(attempts, 2);
 
+    const company = page.locator("#experience .company-link").first();
+    for (const section of ["#about", "#education"]) {
+      const school = page.locator(section + " .company-link");
+      assert.equal(await school.getAttribute("class"), await company.getAttribute("class"));
+      assert.equal(await school.getAttribute("href"), "https://srivasaviengg.ac.in/");
+      assert.equal(await school.getAttribute("target"), "_blank");
+      assert.equal(await school.getAttribute("rel"), "noopener noreferrer");
+    }
     const tag = page.locator(".fl-chip").nth(1);
     await tag.click();
     assert.equal(await page.locator(".shot:visible").count(), Number(await tag.locator("sup").innerText()));
@@ -261,16 +290,21 @@ async function check(engine) {
       await page.goto("/#photos");
       await page.reload();
       await page.waitForFunction(() => window.__motionReady);
-      for (const width of [1920, 901, 768, 320, 1440]) {
+      for (const width of [1920, 901, 768, 320, 375, 390, 430, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         const bounds = await page.evaluate(() => {
+          const sheet = document.querySelector(".photo-sheet");
+          const mobile = innerWidth <= 600;
           const tiles = [...document.querySelectorAll(".shot")];
           const shots = tiles.map(el => el.getBoundingClientRect());
           const footer = document.querySelector(".sheet-instagram").getBoundingClientRect();
           return {
-            fits: [...shots, footer].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
+            fits: [sheet.getBoundingClientRect(), ...(mobile ? [] : shots), footer].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
             below: shots.every(r => r.bottom <= footer.top),
-            mosaic: innerWidth > 900
+            mosaic: mobile
+              ? sheet.scrollWidth > sheet.clientWidth && sheet.clientHeight < 500 &&
+                tiles.every(tile => tile.offsetTop === tiles[0].offsetTop)
+              : innerWidth > 900
               ? tiles[0].offsetHeight > tiles[2].offsetHeight * 1.5 && tiles[6].offsetHeight > tiles[7].offsetHeight * 1.5
               : tiles[0].offsetWidth > tiles[1].offsetWidth * 1.5 && tiles[5].offsetWidth > tiles[6].offsetWidth * 1.5,
             fullBleed: tiles.every(tile => {
@@ -295,7 +329,9 @@ async function check(engine) {
         await tile.locator(".shot-link").hover();
         await page.waitForFunction(img => {
           const matrix = new DOMMatrixReadOnly(getComputedStyle(img).transform);
-          return matrix.a > 1.01 && Math.abs(matrix.e) > 0.1;
+          return matrix.a > 1.01 && matrix.e === 0 && matrix.f === 0 &&
+            getComputedStyle(img).transformOrigin.split(" ").every((value, axis) =>
+              Math.abs(parseFloat(value) * 2 - (axis ? img.offsetHeight : img.offsetWidth)) < 1);
         }, await tile.locator(".frame-photo").elementHandle());
         await page.mouse.move(0, 0);
       }
