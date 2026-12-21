@@ -299,7 +299,7 @@ async function check(engine) {
 
     const company = page.locator("#experience .company-link").first();
     const skills = await page.locator("#skills .orb-name").allTextContents();
-    assert.ok(!skills.includes("Rust") && !skills.includes("Tauri"));
+    for (const tool of ["Rust", "Tauri", "Win32 API"]) assert.ok(!skills.includes(tool));
     const about = await page.locator("#about").textContent();
     assert.doesNotMatch(about, /Sri Vasavi|immediate|NexusFlow/i);
     assert.match(about, /React frontend/);

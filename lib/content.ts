@@ -286,9 +286,8 @@ export const skillGroups: { title: string; key: string; blurb: string; skills: S
   {
     title: "Systems, testing and DevOps",
     key: "systems_testing_devops",
-    blurb: "Native desktop code, containers, and the tests that gate every release.",
+    blurb: "Docker containers, CI pipelines, and the tests that gate every release.",
     skills: [
-      { name: "Win32 API", icon: icon("windows") },
       { name: "Docker", icon: icon("docker") },
       { name: "GitHub Actions", icon: icon("github", true) },
       { name: "Pytest", icon: icon("pytest") },
@@ -314,6 +313,7 @@ export const skillGroups: { title: string; key: string; blurb: string; skills: S
 const stackOnlyIcons: Record<string, SkillIcon> = {
   // Official marks from Devicon (MIT); Three.js from its own logo.
   Rust: icon("rust", true),
+  "Win32 API": icon("windows"),
   Tauri: icon("tauri"),
   Motion: icon("motion", true),
   Vercel: icon("vercel", true),
