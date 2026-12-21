@@ -87,8 +87,9 @@ async function checkTouch(browser) {
     menu.scrollWidth <= menu.clientWidth && [...menu.querySelectorAll("a, button")].every(el =>
       el.offsetHeight >= 44 && el.offsetWidth >= 44)));
   assert.equal(await page.locator("#menu ul a").count(), 7);
-  assert.equal(await page.locator("#menu [download]").getAttribute("href"),
-    await page.locator(".hero [download]").getAttribute("href"));
+  assert.equal(await page.locator("#menu [download]").count(), 0);
+  assert.equal(await page.locator(".hero a[download]").count(), 1);
+  assert.ok(await page.locator('#menu a[href="#top"]').isVisible());
   await page.tap('#menu a[href="#projects"]');
   await page.waitForSelector("#menu", { state: "hidden" });
   await page.waitForURL("**/#projects");
