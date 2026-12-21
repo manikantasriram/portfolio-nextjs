@@ -6,9 +6,8 @@ export const hero = {
 } as const;
 
 export const about = {
-  tenure: "3+ years of production UI · Available to join immediately",
   background:
-    "React and TypeScript developer with 3+ years of production UI experience supporting global hospitality brands at Cendyn. I also build Python REST APIs using FastAPI and PostgreSQL. I’m available to join immediately and open to frontend and Python full-stack opportunities.",
+    "I build modern web applications with React and TypeScript on the frontend and Python, FastAPI, and PostgreSQL on the backend. With 3+ years of production UI experience, I care about accessibility, performance, and maintainable code. I’m exploring opportunities in React frontend and Python full-stack engineering.",
 } as const;
 
 export const contact = {
