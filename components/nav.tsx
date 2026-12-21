@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowRight, ArrowUp, Download, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUp, Menu, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { startLazySections } from "@/lib/lazy-sections";
 import { subscribeScroll, useActiveSection } from "@/lib/scroll-store";
-import { navLinks, sectionMeta, site } from "@/lib/site";
+import { navLinks, sectionMeta } from "@/lib/site";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -132,11 +132,8 @@ export function Nav() {
                   ))}
                 </ul>
                 <div className="nav-sheet-foot">
-                  <a className="btn main" href={site.resume} download={site.resumeFile}>
-                    Download resume <Download size={18} aria-hidden="true" />
-                  </a>
-                  <a className="ib" href="#top" aria-label="Back to top" onClick={() => sheetRef.current?.close()}>
-                    <ArrowUp size={20} aria-hidden="true" />
+                  <a className="btn" href="#top" onClick={() => sheetRef.current?.close()}>
+                    Back to top <ArrowUp size={20} aria-hidden="true" />
                   </a>
                 </div>
               </>
