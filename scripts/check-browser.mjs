@@ -272,7 +272,7 @@ async function check(engine) {
 
     const company = page.locator("#experience .company-link").first();
     const about = await page.locator("#about").textContent();
-    assert.doesNotMatch(about, /Sri Vasavi|immediate/i);
+    assert.doesNotMatch(about, /Sri Vasavi|immediate|NexusFlow/i);
     assert.match(about, /React frontend/);
     assert.match(about, /Python full-stack/);
     assert.match(about, /FastAPI/);

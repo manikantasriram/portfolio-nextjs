@@ -1168,16 +1168,6 @@
     gap: clamp(32px, 6vw, 80px);
     align-items: start;
   }
-  .tenure {
-    font: var(--fs-sm) / 1.5 var(--f-mono);
-    color: var(--mute);
-    margin-bottom: 16px;
-  }
-  .tenure b {
-    color: var(--acc);
-    font-weight: 400;
-    margin-right: 4px;
-  }
   #about .hunk { margin-bottom: 12px; }
   #about .sh { margin-bottom: 20px; }
   .statement {

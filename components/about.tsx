@@ -4,12 +4,9 @@ import { site } from "@/lib/site";
 
 export function About() {
   return (
-    <Section id="about" comment="// React frontend · Python backend">
+    <Section id="about" comment="// React · TypeScript · Python · FastAPI">
       <div className="about">
         <div className="about-text">
-          <p className="tenure" data-reveal="">
-            <b aria-hidden="true">#</b> {about.tenure}
-          </p>
           {/* one span per word for the scroll highlight */}
           <p className="statement" data-scene="statement">
             {about.background.split(" ").map((word, i) => (
