@@ -3,13 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "npm run photos",
     "dev": "next dev",
+    "prebuild": "npm run photos",
     "build": "next build && node scripts/secure-export.mjs",
     "start": "node scripts/preview.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "photos": "node scripts/photo-variants.mjs",
     "tokens:check": "node scripts/check-tokens.mjs",
+    "verify": "npm run typecheck && npm run lint && npm run tokens:check && npm run build && node scripts/check-seo.mjs",
     "test": "node scripts/check-browser.mjs"
   },
   "dependencies": {

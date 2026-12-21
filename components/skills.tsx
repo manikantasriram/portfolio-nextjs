@@ -43,7 +43,7 @@ export function SkillsGrid() {
                 style={{ zIndex: group.skills.length - j }}
               >
                 <span className="orb-ic" aria-hidden="true">
-                  <SkillMark icon={s.icon} size={24} />
+                  <SkillMark icon={s.icon} />
                 </span>
                 <span className="orb-name">{s.name}</span>
               </li>

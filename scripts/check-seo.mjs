@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import sharp from "sharp";
 import { join } from "node:path";
 
@@ -81,6 +81,15 @@ assert.ok(existsSync(join(out, "og.png")), "Open Graph image missing from static
 // Validate indexable photo detail pages and their image structured data.
 const photoUrls = [...sitemap.matchAll(/<loc>(https?:\/\/[^<]+\/photos\/[^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
 assert.ok(photoUrls.length > 0, "Sitemap is missing photography detail pages");
+// The public directory ships as-is. Reject missing or orphaned portfolio assets.
+const slugs = photoUrls.map(url => url.pathname.split("/").at(-1));
+const checkFiles = (folder, names) => {
+  assert.deepEqual(readdirSync(join(out, folder)).sort(), [...new Set(names)].sort(), `Unexpected files in ${folder}`);
+};
+checkFiles("images/photos/full", slugs.map(slug => `${slug}.jpg`));
+checkFiles("images/photos/view", slugs.map(slug => `${slug}.webp`));
+checkFiles("images/photos/reel", slugs.flatMap(slug => [`${slug}-560.webp`, `${slug}-1080.webp`]));
+checkFiles("skills", [...html.matchAll(/src="\/skills\/([\w-]+\.svg)"/g)].map(match => match[1]));
 for (const url of photoUrls) {
   const slug = url.pathname.split("/").filter(Boolean).at(-1);
   const path = join("photos", slug, "index.html");

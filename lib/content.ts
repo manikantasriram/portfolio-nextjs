@@ -24,13 +24,11 @@ interface Commit {
 
 export interface Role {
   company: string;
-  website?: string;
+  website: string;
   title: string;
   dates: string;
-  /** Plain location text, or a link shown after the dates. */
-  location?: string;
-  link?: { href: string; label: string };
-  ref: { label: string; tone: "main" | "branch" };
+  location: string;
+  ref: string;
   commits: Commit[];
 }
 
@@ -41,7 +39,7 @@ export const experience: Role[] = [
     title: "Software Engineer, HTML Specialist",
     dates: "Apr 2023 – Jul 2026",
     location: "Hyderabad, India",
-    ref: { label: "main", tone: "main" },
+    ref: "main",
     commits: [
       {
         hash: "5c8e0f2",
@@ -76,7 +74,7 @@ export const experience: Role[] = [
     title: "Jr. UI/UX Designer",
     dates: "Oct 2022 – Nov 2022",
     location: "Hyderabad, India",
-    ref: { label: "ui-ux", tone: "main" },
+    ref: "ui-ux",
     commits: [
       {
         hash: "6f2b8d3",
@@ -101,7 +99,7 @@ export const experience: Role[] = [
     location: "Hyderabad, India",
     title: "Freelance Video & Motion Editor",
     dates: "Feb 2022 – Apr 2024",
-    ref: { label: "freelance", tone: "main" },
+    ref: "freelance",
     commits: [
       {
         hash: "9d4e2a1",
@@ -131,11 +129,7 @@ export interface Project {
   name: string;
   description: string;
   stack: string[];
-  /** "live" = deployed, "released" = a downloadable app, "in progress" = still being built. */
-  status?: "live" | "released" | "in progress";
-  /** Shown as a tag next to the status, e.g. how the project was built. */
-  builtWith?: string;
-  links?: { demo?: string; code?: string };
+  links: { demo: string; code: string };
   category: ProjectCategory;
   /** Shown in the card's "Architecture & engineering trade-offs" drawer. */
   tradeoffs: { challenge: string; metric: string };
@@ -153,7 +147,6 @@ export const projects: Project[] = [
     description:
       "Multi-tenant SaaS for projects, tasks and documents. React with TanStack Query, Zustand and Zod on a FastAPI, Pydantic and PostgreSQL backend, with tenant-isolated queries, Redis caching, refresh-token rotation and 89 automated tests in CI.",
     stack: ["React", "TypeScript", "TanStack Query", "FastAPI", "PostgreSQL", "Redis"],
-    status: "live",
     links: {
       demo: "https://nexusflow-manikanta.vercel.app",
       code: "https://github.com/manikantasriram/nexusflow",
@@ -171,7 +164,6 @@ export const projects: Project[] = [
     description:
       "Rooms, rate plans and bookings for hotel teams, with admin and staff roles. A React 19, TypeScript and TanStack Query frontend on a documented FastAPI and PostgreSQL REST API, with JWT auth, optimistic updates and a row-level lock that prevents double-booking.",
     stack: ["React", "TypeScript", "TanStack Query", "FastAPI", "PostgreSQL", "Docker"],
-    status: "live",
     links: {
       demo: "https://hotel-booking-manager.vercel.app",
       code: "https://github.com/manikantasriram/hotel-booking-manager",
@@ -255,14 +247,12 @@ export const approach = [
 /**
  * icon:   SVG in /public/skills
  * badge:  two-letter badge drawn in CSS
- * inline: small inline SVG mark
  */
 export type SkillIcon =
   | { kind: "icon"; file: string; invert?: boolean }
-  | { kind: "badge"; text: string; color: string; bg: string; small?: boolean }
-  | { kind: "inline"; mark: "claude" | "cursor" };
+  | { kind: "badge"; text: string; color: string; bg: string; small?: boolean };
 
-export interface Skill {
+interface Skill {
   name: string;
   icon: SkillIcon;
 }
@@ -359,7 +349,7 @@ export const education = {
  * Adding a photo: put the original in public/images/photos/full/<slug>.jpg, run `npm run photos`,
  * then add an entry here (`full` is the original's pixel size).
  */
-export interface Photo {
+interface Photo {
   slug: string;
   title: string;
   /** Used for the filter chips and the frame label. */
