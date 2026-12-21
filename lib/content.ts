@@ -6,9 +6,8 @@ export const hero = {
 } as const;
 
 export const about = {
-  tenure: "3+ years building interfaces for hospitality brands at Cendyn",
   background:
-    "I build accessible frontends with React and TypeScript. For NexusFlow, I built REST APIs in Python with FastAPI and scoped PostgreSQL queries to each organization. I’m looking for React frontend or Python full-stack developer roles.",
+    "I build modern web applications with React and TypeScript on the frontend and Python, FastAPI, and PostgreSQL on the backend. With 3+ years of production UI experience, I care about accessibility, performance, and maintainable code. I’m exploring opportunities in React frontend and Python full-stack engineering.",
 } as const;
 
 export const contact = {
