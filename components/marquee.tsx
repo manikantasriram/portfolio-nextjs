@@ -5,7 +5,7 @@ const items = [
   "3+ years · CRM & UI engineering",
 ];
 
-/** Two equal sets loop in CSS, including on phones that never load GSAP. */
+/** Two equal sets loop in CSS, even before ScrollTrigger loads. */
 export function Marquee() {
   return (
     <div className="mq" data-scene="marquee">
