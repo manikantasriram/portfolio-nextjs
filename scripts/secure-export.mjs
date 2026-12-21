@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from "node:crypto";
+import { createHash } from "node:crypto";
 import { globSync, readFileSync, writeFileSync } from "node:fs";
 
 // Next emits route-specific inline bootstrap scripts. Authorize exactly those bytes,
@@ -23,10 +23,3 @@ for (const file of globSync("out/**/*.html")) {
 }
 if (!pages) throw new Error("No exported pages found");
 console.log("Applied inline script hashes to " + pages + " pages");
-
-// Derive the ownership file location from the published profile, independent of hosting IDs.
-// Rotate the verification key on each build without committing it or logging its value.
-if (process.env.VERCEL_ENV !== "preview") {
-  const digest = createHash("sha256").update(readFileSync("out/llms.txt")).digest("hex");
-  writeFileSync(`out/indexnow-${digest}.txt`, randomBytes(24).toString("hex"));
-}
