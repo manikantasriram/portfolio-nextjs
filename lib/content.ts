@@ -288,8 +288,6 @@ export const skillGroups: { title: string; key: string; blurb: string; skills: S
     key: "systems_testing_devops",
     blurb: "Native desktop code, containers, and the tests that gate every release.",
     skills: [
-      { name: "Rust", icon: icon("rust", true) },
-      { name: "Tauri", icon: icon("tauri") },
       { name: "Win32 API", icon: icon("windows") },
       { name: "Docker", icon: icon("docker") },
       { name: "GitHub Actions", icon: icon("github", true) },
@@ -315,6 +313,8 @@ export const skillGroups: { title: string; key: string; blurb: string; skills: S
 /** Tools that appear in project stacks but not in the Skills section. */
 const stackOnlyIcons: Record<string, SkillIcon> = {
   // Official marks from Devicon (MIT); Three.js from its own logo.
+  Rust: icon("rust", true),
+  Tauri: icon("tauri"),
   Motion: icon("motion", true),
   Vercel: icon("vercel", true),
   "Three.js": icon("threejs", true),

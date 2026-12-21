@@ -73,7 +73,9 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
 ## Interaction design
 
-- The marquee uses two equal groups on a single CSS track inside a clipped viewport. A native checkbox pauses playback. GSAP adds a short speed boost on desktop. Reduced motion shows a single static list.
+- At 860px and below the navigation opens in a modal sheet. A single list of sections supplies desktop links and the numbered mobile links. The sheet scrolls independently, marks the current location and closes on Escape, section selection or a switch to desktop width.
+
+- The marquee uses two equal groups on a single CSS track inside a clipped viewport. A native checkbox pauses playback. ScrollTrigger briefly increases the speed during scrolling on mobile and desktop. Reduced motion shows a single static list.
 - The editor defaults to code. The cube button loads an interactive React symbol on demand. React Three Fiber renders frames during rotation and resize. Anime.js drives the rotation. Browsers without WebGL2 load a separate Lottie SVG animation. Escape returns focus to the toggle.
 - The marquee, disclosure, split headings and pointer spotlight are local implementations inspired by Magic UI, Animate UI, React Bits and Aceternity UI. The scroll transitions draw on Awwwards examples. Native controls remain usable without the animation layer.
 
