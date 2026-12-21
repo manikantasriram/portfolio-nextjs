@@ -752,7 +752,7 @@
     .hgrid {
       display: contents;
     }
-    .hgrid > div:first-child {
+    .hero-intro {
       grid-area: lead;
     }
     .hero .editor {
