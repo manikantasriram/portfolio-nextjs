@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { InstitutionLink } from "@/components/institution-link";
 import { PinIcon } from "@/components/pin-icon";
 import { experience, type CommitType, type Role } from "@/lib/content";
 
@@ -81,20 +81,7 @@ function RoleEntry({ role, filter }: { role: Role; filter: Filter }) {
         <span className={`ref ${lane ? "branch" : ""}`}>{role.ref.label}</span>
         <h3>
           {role.website ? (
-            <a
-              className="company-link group inline-flex max-w-full items-center gap-2 rounded-md underline-offset-4 transition-colors hover:text-[var(--acc)] hover:underline focus-visible:underline"
-              href={role.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Visit ${role.company} (opens in a new tab)`}
-            >
-              <span>{role.company}</span>
-              <ArrowUpRight
-                className="h-[0.8em] w-[0.8em] shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                strokeWidth={2}
-                aria-hidden="true"
-              />
-            </a>
+            <InstitutionLink name={role.company} href={role.website} />
           ) : (
             role.company
           )}
