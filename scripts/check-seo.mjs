@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
+import sharp from "sharp";
 import { join } from "node:path";
 
 const out = join(process.cwd(), "out");
@@ -32,6 +33,28 @@ const person = graphs.find(node => node["@type"] === "Person");
 assert.equal(profile.mainEntity["@id"], person["@id"]);
 assert.equal(person.mainEntityOfPage["@id"], profile["@id"]);
 assert.equal(person.name, "Manikanta Sriram");
+const summary = read("llms.txt");
+const portrait = graphs.find(node => node["@type"] === "ImageObject" && node["@id"] === person.image["@id"]);
+assert.ok(portrait && portrait.contentUrl, "Missing profile portrait");
+assert.equal(profile.primaryImageOfPage["@id"], portrait["@id"]);
+assert.equal(portrait.about["@id"], person["@id"]);
+assert.ok(sitemap.includes(`<image:loc>${portrait.contentUrl}</image:loc>`));
+assert.ok(html.includes(`src="${new URL(portrait.contentUrl).pathname}"`));
+assert.ok(html.includes(`property="og:image" content="${portrait.contentUrl}"`));
+assert.match(html, /name="robots" content="[^"]*max-image-preview:large/);
+const photo = await sharp(join(out, new URL(portrait.contentUrl).pathname)).metadata();
+assert.deepEqual([photo.width, photo.height, photo.format], [portrait.width, portrait.height, "webp"]);
+assert.ok(photo.width >= 1200 && photo.width === photo.height);
+const card = await sharp(join(out, "og.png")).metadata();
+assert.deepEqual([card.width, card.height, card.format], [1200, 630, "png"]);
+assert.equal(summary.split("\n")[0], `# ${person.name}`);
+assert.ok(summary.includes(person.description) && summary.includes(portrait.contentUrl));
+assert.deepEqual(person.sameAs.map(url => new URL(url).hostname), ["www.linkedin.com", "github.com", "www.instagram.com"]);
+for (const url of person.sameAs) {
+  const tag = html.match(/<a\s[^>]*>/g).find(a => a.includes(`href="${url}"`));
+  assert.ok(tag?.includes('rel="noopener noreferrer me"') && summary.includes(`(${url})`), `Inconsistent social link: ${url}`);
+}
+assert.ok(summary.includes(`(${person.url})`));
 const homeTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1];
 for (const role of ["React Developer", "Python Full Stack Developer"]) {
   assert.ok(homeTitle.includes(role) && person.jobTitle.includes(role), `Missing portfolio role: ${role}`);
@@ -45,7 +68,7 @@ for (const work of profile.mentions) {
 }
 const ids = new Set(graphs.map((node) => node["@id"]));
 for (const node of graphs) {
-  for (const field of ["mainEntity", "isPartOf", "publisher"]) {
+  for (const field of ["mainEntity", "isPartOf", "publisher", "author", "image", "about", "primaryImageOfPage"]) {
     const ref = node[field]?.["@id"];
     if (ref) assert.ok(ids.has(ref), `Broken JSON-LD reference: ${field} -> ${ref}`);
   }
@@ -68,7 +91,7 @@ for (const url of photoUrls) {
   const scripts = [...page.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
   assert.ok(scripts.some((match) => {
     const data = JSON.parse(match[1]);
-    return data["@type"] === "ImageObject" && data.contentUrl && data.creator?.name && data.license?.endsWith("/photography-license") && data.acquireLicensePage?.endsWith("/photography-license");
+    return data["@type"] === "ImageObject" && data.contentUrl && data.creator?.name === person.name && data.creator["@id"] === person["@id"] && data.license?.endsWith("/photography-license") && data.acquireLicensePage?.endsWith("/photography-license");
   }), `Missing ImageObject schema for ${slug}`);
 }
 // Verify every sitemap URL resolves to an exported page with crawlable metadata.
@@ -124,4 +147,4 @@ for (const url of sitemapUrls) {
 }
 assertMatch(robots, /User-agent:\s*\*/i, "Robots.txt missing wildcard crawler rule");
 assertMatch(robots, /Allow:\s*\//i, "Robots.txt missing crawl allowance");
-console.log(`Static SEO checks passed: homepage metadata, structured data, sitemap, robots, OG image, and ${photoUrls.length} photography pages.`);
+console.log(`Static SEO checks passed: profile, linked accounts, llms.txt, sitemap, robots, portrait, sharing card, and ${photoUrls.length} photography pages.`);

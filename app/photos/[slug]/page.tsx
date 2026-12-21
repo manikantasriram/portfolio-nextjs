@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { InstagramIcon } from "@/components/brand-icons";
 import { PhotoKeys } from "@/components/photo-keys";
 import { photography } from "@/lib/content";
-import { site } from "@/lib/site";
+import { personId, site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -69,7 +69,7 @@ export default async function PhotoPage({ params }: Params) {
     width: p.full.width,
     height: p.full.height,
     encodingFormat: "image/jpeg",
-    creator: { "@type": "Person", name: site.name, url: site.url },
+    creator: { "@type": "Person", "@id": personId, name: site.name, url: `${site.url}/` },
     creditText: site.name,
     copyrightNotice: `© ${site.name}`,
     license: `${site.url}/photography-license`,

@@ -75,7 +75,7 @@ export function PhotoSheet() {
           );
         })}
       </ul>
-      <a className="sheet-instagram" href={instagram.url} target="_blank" rel="noopener noreferrer me">
+      <a className="sheet-instagram" href={instagram.url} aria-label={`More on Instagram · @${instagram.handle} · Photography by Manikanta Sriram (opens in a new tab)`} target="_blank" rel="noopener noreferrer me">
         <span className="insta-mark"><InstagramIcon /></span>
         <span className="insta-identity">
           <span className="end-k">more on Instagram</span>
