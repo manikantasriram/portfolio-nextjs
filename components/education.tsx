@@ -1,3 +1,4 @@
+import { InstitutionLink } from "@/components/institution-link";
 import { PinIcon } from "@/components/pin-icon";
 import { education } from "@/lib/content";
 
@@ -9,7 +10,7 @@ export function Education() {
         <time>{education.dates}</time>
       </p>
       <div>
-        <h3>{education.school}</h3>
+        <h3><InstitutionLink name={education.school} href={education.website} /></h3>
         <h4>{education.degree}</h4>
         <p className="meta">
           <span className="loc">
