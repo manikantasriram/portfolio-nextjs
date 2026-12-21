@@ -49,7 +49,7 @@ export function Hero() {
         </div>
 
         <div className="hgrid">
-          <div>
+          <div className="hero-intro">
             <p className="lead">
               <span>
                 {first} <span className="mark">{marked}</span> {last}
