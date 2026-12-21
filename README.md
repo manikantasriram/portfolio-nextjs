@@ -68,19 +68,16 @@ The [IndexNow route](app/indexnow.txt/route.ts) exports a public ownership key f
 Run these commands from the repository root. Rebuild after source changes because the browser tests serve files from `out/` on an ephemeral port.
 
 ```bash
-npm run typecheck
-npm run lint
-npm run tokens:check
-npm run build
-node scripts/check-seo.mjs
+npm run verify
 npx playwright install chromium firefox webkit
 npm test
 node scripts/measure-bundle.mjs
 ```
 
+- **Verification** — `npm run verify` checks types, lint and design tokens, builds the static site, then validates metadata, image variants and skill icons against the exported pages.
 - **Static preview** — Run `npm start` and open [127.0.0.1:4173](http://127.0.0.1:4173). The [preview server](scripts/preview.mjs) uses compression and production headers with HTTPS enforcement omitted for local HTTP.
 - **Browser coverage** — [Playwright](scripts/check-browser.mjs) exercises 18 viewport widths, keyboard navigation, touch controls, reduced motion and mocked form submissions. Chromium also runs axe accessibility checks and checks the script policy on exported pages.
-- **Bundle analysis** — `bundle-report.json` lists raw and gzip sizes for all JavaScript chunks, including deferred chunks. Use the network panel to measure what a visitor actually downloads.
+- **Bundle analysis** — The bundle script prints the ten largest chunks and total gzip size, including deferred code. It writes no report files. Use the network panel to measure what a visitor actually downloads.
 
 ## Updating content
 
@@ -97,8 +94,8 @@ node scripts/measure-bundle.mjs
 ### Add a photograph
 
 1. Place a publication-ready JPEG at `public/images/photos/full/<slug>.jpg`. Files under `public/` are accessible by URL. Remove private metadata before adding originals.
-2. Run `npm run photos`. [Sharp](scripts/photo-variants.mjs) writes 560px and 1080px high WebP previews under `reel/`, a full-resolution WebP under `view/` and the 240px profile portrait.
-3. Add the matching slug, title, tag, caption, alt text and original dimensions to `photography.photos` in [lib/content.ts](lib/content.ts). Rebuild and check the gallery, detail route and sitemap.
+2. Add the matching slug, title, tag, caption, alt text and original dimensions to `photography.photos` in [lib/content.ts](lib/content.ts).
+3. Run `npm run verify` and check the gallery, detail route and sitemap. Both `npm run dev` and `npm run build` generate [responsive WebP variants](scripts/photo-variants.mjs) from the JPEGs and the full-size portrait. Only source images belong in Git. Run `npm run photos` to refresh variants during an existing development session.
 
 ### Build configuration
 
@@ -112,14 +109,11 @@ Keep the Google verification file in `public/` and its rewrite in [vercel.json](
 
 ## Branching and release workflow
 
-Two long-lived branches are maintained:
+Work on `develop` and promote validated changes to `main` for the production Vercel deployment.
 
-- **`main`** — production branch connected to the live Vercel deployment.
-- **`develop`** — integration branch for changes before production promotion.
+[CI](.github/workflows/ci.yml) runs on pushes and pull requests to both branches. Each run installs locked dependencies, builds once, checks the export and runs the browser suite against that same build. Pushes to `develop` and manual runs also audit mobile and desktop in Chrome. The [shared Lighthouse configuration](scripts/lighthouse.json) requires three samples per device, a performance score of at least 90 and scores of 100 for accessibility, best practices and SEO. Median Largest Contentful Paint must stay within 2.5 seconds.
 
-Use pull requests for review and merge validated changes into `main`. CI runs on pushes and pull requests for both branches.
-
-The primary workflow (`.github/workflows/ci.yml`) installs dependencies with `npm ci`, then runs TypeScript, ESLint, token validation and a production build. Separate Lighthouse workflows perform performance and accessibility audits. These lab audits run against a locally served static export; results can differ from Vercel production because of hosting, compression, throttling and runner conditions. Lighthouse CI checks the median Largest Contentful Paint against a 2.5-second budget across three samples per device. The preview applies the site's response headers except for HTTPS enforcement on loopback.
+Review failures in the Actions log. Lighthouse output stays on the temporary runner. Generated reports and browser test output are ignored locally. CI and Vercel can run concurrently, so verify both statuses for the release commit.
 
 The browser tests intercept Web3Forms requests to exercise validation, retries, success and cooldown without sending mail. Verify inbox delivery separately before release.
 
@@ -130,12 +124,6 @@ The browser tests intercept Web3Forms requests to exercise validation, retries, 
 - Storage is limited by the application to the theme preference and a session flag used for photo navigation. Vercel Analytics and Speed Insights are disabled by default. Only a production build with `ENABLE_METRICS=1` includes them.
 
 The site restricts third-party scripts. To keep the injected feedback toolbar out of `develop` previews, set `VERCEL_PREVIEW_FEEDBACK_ENABLED=0` in Vercel's Preview environment for the `develop` branch and redeploy. Existing preview URLs retain their original setting. See [Vercel's branch configuration](https://vercel.com/docs/vercel-toolbar/managing-toolbar#enable-or-disable-the-toolbar-for-a-specific-branch).
-
-**Deployment verification:** check the latest commit's GitHub Actions results and Vercel deployment status separately. Historical failed runs remain visible even after newer successful builds.
-
-## Release checks
-
-[Quality gates](.github/workflows/portfolio-ci.yml) run on pull requests into either long-lived branch and pushes to `develop`. The [Lighthouse workflow](.github/workflows/portfolio-audit.yml) runs on pushes to `develop` or manual dispatch. Inspect the mobile and desktop reports alongside the [mobile](.lighthouserc.json) and [desktop](.lighthouserc.desktop.json) budgets.
 
 After deployment, confirm the deployed commit, canonical URL, résumé download, mobile marquee and photo navigation. Check the browser console for blocked resources. A passing local audit does not verify the hosted response headers.
 

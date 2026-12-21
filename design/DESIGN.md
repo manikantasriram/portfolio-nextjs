@@ -17,16 +17,15 @@ Two themes. Light mode sits on pure white and dark mode on pure black, with neut
 | `--mute` | Secondary text, captions | `#52525b` · 7.7:1 | `#a1a1aa` · 8.2:1 |
 | `--c` | Comments, hashes, labels | `#63636d` · 5.9:1 | `#8a8a93` · 6.1:1 |
 | `--acc` | Accent, links, focus ring | `#2563eb` · 5.2:1 | `#60a5fa` · 8.3:1 |
-| `--br` | Freelance branch label | `#7c3aed` · 5.7:1 | `#a78bfa` · 7.7:1 |
 | `--ok` | Live status | `#15803d` · 5.0:1 | `#4ade80` · 12.1:1 |
-| `--warn` | In-progress status | `#b45309` · 5.0:1 | `#fb923c` · 9.3:1 |
+| `--warn` | Fix commit label | `#b45309` · 5.0:1 | `#fb923c` · 9.3:1 |
 | `--re` | React cyan: JSX tags, sticker chips, component labels, the atom icon | `#0a7699` · 5.2:1 | `#61dafb` · 12.9:1 |
 | `--k` | Code keywords | `#be123c` | `#fb7185` |
 | `--s` | Code strings | `#15803d` | `#4ade80` |
 | `--p` | Code properties, JSON keys | `#1d4ed8` · 6.7:1 | `#7dd3fc` · 12.6:1 |
 | `--n` | Code numbers | `#a16207` · 4.9:1 | `#fbbf24` · 12.6:1 |
 
-Labels on tinted pills (status badges, branch labels) mix their colour with `--ink` (70 to 80 percent colour) so the text stays readable on the tint. The phone's browser bar follows the chosen theme: `#FFFFFF` in light mode, `#000000` in dark.
+Labels on tinted pills (status badges, timeline labels) mix their colour with `--ink` (70 to 80 percent colour) so the text stays readable on the tint. The phone's browser bar follows the chosen theme: `#FFFFFF` in light mode, `#000000` in dark.
 
 ## Typography
 
@@ -66,9 +65,9 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 - **Buttons:** 48px tall pills. Primary is filled with `--ink`; secondary is outlined. Text links use `--acc` with an underline that thickens on hover.
 - **Section header:** number and file name, a hairline rule, the title, then a `//` comment.
 - **Editor card:** 16px radius, a 42px tab bar with the file name underlined in `--acc`, syntax colours from the `--k --s --p --n --c` tokens.
-- **Commit graph:** `main` in `--acc` and the freelance branch in `--br`; each commit has a hash, a type tag and the message.
 - **Photo tags and commit filters:** JetBrains Mono 13px chips; the selected photo tag fills with `--acc`.
-- **Status badges:** pill with a dot, `--ok` for live and `--warn` for in progress.
+- **Commit graph** uses one accent line for all roles and tags each entry by type.
+- **Status badges** use `--ok` for live and released projects.
 - **Tech stack chips:** logo and name in a bordered pill.
 - **Skill logos:** overlapping 48px circles; hover or keyboard focus lifts one 4px, scales it 1.12 times, adds an `--acc` ring and shows its name.
 
