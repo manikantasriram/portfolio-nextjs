@@ -1,9 +1,8 @@
 "use client";
 
-import { ArrowUpRight, Heart } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useRef, useState } from "react";
 import { InstagramIcon } from "@/components/brand-icons";
-import { site } from "@/lib/site";
 import { photography } from "@/lib/content";
 
 const { intro, photos, instagram } = photography;
@@ -77,27 +76,19 @@ export function PhotoSheet() {
         })}
       </ul>
       <a className="sheet-instagram" href={instagram.url} target="_blank" rel="noopener noreferrer me">
-        <span className="insta-profile">
-          <span className="insta-avatar">
-            {/* eslint-disable-next-line @next/next/no-img-element -- shared with the About portrait */}
-            <img src={site.photo} width={80} height={80} loading="lazy" alt="" />
-          </span>
-          <span>
-            <span className="insta-label">more on Instagram</span>
-            <span className="insta-handle">@{instagram.handle}</span>
-          </span>
-        </span>
-        <span className="insta-cta">
-          <InstagramIcon /> View profile <ArrowUpRight size={17} aria-hidden="true" />
+        <span className="insta-mark"><InstagramIcon /></span>
+        <span>
+          <span className="end-k">more on Instagram</span>
+          <span className="end-h">@{instagram.handle}</span>
         </span>
         <span className="insta-prints" aria-hidden="true">
           {["charminar", "macaw", "raja-gopuram"].map(slug => (
             // eslint-disable-next-line @next/next/no-img-element -- reuse the gallery thumbnails
-            <img key={slug} src={`/images/photos/reel/${slug}-560.webp`} alt="" loading="lazy" width={120} height={150} />
+            <img key={slug} src={`/images/photos/reel/${slug}-560.webp`} alt="" loading="lazy" width={56} height={68} />
           ))}
-          <span className="insta-heart"><Heart fill="currentColor" strokeWidth={0} /></span>
         </span>
         <span className="sr-only">(opens in a new tab)</span>
+        <ArrowUpRight size={24} />
       </a>
     </>
   );
