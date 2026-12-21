@@ -372,7 +372,7 @@ export interface Photo {
 export const photography = {
   intro:
     "Away from the keyboard I shoot architecture, temples, birds and macro. It's the same eye I bring to UI: wait for the right light, look twice, and notice the detail most people walk past, from the grid in a plastic chair to a temple tower lit tier by tier. Open any frame for the full-resolution original.",
-  instagram: { handle: "travelwithmanik", url: "https://instagram.com/travelwithmanik" },
+  instagram: { handle: "travelwithmanik", url: "https://www.instagram.com/travelwithmanik/" },
   photos: [
     {
       slug: "charminar",
