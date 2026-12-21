@@ -192,6 +192,14 @@ async function check(engine) {
           if (left("#about-title") !== left(".statement")) failures.push("About alignment");
           if (innerWidth <= 560 && left(".g-meta h3") !== left(".cl .msg")) failures.push("timeline alignment");
         }
+        const centerY = selector => {
+          const box = document.querySelector(selector).getBoundingClientRect();
+          return box.top + box.height / 2;
+        };
+        const identity = centerY(".insta-identity");
+        for (const selector of [".insta-mark", ".insta-mark svg", ".sheet-instagram > svg"]) {
+          if (Math.abs(centerY(selector) - identity) > 1) failures.push("Instagram alignment " + selector);
+        }
         const statement = getComputedStyle(document.querySelector(".statement"));
         if (parseFloat(statement.lineHeight) < 1.49 * parseFloat(statement.fontSize)) failures.push("About line spacing");
         for (const number of document.querySelectorAll(".pidx b")) {
@@ -263,13 +271,16 @@ async function check(engine) {
     assert.equal(attempts, 2);
 
     const company = page.locator("#experience .company-link").first();
-    for (const section of ["#about", "#education"]) {
-      const school = page.locator(section + " .company-link");
-      assert.equal(await school.getAttribute("class"), await company.getAttribute("class"));
-      assert.equal(await school.getAttribute("href"), "https://srivasaviengg.ac.in/");
-      assert.equal(await school.getAttribute("target"), "_blank");
-      assert.equal(await school.getAttribute("rel"), "noopener noreferrer");
-    }
+    const about = await page.locator("#about").textContent();
+    assert.doesNotMatch(about, /Sri Vasavi|immediate/i);
+    assert.match(about, /React frontend/);
+    assert.match(about, /Python full-stack/);
+    assert.match(about, /FastAPI/);
+    const school = page.locator("#education .company-link");
+    assert.equal(await school.getAttribute("class"), await company.getAttribute("class"));
+    assert.equal(await school.getAttribute("href"), "https://srivasaviengg.ac.in/");
+    assert.equal(await school.getAttribute("target"), "_blank");
+    assert.equal(await school.getAttribute("rel"), "noopener noreferrer");
     const tag = page.locator(".fl-chip").nth(1);
     await tag.click();
     assert.equal(await page.locator(".shot:visible").count(), Number(await tag.locator("sup").innerText()));
