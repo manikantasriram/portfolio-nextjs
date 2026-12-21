@@ -61,7 +61,7 @@ The [homepage graph](components/json-ld.tsx) connects the profile, portrait and 
 
 To refresh the 1200 × 630 sharing card, install Playwright Chromium and run `npm run build`, then `node scripts/render-card.mjs`. Review `public/og.png` and rebuild before publishing.
 
-The [export script](scripts/secure-export.mjs) writes a fresh IndexNow ownership file only on Vercel production builds. For an IndexNow submission, use the SHA-256 hex digest of the full deployment ID (including `dpl_`) plus `.txt` at the site root as the key location. Submit only changed canonical URLs after the production hostname serves the new build. Deployment alone does not submit URLs.
+The [export script](scripts/secure-export.mjs) creates an IndexNow ownership file on each build except Vercel previews. For a submission, use `/indexnow-<digest>.txt` as the key location, where the digest is the SHA-256 hex of the deployed `/llms.txt` bytes. Read the current key from that file. Submit only changed canonical URLs once the production hostname serves the new build. Deployment alone does not submit URLs.
 
 ## Build and test
 
