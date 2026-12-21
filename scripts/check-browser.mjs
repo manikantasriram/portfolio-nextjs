@@ -298,6 +298,16 @@ async function check(engine) {
       // Check the bento gallery before enabling reduced motion mid-session.
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto("/");
+      await page.waitForFunction(() => window.__motionReady);
+      await page.evaluate(() => document.fonts.ready);
+      const heroGap = () => page.evaluate(() =>
+        document.querySelector(".cta").getBoundingClientRect().top -
+        document.querySelector(".hero-availability").getBoundingClientRect().bottom);
+      const initialGap = await heroGap();
+      await page.evaluate(() => window.scrollTo({ top: document.querySelector(".hero").offsetHeight * 0.5, behavior: "instant" }));
+      await page.waitForTimeout(700);
+      assert.ok(initialGap > 0 && Math.abs(await heroGap() - initialGap) < 1, "Hero badge and buttons keep their gap while scrolling");
       await page.goto("/#photos");
       await page.reload();
       await page.waitForFunction(() => window.__motionReady);

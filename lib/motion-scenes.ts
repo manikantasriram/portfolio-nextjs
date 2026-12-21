@@ -342,11 +342,11 @@ function heroExit() {
     ease: "none",
     scrollTrigger: leave,
   });
-  gsap.to($$(".lead, .hero .cta", hero), {
+  // Move the copy, status badge and actions together to preserve their spacing.
+  gsap.to($$(".hero-intro", hero), {
     y: -40,
     opacity: 0.2,
     ease: "none",
-    stagger: 0.05,
     scrollTrigger: { ...leave, end: "70% top" },
   });
 }
@@ -528,7 +528,7 @@ export function start(): () => void {
     ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     gsap.globalTimeline.getChildren(true, true, true).forEach((tween) => tween.kill());
     gsap.set(
-      "[data-scene], [data-scene] *, .hero-top, .hero-grid, .name b, .editor, .lead, .hero .cta, [data-magnetic]",
+      "[data-scene], [data-scene] *, .hero-top, .hero-grid, .name b, .editor, .hero-intro, [data-magnetic]",
       { clearProps: "all" },
     );
   };
