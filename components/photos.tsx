@@ -77,7 +77,7 @@ export function PhotoSheet() {
       </ul>
       <a className="sheet-instagram" href={instagram.url} target="_blank" rel="noopener noreferrer me">
         <span className="insta-mark"><InstagramIcon /></span>
-        <span>
+        <span className="insta-identity">
           <span className="end-k">more on Instagram</span>
           <span className="end-h">@{instagram.handle}</span>
         </span>
