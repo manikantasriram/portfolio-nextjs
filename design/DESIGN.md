@@ -40,20 +40,22 @@ Both families are self-hosted through `next/font`.
 
 | Role | Spec |
 | --- | --- |
-| Name | Plus Jakarta Sans 700, 52 to 128px, line height 1, tracking -0.04em |
-| Section title | Plus Jakarta Sans 700, 32 to 56px, line height 1.14, tracking -0.03em |
+| Name | Plus Jakarta Sans 700, 52 to 128px, line height 1, tracking -0.035em |
+| Section title | Plus Jakarta Sans 700, 32 to 56px, line height 1.14, tracking -0.035em |
 | Project title | Plus Jakarta Sans 700, 30 to 48px, line height 1.2 |
 | Tagline | Plus Jakarta Sans 700, 24 to 36px, line height 1.25 |
-| About statement | Plus Jakarta Sans 500, 20 to 30px, line height 1.5 |
+| About statement | Plus Jakarta Sans 600, 20 to 30px, line height 1.5 |
 | Body | Plus Jakarta Sans 400, 17px (16px under 720px), line height 1.65 |
 | Small body | Plus Jakarta Sans 400, 15px, line height 1.6 |
 | Labels and code | JetBrains Mono 400, 13 to 15px, never below 12px |
+
+Display tracking is -0.035em and smaller headings use -0.025em. Body copy, navigation, labels and footer text use normal tracking. The uppercase marquee uses 0.08em.
 
 Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
 ## Spacing and shape
 
-- The photo bento grid follows the same column as the heading. The 12-column layout pairs tall prints with stacked tiles. At 900px and below, two full-width prints anchor a two-column grid. Photos fill each tile edge to edge. Hover and keyboard focus reveal viewfinder corners and a horizontal pan with 8% zoom. Reduced motion keeps the image still. Only the title and metadata overlay the photo. Open the tile in a new tab for the original composition and description. The marquee is 36px high with a 44px pause target. The Instagram link always follows the grid.
+- The photo bento grid follows the same column as the heading. The 12-column layout pairs tall prints with stacked tiles. Tablets use a two-column grid. At 600px and below a single swipeable row snaps to each print. Photos fill each tile edge to edge. Hover and keyboard focus reveal viewfinder corners and a centered 8% zoom. Reduced motion keeps the image still. Only the title and metadata overlay the photo. Open the tile in a new tab for the original composition and description. The marquee is 36px high with a 44px pause target. The Instagram link always follows the grid.
 - Sections have 44 to 80px of padding top and bottom.
 - Gaps step through 8, 12, 16, 24, 32, 48 and 72px.
 - Radii: 16px for cards, 999px for buttons, badges and chips, 5 to 6px for small tags.

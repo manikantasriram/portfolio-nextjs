@@ -32,6 +32,9 @@
   --f-body: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.025em;
+  --tracking-copy: normal;
   --fs-xs: 0.8125rem;
   --fs-sm: 0.9375rem;
   --fs-md: 1.0625rem;
@@ -135,7 +138,7 @@
     font-family: var(--f-head);
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: -0.045em;
+    letter-spacing: var(--tracking-display);
     text-wrap: balance;
   }
   h3 {
@@ -166,13 +169,11 @@
   .wrap {
     max-width: 1320px; /* wider column on large screens; phones and tablets keep their side padding */
     margin-inline: auto;
-    padding-left: max(24px, env(safe-area-inset-left));
-    padding-right: max(24px, env(safe-area-inset-right));
+    padding-inline: max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
   }
   @media (min-width: 721px) {
     .wrap {
-      padding-left: max(32px, env(safe-area-inset-left));
-      padding-right: max(32px, env(safe-area-inset-right));
+      padding-inline: max(32px, env(safe-area-inset-left), env(safe-area-inset-right));
     }
   }
 
@@ -312,8 +313,7 @@
      it fits beside the theme and menu buttons */
   @media (max-width: 339px) {
     .wrap {
-      padding-left: max(16px, env(safe-area-inset-left));
-      padding-right: max(16px, env(safe-area-inset-right));
+      padding-inline: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
     }
     .logo {
       white-space: normal;
@@ -711,7 +711,7 @@
   .name {
     font-size: var(--d1);
     line-height: 1;
-    letter-spacing: -0.04em;
+    letter-spacing: var(--tracking-display);
   }
   .name span {
     display: block;
@@ -762,7 +762,7 @@
   }
   .lead {
     font: 700 clamp(1.5rem, 2.4vw + 0.9rem, 2.25rem) / 1.25 var(--f-head);
-    letter-spacing: -0.025em;
+    letter-spacing: var(--tracking-heading);
     max-width: 14em;
     text-wrap: balance;
   }
@@ -1107,7 +1107,7 @@
     html[data-lazy] #experience { contain-intrinsic-height: auto 2800px; }
     html[data-lazy] #projects { contain-intrinsic-height: auto 3600px; }
     html[data-lazy] #education { contain-intrinsic-height: auto 300px; }
-    html[data-lazy] #photos { contain-intrinsic-height: auto 2000px; }
+    html[data-lazy] #photos { contain-intrinsic-height: auto 950px; }
     html[data-lazy] .footer:not(.ready) { contain-intrinsic-height: auto 90px; }
   }
   /* section header */
@@ -1149,7 +1149,7 @@
   .sh h2 {
     font-size: var(--d2);
     line-height: 1.14;
-    letter-spacing: -0.035em;
+    letter-spacing: var(--tracking-display);
     margin-bottom: 8px;
     overflow: hidden;
     padding-bottom: 0.1em;
@@ -1178,15 +1178,18 @@
     font-weight: 400;
     margin-right: 4px;
   }
+  #about .hunk { margin-bottom: 12px; }
+  #about .sh { margin-bottom: 20px; }
+  .about-school { margin-top: 18px; font-weight: 600; }
   .statement {
-    font: 500 clamp(1.25rem, 1.35vw + 0.9rem, 1.875rem) / 1.5 var(--f-body);
-    letter-spacing: -0.02em;
+    font: 600 clamp(1.25rem, 1.35vw + 0.9rem, 1.875rem) / 1.5 var(--f-body);
+    letter-spacing: var(--tracking-copy);
     text-wrap: pretty;
   }
   .subhead {
     margin: clamp(40px, 5vw, 64px) 0 clamp(16px, 2.5vw, 32px);
     font-size: clamp(1.5rem, 1.6vw + 1rem, 2rem);
-    letter-spacing: -0.03em;
+    letter-spacing: var(--tracking-heading);
     line-height: 1.2;
   }
   .subhead b {
@@ -1420,15 +1423,19 @@
   }
   .g-meta h3 {
     font-size: clamp(1.5rem, 1.6vw + 1rem, 2rem);
-    letter-spacing: -0.03em;
+    letter-spacing: var(--tracking-heading);
     line-height: 1.2;
     margin-bottom: 8px;
   }
   .g-meta h4 {
     margin-bottom: 4px;
   }
+  @media (max-width: 899px) {
+    .g-row .cmt { padding-inline: 0; }
+    .graph { --pad: 64px; }
+  }
   .cl {
-    margin-top: 16px;
+    margin-top: 10px;
     display: grid;
     gap: 2px;
   }
@@ -1568,8 +1575,8 @@
   @media (max-width: 560px) {
     .graph {
       --l0: 8px;
-      --l1: 28px;
-      --pad: 50px;
+      --l1: 23px;
+      --pad: 38px;
     }
     .g-row {
       padding-bottom: 40px;
@@ -1757,14 +1764,14 @@
   .pidx b {
     font: 700 clamp(2.75rem, 6vw, 4.5rem) / 1.15 var(--f-head);
     padding-inline: 0.04em; /* Keep the outline inside the reveal mask. */
-    letter-spacing: -0.05em;
+    letter-spacing: var(--tracking-display);
     color: transparent;
     -webkit-text-stroke: 1.2px var(--acc);
   }
   .prow h3 {
     font-size: clamp(1.875rem, 2.8vw + 1rem, 3rem);
     line-height: 1.2;
-    letter-spacing: -0.035em;
+    letter-spacing: var(--tracking-display);
     text-wrap: balance;
     transition:
       color 0.3s,
@@ -1952,7 +1959,7 @@
       "body screen"
       "parts parts"
       "arch arch";
-    gap: 24px clamp(32px, 4vw, 64px);
+    gap: clamp(24px, 2.4vw, 32px) clamp(28px, 3vw, 44px);
     align-items: start;
     margin-bottom: clamp(24px, 4vw, 40px);
     padding: clamp(24px, 4vw, 48px);
@@ -2031,7 +2038,7 @@
   .spot h3 {
     font-size: clamp(2.25rem, 5vw + 1rem, 5rem);
     line-height: 1.1;
-    letter-spacing: -0.045em;
+    letter-spacing: var(--tracking-display);
     background: linear-gradient(100deg, var(--ink) 30%, var(--acc) 100%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -2041,7 +2048,7 @@
   .spot-tag {
     margin: 8px 0 16px;
     font: 500 clamp(1.125rem, 1vw + 0.8rem, 1.375rem) / 1.35 var(--f-head);
-    letter-spacing: -0.015em;
+    letter-spacing: var(--tracking-copy);
     color: var(--ink);
     text-wrap: balance;
   }
@@ -2059,7 +2066,7 @@
   .spot-stats {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 12px;
     margin-top: 24px;
   }
   .spot-stats > div {
@@ -2067,20 +2074,20 @@
     flex-direction: column-reverse; /* number first on screen, label first for screen readers */
     justify-content: flex-end; /* in a reversed column this pins the number to the top, so every
                                   number lines up even when a label wraps to two lines */
-    gap: 4px;
+    gap: 8px;
     min-width: 0;
-    padding: 12px 16px;
+    padding: 16px 12px;
     border: 1px solid var(--line);
     border-radius: 14px;
     background: color-mix(in srgb, var(--bg) 60%, transparent);
   }
   .spot-stats dd {
     font: 700 clamp(1.375rem, 1.2vw + 0.9rem, 1.875rem) / 1.1 var(--f-head);
-    letter-spacing: -0.03em;
+    letter-spacing: var(--tracking-heading);
     color: var(--ink);
     white-space: nowrap;
   }
-  @container (min-width: 480px) {
+  @container (min-width: 520px) {
     .spot-stats {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -2099,7 +2106,8 @@
     }
   }
   .spot-stats dt {
-    font: var(--fs-xs) / 1.3 var(--f-mono);
+    font: var(--fs-xs) / 1.45 var(--f-mono);
+    text-wrap: pretty;
     color: var(--mute);
   }
   .spot-cta {
@@ -2142,10 +2150,20 @@
       linear-gradient(160deg, #0d1424, #070a12);
     box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
   }
+  .spot-preview {
+    position: absolute;
+    inset: 0;
+    transform-origin: center center;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .spot-preview { transition: transform 0.55s var(--ease); }
+    .spot-screen:hover .spot-preview { transform: scale(1.04); }
+    .spot-screen:hover :is(.sx-strip, .sx-win, .sx-island b) { animation-play-state: paused; }
+  }
   .sx-strip {
     position: absolute;
-    top: 7cqw;
-    bottom: 13cqw;
+    top: 9cqw;
+    bottom: 15cqw;
     left: 0;
     display: flex;
     gap: 3cqw;
@@ -2295,7 +2313,7 @@
   }
   .fpart h4 {
     font: 700 1.25rem / 1.2 var(--f-head);
-    letter-spacing: -0.025em;
+    letter-spacing: var(--tracking-heading);
   }
   .fpart > p {
     margin-top: 8px;
@@ -2375,7 +2393,7 @@
   /* project number and the filter bar */
   .spot-num {
     font: 700 var(--fs-sm) / 1 var(--f-head);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--tracking-copy);
     color: var(--acc);
   }
   .pfilter {
@@ -2606,7 +2624,7 @@
 
   .appr h4 {
     font: 700 1.25rem/1.2 var(--f-head);
-    letter-spacing: -0.025em;
+    letter-spacing: var(--tracking-heading);
     margin-bottom: 8px;
   }
   .appr p {
@@ -2727,7 +2745,7 @@
   }
   .bt[data-tile="core_stack"] .bt-blurb {
     font: 500 clamp(1.125rem, 1vw + 0.75rem, 1.375rem) / 1.35 var(--f-head);
-    letter-spacing: -0.015em;
+    letter-spacing: var(--tracking-copy);
     color: var(--ink);
   }
   /* Logos follow the summary closely and sit at the bottom of the tile, so tiles in one row line up.
@@ -3070,7 +3088,7 @@
     width: 100%;
     height: 100%;
   }
-  .frame-photo { object-fit: cover; }
+  .frame-photo { object-fit: cover; transform-origin: center center; }
   .frame[data-photo="macaw"] img { object-position: center 13%; }
   .frame[data-photo="ambedkar-statue"] img { object-position: center 26%; }
   .frame[data-photo="raja-gopuram"] img { object-position: center 18%; }
@@ -3147,7 +3165,7 @@
     display: block;
     margin-top: 6px;
     font: 700 clamp(1rem, 1.45vw, 1.375rem)/1.22 var(--f-head);
-    letter-spacing: -0.035em;
+    letter-spacing: var(--tracking-display);
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
@@ -3157,7 +3175,7 @@
   }
   .sheet-instagram:is(:hover,:focus-visible) .end-h { color: var(--acc); }
   .end-k { font: var(--fs-xs)/1.4 var(--f-mono); color: var(--mute); }
-  @media (max-width: 900px) {
+  @media (min-width: 601px) and (max-width: 900px) {
     .photo-sheet[data-mosaic="true"] .shot:is(:first-child,:nth-child(6)),
     .photo-sheet:has(> :nth-child(3):last-child) .shot:first-child {
       grid-column: 1 / -1;
@@ -3168,20 +3186,66 @@
     .fl-cmd { display: none; }
     .fl-chip { padding: 8px; }
     .shot { --inset: 10px; }
+    /* A peek at the following frame keeps horizontal browsing discoverable. */
+    .photo-sheet {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--acc) var(--surface);
+      padding-bottom: 8px;
+    }
+    .photo-sheet .shot {
+      flex: 0 0 86%;
+      min-height: 0;
+      height: clamp(310px, 100vw, 460px);
+      scroll-snap-align: start;
+    }
+    .photo-sheet .shot:only-child { flex-basis: 100%; }
+    .photo-sheet .shot:last-child { scroll-snap-align: end; }
+    .shot-link:focus-visible { outline-offset: -4px; }
   }
   .sheet-instagram {
     display: flex;
-    gap: clamp(10px, 1.5vw, 22px);
     align-items: center;
+    gap: clamp(10px, 1.5vw, 22px);
     padding: clamp(14px, 2.2vw, 32px);
-    background: var(--surface);
+    border-radius: 20px;
     border: 1px solid var(--line);
-    border-radius: 16px;
+    background: radial-gradient(ellipse at 88% 110%, color-mix(in srgb, var(--acc) 16%, transparent), transparent 60%), var(--surface);
     color: var(--ink);
   }
-  .sheet-instagram > svg:first-child { width: clamp(24px, 3.2vw, 44px); flex: none; }
-  .sheet-instagram > svg:last-child { margin-left: auto; color: var(--acc); flex: none; }
-  .end-h { display: block; font: 700 clamp(1rem, 3vw, 2.5rem)/1.2 var(--f-head); letter-spacing: -0.035em; }
+  .sheet-instagram:is(:hover,:focus-visible) { border-color: var(--acc); }
+  .insta-mark {
+    display: grid;
+    place-items: center;
+    width: clamp(40px, 5vw, 64px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--acc);
+  }
+  .insta-mark svg { width: 54%; height: auto; }
+  .insta-prints { display: flex; margin-inline: auto 18px; }
+  .insta-prints img {
+    width: clamp(46px, 5vw, 64px);
+    height: auto;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    border: 3px solid var(--bg);
+    border-radius: 8px;
+    box-shadow: 0 6px 12px var(--odrop);
+  }
+  .insta-prints img:first-child { rotate: -10deg; }
+  .insta-prints img:nth-child(2) { margin-inline: -12px; z-index: 1; }
+  .insta-prints img:last-child { rotate: 10deg; }
+  .sheet-instagram > svg:last-child { color: var(--acc); flex: none; }
+  @media (max-width: 640px) {
+    .insta-prints { display: none; }
+    .sheet-instagram > svg:last-child { margin-left: auto; }
+  }
+  .end-h { display: block; font: 700 clamp(1rem, 3vw, 2.5rem)/1.2 var(--f-head); letter-spacing: var(--tracking-display); }
   @media (prefers-reduced-motion: no-preference) {
     @keyframes sheet-enter {
       from { opacity: 0.35; transform: scale(0.98); }
@@ -3190,14 +3254,16 @@
     .photo-sheet.in .shot:nth-child(2n) { animation-delay: 55ms; }
     .photo-sheet.in .shot:nth-child(3n) { animation-delay: 110ms; }
     .frame-photo { transition: transform 0.65s var(--ease); }
-    .shot { --pan: 2%; }
-    .shot:nth-child(even) { --pan: -2%; }
-    .shot-link:focus-visible .frame-photo { transform: translateX(var(--pan)) scale(1.08); }
+    .shot-link:focus-visible .frame-photo { transform: scale(1.08); }
     @media (hover: hover) and (pointer: fine) {
-      .shot-link:hover .frame-photo { transform: translateX(var(--pan)) scale(1.08); }
+      .shot-link:hover .frame-photo { transform: scale(1.08); }
     }
     .vf { scale: 0.94; transition: opacity 0.25s, scale 0.42s var(--ease); }
     .shot-link:is(:hover,:focus-visible) .vf { scale: 1; }
+    .insta-prints img { transition: translate 0.35s var(--ease); }
+    .sheet-instagram:is(:hover,:focus-visible) .insta-prints img:first-child { translate: -8px 0; }
+    .sheet-instagram:is(:hover,:focus-visible) .insta-prints img:nth-child(2) { translate: 0 -5px; }
+    .sheet-instagram:is(:hover,:focus-visible) .insta-prints img:last-child { translate: 8px 0; }
     .sheet-instagram > svg:last-child { transition: transform 0.25s var(--ease); }
     .sheet-instagram:is(:hover,:focus-visible) > svg:last-child { transform: translate(3px, -3px); }
   }
@@ -3280,7 +3346,7 @@
   .pv-info h1 {
     font-size: clamp(2rem, 3vw + 1rem, 3rem);
     line-height: 1.2;
-    letter-spacing: -0.035em;
+    letter-spacing: var(--tracking-display);
   }
   .pv-cap {
     color: var(--mute);
@@ -3407,7 +3473,7 @@
   }
   .edu h3 {
     font-size: clamp(1.4rem, 1.6vw + 0.95rem, 2rem);
-    letter-spacing: -0.03em;
+    letter-spacing: var(--tracking-heading);
     line-height: 1.2;
     margin-bottom: 8px;
   }
@@ -3537,7 +3603,7 @@
   /* Contact headline (replaces the giant address; the form is the main action) */
   .ctitle {
     font: 700 clamp(2rem, 3.4vw + 1rem, 3.5rem) / 1.2 var(--f-head);
-    letter-spacing: -0.035em;
+    letter-spacing: var(--tracking-display);
     text-wrap: balance;
     max-width: 18ch;
   }
@@ -3665,7 +3731,7 @@
   }
   .cform-title {
     font-size: clamp(1.25rem, 1vw + 1rem, 1.5rem);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--tracking-copy);
   }
   .cf-row {
     display: grid;
@@ -3777,7 +3843,7 @@
   .nf h1 {
     font-size: var(--d2);
     line-height: 1.15;
-    letter-spacing: -0.035em;
+    letter-spacing: var(--tracking-display);
   }
 
   /* Footer */
@@ -4157,9 +4223,8 @@
 @media (max-width: 640px) {
   .hero .hero-availability { padding-inline: 7px; gap: 5px; }
   .hero .hero-availability-full { display: none; }
-  .hero .hero-availability-compact { display: inline; letter-spacing: -0.015em; }
+  .hero .hero-availability-compact { display: inline; }
 }
 @media (max-width: 350px) {
   .hero .hero-availability { padding-inline: 6px; }
-  .hero .hero-availability-compact { letter-spacing: -0.04em; }
 }

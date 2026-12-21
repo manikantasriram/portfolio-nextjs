@@ -350,6 +350,7 @@ export function stackIcon(name: string): SkillIcon {
 
 export const education = {
   school: "Sri Vasavi Engineering College",
+  website: "https://srivasaviengg.ac.in/",
   degree: "Bachelor of Technology, Electronics and Communications Engineering",
   dates: "2016 – 2020",
   location: "Tadepalligudem, India",

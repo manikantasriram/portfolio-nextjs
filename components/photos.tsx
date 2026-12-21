@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { InstagramIcon } from "@/components/brand-icons";
 import { photography } from "@/lib/content";
 
@@ -13,6 +13,7 @@ const frames = photos.map((photo, index) => ({
 }));
 
 export function PhotoSheet() {
+  const sheet = useRef<HTMLUListElement>(null);
   const [tag, setTag] = useState("all");
   const visible = tag === "all" ? frames : frames.filter(photo => photo.tag === tag);
   const mosaic = tag === "all" && visible.length === 8;
@@ -24,7 +25,10 @@ export function PhotoSheet() {
         <span className="fl-cmd" aria-hidden="true">$ ls ~/photos --tag</span>
         {tags.map(subject => (
           <button key={subject} type="button" className="fl-chip" aria-pressed={tag === subject}
-            onClick={() => setTag(subject)}>
+            onClick={() => {
+              sheet.current?.scrollTo({ left: 0, behavior: "instant" });
+              setTag(subject);
+            }}>
             {subject}
             <sup>{subject === "all" ? frames.length : frames.filter(photo => photo.tag === subject).length}</sup>
           </button>
@@ -33,7 +37,7 @@ export function PhotoSheet() {
       <p className="sr-only" aria-live="polite">
         {tag === "all" ? "Showing all photos" : `Showing ${visible.length} ${tag} photos`}
       </p>
-      <ul className="photo-sheet" data-reveal="" data-mosaic={mosaic} aria-label="Photographs">
+      <ul ref={sheet} className="photo-sheet" data-reveal="" data-mosaic={mosaic} aria-label="Photographs">
         {visible.map((photo, i) => {
           // The asset suffix is its height. Width descriptors must reflect each portrait's aspect ratio.
           const width = (height: number) => Math.round(height * photo.full.width / photo.full.height);
@@ -72,10 +76,16 @@ export function PhotoSheet() {
         })}
       </ul>
       <a className="sheet-instagram" href={instagram.url} target="_blank" rel="noopener noreferrer me">
-        <InstagramIcon />
+        <span className="insta-mark"><InstagramIcon /></span>
         <span>
           <span className="end-k">more on Instagram</span>
           <span className="end-h">@{instagram.handle}</span>
+        </span>
+        <span className="insta-prints" aria-hidden="true">
+          {["charminar", "macaw", "raja-gopuram"].map(slug => (
+            // eslint-disable-next-line @next/next/no-img-element -- reuse the gallery thumbnails
+            <img key={slug} src={`/images/photos/reel/${slug}-560.webp`} alt="" loading="lazy" width={56} height={68} />
+          ))}
         </span>
         <span className="sr-only">(opens in a new tab)</span>
         <ArrowUpRight size={24} />
