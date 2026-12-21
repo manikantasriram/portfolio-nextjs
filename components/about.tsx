@@ -1,16 +1,12 @@
-import { InstitutionLink } from "@/components/institution-link";
 import { Section } from "@/components/section";
-import { about, approach, education } from "@/lib/content";
+import { about, approach } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export function About() {
   return (
-    <Section id="about" comment="// React developer · full stack Python developer">
+    <Section id="about" comment="// React · TypeScript · Python · FastAPI">
       <div className="about">
         <div className="about-text">
-          <p className="tenure" data-reveal="">
-            <b aria-hidden="true">#</b> {about.tenure}
-          </p>
           {/* one span per word for the scroll highlight */}
           <p className="statement" data-scene="statement">
             {about.background.split(" ").map((word, i) => (
@@ -18,9 +14,6 @@ export function About() {
                 {word}{" "}
               </span>
             ))}
-          </p>
-          <p className="about-school">
-            <InstitutionLink name={education.school} href={education.website} />
           </p>
         </div>
 

@@ -1168,19 +1168,8 @@
     gap: clamp(32px, 6vw, 80px);
     align-items: start;
   }
-  .tenure {
-    font: var(--fs-sm) / 1.5 var(--f-mono);
-    color: var(--mute);
-    margin-bottom: 16px;
-  }
-  .tenure b {
-    color: var(--acc);
-    font-weight: 400;
-    margin-right: 4px;
-  }
   #about .hunk { margin-bottom: 12px; }
   #about .sh { margin-bottom: 20px; }
-  .about-school { margin-top: 18px; font-weight: 600; }
   .statement {
     font: 600 clamp(1.25rem, 1.35vw + 0.9rem, 1.875rem) / 1.5 var(--f-body);
     letter-spacing: var(--tracking-copy);
@@ -3174,7 +3163,6 @@
     outline-offset: 4px;
   }
   .sheet-instagram:is(:hover,:focus-visible) .end-h { color: var(--acc); }
-  .end-k { font: var(--fs-xs)/1.4 var(--f-mono); color: var(--mute); }
   @media (min-width: 601px) and (max-width: 900px) {
     .photo-sheet[data-mosaic="true"] .shot:is(:first-child,:nth-child(6)),
     .photo-sheet:has(> :nth-child(3):last-child) .shot:first-child {
@@ -3220,13 +3208,21 @@
   .insta-mark {
     display: grid;
     place-items: center;
-    width: clamp(40px, 5vw, 64px);
+    flex: none;
+    width: clamp(44px, 4.5vw, 56px);
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--bg);
     border: 2px solid var(--acc);
   }
-  .insta-mark svg { width: 54%; height: auto; }
+  .insta-mark svg { display: block; width: 54%; height: auto; }
+  .insta-identity { display: grid; gap: 3px; }
+  .end-k { font: var(--fs-xs)/1.35 var(--f-mono); color: var(--mute); }
+  .end-h {
+    font: 600 clamp(1rem, 0.75rem + 1vw, 1.625rem)/1.25 var(--f-head);
+    letter-spacing: var(--tracking-heading);
+    overflow-wrap: anywhere;
+  }
   .insta-prints { display: flex; margin-inline: auto 18px; }
   .insta-prints img {
     width: clamp(46px, 5vw, 64px);
@@ -3245,7 +3241,6 @@
     .insta-prints { display: none; }
     .sheet-instagram > svg:last-child { margin-left: auto; }
   }
-  .end-h { display: block; font: 700 clamp(1rem, 3vw, 2.5rem)/1.2 var(--f-head); letter-spacing: var(--tracking-display); }
   @media (prefers-reduced-motion: no-preference) {
     @keyframes sheet-enter {
       from { opacity: 0.35; transform: scale(0.98); }
