@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-/* Theme is driven by <html data-theme="light|dark">, set before paint by the inline script in layout.tsx. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 /* Tokens */
 :root {
   --bg: #ffffff;
@@ -11,7 +8,6 @@
   --mute: #52525b;
   --line: #e4e4e7;
   --acc: #2563eb;
-  --br: #7c3aed;
   --ok: #15803d;
   --warn: #b45309;
   /* React cyan: JSX tags, the atom, component labels (5.2:1 on bg) */
@@ -60,7 +56,6 @@
   --mute: #a1a1aa;
   --line: #27272a;
   --acc: #60a5fa;
-  --br: #a78bfa;
   --ok: #4ade80;
   --warn: #fb923c;
   --re: #61dafb;
@@ -80,18 +75,6 @@
   :root {
     --fs-md: 1rem;
   }
-}
-
-@theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-mute: var(--mute);
-  --color-line: var(--line);
-  --color-acc: var(--acc);
-  --font-head: var(--f-head);
-  --font-body: var(--f-body);
-  --font-mono: var(--f-mono);
 }
 
 /* Base */
@@ -1160,8 +1143,6 @@
   }
 
   /* About */
-  /* About: text and portrait share one top edge (the "# 3+ years" line lines up with the portrait card),
-     and the portrait is sized close to the text block so neither column outweighs the other */
   .about {
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.8fr);
@@ -1312,7 +1293,6 @@
 
   .graph {
     --l0: 14px; /* x of the main lane */
-    --l1: 44px; /* x of the branch lane */
     --pad: 84px; /* where content starts */
     position: relative;
   }
@@ -1335,19 +1315,10 @@
   .g-track {
     stroke: color-mix(in srgb, var(--acc) 20%, var(--line));
   }
-  .g-track.branch {
-    stroke: color-mix(in srgb, var(--br) 24%, var(--line));
-  }
   /* drawn on scroll via stroke-dashoffset */
-  .g-main,
-  .g-branch {
-    stroke-dasharray: 1;
-  }
   .g-main {
+    stroke-dasharray: 1;
     stroke: var(--acc);
-  }
-  .g-branch {
-    stroke: var(--br);
   }
   .g-row {
     position: relative;
@@ -1367,18 +1338,10 @@
       background-color 0.35s,
       box-shadow 0.35s;
   }
-  .lane-1 .node {
-    left: calc(var(--l1) - 7.5px);
-    border-color: var(--br);
-  }
   /* lit once scrolled past */
   .node.on {
     background: var(--acc);
     box-shadow: 0 0 0 5px color-mix(in srgb, var(--acc) 16%, transparent);
-  }
-  .lane-1 .node.on {
-    background: var(--br);
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--br) 16%, transparent);
   }
   .node.ghost {
     border-style: dashed;
@@ -1399,9 +1362,6 @@
     /* mix in some ink so the label stays readable on the tinted pill */
     color: color-mix(in srgb, var(--col) 70%, var(--ink));
     margin-bottom: 16px;
-  }
-  .ref.branch {
-    --col: var(--br);
   }
   .head .ref {
     --col: var(--mute);
@@ -1509,9 +1469,6 @@
       transform: scaleY(0);
       transition: transform 0.45s var(--ease);
     }
-    .lane-1 .cmt::before {
-      background: var(--br);
-    }
     .cmt:hover > * {
       transform: translateX(6px);
     }
@@ -1523,9 +1480,6 @@
     }
     .g-row:not(.head):not(.root):hover > .node.on {
       box-shadow: 0 0 0 9px color-mix(in srgb, var(--acc) 14%, transparent);
-    }
-    .lane-1:hover > .node.on {
-      box-shadow: 0 0 0 9px color-mix(in srgb, var(--br) 14%, transparent);
     }
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
@@ -1564,7 +1518,6 @@
   @media (max-width: 560px) {
     .graph {
       --l0: 8px;
-      --l1: 23px;
       --pad: 38px;
     }
     .g-row {
@@ -1664,13 +1617,11 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 12px;
     padding: 4px 8px;
     border-radius: 999px;
     font: var(--fs-xs) / 1 var(--f-mono);
-    /* mix in some ink so the text stays readable on the tinted pill */
-    color: color-mix(in srgb, var(--warn) 80%, var(--ink));
-    background: color-mix(in srgb, var(--warn) 11%, transparent);
+    color: color-mix(in srgb, var(--ok) 80%, var(--ink));
+    background: color-mix(in srgb, var(--ok) 11%, transparent);
   }
   .pstatus i {
     width: 6px;
@@ -1678,19 +1629,11 @@
     border-radius: 50%;
     background: currentColor;
   }
-  .pstatus[data-status="live"],
-  .pstatus[data-status="released"] {
-    color: color-mix(in srgb, var(--ok) 80%, var(--ink));
-    background: color-mix(in srgb, var(--ok) 11%, transparent);
-  }
   .ptags {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 12px;
-  }
-  .ptags .pstatus {
-    margin-bottom: 0;
   }
   /* "Built with Claude Code": Claude's clay colour, same pill shape. */
   .pbuilt {
@@ -1791,7 +1734,6 @@
       height: 48px;
     }
     .pbody .pstack .orb-ic > img,
-    .pbody .pstack .orb-ic > svg,
     .pbody .pstack .orb-ic > .bd {
       width: 24px;
       height: 24px;
@@ -1823,7 +1765,6 @@
     margin-top: 40px;
   }
   .pstack .orb-ic > img,
-  .pstack .orb-ic > svg,
   .pstack .orb-ic > .bd {
     width: 21px;
     height: 21px;
@@ -1860,16 +1801,12 @@
       height: 56px;
     }
     .bt .orb-ic > img,
-    .bt .orb-ic > svg,
     .bt .orb-ic > .bd {
       width: 28px;
       height: 28px;
     }
     .bt .orb-ic > .bd {
       font-size: 0.75rem;
-    }
-    .bt .orb-ic > .bd.small {
-      font-size: 0.62rem;
     }
   }
   @media (min-width: 900px) {
@@ -1884,7 +1821,6 @@
       height: 48px;
     }
     .pstack .orb-ic > img,
-    .pstack .orb-ic > svg,
     .pstack .orb-ic > .bd {
       width: 24px;
       height: 24px;
@@ -2822,7 +2758,6 @@
       height: 42px;
     }
     .bt .orb-ic > img,
-    .bt .orb-ic > svg,
     .bt .orb-ic > .bd {
       width: 21px;
       height: 21px;
@@ -2839,7 +2774,6 @@
       height: 40px;
     }
     .bt[data-tile="core_stack"] .orb-ic > img,
-    .bt[data-tile="core_stack"] .orb-ic > svg,
     .bt[data-tile="core_stack"] .orb-ic > .bd {
       width: 20px;
       height: 20px;
@@ -2884,7 +2818,6 @@
       opacity 0.25s;
   }
   .orb-ic > img,
-  .orb-ic > svg,
   .orb-ic > .bd {
     width: 24px;
     height: 24px;

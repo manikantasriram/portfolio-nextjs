@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { sections } from "@/lib/site";
 
-export interface ScrollState {
+interface ScrollState {
   /** id of the section currently in view, or "home" above the first one */
   section: string;
   /** 0..1 scroll progress through the page */

@@ -251,7 +251,7 @@ const scrubScenes = {
     });
   },
 
-  /** Draws the branch lines with the scroll and lights up nodes as they pass. */
+  /** Draws the timeline with the scroll and lights up nodes as they pass. */
   graph(list: HTMLElement) {
     // data-top / data-bottom are kept in sync by experience.tsx
     $$<SVGPathElement>(".g-line", list).forEach((path) => {
