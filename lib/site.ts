@@ -6,9 +6,9 @@ export const site = {
   lastName: "Sriram",
   title: "Manikanta Sriram | React Developer & Python Full Stack Developer",
   description:
-    "Manikanta Sriram is a React Developer and Python Full Stack Developer in Hyderabad. Explore his TypeScript, FastAPI and PostgreSQL projects and source code.",
+    "Manikanta Sriram is a React Developer and Python Full Stack Developer in Hyderabad, India. Explore his projects, source code, experience and photography.",
   shortDescription:
-    "Explore Manikanta Sriram’s React and Python projects, from a hotel booking system to a multi-tenant SaaS app built with TypeScript, FastAPI and PostgreSQL.",
+    "Manikanta Sriram builds React and TypeScript interfaces and Python APIs with FastAPI and PostgreSQL. Explore his work, résumé and photography.",
   roles: ["React Developer", "Python Full Stack Developer"],
   locality: "Hyderabad",
   country: "IN",
@@ -16,12 +16,17 @@ export const site = {
   /** Web3Forms access key for the contact form. Public by design: it can only deliver to the email above. */
   contactFormKey: "6f6fd1af-777d-4b06-98f9-d14a47733487",
   github: "https://github.com/manikantasriram",
-  linkedin: "https://linkedin.com/in/manekanttasriram",
+  linkedin: "https://www.linkedin.com/in/manekanttasriram/",
   resume: "/Manikanta_Sriram_Resume.pdf",
   resumeFile: "Manikanta_Sriram_Resume.pdf",
   ogImage: "/og.png",
-  photo: "/images/manikanta-sriram-portrait-480.webp",
+  photo: "/images/manikanta-sriram.webp",
+  thumbnail: "/images/manikanta-sriram-portrait-480.webp",
+  photoSize: 1254,
+  photoAlt: "Manikanta Sriram, React and Python full-stack developer based in Hyderabad, India",
 };
+
+export const personId = `${site.url}/#person`;
 
 /** Sections in page order. The nav, section headers and status bar all read from this. */
 export const sections = [

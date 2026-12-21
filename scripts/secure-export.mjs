@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { globSync, readFileSync, writeFileSync } from "node:fs";
 
 // Next emits route-specific inline bootstrap scripts. Authorize exactly those bytes,
@@ -23,3 +23,9 @@ for (const file of globSync("out/**/*.html")) {
 }
 if (!pages) throw new Error("No exported pages found");
 console.log("Applied inline script hashes to " + pages + " pages");
+
+// Scope the IndexNow ownership file to one production deployment. No keys in Git or build logs.
+if (process.env.VERCEL_ENV === "production" && process.env.VERCEL_DEPLOYMENT_ID) {
+  const path = createHash("sha256").update(process.env.VERCEL_DEPLOYMENT_ID).digest("hex");
+  writeFileSync(`out/${path}.txt`, randomBytes(24).toString("hex"));
+}

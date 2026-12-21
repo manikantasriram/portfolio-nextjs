@@ -20,20 +20,20 @@ export function About() {
         <figure className="portrait" data-scene="portrait">
           <figcaption aria-hidden="true">
             <span>portrait.webp</span>
-            <span>480 × 480</span>
+            <span>{site.photoSize} × {site.photoSize}</span>
           </figcaption>
           <div className="portrait-img">
             {/* no image optimiser in a static export, so the srcset is written by hand */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={site.photo}
-              srcSet="/images/manikanta-sriram-portrait-240.webp 240w, /images/manikanta-sriram-portrait-480.webp 480w"
-              width={480}
-              height={480}
+              srcSet={`/images/manikanta-sriram-portrait-240.webp 240w, ${site.thumbnail} 480w, ${site.photo} ${site.photoSize}w`}
+              width={site.photoSize}
+              height={site.photoSize}
               sizes="(max-width: 720px) 60vw, 300px"
               loading="lazy"
               decoding="async"
-              alt="Manikanta Sriram, React and full stack Python developer in Hyderabad, in a black blazer"
+              alt={site.photoAlt}
             />
           </div>
         </figure>
