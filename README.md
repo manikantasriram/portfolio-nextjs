@@ -61,7 +61,7 @@ The [homepage graph](components/json-ld.tsx) connects the profile, portrait and 
 
 To refresh the 1200 × 630 sharing card, install Playwright Chromium and run `npm run build`, then `node scripts/render-card.mjs`. Review `public/og.png` and rebuild before publishing.
 
-The [export script](scripts/secure-export.mjs) creates an IndexNow ownership file on each build except Vercel previews. For a submission, use `/indexnow-<digest>.txt` as the key location, where the digest is the SHA-256 hex of the deployed `/llms.txt` bytes. Read the current key from that file. Submit only changed canonical URLs once the production hostname serves the new build. Deployment alone does not submit URLs.
+The [IndexNow route](app/indexnow.txt/route.ts) exports a public ownership key for this host. Use the absolute production URL of `/indexnow.txt` as the key location. Read the current key from production each time, as the build rotates it. Submit only changed canonical URLs after verifying the live deployment. Deployment alone does not submit URLs.
 
 ## Build and test
 

@@ -33,6 +33,7 @@ const person = graphs.find(node => node["@type"] === "Person");
 assert.equal(profile.mainEntity["@id"], person["@id"]);
 assert.equal(person.mainEntityOfPage["@id"], profile["@id"]);
 assert.equal(person.name, "Manikanta Sriram");
+assert.match(read("indexnow.txt"), /^[a-f0-9]{48}$/, "Invalid IndexNow ownership file");
 const summary = read("llms.txt");
 const portrait = graphs.find(node => node["@type"] === "ImageObject" && node["@id"] === person.image["@id"]);
 assert.ok(portrait && portrait.contentUrl, "Missing profile portrait");
