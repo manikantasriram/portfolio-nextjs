@@ -38,7 +38,15 @@ export const metadata: Metadata = {
         url: site.ogImage,
         width: 1200,
         height: 630,
-        alt: site.title,
+        alt: site.photoAlt,
+        type: "image/png",
+      },
+      {
+        url: site.photo,
+        width: site.photoSize,
+        height: site.photoSize,
+        alt: site.photoAlt,
+        type: "image/webp",
       },
     ],
   },
@@ -46,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: site.title,
     description: site.shortDescription,
-    images: [site.ogImage],
+    images: [{ url: site.ogImage, alt: site.photoAlt }],
   },
 };
 
@@ -131,7 +139,7 @@ export default function Home() {
                 data-tip="LinkedIn"
               >
                 <LinkedInIcon />
-                <span className="sr-only">LinkedIn (opens in a new tab)</span>
+                <span className="sr-only">Manikanta Sriram on LinkedIn (opens in a new tab)</span>
               </a>
               <a
                 className="btn icon"
@@ -143,7 +151,7 @@ export default function Home() {
                 data-tip="GitHub"
               >
                 <GitHubIcon />
-                <span className="sr-only">GitHub (opens in a new tab)</span>
+                <span className="sr-only">Manikanta Sriram on GitHub (opens in a new tab)</span>
               </a>
             </div>
           </div>

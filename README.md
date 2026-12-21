@@ -2,7 +2,7 @@
 
 A responsive developer portfolio built with **Next.js 16**, **React 19**, and **TypeScript**. The application uses static generation, data-driven sections, accessible UI components, and progressively enhanced scroll interactions.
 
-**[Live website](https://manikantasriram.vercel.app/)** · **[GitHub profile](https://github.com/manikantasriram)** · **[LinkedIn](https://linkedin.com/in/manekanttasriram)**
+**[Live website](https://manikantasriram.vercel.app/)** · **[GitHub profile](https://github.com/manikantasriram)** · **[LinkedIn](https://www.linkedin.com/in/manekanttasriram/)**
 
 ## Quick start
 
@@ -50,9 +50,18 @@ The editor starts in code view. On fine-pointer devices, GSAP tracks the hovered
 | `/` | [app/page.tsx](app/page.tsx) | Composes the portfolio sections and renders [JSON-LD](components/json-ld.tsx) |
 | `/photos/[slug]` | [Photo page](app/photos/%5Bslug%5D/page.tsx) | Generates a page for each registered photo with metadata and keyboard navigation |
 | `/photography-license` | [License page](app/photography-license/page.tsx) | Describes permitted use of the photographs |
+| `/llms.txt` | [Text profile](app/llms.txt/route.ts) | Build a public summary from the same biography, social links, experience and projects as the homepage |
 | `/sitemap.xml`, `/robots.txt` | [Sitemap](app/sitemap.ts) and [robots](app/robots.ts) | Publish canonical routes and crawler directives |
 
 [Root layout](app/layout.tsx) configures Plus Jakarta Sans for headings and body copy and JetBrains Mono for code, tags, metadata and the marquee. [Shared site configuration](lib/site.ts) supplies the section order, navigation labels, profile URLs and SEO defaults. [Portfolio data](lib/content.ts) supplies the content rendered by the section components.
+
+### Search and link previews
+
+The [homepage graph](components/json-ld.tsx) connects the profile, portrait and projects to a single person. Photo pages reference the same author ID. The full-size portrait is listed in the image sitemap, while the browser chooses an appropriate resolution for the About section. Run `node scripts/check-seo.mjs` after building to verify the exported HTML, linked accounts, image dimensions, plain-text profile and canonical URLs.
+
+To refresh the 1200 × 630 sharing card, install Playwright Chromium and run `npm run build`, then `node scripts/render-card.mjs`. Review `public/og.png` and rebuild before publishing.
+
+The [export script](scripts/secure-export.mjs) writes a fresh IndexNow ownership file only on Vercel production builds. For an IndexNow submission, use the SHA-256 hex digest of the full deployment ID (including `dpl_`) plus `.txt` at the site root as the key location. Submit only changed canonical URLs after the production hostname serves the new build. Deployment alone does not submit URLs.
 
 ## Build and test
 

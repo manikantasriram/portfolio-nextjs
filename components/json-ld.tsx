@@ -1,7 +1,7 @@
 import { education, featuredProject, photography, projects, skillGroups } from "@/lib/content";
-import { site } from "@/lib/site";
+import { personId, site } from "@/lib/site";
 
-const personId = `${site.url}/#person`;
+const portraitId = `${site.url}/#portrait`;
 const websiteId = `${site.url}/#website`;
 
 /** Person, ProfilePage and WebSite structured data. */
@@ -16,7 +16,7 @@ export function JsonLd() {
         givenName: site.firstName,
         familyName: site.lastName,
         url: `${site.url}/`,
-        image: `${site.url}${site.photo}`,
+        image: { "@id": portraitId },
         email: `mailto:${site.email}`,
         jobTitle: site.roles,
         description: site.description,
@@ -32,9 +32,23 @@ export function JsonLd() {
         alumniOf: {
           "@type": "CollegeOrUniversity",
           name: education.school,
+          url: education.website,
           address: { "@type": "PostalAddress", addressLocality: "Tadepalligudem", addressCountry: "IN" },
         },
-        sameAs: [site.github, site.linkedin, photography.instagram.url],
+        sameAs: [site.linkedin, site.github, photography.instagram.url],
+      },
+      {
+        "@type": "ImageObject",
+        "@id": portraitId,
+        url: `${site.url}${site.photo}`,
+        contentUrl: `${site.url}${site.photo}`,
+        thumbnailUrl: `${site.url}${site.thumbnail}`,
+        width: site.photoSize,
+        height: site.photoSize,
+        encodingFormat: "image/webp",
+        caption: site.photoAlt,
+        representativeOfPage: true,
+        about: { "@id": personId },
       },
       {
         "@type": "ProfilePage",
@@ -46,7 +60,8 @@ export function JsonLd() {
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": personId },
         about: { "@id": personId },
-        primaryImageOfPage: { "@type": "ImageObject", url: `${site.url}${site.photo}` },
+        primaryImageOfPage: { "@id": portraitId },
+        author: { "@id": personId },
         mentions: [
           {
             "@type": "CreativeWork",
