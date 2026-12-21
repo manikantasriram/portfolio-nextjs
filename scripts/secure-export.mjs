@@ -24,8 +24,9 @@ for (const file of globSync("out/**/*.html")) {
 if (!pages) throw new Error("No exported pages found");
 console.log("Applied inline script hashes to " + pages + " pages");
 
-// Scope the IndexNow ownership file to one production deployment. No keys in Git or build logs.
-if (process.env.VERCEL_ENV === "production" && process.env.VERCEL_DEPLOYMENT_ID) {
-  const path = createHash("sha256").update(process.env.VERCEL_DEPLOYMENT_ID).digest("hex");
-  writeFileSync(`out/${path}.txt`, randomBytes(24).toString("hex"));
+// Derive the ownership file location from the published profile, independent of hosting IDs.
+// Rotate the verification key on each build without committing it or logging its value.
+if (process.env.VERCEL_ENV !== "preview") {
+  const digest = createHash("sha256").update(readFileSync("out/llms.txt")).digest("hex");
+  writeFileSync(`out/indexnow-${digest}.txt`, randomBytes(24).toString("hex"));
 }
