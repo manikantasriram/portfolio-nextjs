@@ -290,22 +290,16 @@ async function check(engine) {
       await page.goto("/#photos");
       await page.reload();
       await page.waitForFunction(() => window.__motionReady);
-      for (const width of [1920, 901, 768, 581, 580, 320, 375, 390, 430, 1440]) {
+      for (const width of [1920, 901, 768, 320, 375, 390, 430, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         const bounds = await page.evaluate(() => {
           const sheet = document.querySelector(".photo-sheet");
           const mobile = innerWidth <= 600;
           const tiles = [...document.querySelectorAll(".shot")];
           const shots = tiles.map(el => el.getBoundingClientRect());
-          const instagram = document.querySelector(".sheet-instagram");
-          const footer = instagram.getBoundingClientRect();
-          const prints = instagram.querySelector(".insta-prints").getBoundingClientRect();
-          const profile = instagram.querySelector(".insta-profile").getBoundingClientRect();
-          const cta = instagram.querySelector(".insta-cta").getBoundingClientRect();
+          const footer = document.querySelector(".sheet-instagram").getBoundingClientRect();
           return {
             fits: [sheet.getBoundingClientRect(), ...(mobile ? [] : shots), footer].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
-            profileFits: (profile.right <= prints.left || profile.bottom <= prints.top) &&
-              cta.right <= prints.left && cta.height >= 44 && cta.bottom <= footer.bottom,
             below: shots.every(r => r.bottom <= footer.top),
             mosaic: mobile
               ? sheet.scrollWidth > sheet.clientWidth && sheet.clientHeight < 500 &&
@@ -323,7 +317,7 @@ async function check(engine) {
               a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)),
           };
         });
-        assert.deepEqual(bounds, { fits: true, profileFits: true, below: true, mosaic: true, fullBleed: true, noOverlap: true }, "Frames at " + width);
+        assert.deepEqual(bounds, { fits: true, below: true, mosaic: true, fullBleed: true, noOverlap: true }, "Frames at " + width);
       }
       for (const chip of await page.locator(".fl-chip").all()) {
         await chip.click();

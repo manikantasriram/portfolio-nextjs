@@ -55,7 +55,7 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
 ## Spacing and shape
 
-- The photo bento grid follows the same column as the heading. The 12-column layout pairs tall prints with stacked tiles. Tablets use a two-column grid. At 600px and below a single swipeable row snaps to each print. Photos fill each tile edge to edge. Hover and keyboard focus reveal viewfinder corners and a centered 8% zoom. Reduced motion keeps the image still. Only the title and metadata overlay the photo. Open the tile in a new tab for the original composition and description. The marquee is 36px high with a 44px pause target. The Instagram card follows the grid. A gradient ring frames the portrait and the photo prints fan out on hover or focus. The whole card is one external link.
+- The photo bento grid follows the same column as the heading. The 12-column layout pairs tall prints with stacked tiles. Tablets use a two-column grid. At 600px and below a single swipeable row snaps to each print. Photos fill each tile edge to edge. Hover and keyboard focus reveal viewfinder corners and a centered 8% zoom. Reduced motion keeps the image still. Only the title and metadata overlay the photo. Open the tile in a new tab for the original composition and description. The marquee is 36px high with a 44px pause target. The Instagram link always follows the grid.
 - Sections have 44 to 80px of padding top and bottom.
 - Gaps step through 8, 12, 16, 24, 32, 48 and 72px.
 - Radii: 16px for cards, 999px for buttons, badges and chips, 5 to 6px for small tags.

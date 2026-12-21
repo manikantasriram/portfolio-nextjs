@@ -3173,6 +3173,8 @@
     outline: 3px solid var(--acc);
     outline-offset: 4px;
   }
+  .sheet-instagram:is(:hover,:focus-visible) .end-h { color: var(--acc); }
+  .end-k { font: var(--fs-xs)/1.4 var(--f-mono); color: var(--mute); }
   @media (min-width: 601px) and (max-width: 900px) {
     .photo-sheet[data-mosaic="true"] .shot:is(:first-child,:nth-child(6)),
     .photo-sheet:has(> :nth-child(3):last-child) .shot:first-child {
@@ -3204,127 +3206,46 @@
     .photo-sheet .shot:last-child { scroll-snap-align: end; }
     .shot-link:focus-visible { outline-offset: -4px; }
   }
-  /* Instagram profile and overlapping prints share a single link. */
   .sheet-instagram {
-    --avatar: clamp(56px, 6.5vw, 86px);
-    --profile-gap: clamp(12px, 1.5vw, 20px);
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    justify-items: start;
-    gap: 16px;
-    padding: clamp(24px, 3vw, 40px);
-    overflow: hidden;
-    border-radius: clamp(18px, 2vw, 26px);
-    color: #fff;
-    background:
-      radial-gradient(ellipse 42% 140% at 99% 124%, #ffdf70, #ff802a 40%, transparent 80%),
-      radial-gradient(ellipse 56% 190% at 72% 105%, #ff3040, #cf126b 45%, transparent 83%),
-      linear-gradient(115deg, #24104c, #582397 51%, #9624c0);
-  }
-  .insta-profile, .insta-cta, .insta-prints {
     display: flex;
     align-items: center;
+    gap: clamp(10px, 1.5vw, 22px);
+    padding: clamp(14px, 2.2vw, 32px);
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: radial-gradient(ellipse at 88% 110%, color-mix(in srgb, var(--acc) 16%, transparent), transparent 60%), var(--surface);
+    color: var(--ink);
   }
-  .insta-profile { gap: var(--profile-gap); }
-  .insta-avatar {
-    flex: none;
-    width: var(--avatar);
+  .sheet-instagram:is(:hover,:focus-visible) { border-color: var(--acc); }
+  .insta-mark {
+    display: grid;
+    place-items: center;
+    width: clamp(40px, 5vw, 64px);
     aspect-ratio: 1;
-    padding: 3px;
     border-radius: 50%;
-    background: linear-gradient(35deg, #ffe36b 12%, #ff5627 35%, #ff2893 62%, #a575ff);
+    background: var(--bg);
+    border: 2px solid var(--acc);
   }
-  .insta-avatar img {
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
-    border: 3px solid #301250;
-    object-fit: cover;
-  }
-  .insta-label { font: 500 var(--fs-xs)/1.5 var(--f-mono); }
-  .insta-handle {
-    display: block;
-    font: 700 clamp(1.375rem, 3.1vw, 2.75rem)/1.2 var(--f-head);
-    letter-spacing: var(--tracking-display);
-  }
-  .insta-cta {
-    gap: 9px;
-    margin-left: calc(var(--avatar) + var(--profile-gap));
-    padding: 0 18px;
-    min-height: 44px;
-    border-radius: 99px;
-    color: #2b113e;
-    background: white;
-    font: 700 0.875rem/1.25 var(--f-body);
-  }
-  .insta-cta svg:first-child { width: 19px; color: #c01d68; }
-  .insta-prints {
-    position: absolute;
-    right: 6%;
-    top: 56%;
-    translate: 0 -50%;
-    width: 38%;
-    justify-content: center;
-    z-index: -1;
-  }
+  .insta-mark svg { width: 54%; height: auto; }
+  .insta-prints { display: flex; margin-inline: auto 18px; }
   .insta-prints img {
-    width: 36%;
+    width: clamp(46px, 5vw, 64px);
     height: auto;
     aspect-ratio: 4/5;
     object-fit: cover;
-    border: clamp(2px, 0.32vw, 5px) solid white;
-    border-radius: clamp(8px, 1.3vw, 18px);
-    box-shadow: 0 8px 24px rgb(38 4 56 / 32%);
+    border: 3px solid var(--bg);
+    border-radius: 8px;
+    box-shadow: 0 6px 12px var(--odrop);
   }
-  .insta-prints img:first-child { rotate: -13deg; translate: 0 12%; }
-  .insta-prints img:nth-child(2) { margin-inline: -5%; z-index: 1; object-position: center 16%; rotate: -2deg; }
-  .insta-prints img:nth-child(3) { rotate: 12deg; translate: 0 8%; object-position: center 22%; }
-  .insta-heart {
-    position: absolute;
-    right: -4%;
-    top: 9%;
-    width: 14%;
-    aspect-ratio: 1.15;
-    display: grid;
-    place-items: center;
-    rotate: 12deg;
-    background: #fb244e;
-    border-radius: 27%;
-    box-shadow: 0 5px 14px rgb(73 0 53 / 25%);
+  .insta-prints img:first-child { rotate: -10deg; }
+  .insta-prints img:nth-child(2) { margin-inline: -12px; z-index: 1; }
+  .insta-prints img:last-child { rotate: 10deg; }
+  .sheet-instagram > svg:last-child { color: var(--acc); flex: none; }
+  @media (max-width: 640px) {
+    .insta-prints { display: none; }
+    .sheet-instagram > svg:last-child { margin-left: auto; }
   }
-  .insta-heart::after {
-    content: "";
-    position: absolute;
-    top: 95%;
-    border: solid transparent;
-    border-width: clamp(4px, 0.6vw, 9px);
-    border-top-color: #fb244e;
-  }
-  .insta-heart svg { width: 64%; height: auto; }
-  @media (max-width: 580px) {
-    .sheet-instagram {
-      --avatar: 48px;
-      padding: 18px 16px;
-      gap: 24px;
-      box-shadow: inset 0 64px 56px -40px rgb(36 16 76 / 70%);
-    }
-    .insta-label { font-size: 0.75rem; }
-    .insta-handle { font-size: clamp(1.0625rem, 5.4vw, 1.5rem); }
-    .insta-cta { margin-left: 0; padding: 0 12px; gap: 6px; font-size: 0.8125rem; }
-    .insta-prints {
-      top: auto;
-      bottom: -2px;
-      right: 5%;
-      translate: none;
-      width: min(43%, 164px, 95% - 182px);
-    }
-    .insta-heart { top: -4%; width: 20%; }
-  }
-  @media (max-width: 364px) {
-    .insta-cta svg:last-child { display: none; }
-    .insta-prints { width: min(42%, 95% - 156px); }
-  }
+  .end-h { display: block; font: 700 clamp(1rem, 3vw, 2.5rem)/1.2 var(--f-head); letter-spacing: var(--tracking-display); }
   @media (prefers-reduced-motion: no-preference) {
     @keyframes sheet-enter {
       from { opacity: 0.35; transform: scale(0.98); }
@@ -3339,14 +3260,12 @@
     }
     .vf { scale: 0.94; transition: opacity 0.25s, scale 0.42s var(--ease); }
     .shot-link:is(:hover,:focus-visible) .vf { scale: 1; }
-    .insta-prints img, .insta-heart, .insta-cta svg:last-child {
-      transition: transform 0.4s var(--ease);
-    }
-    .sheet-instagram:is(:hover,:focus-visible) .insta-prints img:first-child { transform: translate(-5%, -5%); }
-    .sheet-instagram:is(:hover,:focus-visible) .insta-prints img:nth-child(2) { transform: translateY(-4%); }
-    .sheet-instagram:is(:hover,:focus-visible) .insta-prints img:nth-child(3) { transform: translate(5%, -5%); }
-    .sheet-instagram:is(:hover,:focus-visible) .insta-heart { transform: scale(1.12) rotate(-12deg); }
-    .sheet-instagram:is(:hover,:focus-visible) .insta-cta svg:last-child { transform: translate(2px, -2px); }
+    .insta-prints img { transition: translate 0.35s var(--ease); }
+    .sheet-instagram:is(:hover,:focus-visible) .insta-prints img:first-child { translate: -8px 0; }
+    .sheet-instagram:is(:hover,:focus-visible) .insta-prints img:nth-child(2) { translate: 0 -5px; }
+    .sheet-instagram:is(:hover,:focus-visible) .insta-prints img:last-child { translate: 8px 0; }
+    .sheet-instagram > svg:last-child { transition: transform 0.25s var(--ease); }
+    .sheet-instagram:is(:hover,:focus-visible) > svg:last-child { transform: translate(3px, -3px); }
   }
 
   /* Photo page */
