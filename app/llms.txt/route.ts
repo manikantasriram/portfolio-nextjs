@@ -27,10 +27,7 @@ export function GET() {
     "## Selected work",
     "",
     `- [${featuredProject.name}](${featuredProject.links.site}): ${featuredProject.tagline}`,
-    ...projects.flatMap((project) => {
-      const url = project.links?.code ?? project.links?.demo;
-      return url ? [`- [${project.name}](${url}): ${project.description}`] : [];
-    }),
+    ...projects.map((project) => `- [${project.name}](${project.links.code}): ${project.description}`),
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

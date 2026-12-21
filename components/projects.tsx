@@ -1,5 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { featuredProject as fp, projectCategories, projects, stackIcon, type Project } from "@/lib/content";
 import { BuiltWithClaudeBadge } from "./claude-badge";
 import { ProjectFilter } from "./project-filter";
@@ -13,7 +12,7 @@ function StackOrbs({ label, stack }: { label: string; stack: string[] }) {
         {stack.map((t, j) => (
           <li key={t} className="orb" tabIndex={0} style={{ zIndex: stack.length - j }}>
             <span className="orb-ic" aria-hidden="true">
-              <SkillMark icon={stackIcon(t)} size={24} />
+              <SkillMark icon={stackIcon(t)} />
             </span>
             <span className="orb-name">{t}</span>
           </li>
@@ -23,9 +22,9 @@ function StackOrbs({ label, stack }: { label: string; stack: string[] }) {
   );
 }
 
-function OutLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
+function OutLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a className={className} href={href} target="_blank" rel="noopener noreferrer">
+    <a href={href} target="_blank" rel="noopener noreferrer">
       {children} <span className="sr-only">(opens in a new tab)</span>
       <ArrowUpRight className="i-out" strokeWidth={2} aria-hidden="true" />
     </a>
@@ -75,7 +74,7 @@ function FeaturedProject() {
         <h3 id="spot-title">{fp.name}</h3>
         <p className="spot-tag">{fp.tagline}</p>
         <p className="ptags">
-          <span className="pstatus" data-status="released">
+          <span className="pstatus">
             <i aria-hidden="true" />
             released
           </span>
@@ -170,25 +169,18 @@ export function ProjectList() {
             </p>
             <h3>{p.name}</h3>
             <div className="pbody">
-              {(p.status || p.builtWith) && (
-                <p className="ptags">
-                  {p.status && (
-                    <span className="pstatus" data-status={p.status}>
-                      <i aria-hidden="true" />
-                      {p.status}
-                    </span>
-                  )}
-                  {p.builtWith && <span className="pbuilt">{p.builtWith}</span>}
-                </p>
-              )}
+              <p className="ptags">
+                <span className="pstatus">
+                  <i aria-hidden="true" />
+                  live
+                </span>
+              </p>
               <p>{p.description}</p>
               <StackOrbs label={`${p.name} tech stack`} stack={p.stack} />
-              {p.links && (
-                <p className="plinks">
-                  {p.links.demo && <OutLink href={p.links.demo}>Live demo</OutLink>}
-                  {p.links.code && <OutLink href={p.links.code}>Source code</OutLink>}
-                </p>
-              )}
+              <p className="plinks">
+                <OutLink href={p.links.demo}>Live demo</OutLink>
+                <OutLink href={p.links.code}>Source code</OutLink>
+              </p>
               <Tradeoffs data={p.tradeoffs} />
             </div>
           </li>

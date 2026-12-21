@@ -24,8 +24,6 @@ interface Geometry {
   /** Dashed HEAD → first commit segment. */
   pending: string;
   main: Line;
-  /** Side branches that fork from main and merge back. */
-  branches: Line[];
 }
 
 /** Reads node positions from the DOM and turns them into SVG paths for the commit graph. */
@@ -34,72 +32,37 @@ function measure(list: HTMLOListElement): Geometry | null {
     // offset* ignores transforms, so an animating node still reports its resting position
     x: el.offsetLeft + el.offsetWidth / 2,
     y: el.offsetTop + (el.offsetParent as HTMLElement).offsetTop + el.offsetHeight / 2,
-    lane: Number(el.dataset.lane),
   }));
   if (nodes.length < 3) return null;
 
-  const [head, ...rest] = nodes;
-  const root = rest[rest.length - 1];
-  const firstMain = rest.find((n) => n.lane === 0) ?? root;
+  const [head, firstMain] = nodes;
+  const root = nodes[nodes.length - 1];
   const x0 = head.x;
-
-  const branches = nodes
-    .map((node, i) => ({ node, next: nodes[i + 1] }))
-    .filter(({ node }) => node.lane === 1)
-    .map(({ node, next }) => {
-      const x1 = node.x;
-      const merge = node.y - 64; // rejoins main inside the role above it
-      const fork = (next ?? root).y - 30; // leaves main just above the older commit
-      const m1 = (merge + node.y) / 2;
-      return {
-        top: merge,
-        bottom: fork,
-        d: [
-          `M ${x0} ${merge}`,
-          `C ${x0} ${m1}, ${x1} ${m1 - 8}, ${x1} ${node.y}`,
-          `L ${x1} ${fork - 46}`,
-          `C ${x1} ${fork - 20}, ${x0} ${fork - 26}, ${x0} ${fork}`,
-        ].join(" "),
-      };
-    });
 
   return {
     width: list.offsetWidth,
     height: list.offsetHeight,
     pending: `M ${x0} ${head.y + 9} L ${x0} ${firstMain.y - 9}`,
     main: { d: `M ${x0} ${firstMain.y} L ${x0} ${root.y}`, top: firstMain.y, bottom: root.y },
-    branches,
   };
 }
 
 function RoleEntry({ role, filter }: { role: Role; filter: Filter }) {
-  const lane = role.ref.tone === "branch" ? 1 : 0;
   return (
-    <li className={`g-row lane-${lane}`}>
-      <span className="node" data-lane={lane} data-pop="" aria-hidden="true" />
+    <li className="g-row">
+      <span className="node" data-pop="" aria-hidden="true" />
       <div className="g-meta" data-reveal="">
-        <span className={`ref ${lane ? "branch" : ""}`}>{role.ref.label}</span>
+        <span className="ref">{role.ref}</span>
         <h3>
-          {role.website ? (
-            <InstitutionLink name={role.company} href={role.website} />
-          ) : (
-            role.company
-          )}
+          <InstitutionLink name={role.company} href={role.website} />
         </h3>
         <h4>{role.title}</h4>
         <p className="meta">
           <time>{role.dates}</time>
-          {role.location && (
-            <span className="loc">
-              <PinIcon className="i-loc" />
-              {role.location}
-            </span>
-          )}
-          {role.link && (
-            <a className="ext" href={role.link.href} target="_blank" rel="noopener noreferrer">
-              {role.link.label} <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          )}
+          <span className="loc">
+            <PinIcon className="i-loc" />
+            {role.location}
+          </span>
         </p>
       </div>
       <ul className="cl" aria-label={`${role.company} highlights`} data-stagger="">
@@ -174,9 +137,6 @@ export function ExperienceGraph() {
           >
             <path className="g-pending" d={geo.pending} />
             <path className="g-track" d={geo.main.d} />
-            {geo.branches.map((b, i) => (
-              <path key={`t${i}`} className="g-track branch" d={b.d} />
-            ))}
             <path
               className="g-line g-main"
               d={geo.main.d}
@@ -184,21 +144,11 @@ export function ExperienceGraph() {
               data-top={geo.main.top}
               data-bottom={geo.main.bottom}
             />
-            {geo.branches.map((b, i) => (
-              <path
-                key={`b${i}`}
-                className="g-line g-branch"
-                d={b.d}
-                pathLength={1}
-                data-top={b.top}
-                data-bottom={b.bottom}
-              />
-            ))}
           </svg>
         )}
 
         <li className="g-row head">
-          <span className="node ghost" data-lane={0} data-pop="" aria-hidden="true" />
+          <span className="node ghost" data-pop="" aria-hidden="true" />
           <div className="g-meta" data-reveal="">
             <span className="ref">HEAD → next</span>
             <p className="nx">
@@ -215,7 +165,7 @@ export function ExperienceGraph() {
         ))}
 
         <li className="g-row root">
-          <span className="node" data-lane={0} data-pop="" aria-hidden="true" />
+          <span className="node" data-pop="" aria-hidden="true" />
           <p className="g-init" data-reveal="">
             init ·{" "}
             <a className="ext" href="#education">
