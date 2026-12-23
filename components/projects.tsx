@@ -65,7 +65,10 @@ function FeaturedProject() {
     <article className="spot" aria-labelledby="spot-title" data-stagger="" data-cat={fp.category}>
       <div className="spot-stickers" aria-label="Project badges">
         <BuiltWithClaudeBadge className="spot-badge" />
-        <span className="spot-open-source">Open-Sourced</span>
+        <svg className="spot-open-source" viewBox="0 0 220 220" role="img" aria-label="Open-Sourced" xmlns="http://www.w3.org/2000/svg">
+          <path d="M110 9 C166 9 211 54 211 110 C211 151 190 182 153 207 L135 164 L145 145 A49 49 0 1 0 75 145 L85 164 L67 207 C30 182 9 151 9 110 C9 54 54 9 110 9 Z" fill="#35A64A" stroke="#18592B" strokeWidth="8" strokeLinejoin="round" />
+          <text x="110" y="192" textAnchor="middle" fill="#FFFFFF" stroke="#18592B" strokeWidth="3" paintOrder="stroke" fontSize="24" fontWeight="800" fontFamily="Arial, sans-serif">Open-Sourced</text>
+        </svg>
       </div>
 
       <header className="spot-head" data-item="">
