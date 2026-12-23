@@ -181,10 +181,10 @@ export const projects: Project[] = [
 /** The featured project, shown above the others: a shipped product with a website and a Windows app. */
 export const featuredProject = {
   name: "Strider",
-  tagline: "A scrolling window manager for Windows 10 and 11",
+  tagline: "Created by Manikanta Sriram · Windows 10 & 11 window manager",
   version: "1.0.0 · Build 2",
   description:
-    "Give each app room to breathe. Strider puts your windows side by side on a horizontal strip you can move through with the keyboard, mouse or touchpad. Split two apps with Quick Pair, see everything in Bento Grid, or save a workspace to pick up later. Build 2 adds a live split preview and lets you send a window to an empty monitor. A free MIT-licensed edition is being prepared; the currently published installer is still the legacy trial build.",
+    "Give each app room to breathe. Strider puts your windows side by side on a horizontal strip you can move through with the keyboard, mouse or touchpad. Split two apps with Quick Pair, see everything in Bento Grid, or save a workspace to pick up later. Build 2 adds a live split preview and lets you send a window to an empty monitor. I designed and built Strider as an independent creator, from the Rust and Win32 window engine to its React settings interface and Next.js website. A free MIT-licensed edition is being prepared; the currently published installer is still the legacy trial build.",
   stats: [
     { value: "MIT", label: "source license (release pending)" },
     { value: "Free", label: "upcoming edition" },
