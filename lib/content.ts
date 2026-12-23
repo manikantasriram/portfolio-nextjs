@@ -181,15 +181,15 @@ export const projects: Project[] = [
 /** The featured project, shown above the others: a shipped product with a website and a Windows app. */
 export const featuredProject = {
   name: "Strider",
-  tagline: "Created by Manikanta Sriram · Windows 10 & 11 window manager",
-  version: "1.0.0 · Build 2",
+  tagline: "A Rust-powered scrolling window manager for Windows",
+  version: "Open-source edition in development",
   description:
-    "Give each app room to breathe. Strider puts your windows side by side on a horizontal strip you can move through with the keyboard, mouse or touchpad. Split two apps with Quick Pair, see everything in Bento Grid, or save a workspace to pick up later. Build 2 adds a live split preview and lets you send a window to an empty monitor. A free MIT-licensed edition is being prepared; the current download is still the legacy paid/trial build.",
+    "Strider is an independently engineered Windows window manager built around a horizontal, scrollable workspace. Its Rust layout engine and native Win32 integration coordinate multi-monitor window placement, keyboard-driven navigation, Quick Pair, Bento Grid and workspace restoration. Built with Tauri 2 and React, Strider is transitioning to a free, MIT-licensed open-source project. The public source release is pending validation; the current installer remains the legacy trial build.",
   stats: [
-    { value: "MIT", label: "upcoming source license" },
-    { value: "Free", label: "upcoming edition" },
-    { value: "x64", label: "Windows 10 and 11" },
-    { value: "6 hr", label: "between automatic update checks" },
+    { value: "MIT", label: "planned open-source license" },
+    { value: "Rust", label: "native window engine" },
+    { value: "Win32", label: "native Windows integration" },
+    { value: "Tauri 2", label: "React-powered desktop UI" },
   ],
   parts: [
     {
@@ -199,7 +199,7 @@ export const featuredProject = {
     },
     {
       title: "Product website",
-      text: "A statically exported Next.js site with a Three.js strip demo, GSAP animations, installer downloads and release documentation.",
+      text: "A statically exported Next.js product site with a Three.js workspace demo, GSAP interactions, release documentation and transparent legacy-installer status.",
       stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "GSAP", "Vercel"],
     },
   ],
