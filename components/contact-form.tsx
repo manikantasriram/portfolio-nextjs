@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, LoaderCircle, Send } from "lucide-react";
+import posthog from "posthog-js";
 import { useState, useSyncExternalStore } from "react";
 import { site } from "@/lib/site";
 
@@ -82,10 +83,15 @@ export function ContactForm() {
       const json = (await res.json()) as { success?: boolean };
       if (!res.ok || json.success !== true) throw new Error("not sent");
       setStatus("sent");
+      posthog.capture("contact_form_submitted");
+      posthog.logger.info("contact form submitted");
       setLastSentAt(Date.now());
       form.reset();
-    } catch {
+    } catch (err) {
       setStatus("error");
+      const reason = err instanceof Error && err.message === "not sent" ? "rejected" : "network_or_timeout";
+      posthog.capture("contact_form_failed", { reason });
+      posthog.logger.error("contact form submission failed", { reason });
     } finally {
       clearTimeout(timer);
     }

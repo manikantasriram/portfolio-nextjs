@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
+import posthog from "posthog-js";
 import { useEffect, useState } from "react";
 
 /**
@@ -20,6 +21,7 @@ export function CopyEmail({ email, compact = false }: { email: string; compact?:
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
+      posthog.capture("email_copied", { variant: compact ? "compact" : "button" });
     } catch {
       // Clipboard blocked: fall back to opening the mail client.
       window.location.href = `mailto:${email}`;

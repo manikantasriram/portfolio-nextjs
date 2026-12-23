@@ -1,6 +1,7 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
+import posthog from "posthog-js";
 import { useEffect, useSyncExternalStore } from "react";
 import { applyTheme, getTheme, hasStoredTheme, subscribeTheme, syncThemeColor, toggleTheme } from "@/lib/theme";
 
@@ -24,6 +25,7 @@ export function ThemeToggle() {
       type="button"
       className="ib theme-btn"
       onClick={(e) => {
+        posthog.capture("theme_toggled", { to: getTheme() === "dark" ? "light" : "dark" });
         const r = e.currentTarget.getBoundingClientRect();
         toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
       }}

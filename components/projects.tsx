@@ -3,6 +3,7 @@ import { featuredProject as fp, projectCategories, projects, stackIcon, type Pro
 import { BuiltWithClaudeBadge } from "./claude-badge";
 import { ProjectFilter } from "./project-filter";
 import { SkillMark } from "./skill-mark";
+import { TrackedLink } from "./tracked-link";
 
 /** A project's tech stack: the same overlapping logos as Skills; the name shows on hover, focus or tap. */
 function StackOrbs({ label, stack }: { label: string; stack: string[] }) {
@@ -22,12 +23,28 @@ function StackOrbs({ label, stack }: { label: string; stack: string[] }) {
   );
 }
 
-function OutLink({ href, children }: { href: string; children: React.ReactNode }) {
+function OutLink({
+  href,
+  project,
+  link,
+  children,
+}: {
+  href: string;
+  project: string;
+  link: string;
+  children: React.ReactNode;
+}) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
+    <TrackedLink
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      event="project_link_clicked"
+      eventProps={{ project, link }}
+    >
       {children} <span className="sr-only">(opens in a new tab)</span>
       <ArrowUpRight className="i-out" strokeWidth={2} aria-hidden="true" />
-    </a>
+    </TrackedLink>
   );
 }
 
@@ -121,16 +138,34 @@ function FeaturedProject() {
           ))}
         </dl>
         <p className="spot-cta">
-          <a className="btn main" href={fp.links.site} target="_blank" rel="noopener noreferrer">
+          <TrackedLink
+            className="btn main"
+            href={fp.links.site}
+            target="_blank"
+            rel="noopener noreferrer"
+            event="project_link_clicked"
+            eventProps={{ project: fp.name, link: "website" }}
+          >
             Visit the website <span className="sr-only">(opens in a new tab)</span>
             <ArrowUpRight className="i-out" strokeWidth={2} aria-hidden="true" />
-          </a>
-          <a className="btn" href={fp.links.notes} target="_blank" rel="noopener noreferrer">
+          </TrackedLink>
+          <TrackedLink
+            className="btn"
+            href={fp.links.notes}
+            target="_blank"
+            rel="noopener noreferrer"
+            event="project_link_clicked"
+            eventProps={{ project: fp.name, link: "release_notes" }}
+          >
             Release notes <span className="sr-only">(opens in a new tab)</span>
             <ArrowUpRight className="i-out" strokeWidth={2} aria-hidden="true" />
-          </a>
+          </TrackedLink>
         </p>
-        <p className="spot-note"><OutLink href={fp.links.engineering}>Engineering case study</OutLink></p>
+        <p className="spot-note">
+          <OutLink href={fp.links.engineering} project={fp.name} link="case_study">
+            Engineering case study
+          </OutLink>
+        </p>
       </div>
 
       <div className="spot-parts" data-item="">
@@ -178,8 +213,8 @@ export function ProjectList() {
               <p>{p.description}</p>
               <StackOrbs label={`${p.name} tech stack`} stack={p.stack} />
               <p className="plinks">
-                <OutLink href={p.links.demo}>Live demo</OutLink>
-                <OutLink href={p.links.code}>Source code</OutLink>
+                <OutLink href={p.links.demo} project={p.name} link="live_demo">Live demo</OutLink>
+                <OutLink href={p.links.code} project={p.name} link="source_code">Source code</OutLink>
               </p>
               <Tradeoffs data={p.tradeoffs} />
             </div>

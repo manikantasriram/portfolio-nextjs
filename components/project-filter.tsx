@@ -1,5 +1,6 @@
 "use client";
 
+import posthog from "posthog-js";
 import { useState } from "react";
 import type { ProjectCategory } from "@/lib/content";
 
@@ -29,7 +30,10 @@ export function ProjectFilter({ categories, total, children }: Props) {
             className="pf-btn"
             aria-controls="project-results"
             aria-pressed={filter === o.id}
-            onClick={() => setFilter(o.id)}
+            onClick={() => {
+              if (filter !== o.id) posthog.capture("project_filter_changed", { category: o.id });
+              setFilter(o.id);
+            }}
           >
             {o.label}
             <span aria-hidden="true">{o.count}</span>

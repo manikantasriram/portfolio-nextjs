@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
+import posthog from "posthog-js";
 import { useRef, useState } from "react";
 import { InstagramIcon } from "@/components/brand-icons";
 import { photography } from "@/lib/content";
@@ -27,6 +28,7 @@ export function PhotoSheet() {
           <button key={subject} type="button" className="fl-chip" aria-pressed={tag === subject}
             onClick={() => {
               sheet.current?.scrollTo({ left: 0, behavior: "instant" });
+              if (subject !== tag) posthog.capture("photo_filter_changed", { tag: subject });
               setTag(subject);
             }}>
             {subject}
@@ -56,7 +58,8 @@ export function PhotoSheet() {
           } as const;
           return (
             <li key={photo.slug} className="shot">
-              <a className="shot-link" href={`/photos/${photo.slug}`} target="_blank" rel="noopener noreferrer">
+              <a className="shot-link" href={`/photos/${photo.slug}`} target="_blank" rel="noopener noreferrer"
+                onClick={() => posthog.capture("photo_opened", { photo: photo.slug, tag: photo.tag })}>
                 <figure>
                   <div className="frame" data-photo={photo.slug}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- static WebP variants */}

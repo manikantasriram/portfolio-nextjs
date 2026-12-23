@@ -16,7 +16,7 @@ for (const file of globSync("out/**/*.html")) {
     hashes.add("'sha256-" + digest + "'");
   }
   if (!hashes.size) throw new Error("Missing bootstrap scripts in " + file);
-  const policy = "script-src 'self' " + [...hashes].join(" ") + "; script-src-attr 'none'";
+  const policy = "script-src 'self' " + [...hashes].join(" ") + " https://*.posthog.com; script-src-attr 'none'";
   const meta = '<meta http-equiv="Content-Security-Policy" content="' + policy + '"/>';
   writeFileSync(file, html.replace(charset[0], charset[0] + meta));
   pages++;

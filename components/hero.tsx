@@ -4,6 +4,7 @@ import { HeroBackdrop, ReactAtom } from "@/components/hero-backdrop";
 import { HeroDecor } from "@/components/hero-decor";
 import { hero } from "@/lib/content";
 import { site } from "@/lib/site";
+import { TrackedLink } from "@/components/tracked-link";
 
 /** One token of the Developer.tsx listing: [text, syntax class]. */
 type Token = [text: string, cls?: string];
@@ -61,9 +62,16 @@ export function Hero() {
               <span className="hero-availability-compact" aria-hidden="true">Frontend / Python Full-Stack · Immediate Joiner</span>
             </div>
             <div className="cta">
-              <a className="btn main" href={site.resume} download={site.resumeFile} data-magnetic="">
+              <TrackedLink
+                className="btn main"
+                href={site.resume}
+                download={site.resumeFile}
+                data-magnetic=""
+                event="resume_downloaded"
+                eventProps={{ location: "hero" }}
+              >
                 Download resume <Download className="i-down" strokeWidth={2} aria-hidden="true" />
-              </a>
+              </TrackedLink>
               <a className="btn" href="#projects" data-magnetic="">
                 View projects <ArrowDown className="i-down" strokeWidth={2} aria-hidden="true" />
               </a>
