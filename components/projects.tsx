@@ -63,7 +63,10 @@ const STRIP = ["code", "web", "term", "docs", "chat"] as const;
 function FeaturedProject() {
   return (
     <article className="spot" aria-labelledby="spot-title" data-stagger="" data-cat={fp.category}>
-      <BuiltWithClaudeBadge className="spot-badge" />
+      <div className="spot-stickers" aria-label="Project badges">
+        <BuiltWithClaudeBadge className="spot-badge" />
+        <span className="spot-open-source">Open-Sourced</span>
+      </div>
 
       <header className="spot-head" data-item="">
         <p className="spot-eyebrow">
