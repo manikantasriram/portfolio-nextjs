@@ -69,14 +69,14 @@ function FeaturedProject() {
         <p className="spot-eyebrow">
           <b className="spot-num">01</b>
           <span className="spot-star">Featured</span>
-          <span>Shipped product · v{fp.version}</span>
+          <span>Windows desktop product · v{fp.version}</span>
         </p>
         <h3 id="spot-title">{fp.name}</h3>
         <p className="spot-tag">{fp.tagline}</p>
         <p className="ptags">
           <span className="pstatus">
             <i aria-hidden="true" />
-            released
+            legacy build available
           </span>
           <span className="pbuilt">Built end to end with Claude Code</span>
         </p>
