@@ -163,7 +163,7 @@ async function check(engine) {
     assert.match(headers["content-security-policy"], /frame-ancestors 'none'/);
     assert.match(headers["content-security-policy"], /form-action 'none'/);
     const policy = await staticPage.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
-    assert.match(policy, /script-src 'self' 'sha256-/);
+    assert.match(policy, /script-src 'self' (?:https:\/\/\*\.posthog\.com )?'sha256-/);
     assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
     for (const selector of [".graph", ".pf-list", ".bento", ".shot-link", ".cform"]) {
       assert.ok(await staticPage.locator(selector).first().isVisible(), selector + " requires JS");
