@@ -37,7 +37,7 @@ if (window.location.hostname === "manikantasriram.vercel.app" ||
   };
   document.head.appendChild(script);
 
-  document.addEventListener("click", (event) => {
+  document.addEventListener("submit", (event) => {\n    const form = event.target;\n    if (form instanceof HTMLFormElement && form.classList.contains("cform")) {\n      window.posthog?.capture("contact_form_submitted");\n    }\n  }, { capture: true });\n\n  document.addEventListener("click", (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const anchor = target.closest("a[href]");
