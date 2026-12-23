@@ -27,6 +27,8 @@ if (window.location.hostname === "manikantasriram.vercel.app" ||
       defaults: "2026-08-30",
       capture_pageview: true,
       capture_pageleave: true,
+      // Report uncaught browser exceptions and unhandled promise rejections.
+      capture_exceptions: true,
       // Avoid capturing contact-form fields or other visitor-entered content.
       mask_all_text: true,
       mask_all_element_attributes: true,
