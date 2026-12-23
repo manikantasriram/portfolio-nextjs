@@ -181,13 +181,13 @@ export const projects: Project[] = [
 /** The featured project, shown above the others: a shipped product with a website and a Windows app. */
 export const featuredProject = {
   name: "Strider",
-  tagline: "A scrolling window manager for Windows 10 and 11",
+  tagline: "Created by Manikanta Sriram · Windows 10 & 11 window manager",
   version: "1.0.0 · Build 2",
   description:
-    "Give each app room to breathe. Strider puts your windows side by side on a horizontal strip you can move through with the keyboard, mouse or touchpad. Split two apps with Quick Pair, see everything in Bento Grid, or save a workspace to pick up later. Build 2 adds a live split preview and lets you send a window to an empty monitor.",
+    "Give each app room to breathe. Strider puts your windows side by side on a horizontal strip you can move through with the keyboard, mouse or touchpad. Split two apps with Quick Pair, see everything in Bento Grid, or save a workspace to pick up later. Build 2 adds a live split preview and lets you send a window to an empty monitor. I designed and built Strider as an independent creator, from the Rust and Win32 window engine to its React settings interface and Next.js website. A free MIT-licensed edition is being prepared; the currently published installer is still the legacy trial build.",
   stats: [
-    { value: "7 days", label: "free trial" },
-    { value: "$12", label: "one-time licence for one PC" },
+    { value: "MIT", label: "source license (release pending)" },
+    { value: "Free", label: "upcoming edition" },
     { value: "x64", label: "Windows 10 and 11" },
     { value: "6 hr", label: "between automatic update checks" },
   ],
@@ -199,7 +199,7 @@ export const featuredProject = {
     },
     {
       title: "Product website",
-      text: "A statically exported Next.js site with a Three.js strip demo, GSAP animations, installer downloads and Dodo Payments checkout.",
+      text: "A statically exported Next.js site with a Three.js strip demo, GSAP animations, release notes and verified installer downloads.",
       stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "GSAP", "Vercel"],
     },
   ],
