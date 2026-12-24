@@ -182,11 +182,11 @@ export const projects: Project[] = [
 export const featuredProject = {
   name: "Strider",
   tagline: "A Rust-powered scrolling window manager for Windows",
-  version: "1.0.0 · locally validated; public free release pending",
+  version: "1.0.0 · free open-source RC1 available",
   description:
-    "Strider is my Rust-powered scrolling window manager for Windows 10 and 11. It combines native Win32 window positioning with a Tauri 2 and React interface, Quick Pair, Bento Grid, saved workspaces and keyboard-first navigation. Version 1.0.0 has passed local single-monitor and mixed-DPI dual-monitor tiling tests, including CapsLock + M to move a focused window between displays. The free MIT-licensed edition is still awaiting a verified public installer; the currently published download remains the legacy trial build.",
+    "Strider is my Rust-powered scrolling window manager for Windows 10 and 11. It combines native Win32 window positioning with a Tauri 2 and React interface, Quick Pair, Bento Grid, saved workspaces and keyboard-first navigation. Version 1.0.0 has passed local single-monitor and mixed-DPI dual-monitor tiling tests, including CapsLock + M to move a focused window between displays. The MIT-licensed source and free RC1 Windows installer are now publicly available; the unsigned installer has a verified SHA-256 checksum.",
   stats: [
-    { value: "MIT", label: "planned open-source license" },
+    { value: "MIT", label: "open-source license" },
     { value: "Rust", label: "native window engine" },
     { value: "Win32", label: "native Windows integration" },
     { value: "Tauri 2", label: "React-powered desktop UI" },
@@ -199,7 +199,7 @@ export const featuredProject = {
     },
     {
       title: "Product website",
-      text: "A statically exported Next.js product site with a Three.js workspace demo, GSAP interactions, release documentation and transparent legacy-installer status.",
+      text: "A statically exported Next.js product site with a Three.js workspace demo, GSAP interactions, release documentation and verified free RC1 downloads and release documentation.",
       stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "GSAP", "Vercel"],
     },
   ],
