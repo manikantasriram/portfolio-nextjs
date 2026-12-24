@@ -182,9 +182,9 @@ export const projects: Project[] = [
 export const featuredProject = {
   name: "Strider",
   tagline: "A Rust-powered scrolling window manager for Windows",
-  version: "Open-source edition in development",
+  version: "1.0.0 · locally validated; public free release pending",
   description:
-    "Strider is an independently engineered Windows window manager built around a horizontal, scrollable workspace. Its Rust layout engine and native Win32 integration coordinate multi-monitor window placement, keyboard-driven navigation, Quick Pair, Bento Grid and workspace restoration. Built with Tauri 2 and React, Strider is transitioning to a free, MIT-licensed open-source project. The public source release is pending validation; the current installer remains the legacy trial build.",
+    "Strider is my Rust-powered scrolling window manager for Windows 10 and 11. It combines native Win32 window positioning with a Tauri 2 and React interface, Quick Pair, Bento Grid, saved workspaces and keyboard-first navigation. Version 1.0.0 has passed local single-monitor and mixed-DPI dual-monitor tiling tests, including CapsLock + M to move a focused window between displays. The free MIT-licensed edition is still awaiting a verified public installer; the currently published download remains the legacy trial build.",
   stats: [
     { value: "MIT", label: "planned open-source license" },
     { value: "Rust", label: "native window engine" },
