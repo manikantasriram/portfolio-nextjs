@@ -3082,16 +3082,16 @@
     height: 100%;
   }
   .frame-photo { object-fit: cover; transform-origin: center center; }
-  .frame[data-photo="charminar"] img { object-position: center 22%; }
-  .frame[data-photo="macaw"] img { object-position: center 18%; }
+  .frame[data-photo="ambedkar-statue"] img { object-position: center 32%; }
+  .frame[data-photo="macaw"] img { object-position: 35% 18%; }
   .frame[data-photo="raja-gopuram"] img { object-position: center 38%; }
-  .frame[data-photo="ambedkar-statue"] img { object-position: center 34%; }
+  .frame[data-photo="charminar"] img { object-position: center 35%; }
   .frame[data-photo="chai"] img { object-position: center 50%; }
   .frame[data-photo="signature-spider"] img { object-position: center 42%; }
   .frame[data-photo="reclining-vishnu"] img { object-position: center 52%; }
-  .frame[data-photo="wings"] img { object-position: center 45%; }
+  .frame[data-photo="wings"] img { object-position: center 44%; }
   @media (max-width: 600px) {
-    .frame[data-photo="macaw"] img { object-position: center top; }
+    .frame[data-photo="macaw"] img { object-position: 35% top; }
   }
   @media (min-width: 901px) {
     .photo-sheet { grid-template-columns: repeat(12, minmax(0, 1fr)); }

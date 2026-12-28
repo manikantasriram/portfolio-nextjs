@@ -398,12 +398,12 @@ export const photography = {
   instagram: { handle: "travelwithmanik", url: "https://www.instagram.com/travelwithmanik/" },
   photos: [
     {
-      slug: "charminar",
-      title: "Charminar, after dark",
+      slug: "ambedkar-statue",
+      title: "Dr. B. R. Ambedkar statue",
       tag: "architecture",
-      caption: "Hyderabad's Charminar at night: four minarets, one clock and four centuries of history, holding still for a second.",
-      alt: "Charminar in Hyderabad lit up at night against a deep blue sky, seen from below",
-      full: { width: 1170, height: 1560 },
+      caption: "Lit gold against a black sky, one hand pointing ahead. Some subjects make you look up.",
+      alt: "A giant statue of Dr. B. R. Ambedkar lit gold at night, holding a book and pointing upward",
+      full: { width: 1125, height: 2000 },
     },
     {
       slug: "macaw",
@@ -422,12 +422,12 @@ export const photography = {
       full: { width: 1500, height: 2000 },
     },
     {
-      slug: "ambedkar-statue",
-      title: "Dr. B. R. Ambedkar statue",
+      slug: "charminar",
+      title: "Charminar, after dark",
       tag: "architecture",
-      caption: "Lit gold against a black sky, one hand pointing ahead. Some subjects make you look up.",
-      alt: "A giant statue of Dr. B. R. Ambedkar lit gold at night, holding a book and pointing upward",
-      full: { width: 1125, height: 2000 },
+      caption: "Hyderabad's Charminar at night: four minarets, one clock and four centuries of history, holding still for a second.",
+      alt: "Charminar in Hyderabad lit up at night against a deep blue sky, seen from below",
+      full: { width: 1170, height: 1560 },
     },
     {
       slug: "chai",
