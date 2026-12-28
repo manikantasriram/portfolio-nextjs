@@ -7,11 +7,11 @@ export const hero = {
 
 export const about = {
   background:
-    "I build modern web applications with React and TypeScript on the frontend and Python, FastAPI, and PostgreSQL on the backend. With 3+ years of production UI experience, I care about accessibility, performance, and maintainable code. I’m exploring opportunities in React frontend and Python full-stack engineering.",
+    "I'm Manikanta Sriram, a Frontend Developer and Python Full Stack Developer based in Hyderabad, India, building web applications with React, TypeScript, Next.js, Python, FastAPI, and PostgreSQL. With 3+ years of production UI experience, I focus on web accessibility, Core Web Vitals performance, and maintainable full-stack architecture.",
 } as const;
 
 export const contact = {
-  availability: "open to React developer and full stack Python developer roles · Hyderabad or remote · immediate joiner",
+  availability: "open to Frontend, React & Python Full Stack Developer roles · Hyderabad or remote · immediate joiner",
 } as const;
 
 export type CommitType = "feat" | "perf" | "fix";
@@ -344,6 +344,39 @@ export const education = {
   dates: "2016 – 2020",
   location: "Tadepalligudem, India",
 };
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const faqs: FaqItem[] = [
+  {
+    question: "Who is Manikanta Sriram?",
+    answer:
+      "Manikanta Sriram is a Frontend Developer, React Developer, and Python Full Stack Developer based in Hyderabad, India, with 3+ years of production UI engineering experience at Cendyn and a B.Tech from Sri Vasavi Engineering College.",
+  },
+  {
+    question: "What tech stack does Manikanta Sriram use?",
+    answer:
+      "On the frontend, Manikanta Sriram specializes in React, TypeScript, Next.js, TanStack Query, and Tailwind CSS. On the backend, he builds REST APIs with Python, FastAPI, Pydantic, PostgreSQL, Redis, and Docker, and also builds desktop software with Rust, Tauri, and Win32.",
+  },
+  {
+    question: "What projects has Manikanta Sriram built?",
+    answer:
+      "He built Strider (an MIT-licensed Rust and Tauri 2 scrolling window manager for Windows), NexusFlow (a multi-tenant B2B project and document intelligence SaaS with 89 CI tests), and Hotel Rate & Booking Manager (a React 19 and FastAPI booking system with PostgreSQL row-level locking).",
+  },
+  {
+    question: "Is Manikanta Sriram available for hire?",
+    answer:
+      "Yes. Manikanta Sriram is an immediate joiner open to Frontend Developer, React Developer, and Python Full Stack Developer roles in Hyderabad or remote.",
+  },
+  {
+    question: "Where can I find Manikanta Sriram's GitHub, LinkedIn, and resume?",
+    answer:
+      "His source code is on GitHub at github.com/manikantasriram, his professional profile is on LinkedIn at linkedin.com/in/manekanttasriram, and his PDF resume is downloadable directly from this portfolio.",
+  },
+];
 
 /**
  * Adding a photo: put the original in public/images/photos/full/<slug>.jpg, run `npm run photos`,

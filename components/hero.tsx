@@ -1,5 +1,6 @@
 import { OrbitToggle } from "./orbit-toggle";
 import { ArrowDown, ArrowDownRight, Download } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
 import { HeroBackdrop, ReactAtom } from "@/components/hero-backdrop";
 import { HeroDecor } from "@/components/hero-decor";
 import { hero } from "@/lib/content";
@@ -69,6 +70,28 @@ export function Hero() {
               </a>
               <a className="btn" href="#contact" data-magnetic="">
                 Get in touch <ArrowDownRight className="i-out" strokeWidth={2} aria-hidden="true" />
+              </a>
+              <a
+                className="btn icon"
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer me"
+                data-magnetic=""
+                data-tip="GitHub"
+              >
+                <GitHubIcon />
+                <span className="sr-only">Manikanta Sriram on GitHub (opens in a new tab)</span>
+              </a>
+              <a
+                className="btn icon"
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer me"
+                data-magnetic=""
+                data-tip="LinkedIn"
+              >
+                <LinkedInIcon />
+                <span className="sr-only">Manikanta Sriram on LinkedIn (opens in a new tab)</span>
               </a>
             </div>
           </div>

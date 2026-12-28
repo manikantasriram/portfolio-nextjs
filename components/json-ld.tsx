@@ -1,10 +1,11 @@
-import { education, featuredProject, photography, projects, skillGroups } from "@/lib/content";
+import { education, faqs, featuredProject, photography, projects, skillGroups } from "@/lib/content";
 import { personId, site } from "@/lib/site";
 
 const portraitId = `${site.url}/#portrait`;
 const websiteId = `${site.url}/#website`;
+const faqId = `${site.url}/#faq`;
 
-/** Person, ProfilePage and WebSite structured data. */
+/** Person, ProfilePage, WebSite and FAQPage structured data. */
 export function JsonLd() {
   const graph = {
     "@context": "https://schema.org",
@@ -21,12 +22,34 @@ export function JsonLd() {
         jobTitle: site.roles,
         description: site.description,
         mainEntityOfPage: { "@id": `${site.url}/#profile` },
+        homeLocation: {
+          "@type": "Place",
+          name: `${site.locality}, India`,
+        },
         address: {
           "@type": "PostalAddress",
           addressLocality: site.locality,
           addressCountry: site.country,
         },
+        hasOccupation: [
+          {
+            "@type": "Occupation",
+            name: "Frontend Developer",
+            skills: "React, TypeScript, Next.js, Tailwind CSS, TanStack Query, Web Accessibility, Core Web Vitals",
+          },
+          {
+            "@type": "Occupation",
+            name: "Python Full Stack Developer",
+            skills: "Python, FastAPI, Pydantic, PostgreSQL, Redis, Docker, REST APIs, Pytest",
+          },
+        ],
         knowsAbout: [
+          "Frontend Development",
+          "Python Full Stack Development",
+          "Web Accessibility",
+          "Core Web Vitals",
+          "Multi-Tenant SaaS Architecture",
+          "REST APIs",
           ...new Set(skillGroups.slice(0, 3).flatMap((g) => g.skills.map((s) => s.name))),
         ],
         alumniOf: {
@@ -62,6 +85,12 @@ export function JsonLd() {
         about: { "@id": personId },
         primaryImageOfPage: { "@id": portraitId },
         author: { "@id": personId },
+        significantLink: [
+          site.github,
+          site.linkedin,
+          `${site.url}/llms.txt`,
+          `${site.url}${site.resume}`,
+        ],
         mentions: [
           {
             "@type": "CreativeWork",
@@ -89,6 +118,21 @@ export function JsonLd() {
         alternateName: "Manikanta Sriram Portfolio",
         inLanguage: "en",
         publisher: { "@id": personId },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        url: `${site.url}/#faq`,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": personId },
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
       },
     ],
   };

@@ -1,9 +1,19 @@
-import { about, experience, featuredProject, photography, projects } from "@/lib/content";
+import {
+  about,
+  contact,
+  education,
+  experience,
+  faqs,
+  featuredProject,
+  photography,
+  projects,
+  skillGroups,
+} from "@/lib/content";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-// A concise, public text alternative. Generate it from the same content as the HTML.
+// A structured, public plain-text profile for LLMs, answer engines, and AI search.
 export function GET() {
   const lines = [
     `# ${site.name}`,
@@ -11,6 +21,14 @@ export function GET() {
     `> ${site.description}`,
     "",
     about.background,
+    "",
+    "## Roles & availability",
+    "",
+    `- Roles: ${site.roles.join(", ")}`,
+    `- Location: ${site.locality}, ${site.country} (open to Hyderabad or remote)`,
+    `- Status: ${contact.availability}`,
+    `- Email: ${site.email}`,
+    `- Resume PDF: ${site.url}${site.resume}`,
     "",
     "## Official website and profiles",
     "",
@@ -20,15 +38,32 @@ export function GET() {
     `- [Instagram](${photography.instagram.url}): Photography by @${photography.instagram.handle}`,
     `- [Portrait](${site.url}${site.photo}): ${site.photoAlt}`,
     "",
+    "## Technical skills",
+    "",
+    ...skillGroups.map((g) => `- ${g.title}: ${g.skills.map((s) => s.name).join(", ")}`),
+    "",
     "## Work experience",
     "",
-    ...experience.map(({ company, title, dates }) => `- ${company} — ${title} (${dates})`),
-    "",
+    ...experience.flatMap(({ company, title, dates, location, commits }) => [
+      `### ${company} — ${title} (${dates}, ${location})`,
+      ...commits.map((c) => `- [${c.type}] ${c.text}`),
+      "",
+    ]),
     "## Selected work",
     "",
-    `- [${featuredProject.name}](${featuredProject.links.site}): ${featuredProject.tagline}`,
-    ...projects.map((project) => `- [${project.name}](${project.links.code}): ${project.description}`),
+    `- [${featuredProject.name}](${featuredProject.links.site}): ${featuredProject.tagline}. ${featuredProject.description} (${featuredProject.tradeoffs.metric})`,
+    ...projects.map(
+      (project) =>
+        `- [${project.name}](${project.links.code}) ([Live demo](${project.links.demo})): ${project.description} Stack: ${project.stack.join(", ")}. Metric: ${project.tradeoffs.metric}`,
+    ),
     "",
+    "## Education",
+    "",
+    `- ${education.school} — ${education.degree} (${education.dates}, ${education.location})`,
+    "",
+    "## Frequently asked questions",
+    "",
+    ...faqs.flatMap((item) => [`### ${item.question}`, item.answer, ""]),
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

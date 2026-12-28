@@ -50,14 +50,14 @@ The editor starts in code view. On fine-pointer devices, GSAP tracks the hovered
 | `/` | [app/page.tsx](app/page.tsx) | Composes the portfolio sections and renders [JSON-LD](components/json-ld.tsx) |
 | `/photos/[slug]` | [Photo page](app/photos/%5Bslug%5D/page.tsx) | Generates a page for each registered photo with metadata and keyboard navigation |
 | `/photography-license` | [License page](app/photography-license/page.tsx) | Describes permitted use of the photographs |
-| `/llms.txt` | [Text profile](app/llms.txt/route.ts) | Build a public summary from the same biography, social links, experience and projects as the homepage |
-| `/sitemap.xml`, `/robots.txt` | [Sitemap](app/sitemap.ts) and [robots](app/robots.ts) | Publish canonical routes and crawler directives |
+| `/llms.txt` | [Text profile](app/llms.txt/route.ts) | Builds a structured public summary (roles, skills, experience, projects, education, FAQs and social links) for AI and answer engines |
+| `/sitemap.xml`, `/robots.txt` | [Sitemap](app/sitemap.ts) and [robots](app/robots.ts) | Publish canonical routes, `lastmod` timestamps, and standard + AI crawler directives |
 
 [Root layout](app/layout.tsx) configures Plus Jakarta Sans for headings and body copy and JetBrains Mono for code, tags, metadata and the marquee. [Shared site configuration](lib/site.ts) supplies the section order, navigation labels, profile URLs and SEO defaults. [Portfolio data](lib/content.ts) supplies the content rendered by the section components.
 
 ### Search and link previews
 
-The [homepage graph](components/json-ld.tsx) connects the profile, portrait and projects to a single person. Photo pages reference the same author ID. The full-size portrait is listed in the image sitemap, while the browser chooses an appropriate resolution for the About section. Run `node scripts/check-seo.mjs` after building to verify the exported HTML, linked accounts, image dimensions, plain-text profile and canonical URLs.
+The [homepage graph](components/json-ld.tsx) connects the `Person` (with `hasOccupation` and `knowsAbout`), `ProfilePage`, `WebSite`, `ImageObject`, and `FAQPage` (synced with the visible `#faq` Q&A section in [app/page.tsx](app/page.tsx)) to a single identity, reinforced by `rel="me"` GitHub and LinkedIn links in the hero, contact section, and footer, plus `<link rel="alternate" type="text/plain" href="/llms.txt">`. Photo pages reference the same author ID. The full-size portrait is listed in the image sitemap, while the browser chooses an appropriate resolution for the About section. Run `node scripts/check-seo.mjs` after building to verify the exported HTML, linked accounts, image dimensions, plain-text profile and canonical URLs.
 
 To refresh the 1200 × 630 sharing card, install Playwright Chromium and run `npm run build`, then `node scripts/render-card.mjs`. Review `public/og.png` and rebuild before publishing.
 

@@ -21,13 +21,24 @@ const jetBrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   applicationName: site.name,
+  keywords: site.keywords,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
+  publisher: site.name,
+  category: "technology",
   robots: {
     index: true,
     follow: true,
     "max-image-preview": "large",
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+    "max-snippet": -1,
+    "max-video-preview": -1,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   formatDetection: { telephone: false },
   // Search Console verification
