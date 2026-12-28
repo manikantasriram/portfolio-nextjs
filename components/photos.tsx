@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { InstagramIcon } from "@/components/brand-icons";
 import { photography } from "@/lib/content";
@@ -16,25 +16,30 @@ export function PhotoSheet() {
   const sheet = useRef<HTMLUListElement>(null);
   const [tag, setTag] = useState("all");
   const [active, setActive] = useState(0);
+  const raf = useRef(0);
   const visible = tag === "all" ? frames : frames.filter(photo => photo.tag === tag);
   const safeActive = Math.min(active, Math.max(0, visible.length - 1));
 
   const syncActive = useCallback(() => {
-    const el = sheet.current;
-    if (!el) return;
-    const children = [...el.children] as HTMLElement[];
-    if (!children.length) return;
-    const left = el.scrollLeft;
-    let best = 0;
-    let minDiff = Infinity;
-    for (let i = 0; i < children.length; i++) {
-      const diff = Math.abs(children[i].offsetLeft - left);
-      if (diff < minDiff) {
-        minDiff = diff;
-        best = i;
+    if (raf.current) return;
+    raf.current = requestAnimationFrame(() => {
+      raf.current = 0;
+      const el = sheet.current;
+      if (!el) return;
+      const children = [...el.children] as HTMLElement[];
+      if (!children.length) return;
+      const left = el.scrollLeft;
+      let best = 0;
+      let minDiff = Infinity;
+      for (let i = 0; i < children.length; i++) {
+        const diff = Math.abs(children[i].offsetLeft - left);
+        if (diff < minDiff) {
+          minDiff = diff;
+          best = i;
+        }
       }
-    }
-    setActive(best);
+      setActive(best);
+    });
   }, []);
 
   const scrollToFrame = (index: number) => {
@@ -106,15 +111,6 @@ export function PhotoSheet() {
       {visible.length > 1 && (
         <div className="photo-island-wrap">
           <div className="photo-island" role="group" aria-label="Gallery navigation">
-            <button
-              type="button"
-              className="island-nav"
-              aria-label="Previous photo"
-              disabled={safeActive === 0}
-              onClick={() => scrollToFrame(safeActive - 1)}
-            >
-              <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
-            </button>
             <div className="island-dots">
               {visible.map((photo, i) => (
                 <button
@@ -127,18 +123,6 @@ export function PhotoSheet() {
                 />
               ))}
             </div>
-            <span className="island-count" aria-hidden="true">
-              {String(safeActive + 1).padStart(2, "0")}/{String(visible.length).padStart(2, "0")}
-            </span>
-            <button
-              type="button"
-              className="island-nav"
-              aria-label="Next photo"
-              disabled={safeActive >= visible.length - 1}
-              onClick={() => scrollToFrame(safeActive + 1)}
-            >
-              <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
-            </button>
           </div>
         </div>
       )}
