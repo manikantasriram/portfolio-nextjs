@@ -1,11 +1,10 @@
-import { education, faqs, featuredProject, photography, projects, skillGroups } from "@/lib/content";
+import { education, featuredProject, photography, projects, skillGroups } from "@/lib/content";
 import { personId, site } from "@/lib/site";
 
 const portraitId = `${site.url}/#portrait`;
 const websiteId = `${site.url}/#website`;
-const faqId = `${site.url}/#faq`;
 
-/** Person, ProfilePage, WebSite and FAQPage structured data. */
+/** Person, ProfilePage and WebSite structured data. */
 export function JsonLd() {
   const graph = {
     "@context": "https://schema.org",
@@ -118,21 +117,6 @@ export function JsonLd() {
         alternateName: "Manikanta Sriram Portfolio",
         inLanguage: "en",
         publisher: { "@id": personId },
-      },
-      {
-        "@type": "FAQPage",
-        "@id": faqId,
-        url: `${site.url}/#faq`,
-        isPartOf: { "@id": websiteId },
-        about: { "@id": personId },
-        mainEntity: faqs.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
       },
     ],
   };

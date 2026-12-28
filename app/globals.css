@@ -3875,61 +3875,6 @@
     align-items: center;
     gap: 4px 20px;
   }
-  .faq {
-    margin-top: 40px;
-    border-top: 1px solid var(--line);
-    padding-top: 24px;
-    text-align: left;
-  }
-  .faq-title {
-    margin-bottom: 12px;
-    font: var(--fs-xs) / 1.4 var(--f-mono);
-    color: var(--acc);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-  .faq-item {
-    border-bottom: 1px solid var(--line);
-  }
-  .faq-item summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 14px 0;
-    min-height: 44px;
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    cursor: pointer;
-    list-style: none;
-  }
-  .faq-item summary::-webkit-details-marker {
-    display: none;
-  }
-  .faq-item summary:focus-visible {
-    outline: 2px solid var(--acc);
-    outline-offset: 3px;
-  }
-  .faq-chev {
-    flex: none;
-    width: 16px;
-    height: 16px;
-    transition: transform 0.3s var(--ease);
-  }
-  .faq-item[open] .faq-chev {
-    transform: rotate(180deg);
-  }
-  .faq-item p {
-    padding-bottom: 16px;
-    font-size: var(--fs-sm);
-    line-height: 1.65;
-    color: var(--mute);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .faq-chev {
-      transition: none;
-    }
-  }
   .footer a {
     display: inline-flex;
     align-items: center;

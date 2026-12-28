@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
-import { ChevronDown, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import { About } from "@/components/about";
 import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
 import { ContactForm } from "@/components/contact-form";
@@ -17,7 +17,7 @@ import { ProjectList } from "@/components/projects";
 import { Section } from "@/components/section";
 import { SkillsGrid } from "@/components/skills";
 import { StatusBar } from "@/components/status-bar";
-import { contact, faqs } from "@/lib/content";
+import { contact } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -156,18 +156,6 @@ export default function Home() {
                 <GitHubIcon />
                 <span className="sr-only">Manikanta Sriram on GitHub (opens in a new tab)</span>
               </a>
-            </div>
-            <div id="faq" className="faq" data-reveal="">
-              <h4 className="faq-title">Quick answers</h4>
-              {faqs.map((item) => (
-                <details key={item.question} className="faq-item">
-                  <summary>
-                    {item.question}
-                    <ChevronDown className="faq-chev" strokeWidth={2} aria-hidden="true" />
-                  </summary>
-                  <p>{item.answer}</p>
-                </details>
-              ))}
             </div>
           </div>
         </Section>

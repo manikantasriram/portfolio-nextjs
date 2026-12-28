@@ -19,7 +19,6 @@ export function Footer() {
             <a href={site.linkedin} target="_blank" rel="noopener noreferrer me">
               LinkedIn
             </a>
-            <a href="/llms.txt">llms.txt</a>
             <a href="#top" className="foot-top">
               Back to top <span aria-hidden="true">↑</span>
             </a>

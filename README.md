@@ -57,7 +57,7 @@ The editor starts in code view. On fine-pointer devices, GSAP tracks the hovered
 
 ### Search and link previews
 
-The [homepage graph](components/json-ld.tsx) connects the `Person` (with `hasOccupation` and `knowsAbout`), `ProfilePage`, `WebSite`, `ImageObject`, and `FAQPage` (synced with the visible `#faq` Q&A section in [app/page.tsx](app/page.tsx)) to a single identity, reinforced by `rel="me"` GitHub and LinkedIn links in the hero, contact section, and footer, plus `<link rel="alternate" type="text/plain" href="/llms.txt">`. Photo pages reference the same author ID. The full-size portrait is listed in the image sitemap, while the browser chooses an appropriate resolution for the About section. Run `node scripts/check-seo.mjs` after building to verify the exported HTML, linked accounts, image dimensions, plain-text profile and canonical URLs.
+The [homepage graph](components/json-ld.tsx) connects the `Person` (with `hasOccupation` and `knowsAbout`), `ProfilePage`, `WebSite`, and `ImageObject` to a single identity, reinforced by `rel="me"` GitHub and LinkedIn links in the hero, contact section, and footer, plus `<link rel="alternate" type="text/plain" href="/llms.txt">`. Photo pages reference the same author ID. The full-size portrait is listed in the image sitemap, while the browser chooses an appropriate resolution for the About section. Run `node scripts/check-seo.mjs` after building to verify the exported HTML, linked accounts, image dimensions, plain-text profile and canonical URLs.
 
 To refresh the 1200 × 630 sharing card, install Playwright Chromium and run `npm run build`, then `node scripts/render-card.mjs`. Review `public/og.png` and rebuild before publishing.
 
