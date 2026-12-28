@@ -3096,12 +3096,16 @@
     .shot:only-child { grid-column: 3 / 11; }
     .photo-sheet:has(> :nth-child(2):last-child) .shot { grid-column: span 6; }
     .photo-sheet[data-mosaic="true"] { grid-auto-rows: minmax(clamp(260px, 22vw, 330px), auto); }
-    .photo-sheet[data-mosaic="true"] .shot:is(:first-child,:nth-child(7)) {
+    .photo-sheet[data-mosaic="true"] .shot:first-child {
       grid-column: span 5;
       grid-row: span 2;
     }
-    .photo-sheet[data-mosaic="true"] .shot:is(:nth-child(2),:nth-child(6)) {
+    .photo-sheet[data-mosaic="true"] .shot:nth-child(2) {
       grid-column: span 3;
+      grid-row: span 2;
+    }
+    .photo-sheet[data-mosaic="true"] .shot:is(:nth-child(6), :nth-child(7)) {
+      grid-column: span 4;
       grid-row: span 2;
     }
   }
