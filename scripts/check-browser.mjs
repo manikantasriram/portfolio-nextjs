@@ -344,19 +344,13 @@ async function check(engine) {
         await page.setViewportSize({ width, height: 900 });
         const bounds = await page.evaluate(() => {
           const sheet = document.querySelector(".photo-sheet");
-          const mobile = innerWidth <= 600;
           const tiles = [...document.querySelectorAll(".shot")];
           const shots = tiles.map(el => el.getBoundingClientRect());
           const footer = document.querySelector(".sheet-instagram").getBoundingClientRect();
           return {
-            fits: [sheet.getBoundingClientRect(), ...(mobile ? [] : shots), footer].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
+            fits: [sheet.getBoundingClientRect(), footer].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
             below: shots.every(r => r.bottom <= footer.top),
-            mosaic: mobile
-              ? sheet.scrollWidth > sheet.clientWidth && sheet.clientHeight < 500 &&
-                tiles.every(tile => tile.offsetTop === tiles[0].offsetTop)
-              : innerWidth > 900
-              ? tiles[0].offsetHeight > tiles[2].offsetHeight * 1.5 && tiles[6].offsetHeight > tiles[7].offsetHeight * 1.5
-              : tiles[0].offsetWidth > tiles[1].offsetWidth * 1.5 && tiles[5].offsetWidth > tiles[6].offsetWidth * 1.5,
+            mosaic: sheet.scrollWidth > sheet.clientWidth && tiles.every(tile => tile.offsetTop === tiles[0].offsetTop),
             fullBleed: tiles.every(tile => {
               const img = tile.querySelector(".frame-photo");
               return tile.querySelectorAll("img").length === 1 &&

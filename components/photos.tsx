@@ -1,7 +1,7 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-import { useRef, useState } from "react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { useCallback, useRef, useState } from "react";
 import { InstagramIcon } from "@/components/brand-icons";
 import { photography } from "@/lib/content";
 
@@ -15,8 +15,38 @@ const frames = photos.map((photo, index) => ({
 export function PhotoSheet() {
   const sheet = useRef<HTMLUListElement>(null);
   const [tag, setTag] = useState("all");
+  const [active, setActive] = useState(0);
   const visible = tag === "all" ? frames : frames.filter(photo => photo.tag === tag);
-  const mosaic = tag === "all" && visible.length === 8;
+  const safeActive = Math.min(active, Math.max(0, visible.length - 1));
+
+  const syncActive = useCallback(() => {
+    const el = sheet.current;
+    if (!el) return;
+    const children = [...el.children] as HTMLElement[];
+    if (!children.length) return;
+    const left = el.scrollLeft;
+    let best = 0;
+    let minDiff = Infinity;
+    for (let i = 0; i < children.length; i++) {
+      const diff = Math.abs(children[i].offsetLeft - left);
+      if (diff < minDiff) {
+        minDiff = diff;
+        best = i;
+      }
+    }
+    setActive(best);
+  }, []);
+
+  const scrollToFrame = (index: number) => {
+    const el = sheet.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(index, visible.length - 1));
+    const target = el.children[clamped] as HTMLElement | undefined;
+    if (!target) return;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: target.offsetLeft, behavior: reduced ? "auto" : "smooth" });
+    setActive(clamped);
+  };
 
   return (
     <>
@@ -27,6 +57,7 @@ export function PhotoSheet() {
           <button key={subject} type="button" className="fl-chip" aria-pressed={tag === subject}
             onClick={() => {
               sheet.current?.scrollTo({ left: 0, behavior: "instant" });
+              setActive(0);
               setTag(subject);
             }}>
             {subject}
@@ -37,18 +68,15 @@ export function PhotoSheet() {
       <p className="sr-only" aria-live="polite">
         {tag === "all" ? "Showing all photos" : `Showing ${visible.length} ${tag} photos`}
       </p>
-      <ul ref={sheet} className="photo-sheet" data-reveal="" data-mosaic={mosaic} aria-label="Photographs">
-        {visible.map((photo, i) => {
+      <ul ref={sheet} className="photo-sheet" data-reveal="" aria-label="Photographs" onScroll={syncActive}>
+        {visible.map((photo) => {
           // The asset suffix is its height. Width descriptors must reflect each portrait's aspect ratio.
           const width = (height: number) => Math.round(height * photo.full.width / photo.full.height);
           const src = `/images/photos/reel/${photo.slug}`;
-          const wide = mosaic && (i === 0 || i === 6);
-          const desktop = !mosaic && visible.length < 3 ? 50 : wide ? 42 : 34;
-          const mobile = visible.length === 1 || (mosaic ? i === 0 || i === 5 : visible.length === 3 && i === 0) ? 100 : 50;
           const image = {
             src: `${src}-560.webp`,
             srcSet: `${src}-560.webp ${width(560)}w, ${src}-1080.webp ${width(1080)}w, /images/photos/view/${photo.slug}.webp ${photo.full.width}w`,
-            sizes: `auto, (max-width: 900px) ${mobile}vw, (max-width: 1320px) ${desktop}vw, ${Math.ceil(desktop * 12.48)}px`,
+            sizes: `(max-width: 600px) 86vw, (max-width: 900px) 46vw, 30vw`,
             width: photo.full.width,
             height: photo.full.height,
             loading: "lazy",
@@ -75,6 +103,45 @@ export function PhotoSheet() {
           );
         })}
       </ul>
+      {visible.length > 1 && (
+        <div className="photo-island-wrap">
+          <div className="photo-island" role="group" aria-label="Gallery navigation">
+            <button
+              type="button"
+              className="island-nav"
+              aria-label="Previous photo"
+              disabled={safeActive === 0}
+              onClick={() => scrollToFrame(safeActive - 1)}
+            >
+              <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
+            </button>
+            <div className="island-dots">
+              {visible.map((photo, i) => (
+                <button
+                  key={photo.slug}
+                  type="button"
+                  className="island-dot"
+                  aria-label={`View ${photo.title}`}
+                  aria-current={safeActive === i ? "true" : undefined}
+                  onClick={() => scrollToFrame(i)}
+                />
+              ))}
+            </div>
+            <span className="island-count" aria-hidden="true">
+              {String(safeActive + 1).padStart(2, "0")}/{String(visible.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              className="island-nav"
+              aria-label="Next photo"
+              disabled={safeActive >= visible.length - 1}
+              onClick={() => scrollToFrame(safeActive + 1)}
+            >
+              <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
       <a className="sheet-instagram" href={instagram.url} aria-label={`More on Instagram · @${instagram.handle} · Photography by Manikanta Sriram (opens in a new tab)`} target="_blank" rel="noopener noreferrer me">
         <span className="insta-mark"><InstagramIcon /></span>
         <span className="insta-identity">
