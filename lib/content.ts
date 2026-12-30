@@ -393,6 +393,15 @@ export const videoEditing = {
     "Outside software engineering, I work as a freelance video and motion editor for creators, tech channels, and brands — bringing 2+ years of production editing experience (Premiere Pro, After Effects, Photoshop) to high-retention short-form reels and visual storytelling.",
   availability: "Available for freelance reels, tech & creator edits, and monthly retainers",
   instagram: { handle: "manikantasriram.mov", url: "https://www.instagram.com/manikantasriram.mov" },
+  clientHighlight: {
+    name: "Gadgetbytes",
+    role: "Freelance Video & Motion Editor",
+    dates: "Feb 2022 – Apr 2024",
+    handle: "gadgetbytes",
+    url: "https://www.instagram.com/gadgetbytes/",
+    summary:
+      "2+ years editing short-form tech videos for the Gadgetbytes Instagram page from raw footage to published cut — Premiere Pro pacing, After Effects motion graphics, and Photoshop cover thumbnails.",
+  },
   services: [
     {
       title: "Short-Form Reels & Cuts",

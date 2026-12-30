@@ -22,6 +22,26 @@ export function VideoEditing() {
         ))}
       </ol>
 
+      <div className="video-client" data-reveal="">
+        <div className="video-client-meta">
+          <span className="video-tool">Client track record · {videoEditing.clientHighlight.dates}</span>
+          <h3>
+            {videoEditing.clientHighlight.name} — {videoEditing.clientHighlight.role}
+          </h3>
+          <p>{videoEditing.clientHighlight.summary}</p>
+        </div>
+        <a
+          className="btn"
+          href={videoEditing.clientHighlight.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View ${videoEditing.clientHighlight.name} on Instagram @${videoEditing.clientHighlight.handle} (opens in a new tab)`}
+        >
+          @{videoEditing.clientHighlight.handle}
+          <ArrowUpRight className="i-out" strokeWidth={2} aria-hidden="true" />
+        </a>
+      </div>
+
       <h3 className="subhead" data-reveal="">
         <b aria-hidden="true">##</b> Featured edits on Instagram
       </h3>
