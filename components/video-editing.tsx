@@ -47,18 +47,27 @@ export function VideoEditing() {
       </h3>
 
       <ul className="reel-strip" data-stagger="" aria-label="Featured Instagram video edits">
-        {videoEditing.reels.map((reel) => (
+        {videoEditing.reels.map((reel, i) => (
           <li key={reel.url} className="reel-card" data-item="">
-            <div className="reel-embed">
-              <iframe
-                src={reel.embedUrl}
-                title={reel.title}
-                loading="lazy"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-              />
+            <div className="reel-frame">
+              <div className="reel-embed">
+                <iframe
+                  src={reel.embedUrl}
+                  title={reel.title}
+                  loading="lazy"
+                  scrolling="no"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
             </div>
             <div className="reel-body">
+              <p className="reel-meta">
+                <span className="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span>{reel.format}</span>
+              </p>
               <h4>{reel.title}</h4>
               <p>{reel.highlight}</p>
               <a

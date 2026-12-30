@@ -3347,24 +3347,31 @@
   .reel-card {
     display: flex;
     flex-direction: column;
-    border-radius: 20px;
+    border-radius: 22px;
     border: 1px solid var(--line);
     background: var(--surface);
     overflow: hidden;
     transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
   }
+  .reel-frame {
+    padding: 12px 12px 0;
+  }
   .reel-embed {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 5;
-    border-bottom: 1px solid var(--line);
+    aspect-ratio: 9 / 15;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    overflow: hidden;
     background: var(--bg);
   }
   .reel-embed iframe {
     display: block;
     width: 100%;
-    height: 100%;
+    height: calc(100% + 56px);
+    margin-top: -56px;
     border: 0;
+    overflow: hidden;
   }
   .reel-body {
     display: flex;
@@ -3372,6 +3379,18 @@
     gap: 8px;
     flex: 1;
     padding: clamp(16px, 2vw, 22px);
+  }
+  .reel-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font: 500 0.72rem / 1.2 var(--f-mono);
+    color: var(--mute);
+  }
+  .reel-meta .num {
+    font-weight: 600;
+    color: var(--acc);
   }
   .reel-body h4 {
     font: 700 1.02rem / 1.3 var(--f-head);
