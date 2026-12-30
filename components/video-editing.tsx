@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, Film } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Film, Play } from "lucide-react";
 import { InstagramIcon } from "@/components/brand-icons";
 import { videoEditing } from "@/lib/content";
 
@@ -21,6 +21,39 @@ export function VideoEditing() {
           </li>
         ))}
       </ol>
+
+      <h3 className="subhead" data-reveal="">
+        <b aria-hidden="true">##</b> Featured edits on Instagram
+      </h3>
+
+      <ul className="reel-strip" data-stagger="" aria-label="Featured Instagram video edits">
+        {videoEditing.reels.map((reel, i) => (
+          <li key={reel.title} className="reel-card" data-item="">
+            <a
+              className="reel-link"
+              href={reel.url}
+              target="_blank"
+              rel="noopener noreferrer me"
+              aria-label={`${reel.title} — watch on Instagram (opens in a new tab)`}
+            >
+              <div className="reel-stage" aria-hidden="true">
+                <span className="reel-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="reel-play">
+                  <Play size={18} fill="currentColor" strokeWidth={1.75} />
+                </span>
+                <span className="reel-format">{reel.format}</span>
+              </div>
+              <div className="reel-body">
+                <h4>{reel.title}</h4>
+                <p>{reel.highlight}</p>
+                <span className="reel-cta">
+                  Watch on Instagram <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+                </span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
 
       <div className="video-banner" data-reveal="">
         <a

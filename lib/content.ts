@@ -415,4 +415,24 @@ export const videoEditing = {
       description: "Audio cleanup, color balance, captions, and export-ready vertical 9:16 or widescreen 16:9 delivery.",
     },
   ] satisfies VideoService[],
+  reels: [
+    {
+      title: "Short-Form Tech & Creator Cuts",
+      format: "9:16 Reel · Premiere Pro",
+      highlight: "Hook-first pacing, crisp jump cuts, and sound design built for watch-time retention.",
+      url: "https://www.instagram.com/manikantasriram.mov",
+    },
+    {
+      title: "Kinetic Motion & Title Sequences",
+      format: "Motion · After Effects",
+      highlight: "Custom animated callouts, smooth speed ramps, and clean typography overlays.",
+      url: "https://www.instagram.com/manikantasriram.mov",
+    },
+    {
+      title: "Visual Storytelling & Color Grade",
+      format: "Edit · Color & Audio",
+      highlight: "Balanced grading, beat-matched transitions, and feed-ready cover framing.",
+      url: "https://www.instagram.com/manikantasriram.mov",
+    },
+  ],
 };
