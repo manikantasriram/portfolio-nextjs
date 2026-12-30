@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { InstagramIcon } from "@/components/brand-icons";
 import { photography } from "@/lib/content";
 
@@ -14,11 +14,14 @@ const frames = photos.map((photo, index) => ({
 
 export function PhotoSheet() {
   const sheet = useRef<HTMLUListElement>(null);
+  const island = useRef<HTMLDivElement>(null);
   const [tag, setTag] = useState("all");
   const [active, setActive] = useState(0);
   const raf = useRef(0);
   const visible = tag === "all" ? frames : frames.filter(photo => photo.tag === tag);
   const safeActive = Math.min(active, Math.max(0, visible.length - 1));
+
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   const syncActive = useCallback(() => {
     if (raf.current) return;
@@ -42,7 +45,7 @@ export function PhotoSheet() {
     });
   }, []);
 
-  const scrollToFrame = (index: number) => {
+  const scrollToFrame = (index: number, focusDot = false) => {
     const el = sheet.current;
     if (!el) return;
     const clamped = Math.max(0, Math.min(index, visible.length - 1));
@@ -51,6 +54,25 @@ export function PhotoSheet() {
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     el.scrollTo({ left: target.offsetLeft, behavior: reduced ? "auto" : "smooth" });
     setActive(clamped);
+    if (focusDot) {
+      island.current?.querySelectorAll<HTMLButtonElement>(".island-dot")[clamped]?.focus();
+    }
+  };
+
+  const onIslandKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      scrollToFrame(safeActive + 1, true);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      scrollToFrame(safeActive - 1, true);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      scrollToFrame(0, true);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      scrollToFrame(visible.length - 1, true);
+    }
   };
 
   return (
@@ -110,7 +132,7 @@ export function PhotoSheet() {
       </ul>
       {visible.length > 1 && (
         <div className="photo-island-wrap">
-          <div className="photo-island" role="group" aria-label="Gallery navigation">
+          <div ref={island} className="photo-island" role="group" aria-label="Gallery navigation" onKeyDown={onIslandKeyDown}>
             <div className="island-dots">
               {visible.map((photo, i) => (
                 <button

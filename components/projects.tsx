@@ -176,6 +176,7 @@ export function ProjectList() {
                   <i aria-hidden="true" />
                   live
                 </span>
+                {p.demoLogin && <span className="pbuilt">Demo login included</span>}
               </p>
               <p>{p.description}</p>
               <StackOrbs label={`${p.name} tech stack`} stack={p.stack} />

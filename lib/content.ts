@@ -131,6 +131,7 @@ export interface Project {
   stack: string[];
   links: { demo: string; code: string };
   category: ProjectCategory;
+  demoLogin?: boolean;
   /** Shown in the card's "Architecture & engineering trade-offs" drawer. */
   tradeoffs: { challenge: string; metric: string };
 }
@@ -152,6 +153,7 @@ export const projects: Project[] = [
       code: "https://github.com/manikantasriram/nexusflow",
     },
     category: "saas",
+    demoLogin: true,
     tradeoffs: {
       challenge:
         "Tenant isolation and safe sessions. Every query is scoped to the organization in the URL, and refresh tokens rotate with reuse detection: a token seen twice after a 10-second grace window revokes its whole family. Board moves use fractional positions, so a move writes one row and the optimistic order matches the server.",
@@ -169,6 +171,7 @@ export const projects: Project[] = [
       code: "https://github.com/manikantasriram/hotel-booking-manager",
     },
     category: "saas",
+    demoLogin: true,
     tradeoffs: {
       challenge:
         "Two staff booking the last room at the same moment. POST /api/bookings opens with SELECT … FOR UPDATE on the room type, so the second request waits for the first to commit, then sees it and gets 409 sold out. Availability is the busiest night of the stay, found with a sweep over check-in and check-out events rather than counting overlaps.",

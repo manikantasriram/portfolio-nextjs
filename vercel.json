@@ -2,6 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "buildCommand": "npm run typecheck && npm run lint && npm run build",
+  "redirects": [
+    {
+      "source": "/manikanta-sriram-resume.pdf",
+      "destination": "/Manikanta_Sriram_Resume.pdf",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/google9d715ed03759a179.html",
