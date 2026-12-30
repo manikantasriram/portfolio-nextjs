@@ -358,7 +358,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Who is Manikanta Sriram?",
     answer:
-      "Manikanta Sriram is a Frontend Developer, React Developer, and Python Full Stack Developer based in Hyderabad, India, with 3+ years of production UI engineering experience at Cendyn and a B.Tech from Sri Vasavi Engineering College.",
+      "Manikanta Sriram is a Frontend Developer, React Developer, Python Full Stack Developer, and Freelance Video Editor based in Hyderabad, India, with 3+ years of production UI engineering at Cendyn and 2+ years of freelance video & motion editing.",
   },
   {
     question: "What tech stack does Manikanta Sriram use?",
@@ -382,88 +382,37 @@ export const faqs: FaqItem[] = [
   },
 ];
 
-/**
- * Adding a photo: put the original in public/images/photos/full/<slug>.jpg, run `npm run photos`,
- * then add an entry here (`full` is the original's pixel size).
- */
-interface Photo {
-  slug: string;
+export interface VideoService {
   title: string;
-  /** Used for the filter chips and the frame label. */
-  tag: string;
-  caption: string;
-  alt: string;
-  full: { width: number; height: number };
+  tool: string;
+  description: string;
 }
 
-export const photography = {
+export const videoEditing = {
   intro:
-    "Away from the keyboard I shoot architecture, temples, birds and macro. It's the same eye I bring to UI: wait for the right light, look twice, and notice the detail most people walk past, from the grid in a plastic chair to a temple tower lit tier by tier. Open any frame for the full-resolution original.",
-  instagram: { handle: "travelwithmanik", url: "https://www.instagram.com/travelwithmanik/" },
-  photos: [
+    "Outside software engineering, I work as a freelance video and motion editor for creators, tech channels, and brands — bringing 2+ years of production editing experience (Premiere Pro, After Effects, Photoshop) to high-retention short-form reels and visual storytelling.",
+  availability: "Available for freelance reels, tech & creator edits, and monthly retainers",
+  instagram: { handle: "manikantasriram.mov", url: "https://www.instagram.com/manikantasriram.mov" },
+  services: [
     {
-      slug: "ambedkar-statue",
-      title: "Dr. B. R. Ambedkar statue",
-      tag: "architecture",
-      caption: "Lit gold against a black sky, one hand pointing ahead. Some subjects make you look up.",
-      alt: "A giant statue of Dr. B. R. Ambedkar lit gold at night, holding a book and pointing upward",
-      full: { width: 1125, height: 2000 },
+      title: "Short-Form Reels & Cuts",
+      tool: "Premiere Pro",
+      description: "Retention-first pacing, tight hooks, beat-synced cuts, and clean narrative flow for Instagram Reels and YouTube Shorts.",
     },
     {
-      slug: "macaw",
-      title: "Red-and-green macaw",
-      tag: "birds",
-      caption: "Every colour turned all the way up. Nature never needed a design system.",
-      alt: "A red-and-green macaw with turquoise wings perched on a wooden bar inside an aviary",
-      full: { width: 1000, height: 2000 },
+      title: "Motion Graphics & Titles",
+      tool: "After Effects",
+      description: "Kinetic typography, animated callouts, lower thirds, and custom transitions that keep viewers locked in.",
     },
     {
-      slug: "raja-gopuram",
-      title: "Raja Gopuram",
-      tag: "architecture",
-      caption: "Arunachaleswarar Temple in Tiruvannamalai, lit tier by tier, like a page that loads from the bottom up.",
-      alt: "The towering Raja Gopuram of Arunachaleswarar Temple outlined in lights at night",
-      full: { width: 1500, height: 2000 },
+      title: "Thumbnails & Cover Art",
+      tool: "Photoshop",
+      description: "High-contrast cover frames and scroll-stopping thumbnails designed for clear mobile and feed readability.",
     },
     {
-      slug: "reclining-vishnu",
-      title: "Reclining Vishnu",
-      tag: "devotion",
-      caption: "Still stone, moving water. Good contrast makes everything readable.",
-      alt: "Black stone statue of a reclining Vishnu with marigold garlands, in a green temple pond",
-      full: { width: 1500, height: 2000 },
+      title: "End-to-End Post-Production",
+      tool: "Raw → Publish",
+      description: "Audio cleanup, color balance, captions, and export-ready vertical 9:16 or widescreen 16:9 delivery.",
     },
-    {
-      slug: "chai",
-      title: "Chai, from above",
-      tag: "still life",
-      caption: "A cup of tea centred in a plastic chair's lattice. Grids aren't only a CSS thing.",
-      alt: "Top-down view of a frothy cup of tea in the centre of a plastic chair's lattice pattern",
-      full: { width: 1125, height: 2000 },
-    },
-    {
-      slug: "signature-spider",
-      title: "Signature spider",
-      tag: "macro",
-      caption: "It weaves its own zigzags into the web. Every good builder leaves a signature.",
-      alt: "Close-up of a yellow and black signature spider in its web, with zigzag silk bands",
-      full: { width: 1500, height: 2000 },
-    },
-    {
-      slug: "charminar",
-      title: "Charminar, after dark",
-      tag: "architecture",
-      caption: "Hyderabad's Charminar at night: four minarets, one clock and four centuries of history, holding still for a second.",
-      alt: "Charminar in Hyderabad lit up at night against a deep blue sky, seen from below",
-      full: { width: 1170, height: 1560 },
-    },
-    {
-      slug: "wings",
-      title: "Wings, up close",
-      tag: "macro",
-      caption: "Ink-black and ice-blue, resting in an open palm. A pattern no stylesheet could fake.",
-      alt: "A black butterfly with pale blue, black-spotted hind wings resting on an open palm",
-      full: { width: 1000, height: 2000 },
-    },
-  ] satisfies Photo[],
+  ] satisfies VideoService[],
 };

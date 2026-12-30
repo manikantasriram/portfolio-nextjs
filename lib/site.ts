@@ -6,15 +6,20 @@ export const site = {
   lastName: "Sriram",
   title: "Manikanta Sriram | Frontend & React Developer · Python Full Stack Developer",
   description:
-    "Manikanta Sriram is a Frontend Developer, React Developer & Python Full Stack Developer in Hyderabad, India. Explore projects, GitHub code & resume.",
+    "Manikanta Sriram is a Frontend Developer, React Developer, Python Full Stack Developer & Freelance Video Editor in Hyderabad. Explore projects & reels.",
   shortDescription:
-    "Manikanta Sriram — Frontend & React Developer and Python Full Stack Developer building TypeScript UIs and FastAPI + PostgreSQL APIs.",
-  roles: ["Frontend Developer", "React Developer", "Python Full Stack Developer"],
+    "Manikanta Sriram — Frontend & React Developer, Python Full Stack Developer, and Freelance Video Editor (@manikantasriram.mov).",
+  roles: ["Frontend Developer", "React Developer", "Python Full Stack Developer", "Freelance Video Editor"],
   keywords: [
     "Manikanta Sriram",
     "Frontend Developer",
     "React Developer",
     "Python Full Stack Developer",
+    "Freelance Video Editor",
+    "Video Editor",
+    "Motion Graphics",
+    "Adobe Premiere Pro",
+    "Adobe After Effects",
     "Full Stack Developer",
     "TypeScript Developer",
     "Next.js Developer",
@@ -47,7 +52,7 @@ export const sections = [
   { id: "projects", label: "Projects", file: "projects.tsx", inNav: true },
   { id: "skills", label: "Skills", file: "skills.json", inNav: true },
   { id: "education", label: "Education", file: "education.md", inNav: true },
-  { id: "photos", label: "Frames", file: "photos.raw", inNav: true },
+  { id: "video", label: "Reels", file: "reels.mov", inNav: true },
   { id: "contact", label: "Contact", file: "contact.sh", inNav: true },
 ] as const;
 

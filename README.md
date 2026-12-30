@@ -48,16 +48,14 @@ The editor starts in code view. On fine-pointer devices, GSAP tracks the hovered
 | URL | Entry point | Responsibility |
 | --- | --- | --- |
 | `/` | [app/page.tsx](app/page.tsx) | Composes the portfolio sections and renders [JSON-LD](components/json-ld.tsx) |
-| `/photos/[slug]` | [Photo page](app/photos/%5Bslug%5D/page.tsx) | Generates a page for each registered photo with metadata and keyboard navigation |
-| `/photography-license` | [License page](app/photography-license/page.tsx) | Describes permitted use of the photographs |
-| `/llms.txt` | [Text profile](app/llms.txt/route.ts) | Builds a structured public summary (roles, skills, experience, projects, education, FAQs and social links) for AI and answer engines |
+| `/llms.txt` | [Text profile](app/llms.txt/route.ts) | Builds a structured public summary (roles, skills, experience, projects, video editing, education, FAQs and social links) for AI and answer engines |
 | `/sitemap.xml`, `/robots.txt` | [Sitemap](app/sitemap.ts) and [robots](app/robots.ts) | Publish canonical routes, `lastmod` timestamps, and standard + AI crawler directives |
 
 [Root layout](app/layout.tsx) configures Plus Jakarta Sans for headings and body copy and JetBrains Mono for code, tags, metadata and the marquee. [Shared site configuration](lib/site.ts) supplies the section order, navigation labels, profile URLs and SEO defaults. [Portfolio data](lib/content.ts) supplies the content rendered by the section components.
 
 ### Search and link previews
 
-The [homepage graph](components/json-ld.tsx) connects the `Person` (with `hasOccupation` and `knowsAbout`), `ProfilePage`, `WebSite`, and `ImageObject` to a single identity, reinforced by `rel="me"` GitHub and LinkedIn links in the hero, contact section, and footer, plus `<link rel="alternate" type="text/plain" href="/llms.txt">`. Photo pages reference the same author ID. The full-size portrait is listed in the image sitemap, while the browser chooses an appropriate resolution for the About section. Run `node scripts/check-seo.mjs` after building to verify the exported HTML, linked accounts, image dimensions, plain-text profile and canonical URLs.
+The [homepage graph](components/json-ld.tsx) connects the `Person` (with `hasOccupation` and `knowsAbout`), `ProfilePage`, `WebSite`, `Service` (freelance video & motion editing), and `ImageObject` to a single identity, reinforced by `rel="me"` GitHub, LinkedIn, and Instagram (`@manikantasriram.mov`) links, plus `<link rel="alternate" type="text/plain" href="/llms.txt">`. The full-size portrait is listed in the image sitemap, while the browser chooses an appropriate resolution for the About section. Run `node scripts/check-seo.mjs` after building to verify the exported HTML, linked accounts, image dimensions, plain-text profile and canonical URLs.
 
 To refresh the 1200 × 630 sharing card, install Playwright Chromium and run `npm run build`, then `node scripts/render-card.mjs`. Review `public/og.png` and rebuild before publishing.
 
@@ -83,19 +81,12 @@ node scripts/measure-bundle.mjs
 
 | Change | Location |
 | --- | --- |
-| Profile, experience, projects, skills and photo metadata | `lib/content.ts` |
+| Profile, experience, projects, skills and video editing services | `lib/content.ts` |
 | Site URLs, resume reference and shared identity | `lib/site.ts` |
 | Page section composition | `app/page.tsx` |
 | Layout, spacing, colors and themes | `app/globals.css`, `design/tokens.json` |
 | Resume PDF | `public/Manikanta_Sriram_Resume.pdf` |
-| Photography | `public/images/photos/` and `npm run photos` |
 | Deployment headers and cache behavior | `vercel.json` |
-
-### Add a photograph
-
-1. Place a publication-ready JPEG at `public/images/photos/full/<slug>.jpg`. Files under `public/` are accessible by URL. Remove private metadata before adding originals.
-2. Add the matching slug, title, tag, caption, alt text and original dimensions to `photography.photos` in [lib/content.ts](lib/content.ts).
-3. Run `npm run verify` and check the gallery, detail route and sitemap. Both `npm run dev` and `npm run build` generate [responsive WebP variants](scripts/photo-variants.mjs) from the JPEGs and the full-size portrait. Only source images belong in Git. Run `npm run photos` to refresh variants during an existing development session.
 
 ### Build configuration
 

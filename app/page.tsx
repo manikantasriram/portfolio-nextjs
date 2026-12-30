@@ -12,7 +12,7 @@ import { Hero } from "@/components/hero";
 import { Marquee } from "@/components/marquee";
 import { Motion } from "@/components/motion";
 import { Nav } from "@/components/nav";
-import { PhotoSheet } from "@/components/photos";
+import { VideoEditing } from "@/components/video-editing";
 import { ProjectList } from "@/components/projects";
 import { Section } from "@/components/section";
 import { SkillsGrid } from "@/components/skills";
@@ -90,8 +90,8 @@ export default function Home() {
           <Education />
         </Section>
 
-        <Section id="photos" comment="// photography · what I see away from the keyboard">
-          <PhotoSheet />
+        <Section id="video" comment="// freelance video & motion editing · Premiere Pro · After Effects · @manikantasriram.mov">
+          <VideoEditing />
         </Section>
 
         <Marquee />

@@ -1,8 +1,9 @@
-import { education, featuredProject, photography, projects, skillGroups } from "@/lib/content";
+import { education, featuredProject, projects, skillGroups, videoEditing } from "@/lib/content";
 import { personId, site } from "@/lib/site";
 
 const portraitId = `${site.url}/#portrait`;
 const websiteId = `${site.url}/#website`;
+const videoServiceId = `${site.url}/#video-service`;
 
 /** Person, ProfilePage and WebSite structured data. */
 export function JsonLd() {
@@ -41,10 +42,18 @@ export function JsonLd() {
             name: "Python Full Stack Developer",
             skills: "Python, FastAPI, Pydantic, PostgreSQL, Redis, Docker, REST APIs, Pytest",
           },
+          {
+            "@type": "Occupation",
+            name: "Freelance Video Editor",
+            skills: "Adobe Premiere Pro, Adobe After Effects, Adobe Photoshop, Short-Form Reels, Motion Graphics",
+          },
         ],
         knowsAbout: [
           "Frontend Development",
           "Python Full Stack Development",
+          "Freelance Video Editing",
+          "Motion Graphics",
+          "Short-Form Video Production",
           "Web Accessibility",
           "Core Web Vitals",
           "Multi-Tenant SaaS Architecture",
@@ -57,7 +66,7 @@ export function JsonLd() {
           url: education.website,
           address: { "@type": "PostalAddress", addressLocality: "Tadepalligudem", addressCountry: "IN" },
         },
-        sameAs: [site.linkedin, site.github, photography.instagram.url],
+        sameAs: [site.linkedin, site.github, videoEditing.instagram.url],
       },
       {
         "@type": "ImageObject",
@@ -119,6 +128,16 @@ export function JsonLd() {
         alternateName: "Manikanta Sriram Portfolio",
         inLanguage: "en",
         publisher: { "@id": personId },
+      },
+      {
+        "@type": "Service",
+        "@id": videoServiceId,
+        name: "Freelance Video & Motion Editing",
+        serviceType: "Video Editing & Motion Graphics",
+        description: videoEditing.intro,
+        url: videoEditing.instagram.url,
+        areaServed: "Worldwide",
+        provider: { "@id": personId },
       },
     ],
   };

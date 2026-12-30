@@ -25,7 +25,7 @@ const graphs = jsonLdScripts.flatMap((match) => {
   const data = JSON.parse(match[1]);
   return data["@graph"] ?? [data];
 });
-for (const type of ["Person", "ProfilePage", "WebSite"]) {
+for (const type of ["Person", "ProfilePage", "WebSite", "Service"]) {
   assert.ok(graphs.some((node) => node["@type"] === type && node["@id"]), `Missing structured data: ${type}`);
 }
 const profile = graphs.find(node => node["@type"] === "ProfilePage");
@@ -57,8 +57,11 @@ for (const url of person.sameAs) {
 }
 assert.ok(summary.includes(`(${person.url})`));
 const homeTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1];
+for (const role of ["Frontend Developer", "React Developer", "Python Full Stack Developer", "Freelance Video Editor"]) {
+  assert.ok(person.jobTitle.includes(role), `Missing portfolio role in JSON-LD: ${role}`);
+}
 for (const role of ["React Developer", "Python Full Stack Developer"]) {
-  assert.ok(homeTitle.includes(role) && person.jobTitle.includes(role), `Missing portfolio role: ${role}`);
+  assert.ok(homeTitle.includes(role), `Missing portfolio role in title: ${role}`);
 }
 assert.ok(profile.mentions.some(work => work.codeRepository), "Missing linked project repositories");
 for (const work of profile.mentions) {
@@ -78,38 +81,13 @@ assertMatch(sitemap, /<loc>https?:\/\/[^<]+<\/loc>/, "Sitemap has no URLs");
 assertMatch(robots, /Sitemap:\s*https?:\/\/\S+\/sitemap\.xml/i, "Robots sitemap reference missing");
 assert.ok(existsSync(join(out, "og.png")), "Open Graph image missing from static output");
 
-// Validate indexable photo detail pages and their image structured data.
-const photoUrls = [...sitemap.matchAll(/<loc>(https?:\/\/[^<]+\/photos\/[^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
-assert.ok(photoUrls.length > 0, "Sitemap is missing photography detail pages");
-// The public directory ships as-is. Reject missing or orphaned portfolio assets.
-const slugs = photoUrls.map(url => url.pathname.split("/").at(-1));
 const checkFiles = (folder, names) => {
   assert.deepEqual(readdirSync(join(out, folder)).sort(), [...new Set(names)].sort(), `Unexpected files in ${folder}`);
 };
-checkFiles("images/photos/full", slugs.map(slug => `${slug}.jpg`));
-checkFiles("images/photos/view", slugs.map(slug => `${slug}.webp`));
-checkFiles("images/photos/reel", slugs.flatMap(slug => [`${slug}-560.webp`, `${slug}-1080.webp`]));
 checkFiles("skills", [...html.matchAll(/src="\/skills\/([\w-]+\.svg)"/g)].map(match => match[1]));
-for (const url of photoUrls) {
-  const slug = url.pathname.split("/").filter(Boolean).at(-1);
-  const path = join("photos", slug, "index.html");
-  const fallback = join("photos", slug + ".html");
-  const page = read(existsSync(join(out, path)) ? path : fallback);
-  assertMatch(page, /<title>[^<]+<\/title>/i, `Missing title for ${slug}`);
-  assert.ok(page.includes(`rel="canonical" href="${url.href}"`), `Incorrect canonical for ${slug}`);
-  assertMatch(page, /property="og:image" content="https?:\/\/[^"]+"/i, `Missing OG image for ${slug}`);
-  const scripts = [...page.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
-  assert.ok(scripts.some((match) => {
-    const data = JSON.parse(match[1]);
-    return data["@type"] === "ImageObject" && data.contentUrl && data.creator?.name === person.name && data.creator["@id"] === person["@id"] && data.license?.endsWith("/photography-license") && data.acquireLicensePage?.endsWith("/photography-license");
-  }), `Missing ImageObject schema for ${slug}`);
-}
 // Verify every sitemap URL resolves to an exported page with crawlable metadata.
-const licensePage = read("photography-license.html");
-assertMatch(licensePage, /<title>[^<]*Photography Licensing[^<]*<\/title>/i, "Licensing page title missing");
-assertMatch(licensePage, /<link[^>]+rel="canonical"[^>]+href="[^"]*\/photography-license"/i, "Licensing page canonical missing");
 const sitemapUrls = [...sitemap.matchAll(/<loc>(https?:\/\/[^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
-assert.ok(sitemapUrls.length >= photoUrls.length + 1, "Sitemap missing homepage or photo URLs");
+assert.ok(sitemapUrls.length >= 1, "Sitemap missing homepage URL");
 const canonicalSet = new Set();
 const titles = new Set();
 const origin = new URL(robots.match(/Sitemap:\s*(\S+)/i)[1]).origin;
@@ -157,4 +135,4 @@ for (const url of sitemapUrls) {
 }
 assertMatch(robots, /User-agent:\s*\*/i, "Robots.txt missing wildcard crawler rule");
 assertMatch(robots, /Allow:\s*\//i, "Robots.txt missing crawl allowance");
-console.log(`Static SEO checks passed: profile, linked accounts, llms.txt, sitemap, robots, portrait, sharing card, and ${photoUrls.length} photography pages.`);
+console.log("Static SEO checks passed: profile, video service, linked accounts, llms.txt, sitemap, robots, portrait, and sharing card.");

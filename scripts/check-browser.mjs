@@ -337,31 +337,22 @@ async function check(engine) {
       await page.evaluate(() => window.scrollTo({ top: document.querySelector(".hero").offsetHeight * 0.5, behavior: "instant" }));
       await page.waitForTimeout(700);
       assert.ok(initialGap > 0 && Math.abs(await heroGap() - initialGap) < 1, "Hero badge and buttons keep their gap while scrolling");
-      await page.goto("/#photos");
+      await page.goto("/#video");
       await page.reload();
       await page.waitForFunction(() => window.__motionReady);
       for (const width of [1920, 901, 768, 320, 375, 390, 430, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         const bounds = await page.evaluate(() => {
-          const sheet = document.querySelector(".photo-sheet");
-          const tiles = [...document.querySelectorAll(".shot")];
-          const shots = tiles.map(el => el.getBoundingClientRect());
-          const footer = document.querySelector(".sheet-instagram").getBoundingClientRect();
+          const cards = [...document.querySelectorAll(".video-card")].map(el => el.getBoundingClientRect());
+          const banner = document.querySelector(".video-banner").getBoundingClientRect();
           return {
-            fits: [sheet.getBoundingClientRect(), footer].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
-            below: shots.every(r => r.bottom <= footer.top),
-            mosaic: sheet.scrollWidth > sheet.clientWidth && tiles.every(tile => tile.offsetTop === tiles[0].offsetTop),
-            fullBleed: tiles.every(tile => {
-              const img = tile.querySelector(".frame-photo");
-              return tile.querySelectorAll("img").length === 1 &&
-                img.offsetWidth === tile.clientWidth && img.offsetHeight === tile.clientHeight &&
-                getComputedStyle(img).objectFit === "cover" && getComputedStyle(img).filter === "none";
-            }),
-            noOverlap: shots.every((a, i) => shots.slice(i + 1).every(b =>
+            fits: [...cards, banner].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
+            below: cards.every(r => r.bottom <= banner.top),
+            noOverlap: cards.every((a, i) => cards.slice(i + 1).every(b =>
               a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)),
           };
         });
-        assert.deepEqual(bounds, { fits: true, below: true, mosaic: true, fullBleed: true, noOverlap: true }, "Frames at " + width);
+        assert.deepEqual(bounds, { fits: true, below: true, noOverlap: true }, "Video section at " + width);
       }
       for (const chip of await page.locator(".fl-chip").all()) {
         await chip.click();

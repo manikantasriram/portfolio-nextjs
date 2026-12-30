@@ -5,9 +5,9 @@ import {
   experience,
   faqs,
   featuredProject,
-  photography,
   projects,
   skillGroups,
+  videoEditing,
 } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -35,7 +35,7 @@ export function GET() {
     `- [Portfolio](${site.url}/): ${site.name}’s official website`,
     `- [LinkedIn](${site.linkedin}): Professional profile`,
     `- [GitHub](${site.github}): Software and source code`,
-    `- [Instagram](${photography.instagram.url}): Photography by @${photography.instagram.handle}`,
+    `- [Instagram](${videoEditing.instagram.url}): Freelance video & motion editing reels by @${videoEditing.instagram.handle}`,
     `- [Portrait](${site.url}${site.photo}): ${site.photoAlt}`,
     "",
     "## Technical skills",
@@ -56,6 +56,11 @@ export function GET() {
       (project) =>
         `- [${project.name}](${project.links.code}) ([Live demo](${project.links.demo})): ${project.description} Stack: ${project.stack.join(", ")}. Metric: ${project.tradeoffs.metric}`,
     ),
+    "",
+    "## Freelance video & motion editing",
+    "",
+    videoEditing.intro,
+    ...videoEditing.services.map((s) => `- ${s.title} (${s.tool}): ${s.description}`),
     "",
     "## Education",
     "",
