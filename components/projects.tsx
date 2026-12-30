@@ -132,7 +132,9 @@ function FeaturedProject() {
             <ArrowUpRight className="i-out" strokeWidth={2} aria-hidden="true" />
           </a>
         </p>
-        <p className="spot-note"><OutLink href={fp.links.engineering}>Engineering case study</OutLink></p>
+        <p className="spot-note">
+          <OutLink href={fp.links.code}>Source code</OutLink> · <OutLink href={fp.links.engineering}>Engineering case study</OutLink>
+        </p>
       </div>
 
       <div className="spot-parts" data-item="">

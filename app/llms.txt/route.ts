@@ -51,7 +51,7 @@ export function GET() {
     ]),
     "## Selected work",
     "",
-    `- [${featuredProject.name}](${featuredProject.links.site}): ${featuredProject.tagline}. ${featuredProject.description} (${featuredProject.tradeoffs.metric})`,
+    `- [${featuredProject.name}](${featuredProject.links.site}) ([Source code](${featuredProject.links.code})): ${featuredProject.tagline}. ${featuredProject.description} (${featuredProject.tradeoffs.metric})`,
     ...projects.map(
       (project) =>
         `- [${project.name}](${project.links.code}) ([Live demo](${project.links.demo})): ${project.description} Stack: ${project.stack.join(", ")}. Metric: ${project.tradeoffs.metric}`,

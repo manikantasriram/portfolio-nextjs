@@ -215,6 +215,7 @@ export const featuredProject = {
   },
   links: {
     site: "https://striderwm.vercel.app",
+    code: "https://github.com/manikantasriram/strider",
     notes: "https://striderwm.vercel.app/release-notes/",
     engineering: "https://striderwm.vercel.app/engineering/",
   },

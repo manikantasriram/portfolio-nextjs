@@ -92,10 +92,12 @@ export function JsonLd() {
         ],
         mentions: [
           {
-            "@type": "CreativeWork",
+            "@type": "SoftwareSourceCode",
             name: featuredProject.name,
             description: featuredProject.tagline,
+            codeRepository: featuredProject.links.code,
             url: featuredProject.links.site,
+            keywords: [...new Set(featuredProject.parts.flatMap((part) => part.stack))],
             author: { "@id": personId },
           },
           ...projects.map((project) => ({
