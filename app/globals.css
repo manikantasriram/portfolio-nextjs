@@ -3345,55 +3345,26 @@
     padding: 0;
   }
   .reel-card {
+    display: flex;
+    flex-direction: column;
     border-radius: 20px;
     border: 1px solid var(--line);
     background: var(--surface);
     overflow: hidden;
     transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
   }
-  .reel-link {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    color: inherit;
-  }
-  .reel-link:focus-visible {
-    outline: 2px solid var(--acc);
-    outline-offset: -2px;
-  }
-  .reel-stage {
+  .reel-embed {
     position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 16 / 10;
-    padding: 16px;
+    width: 100%;
+    aspect-ratio: 4 / 5;
     border-bottom: 1px solid var(--line);
-    background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--acc) 18%, transparent), transparent 72%), var(--bg);
+    background: var(--bg);
   }
-  .reel-num {
-    position: absolute;
-    top: 12px;
-    left: 14px;
-    font: 600 0.72rem / 1 var(--f-mono);
-    color: var(--acc);
-  }
-  .reel-play {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent);
-    background: color-mix(in srgb, var(--acc) 14%, var(--surface));
-    color: var(--acc);
-    transition: transform 0.25s var(--ease), background-color 0.25s;
-  }
-  .reel-format {
-    position: absolute;
-    bottom: 12px;
-    left: 14px;
-    font: 500 0.72rem / 1.2 var(--f-mono);
-    color: var(--mute);
+  .reel-embed iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
   .reel-body {
     display: flex;
@@ -3420,15 +3391,14 @@
     font: 600 0.8rem / 1.2 var(--f-mono);
     color: var(--acc);
   }
+  .reel-cta:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 3px;
+  }
   @media (hover: hover) and (pointer: fine) {
     .reel-card:hover {
       border-color: color-mix(in srgb, var(--acc) 55%, transparent);
       transform: translateY(-2px);
-    }
-    .reel-card:hover .reel-play {
-      transform: scale(1.08);
-      background: var(--acc);
-      color: var(--bg);
     }
   }
   .video-banner {
