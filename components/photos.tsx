@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { InstagramIcon } from "@/components/brand-icons";
 import { photography } from "@/lib/content";
@@ -133,6 +133,15 @@ export function PhotoSheet() {
       {visible.length > 1 && (
         <div className="photo-island-wrap">
           <div ref={island} className="photo-island" role="group" aria-label="Gallery navigation" onKeyDown={onIslandKeyDown}>
+            <button
+              type="button"
+              className="island-nav"
+              aria-label="Previous photo"
+              disabled={safeActive === 0}
+              onClick={() => scrollToFrame(safeActive - 1)}
+            >
+              <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
+            </button>
             <div className="island-dots">
               {visible.map((photo, i) => (
                 <button
@@ -145,6 +154,15 @@ export function PhotoSheet() {
                 />
               ))}
             </div>
+            <button
+              type="button"
+              className="island-nav"
+              aria-label="Next photo"
+              disabled={safeActive >= visible.length - 1}
+              onClick={() => scrollToFrame(safeActive + 1)}
+            >
+              <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
+            </button>
           </div>
         </div>
       )}

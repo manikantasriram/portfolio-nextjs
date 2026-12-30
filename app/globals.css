@@ -3062,7 +3062,7 @@
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-    margin-block: 24px 16px;
+    margin-block: 20px 0;
   }
   .photo-sheet::-webkit-scrollbar {
     display: none;
@@ -3109,16 +3109,39 @@
   .photo-island-wrap {
     display: flex;
     justify-content: center;
-    margin-bottom: var(--gutter, 18px);
+    margin-block: 12px 14px;
   }
   .photo-island {
     display: inline-flex;
     align-items: center;
-    padding: 8px 12px;
+    gap: 6px;
+    padding: 6px 8px;
     border-radius: 999px;
     border: 1px solid var(--line);
     background: var(--surface);
   }
+  .island-nav {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.2s, opacity 0.2s;
+  }
+  .island-nav:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .island-nav:not(:disabled):hover {
+      background: var(--line);
+    }
+  }
+  .island-nav:focus-visible,
   .island-dot:focus-visible {
     outline: 2px solid var(--acc);
     outline-offset: 2px;
@@ -3127,6 +3150,7 @@
     display: flex;
     align-items: center;
     gap: 7px;
+    padding-inline: 4px;
   }
   .island-dot {
     width: 7px;
