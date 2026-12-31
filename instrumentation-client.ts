@@ -37,7 +37,14 @@ if (window.location.hostname === "manikantasriram.vercel.app" ||
       person_profiles: "identified_only",
     });
   };
-  document.head.appendChild(script);
+  // Analytics waits until the page has loaded and the main thread is free.
+  const load = () => {
+    const add = () => document.head.appendChild(script);
+    if (window.requestIdleCallback) window.requestIdleCallback(add, { timeout: 4000 });
+    else setTimeout(add, 2000);
+  };
+  if (document.readyState === "complete") load();
+  else window.addEventListener("load", load, { once: true });
 
   document.addEventListener("submit", (event) => {
     const form = event.target;

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
-import { Download } from "lucide-react";
 import { About } from "@/components/about";
-import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
-import { ContactForm } from "@/components/contact-form";
-import { CopyEmail } from "@/components/copy-email";
+import { Answers } from "@/components/answers";
+import { Contact } from "@/components/contact";
 import { Education } from "@/components/education";
 import { ExperienceGraph } from "@/components/experience";
 import { Footer } from "@/components/footer";
@@ -78,11 +76,11 @@ export default function Home() {
           <ExperienceGraph />
         </Section>
 
-        <Section id="projects" comment="// a shipped Windows app and its website · plus React + Python full stack builds with demo logins">
+        <Section id="projects" comment="// three shipped products · live demos, source code and the hard part of each">
           <ProjectList />
         </Section>
 
-        <Section id="skills" comment="// React · TypeScript · responsive UI · Python · FastAPI · PostgreSQL">
+        <Section id="skills" comment="// what I build with, grouped by where it runs">
           <SkillsGrid />
         </Section>
 
@@ -90,74 +88,18 @@ export default function Home() {
           <Education />
         </Section>
 
-        <Section id="video" comment="// freelance video & motion editing · Premiere Pro · After Effects · @manikantasriram.mov">
+        <Section id="video" comment="// freelance video and motion editing · Premiere Pro · After Effects · Photoshop">
           <VideoEditing />
         </Section>
 
         <Marquee />
 
+        <Section id="faq" comment="// the short version, for people and answer engines">
+          <Answers />
+        </Section>
+
         <Section id="contact" comment={`// ${contact.availability}`}>
-          <div className="contact">
-            <p className="kick" data-reveal="" aria-hidden="true">
-              <b>$</b>mail
-            </p>
-            {/* headline instead of the giant address: the form is the main action now */}
-            <div className="big-mask" data-scene="email">
-              <h3 className="ctitle">Open to hire. Joining immediately.</h3>
-            </div>
-            <div data-reveal="">
-              <ContactForm />
-              {/* the address and its copy button are one group, so they never wrap apart */}
-              <p className="cmail">
-                <span>Prefer email?</span>
-                <span className="cmail-addr">
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
-                  <CopyEmail email={site.email} compact />
-                </span>
-              </p>
-            </div>
-            <div className="cta" data-stagger="">
-              <a
-                className="btn main"
-                href={site.resume}
-                download={site.resumeFile}
-                data-item=""
-                data-magnetic=""
-              >
-                {/* very small phones show "Resume"; the full label stays for screen readers */}
-                <span className="lbl-long">Download resume</span>
-                <span className="lbl-short" aria-hidden="true">
-                  Resume
-                </span>
-                <Download className="i-down" strokeWidth={2} aria-hidden="true" />
-              </a>
-              {/* icon-only: the visible name lives in the tooltip, the accessible name in sr-only text */}
-              <a
-                className="btn icon"
-                href={site.linkedin}
-                target="_blank"
-                rel="noopener noreferrer me"
-                data-item=""
-                data-magnetic=""
-                data-tip="LinkedIn"
-              >
-                <LinkedInIcon />
-                <span className="sr-only">Manikanta Sriram on LinkedIn (opens in a new tab)</span>
-              </a>
-              <a
-                className="btn icon"
-                href={site.github}
-                target="_blank"
-                rel="noopener noreferrer me"
-                data-item=""
-                data-magnetic=""
-                data-tip="GitHub"
-              >
-                <GitHubIcon />
-                <span className="sr-only">Manikanta Sriram on GitHub (opens in a new tab)</span>
-              </a>
-            </div>
-          </div>
+          <Contact />
         </Section>
       </main>
 

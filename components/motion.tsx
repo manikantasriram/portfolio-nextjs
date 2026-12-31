@@ -141,6 +141,13 @@ export function Motion() {
     });
     if (ticker) visibility.observe(ticker);
 
+    // Card animations play a set number of times whenever they come into view, never endlessly.
+    const loops = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.toggleAttribute("data-run", e.isIntersecting)),
+      { threshold: 0.4 },
+    );
+    document.querySelectorAll("[data-loop]").forEach((el) => loops.observe(el));
+
     const stop = () => {
       if (stopped) return;
       stopped = true;
@@ -149,6 +156,7 @@ export function Motion() {
       stopListeningForIntent();
       io.disconnect();
       visibility.disconnect();
+      loops.disconnect();
       ticker?.removeAttribute("data-offscreen");
       waiting.clear();
       staggerTimers.forEach((timer) => clearTimeout(timer));

@@ -3,18 +3,30 @@
 export const hero = {
   /** The middle phrase is underlined. */
   tagline: ["React & TypeScript frontends.", "Python & FastAPI backends.", "From UI to API."],
+  /** Numbers from the resume. */
+  proof: [
+    { value: "3+ years", label: "production UI in hospitality SaaS" },
+    { value: "~120", label: "hotel clients and properties served" },
+    { value: "126", label: "automated tests across two live apps" },
+    { value: "3", label: "products shipped, web and desktop" },
+  ],
 } as const;
 
 export const about = {
   background:
-    "I'm a Frontend Developer and Python Full Stack Developer based in Hyderabad, India, building web applications with React, TypeScript, Next.js, Python, FastAPI, and PostgreSQL. With 3+ years of production UI experience, I focus on web accessibility, Core Web Vitals performance, and maintainable full-stack architecture.",
+    "I'm a full-stack software engineer in Hyderabad who takes features from interface to database. At Cendyn I spent 3+ years shipping responsive, accessible UI for about 120 hotel clients and properties. My own products pair React and TypeScript with Python, FastAPI and PostgreSQL: two live web apps with 126 automated tests, plus an open-source Windows app in Rust.",
 } as const;
 
 export const contact = {
-  availability: "open to Frontend, React & Python Full Stack Developer roles · Hyderabad or remote · immediate joiner",
+  availability: "open to Frontend, React and Python Full Stack roles · Hyderabad or remote · immediate joiner",
+  facts: [
+    { label: "roles", value: "Frontend, React, Python Full Stack" },
+    { label: "where", value: "Hyderabad or remote" },
+    { label: "notice", value: "None, can join immediately" },
+  ],
 } as const;
 
-export type CommitType = "feat" | "perf" | "fix";
+export type CommitType = "feat" | "perf" | "fix" | "docs";
 
 interface Commit {
   hash: string;
@@ -24,6 +36,8 @@ interface Commit {
 
 export interface Role {
   company: string;
+  /** Second line under the company name, e.g. the legal entity. */
+  entity?: string;
   website: string;
   title: string;
   dates: string;
@@ -36,40 +50,46 @@ export const experience: Role[] = [
   {
     company: "Cendyn",
     website: "https://www.cendyn.com/",
-    title: "Software Engineer, HTML Specialist",
+    title: "Software Engineer / HTML Specialist",
     dates: "Apr 2023 – Jul 2026",
     location: "Hyderabad, India",
     ref: "main",
     commits: [
       {
+        hash: "a3f9c1e",
+        type: "feat",
+        text: "Shipped 20+ production UI modules and responsive email templates a month for about 120 hospitality clients and properties across 7 SaaS platforms, from requirement intake through QA and release.",
+      },
+      {
         hash: "5c8e0f2",
         type: "perf",
-        text: "Built a reusable library of React and TypeScript components and HTML/SASS templates, cutting new-template build time by an estimated 25%.",
+        text: "Built reusable React and TypeScript components, and semantic HTML5, SASS and JavaScript templates that cut template build time by about 25%.",
       },
       {
         hash: "e19a7b3",
         type: "feat",
-        text: "Bound 300+ live CRM rate, inventory and room-type codes into dynamic UI with JSON payloads, conditional rendering and third-party API data.",
-      },
-      {
-        hash: "a3f9c1e",
-        type: "feat",
-        text: "Shipped 20+ production UI releases every month for global hospitality brands, owning each from requirements to release.",
+        text: "Integrated 300+ CRM rate, inventory and room-type codes using conditional rendering and personalization.",
       },
       {
         hash: "7b21d4a",
-        type: "feat",
-        text: "Turned Figma designs into responsive, accessible, pixel-accurate UI in close loops with designers, product managers and QA.",
+        type: "perf",
+        text: "Cut QA turnaround by 1 to 2 hours with AI-assisted scripts that validate requirements and catch defects early.",
       },
       {
         hash: "2d64c8b",
         type: "fix",
-        text: "Hardened cross-client rendering at enterprise scale: fixed recurring Outlook/MSO and responsive layout regressions on a subscription preference center.",
+        text: "Resolved 50 to 60 Jira and Salesforce tickets a month within SLA, including cross-browser and Outlook (MSO) rendering defects.",
+      },
+      {
+        hash: "c07f5e9",
+        type: "docs",
+        text: "Trained 6 colleagues, wrote SOPs and reviewed code in a 6-member Agile team using Azure DevOps and Git.",
       },
     ],
   },
   {
-    company: "Ascent Business Technology Inc",
+    company: "Ascent Business Technology",
+    entity: "Kinolve Software India Pvt Ltd",
     website: "https://www.ascentbusiness.com/",
     title: "Jr. UI/UX Designer",
     dates: "Oct 2022 – Nov 2022",
@@ -79,17 +99,12 @@ export const experience: Role[] = [
       {
         hash: "6f2b8d3",
         type: "feat",
-        text: "Designed wireframes and clickable Figma and Adobe XD prototypes for a risk-management fintech web app.",
-      },
-      {
-        hash: "b40e7c9",
-        type: "feat",
-        text: "Designed the company's website and web app screens, from first layout to developer-ready handoff.",
+        text: "Designed wireframes and interactive prototypes in Figma and Adobe XD for a risk-management fintech app.",
       },
       {
         hash: "d93a1f5",
         type: "feat",
-        text: "Worked with UI engineers to apply consistent design standards and tighten existing layouts.",
+        text: "Worked with UI engineers to keep design standards consistent from first layout to handoff.",
       },
     ],
   },
@@ -127,6 +142,9 @@ export const experience: Role[] = [
 
 export interface Project {
   name: string;
+  tagline: string;
+  /** Which animated model the card shows. */
+  visual: "board" | "race";
   description: string;
   stack: string[];
   links: { demo: string; code: string };
@@ -144,9 +162,11 @@ export const projectCategories: { id: ProjectCategory; label: string }[] = [
 
 export const projects: Project[] = [
   {
-    name: "NexusFlow — Multi-Tenant B2B Project & Document Intelligence SaaS",
+    name: "NexusFlow",
+    tagline: "Multi-tenant SaaS for projects, tasks and documents",
+    visual: "board",
     description:
-      "Multi-tenant SaaS for projects, tasks and documents. React with TanStack Query, Zustand and Zod on a FastAPI, Pydantic and PostgreSQL backend, with tenant-isolated queries, Redis caching, refresh-token rotation and 89 automated tests in CI.",
+      "Teams plan work on a keyboard-accessible Kanban board that updates instantly and rolls back if the server refuses. React, TanStack Query and Zustand run on FastAPI, PostgreSQL and Redis, with owner, admin and member roles, rotating refresh tokens and 89 automated tests in CI.",
     stack: ["React", "TypeScript", "TanStack Query", "FastAPI", "PostgreSQL", "Redis"],
     links: {
       demo: "https://nexusflow-manikanta.vercel.app",
@@ -163,8 +183,10 @@ export const projects: Project[] = [
   },
   {
     name: "Hotel Rate & Booking Manager",
+    tagline: "Booking operations that never sell the same room twice",
+    visual: "race",
     description:
-      "Rooms, rate plans and bookings for hotel teams, with admin and staff roles. A React 19, TypeScript and TanStack Query frontend on a documented FastAPI and PostgreSQL REST API, with JWT auth, optimistic updates and a row-level lock that prevents double-booking.",
+      "Admins manage hotels, rooms and nightly rates while staff take bookings. A React 19 and TypeScript frontend sits on a documented FastAPI and PostgreSQL REST API, with JWT roles, Argon2id passwords, optimistic updates and a row lock that prevents double-booking.",
     stack: ["React", "TypeScript", "TanStack Query", "FastAPI", "PostgreSQL", "Docker"],
     links: {
       demo: "https://hotel-booking-manager.vercel.app",
@@ -176,7 +198,7 @@ export const projects: Project[] = [
       challenge:
         "Two staff booking the last room at the same moment. POST /api/bookings opens with SELECT … FOR UPDATE on the room type, so the second request waits for the first to commit, then sees it and gets 409 sold out. Availability is the busiest night of the stay, found with a sweep over check-in and check-out events rather than counting overlaps.",
       metric:
-        "35 automated tests (25 pytest, 10 Vitest) covering availability, sold-out and back-to-back stays, roles and validation; cancelling updates the table instantly and rolls back if the server refuses.",
+        "10 simultaneous requests for one room created exactly one booking. 37 automated tests (27 Pytest, 10 Vitest) cover availability, sold-out and back-to-back stays, roles and validation.",
     },
   },
 ];
@@ -187,12 +209,12 @@ export const featuredProject = {
   tagline: "A Rust-powered scrolling window manager for Windows",
   version: "1.0.0 · free open-source RC1 available",
   description:
-    "Strider is my Rust-powered scrolling window manager for Windows 10 and 11. It combines native Win32 window positioning with a Tauri 2 and React interface, Quick Pair, Bento Grid, saved workspaces and keyboard-first navigation. Version 1.0.0 has passed local single-monitor and mixed-DPI dual-monitor tiling tests, including CapsLock + M to move a focused window between displays. The MIT-licensed source and free RC1 Windows installer are now publicly available; the unsigned installer has a verified SHA-256 checksum.",
+    "A keyboard-first window manager for Windows 10 and 11. A Rust engine works out where every window goes, Win32 moves them, and a Tauri 2 and React app handles settings and saved workspaces. It tiles across mixed-DPI displays, and the source and installer are free to download.",
   stats: [
-    { value: "MIT", label: "open-source license" },
+    { value: "108", label: "unit tests on the layout engine" },
     { value: "Rust", label: "native window engine" },
-    { value: "Win32", label: "native Windows integration" },
-    { value: "Tauri 2", label: "React-powered desktop UI" },
+    { value: "Tauri 2", label: "React settings app" },
+    { value: "MIT", label: "open-source license" },
   ],
   parts: [
     {
@@ -202,7 +224,7 @@ export const featuredProject = {
     },
     {
       title: "Product website",
-      text: "A statically exported Next.js product site with a Three.js workspace demo, GSAP interactions, release documentation and verified free RC1 downloads and release documentation.",
+      text: "A static Next.js site with a Three.js workspace demo, GSAP interactions, release notes and checksum-verified downloads.",
       stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "GSAP", "Vercel"],
     },
   ],
@@ -224,27 +246,27 @@ export const featuredProject = {
 export const approach = [
   {
     title: "Accessible by default",
-    text: "Semantic HTML, accessible interaction patterns, keyboard navigation and visible focus states.",
+    text: "Semantic HTML, visible focus and full keyboard support. My Kanban board works without a mouse.",
   },
   {
-    title: "Reliable across browsers",
-    text: "Cross-browser layouts and email-client compatibility, including Outlook and mobile rendering.",
+    title: "Solid in every client",
+    text: "Cross-browser and email-client rendering, down to recurring Outlook (MSO) defects.",
   },
   {
-    title: "Reusable components",
-    text: "Reusable components, consistent design tokens and maintainable frontend architecture.",
+    title: "Built to be reused",
+    text: "Typed components, design tokens and shared templates, so the next screen is cheaper than the last.",
   },
   {
     title: "Typed and tested",
-    text: "TypeScript-driven development, component testing and CI checks to reduce regressions.",
+    text: "Strict TypeScript, validated API contracts and 126 automated tests across two live apps.",
   },
   {
-    title: "Owned end to end",
-    text: "Requirements analysis, implementation, QA validation and release handoff.",
+    title: "Correct under load",
+    text: "PostgreSQL row locks and rotating tokens. Ten requests for one hotel room create exactly one booking.",
   },
   {
-    title: "Clear communication",
-    text: "Documented implementation decisions and clear collaboration with design, QA and stakeholders.",
+    title: "Easy to work with",
+    text: "Trained 6 colleagues, wrote the SOPs and reviewed code in a 6-member Agile team.",
   },
 ];
 
@@ -272,25 +294,36 @@ const badge = (text: string, color: string, bg: string, small = false): SkillIco
 
 export const skillGroups: { title: string; key: string; blurb: string; skills: Skill[] }[] = [
   {
-    title: "Core production stack",
-    key: "core_stack",
-    blurb: "What I ship to production: typed React frontends on Python APIs.",
+    title: "Frontend",
+    key: "frontend",
+    blurb: "Typed, accessible React interfaces, and hand-written HTML and SASS when that is the right tool.",
     skills: [
       { name: "React", icon: icon("react") },
       { name: "TypeScript", icon: icon("typescript") },
       { name: "Next.js", icon: icon("nextjs", true) },
+      { name: "JavaScript", icon: icon("javascript") },
       { name: "TanStack Query", icon: icon("tanstack") },
       { name: "Tailwind CSS", icon: icon("tailwindcss") },
+      { name: "HTML5", icon: icon("html5") },
+      { name: "SASS", icon: icon("sass") },
+    ],
+  },
+  {
+    title: "Backend and data",
+    key: "backend_data",
+    blurb: "REST APIs with typed contracts, safe sessions and real transactions.",
+    skills: [
       { name: "Python", icon: icon("python") },
       { name: "FastAPI", icon: icon("fastapi") },
+      { name: "Pydantic", icon: icon("pydantic") },
       { name: "PostgreSQL", icon: icon("postgresql") },
       { name: "Redis", icon: icon("redis") },
     ],
   },
   {
-    title: "Systems, testing and DevOps",
-    key: "systems_testing_devops",
-    blurb: "Docker containers, CI pipelines, and the tests that gate every release.",
+    title: "Testing and DevOps",
+    key: "testing_devops",
+    blurb: "Containers, CI pipelines and the tests that gate a release.",
     skills: [
       { name: "Docker", icon: icon("docker") },
       { name: "GitHub Actions", icon: icon("github", true) },
@@ -300,15 +333,16 @@ export const skillGroups: { title: string; key: string; blurb: string; skills: S
     ],
   },
   {
-    title: "Design and AI workflow",
-    key: "design_ai_workflow",
-    blurb: "Figma and motion for the craft, AI pair-programming for the pace. Strider was built with Claude Code.",
+    title: "Design, motion and AI",
+    key: "design_motion_ai",
+    blurb: "Figma for layout, Adobe for motion, and AI pair-programming. Strider was built with Claude Code.",
     skills: [
       { name: "Figma", icon: icon("figma") },
-      { name: "Motion / GSAP", icon: icon("motion", true) },
+      { name: "GSAP", icon: icon("gsap") },
+      { name: "Premiere Pro", icon: badge("Pr", "#EA9BFF", "#2A0034") },
+      { name: "After Effects", icon: badge("Ae", "#CF96FD", "#1F0040") },
       { name: "Photoshop", icon: badge("Ps", "#31A8FF", "#001E36") },
       { name: "Claude Code", icon: icon("claude") },
-      { name: "Grok Build", icon: icon("grok", true) },
     ],
   },
 ];
@@ -322,7 +356,6 @@ const stackOnlyIcons: Record<string, SkillIcon> = {
   Motion: icon("motion", true),
   Vercel: icon("vercel", true),
   "Three.js": icon("threejs", true),
-  GSAP: icon("gsap"),
   Vite: icon("vite"),
 };
 
@@ -344,7 +377,7 @@ export function stackIcon(name: string): SkillIcon {
 export const education = {
   school: "Sri Vasavi Engineering College",
   website: "https://srivasaviengg.ac.in/",
-  degree: "Bachelor of Technology, Electronics and Communications Engineering",
+  degree: "Bachelor of Technology, Electronics and Communication Engineering",
   dates: "2016 – 2020",
   location: "Tadepalligudem, India",
 };
@@ -354,44 +387,69 @@ export interface FaqItem {
   answer: string;
 }
 
+/** Shown on the page, in llms.txt and as FAQPage data, word for word. */
 export const faqs: FaqItem[] = [
   {
-    question: "Who is Manikanta Sriram?",
+    question: "What does Manikanta Sriram do?",
     answer:
-      "Manikanta Sriram is a Frontend Developer, React Developer, Python Full Stack Developer, and Freelance Video Editor based in Hyderabad, India, with 3+ years of production UI engineering at Cendyn and 2+ years of freelance video & motion editing.",
+      "Manikanta Sriram is a full-stack software engineer in Hyderabad, India, working as a Frontend, React and Python Full Stack Developer. The work covers 3+ years of production UI for hospitality SaaS at Cendyn, plus full-stack products built with React, TypeScript, Python, FastAPI and PostgreSQL.",
   },
   {
-    question: "What tech stack does Manikanta Sriram use?",
+    question: "Is Manikanta Sriram available to hire?",
     answer:
-      "On the frontend, Manikanta Sriram specializes in React, TypeScript, Next.js, TanStack Query, and Tailwind CSS. On the backend, he builds REST APIs with Python, FastAPI, Pydantic, PostgreSQL, Redis, and Docker, and also builds desktop software with Rust, Tauri, and Win32.",
+      "Yes, and able to join immediately. Manikanta Sriram is open to Frontend, React and Python Full Stack Developer roles in Hyderabad or remote.",
   },
   {
-    question: "What projects has Manikanta Sriram built?",
+    question: "What has Manikanta Sriram built?",
     answer:
-      "He built Strider (an MIT-licensed Rust and Tauri 2 scrolling window manager for Windows), NexusFlow (a multi-tenant B2B project and document intelligence SaaS with 89 CI tests), and Hotel Rate & Booking Manager (a React 19 and FastAPI booking system with PostgreSQL row-level locking).",
+      "Three products. NexusFlow is a multi-tenant project and document SaaS with 89 automated tests. Hotel Rate & Booking Manager uses PostgreSQL row locks to prevent double-booking. Strider is an open-source scrolling window manager for Windows, written in Rust and Tauri 2.",
   },
   {
-    question: "Is Manikanta Sriram available for hire?",
+    question: "Which technologies does Manikanta Sriram use?",
     answer:
-      "Yes. Manikanta Sriram is an immediate joiner open to Frontend Developer, React Developer, and Python Full Stack Developer roles in Hyderabad or remote.",
+      "Frontend: React, TypeScript, Next.js, JavaScript, TanStack Query, Tailwind CSS, HTML5 and SASS. Backend: Python, FastAPI, Pydantic, PostgreSQL and Redis. Testing and delivery: Pytest, Vitest, Jest, Docker and GitHub Actions.",
   },
   {
-    question: "Where can I find Manikanta Sriram's GitHub, LinkedIn, and resume?",
+    question: "Does Manikanta Sriram have hotel industry experience?",
     answer:
-      "His source code is on GitHub at github.com/manikantasriram, his professional profile is on LinkedIn at linkedin.com/in/manekanttasriram, and his PDF resume is downloadable directly from this portfolio.",
+      "Yes. At Cendyn, from April 2023 to July 2026, Manikanta Sriram shipped UI modules and email templates for about 120 hotel clients and properties and integrated 300+ CRM rate, inventory and room-type codes.",
+  },
+  {
+    question: "Does Manikanta Sriram edit videos too?",
+    answer:
+      "Yes, as a freelance video and motion editor working in Premiere Pro, After Effects and Photoshop. That includes more than two years of short-form tech videos for Gadgetbytes. Recent edits are on Instagram at @manikantasriram.mov.",
   },
 ];
 
+export type ReelScene = "wipe" | "motion" | "grade";
+/** [start, end, label], as fractions of the clip. */
+type Segment = readonly [number, number, string];
+
 export interface VideoService {
+  /** Its track in the timeline. */
+  track: "V3" | "V2" | "V1" | "A1";
+  short: string;
   title: string;
   tool: string;
   description: string;
 }
 
+interface Reel {
+  title: string;
+  format: string;
+  highlight: string;
+  url: string;
+  embedUrl: string;
+  /** The drawing that shows this edit's technique, and the moment its thumbnail is frozen at. */
+  scene: ReelScene;
+  still: number;
+  edit: Record<"V3" | "V2" | "V1", Segment[]>;
+}
+
 export const videoEditing = {
   intro:
-    "Outside software engineering, I work as a freelance video and motion editor for creators, tech channels, and brands — bringing 2+ years of production editing experience (Premiere Pro, After Effects, Photoshop) to high-retention short-form reels and visual storytelling.",
-  availability: "Available for freelance reels, tech & creator edits, and monthly retainers",
+    "I also edit short-form video for creators, tech channels and brands, from raw footage to the published cut. Each of these three edits leans on a different technique. Scrub the timeline to see it, then watch the real reel.",
+  availability: "Open for reels, creator edits and monthly retainers",
   instagram: { handle: "manikantasriram.mov", url: "https://www.instagram.com/manikantasriram.mov" },
   clientHighlight: {
     name: "Gadgetbytes",
@@ -399,52 +457,80 @@ export const videoEditing = {
     dates: "Feb 2022 – Apr 2024",
     handle: "gadgetbytes",
     url: "https://www.instagram.com/gadgetbytes/",
-    summary:
-      "2+ years editing short-form tech videos for the Gadgetbytes Instagram page from raw footage to published cut — Premiere Pro pacing, After Effects motion graphics, and Photoshop cover thumbnails.",
+    summary: "Two years of short-form tech videos: the cut, the motion graphics and the cover.",
   },
   services: [
     {
-      title: "Short-Form Reels & Cuts",
-      tool: "Premiere Pro",
-      description: "Retention-first pacing, tight hooks, beat-synced cuts, and clean narrative flow for Instagram Reels and YouTube Shorts.",
-    },
-    {
-      title: "Motion Graphics & Titles",
-      tool: "After Effects",
-      description: "Kinetic typography, animated callouts, lower thirds, and custom transitions that keep viewers locked in.",
-    },
-    {
-      title: "Thumbnails & Cover Art",
+      track: "V3",
+      short: "Covers",
+      title: "Covers and thumbnails",
       tool: "Photoshop",
-      description: "High-contrast cover frames and scroll-stopping thumbnails designed for clear mobile and feed readability.",
+      description: "High-contrast cover frames that stay readable at feed size on a phone.",
     },
     {
-      title: "End-to-End Post-Production",
-      tool: "Raw → Publish",
-      description: "Audio cleanup, color balance, captions, and export-ready vertical 9:16 or widescreen 16:9 delivery.",
+      track: "V2",
+      short: "Motion",
+      title: "Motion graphics and titles",
+      tool: "After Effects",
+      description: "Kinetic type, animated callouts, lower thirds and custom transitions.",
+    },
+    {
+      track: "V1",
+      short: "Cuts",
+      title: "Short-form cuts",
+      tool: "Premiere Pro",
+      description: "Tight hooks, beat-synced cuts and pacing made for Reels and Shorts.",
+    },
+    {
+      track: "A1",
+      short: "Audio",
+      title: "Sound, colour and delivery",
+      tool: "Raw to publish",
+      description: "Audio cleanup, colour balance and captions, exported in 9:16 or 16:9.",
     },
   ] satisfies VideoService[],
   reels: [
     {
       title: "Before & After Creator Edit",
-      format: "9:16 Reel · Premiere Pro",
-      highlight: "Raw-to-final talking-head transformation with punch-in framing, clean captions, and background motion.",
+      format: "9:16 · Premiere Pro",
+      highlight: "A raw talking-head clip, reframed with punch-ins, clean captions and background motion.",
       url: "https://www.instagram.com/p/C1z4ljMrS32/",
       embedUrl: "https://www.instagram.com/p/C1z4ljMrS32/embed/",
+      scene: "wipe",
+      still: 0.24,
+      edit: {
+        V3: [[0, 0.08, ""]],
+        V2: [[0.42, 0.58, "caption"], [0.58, 0.76, "caption"], [0.76, 1, "caption"]],
+        V1: [[0, 0.38, "raw"], [0.38, 0.58, "reframe"], [0.58, 1, "punch-in"]],
+      },
     },
     {
       title: "Fintech Explainer Motion Reel",
       format: "Motion · After Effects",
-      highlight: "Scripted whiteboard-to-screen motion graphics with animated callouts and retention-focused pacing.",
+      highlight: "A script turned from whiteboard into motion graphics, with animated callouts that hold attention.",
       url: "https://www.instagram.com/p/DMkmEzsJOuU/",
       embedUrl: "https://www.instagram.com/p/DMkmEzsJOuU/embed/",
+      scene: "motion",
+      still: 0.62,
+      edit: {
+        V3: [[0, 0.08, ""]],
+        V2: [[0.02, 0.3, "title"], [0.3, 0.66, "chart"], [0.66, 1, "callout"]],
+        V1: [[0, 0.3, "hook"], [0.3, 0.68, "show"], [0.68, 1, "payoff"]],
+      },
     },
     {
       title: "Color Grading & Podcast Cut",
-      format: "Color · Premiere Timeline",
-      highlight: "Warm cinematic color grade, audio cleanup, and multi-track timeline assembly.",
+      format: "Colour · Premiere Pro",
+      highlight: "A warm cinematic grade, audio cleanup and a multi-track podcast assembly.",
       url: "https://www.instagram.com/p/CxTmg9ChKcE/",
       embedUrl: "https://www.instagram.com/p/CxTmg9ChKcE/embed/",
+      scene: "grade",
+      still: 0.7,
+      edit: {
+        V3: [[0, 0.08, ""]],
+        V2: [[0.08, 0.62, "grade"]],
+        V1: [[0, 0.44, "cam A"], [0.44, 0.7, "cam B"], [0.7, 1, "cam A"]],
+      },
     },
-  ],
+  ] satisfies Reel[],
 };

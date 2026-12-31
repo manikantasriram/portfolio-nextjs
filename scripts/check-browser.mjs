@@ -37,17 +37,27 @@ async function checkMarquee(page) {
   }
 }
 
-async function openPhoto(page, touch = false) {
-  const link = page.locator(".shot-link:visible").first();
-  const original = page.url();
-  const href = await link.getAttribute("href");
-  const [tab] = await Promise.all([page.waitForEvent("popup"), touch ? link.tap() : link.click()]);
-  await tab.waitForURL(url => url.pathname === href);
-  await tab.locator(".pv-cap").waitFor();
-  assert.ok((await tab.locator(".pv-cap").innerText()).trim());
-  assert.equal(page.url(), original);
-  assert.equal(await page.locator(".shot .cap-t, .caption-panel").count(), 0);
-  return tab;
+// The reel studio is the one place that can load a third party, so prove it waits to be asked.
+async function checkStudio(page, touch = false) {
+  const studio = page.locator(".studio");
+  const press = locator => touch ? locator.tap() : locator.click();
+  await studio.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  const frames = studio.locator("iframe");
+  assert.equal(await frames.count(), 0, "Instagram loaded before anyone asked");
+  await press(studio.locator(".clip-pick").nth(1));
+  await studio.locator('.clip[data-active="true"] h4', { hasText: "Fintech" }).waitFor();
+  assert.equal(await studio.locator('.clip-pick[aria-pressed="true"]').count(), 1);
+  const scrub = studio.getByRole("slider", { name: "Scrub the edit preview" });
+  await scrub.press("End");
+  await studio.locator('.clip[data-active="true"] h4', { hasText: "Podcast" }).waitFor();
+  assert.match(await scrub.getAttribute("aria-valuetext"), /^Clip 3 of 3/);
+  await studio.getByRole("button", { name: "Play preview" }).waitFor();
+  await press(studio.getByRole("button", { name: /Watch the reel/ }));
+  await studio.locator(".monitor-close:focus").waitFor();
+  assert.match(await frames.getAttribute("src"), /^https:\/\/www\.instagram\.com\/(reel|p)\/[\w-]+\/embed\//);
+  await press(studio.getByRole("button", { name: "Close the reel" }));
+  await studio.locator(".monitor-play:focus").waitFor();
+  assert.equal(await frames.count(), 0);
 }
 
 async function checkTouch(browser) {
@@ -99,23 +109,7 @@ async function checkTouch(browser) {
   });
   await page.locator(".pf-btn").last().tap();
   assert.ok(await page.locator("[data-cat]:visible").count());
-  await page.locator("#skills .orb").first().tap();
-  await page.locator("#skills [data-on]").waitFor();
-  await page.locator(".fl-chip").nth(1).tap();
-  await page.locator(".fl-chip").first().tap();
-  assert.equal(await page.locator(".shot:visible").count(), Number(await page.locator(".fl-chip sup").first().innerText()));
-  assert.equal(await page.locator("#skills [data-on]").count(), 0);
-  const sheet = page.locator(".photo-sheet");
-  await sheet.evaluate(el => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
-  await page.waitForFunction(() => {
-    const grid = document.querySelector(".photo-sheet");
-    return grid.scrollLeft > 0 && grid.scrollWidth - grid.clientWidth - grid.scrollLeft < 2;
-  });
-  await page.locator(".fl-chip").nth(1).tap();
-  await page.locator(".fl-chip").first().tap();
-  assert.equal(await sheet.evaluate(el => el.scrollLeft), 0);
-  const mobilePhoto = await openPhoto(page, true);
-  await mobilePhoto.close();
+  await checkStudio(page, true);
   await page.setViewportSize({ width: 812, height: 375 });
   await page.tap(".burger");
   await page.tap('#menu a[href="#contact"]');
@@ -165,7 +159,7 @@ async function check(engine) {
     const policy = await staticPage.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
     assert.match(policy, /script-src 'self' (?:https:\/\/\*\.posthog\.com )?'sha256-/);
     assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
-    for (const selector of [".graph", ".pf-list", ".bento", ".shot-link", ".cform"]) {
+    for (const selector of [".graph", ".pf-list", ".bento", ".studio", ".answers", ".cform"]) {
       assert.ok(await staticPage.locator(selector).first().isVisible(), selector + " requires JS");
     }
     assert.ok(await staticPage.locator(".cform button[type=submit]").isDisabled());
@@ -216,14 +210,6 @@ async function check(engine) {
           if (left("#about-title") !== left(".statement")) failures.push("About alignment");
           if (innerWidth <= 560 && left(".g-meta h3") !== left(".cl .msg")) failures.push("timeline alignment");
         }
-        const centerY = selector => {
-          const box = document.querySelector(selector).getBoundingClientRect();
-          return box.top + box.height / 2;
-        };
-        const identity = centerY(".insta-identity");
-        for (const selector of [".insta-mark", ".insta-mark svg", ".sheet-instagram > svg"]) {
-          if (Math.abs(centerY(selector) - identity) > 1) failures.push("Instagram alignment " + selector);
-        }
         const statement = getComputedStyle(document.querySelector(".statement"));
         if (parseFloat(statement.lineHeight) < 1.49 * parseFloat(statement.fontSize)) failures.push("About line spacing");
         for (const number of document.querySelectorAll(".pidx b")) {
@@ -234,7 +220,7 @@ async function check(engine) {
         if (parseFloat(getComputedStyle(badge).fontSize) < 12) failures.push("availability size");
         const code = document.querySelector(".code");
         if (code.scrollWidth > code.clientWidth + 1) failures.push("code overflow");
-        const content = [...document.querySelectorAll(".name b, .lead, .editor, .hero-availability, .cta .btn")]
+        const content = [...document.querySelectorAll(".name b, .lead, .editor, .hero-availability, .cta .btn, .proof")]
           .map(el => el.getBoundingClientRect());
         for (const sticker of document.querySelectorAll(".stk")) {
           if (!sticker.offsetWidth) continue;
@@ -298,33 +284,30 @@ async function check(engine) {
     assert.equal(attempts, 2);
 
     const company = page.locator("#experience .company-link").first();
-    const skills = await page.locator("#skills .orb-name").allTextContents();
+    const skills = await page.locator("#skills .kit li").allTextContents();
     for (const tool of ["Rust", "Tauri", "Win32 API"]) assert.ok(!skills.includes(tool));
     const about = await page.locator("#about").textContent();
     assert.doesNotMatch(about, /Sri Vasavi|immediate|NexusFlow/i);
-    assert.match(about, /React frontend/);
-    assert.match(about, /Python full-stack/);
+    assert.match(about, /React and TypeScript/);
+    assert.match(about, /full-stack/);
     assert.match(about, /FastAPI/);
     const school = page.locator("#education .company-link");
     assert.equal(await school.getAttribute("class"), await company.getAttribute("class"));
     assert.equal(await school.getAttribute("href"), "https://srivasaviengg.ac.in/");
     assert.equal(await school.getAttribute("target"), "_blank");
     assert.equal(await school.getAttribute("rel"), "noopener noreferrer");
-    const tag = page.locator(".fl-chip").nth(1);
-    await tag.click();
-    assert.equal(await page.locator(".shot:visible").count(), Number(await tag.locator("sup").innerText()));
-    const tab = await openPhoto(page);
-    const photo = tab.url();
-    await tab.waitForLoadState("networkidle");
-    await tab.keyboard.press("ArrowRight");
-    await tab.waitForURL(url => url.pathname.startsWith("/photos/") && url.href !== photo);
-    await tab.waitForLoadState("networkidle");
-    await tab.keyboard.press("Escape");
-    await tab.waitForURL(url => url.pathname === "/");
-    await tab.close();
-    assert.equal(await tag.getAttribute("aria-pressed"), "true");
+    const tab = page.getByRole("tab", { name: "Developer.tsx" });
+    await tab.focus();
+    await page.keyboard.press("ArrowRight");
+    await page.locator('[role="tab"][aria-selected="true"]:focus', { hasText: "tests.log" }).waitFor();
+    assert.match(await page.locator('[role="tabpanel"]:visible').innerText(), /89/);
+    // Reduced motion: the preview only moves when someone presses play.
+    await page.locator(".studio").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.waitForTimeout(400);
+    assert.ok(await page.getByRole("button", { name: "Play preview" }).isVisible());
+    await checkStudio(page);
     if (engine === chromium) {
-      // Check the bento gallery before enabling reduced motion mid-session.
+      // Check the reel studio at every size before enabling reduced motion mid-session.
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto("/");
@@ -343,8 +326,8 @@ async function check(engine) {
       for (const width of [1920, 901, 768, 320, 375, 390, 430, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         const bounds = await page.evaluate(() => {
-          const cards = [...document.querySelectorAll(".video-card")].map(el => el.getBoundingClientRect());
-          const banner = document.querySelector(".video-banner").getBoundingClientRect();
+          const cards = [...document.querySelectorAll(".monitor, .bin, .tl")].map(el => el.getBoundingClientRect());
+          const banner = document.querySelector(".credits").getBoundingClientRect();
           return {
             fits: [...cards, banner].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
             below: cards.every(r => r.bottom <= banner.top),
@@ -354,25 +337,8 @@ async function check(engine) {
         });
         assert.deepEqual(bounds, { fits: true, below: true, noOverlap: true }, "Video section at " + width);
       }
-      for (const chip of await page.locator(".fl-chip").all()) {
-        await chip.click();
-        assert.equal(await page.locator(".shot").count(), Number(await chip.locator("sup").innerText()));
-      }
-      await page.locator(".fl-chip").first().click();
-      await page.mouse.move(0, 0);
-      for (const tile of await page.locator(".shot").all()) {
-        await tile.locator(".shot-link").hover();
-        await page.waitForFunction(img => {
-          const matrix = new DOMMatrixReadOnly(getComputedStyle(img).transform);
-          return matrix.a > 1.01 && matrix.e === 0 && matrix.f === 0 &&
-            getComputedStyle(img).transformOrigin.split(" ").every((value, axis) =>
-              Math.abs(parseFloat(value) * 2 - (axis ? img.offsetHeight : img.offsetWidth)) < 1);
-        }, await tile.locator(".frame-photo").elementHandle());
-        await page.mouse.move(0, 0);
-      }
-      await page.locator(".sheet-instagram").click({ trial: true });
-      await page.waitForFunction(() => [...document.querySelectorAll(".shot")].every(el =>
-        getComputedStyle(el).opacity === "1"));
+      await page.locator(".monitor").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      await page.getByRole("button", { name: "Pause preview" }).waitFor();
       await checkMarquee(page);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.waitForFunction(() => !document.querySelector(".mq-track").getAnimations().length);
@@ -385,8 +351,12 @@ async function check(engine) {
   }
 }
 
+// BROWSERS=chromium limits a run to the engines installed on this machine.
+const wanted = process.env.BROWSERS?.split(",");
 try {
-  for (const engine of [chromium, firefox, webkit]) await check(engine);
+  for (const engine of [chromium, firefox, webkit]) {
+    if (!wanted || wanted.includes(engine.name())) await check(engine);
+  }
 } finally {
   server.close();
 }

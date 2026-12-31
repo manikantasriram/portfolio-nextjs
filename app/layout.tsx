@@ -4,6 +4,8 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
+import "./sections.css";
+import "./reels.css";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],

@@ -1,6 +1,7 @@
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { featuredProject as fp, projectCategories, projects, stackIcon, type Project } from "@/lib/content";
 import { BuiltWithClaudeBadge } from "./claude-badge";
+import { ProjectVisual } from "./project-visual";
 import { ProjectFilter } from "./project-filter";
 import { SkillMark } from "./skill-mark";
 
@@ -84,7 +85,7 @@ function FeaturedProject() {
         </p>
       </header>
 
-      <div className="spot-screen" aria-hidden="true" data-item="">
+      <div className="spot-screen" aria-hidden="true" data-item="" data-loop="">
         <div className="spot-preview">
           <div className="sx-strip">
             {STRIP.map((kind) => (
@@ -133,7 +134,8 @@ function FeaturedProject() {
           </a>
         </p>
         <p className="spot-note">
-          <OutLink href={fp.links.code}>Source code</OutLink> · <OutLink href={fp.links.engineering}>Engineering case study</OutLink>
+          <OutLink href={fp.links.code}>Source code</OutLink>
+          <OutLink href={fp.links.engineering}>Engineering case study</OutLink>
         </p>
       </div>
 
@@ -172,7 +174,9 @@ export function ProjectList() {
               <b>{String(i + 2).padStart(2, "0")}</b>
             </p>
             <h3>{p.name}</h3>
+            <ProjectVisual kind={p.visual} />
             <div className="pbody">
+              <p className="ptagline">{p.tagline}</p>
               <p className="ptags">
                 <span className="pstatus">
                   <i aria-hidden="true" />
@@ -186,8 +190,8 @@ export function ProjectList() {
                 <OutLink href={p.links.demo}>Live demo</OutLink>
                 <OutLink href={p.links.code}>Source code</OutLink>
               </p>
-              <Tradeoffs data={p.tradeoffs} />
             </div>
+            <Tradeoffs data={p.tradeoffs} />
           </li>
         ))}
       </ol>

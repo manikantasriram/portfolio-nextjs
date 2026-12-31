@@ -318,23 +318,6 @@ function interactions() {
     off.push(() => el.removeEventListener(type, fn));
   };
 
-  // Delegate to the grid so filtered tiles get the same reveal when they return.
-  const gallery = document.querySelector<HTMLElement>(".photo-sheet");
-  if (gallery) {
-    const animateArrow = (event: FocusEvent | PointerEvent) => {
-      if (!(event.target instanceof Element)) return;
-      const link = event.target.closest<HTMLElement>(".shot-link");
-      if (!link || (event.relatedTarget instanceof Node && link.contains(event.relatedTarget))) return;
-      if (event.type === "focusin" && !link.matches(":focus-visible")) return;
-      gsap.fromTo($$(".frame-open svg", link), { x: -3, y: 3 }, {
-        x: 0, y: 0, duration: 0.32, ease: "power3.out", overwrite: true, clearProps: "transform",
-      });
-    };
-    listen(gallery, "pointerover", animateArrow);
-    listen(gallery, "focusin", animateArrow);
-    off.push(() => gsap.set($$(".frame-open svg", gallery), { clearProps: "transform" }));
-  }
-
   $$(".arch").forEach((panel) => {
     listen(panel, "toggle", () => {
       if (!panel.hasAttribute("open")) return;
@@ -408,7 +391,7 @@ function interactions() {
   }
 
   // a soft accent glow that follows the cursor across each project card (CSS reads --mx / --my)
-  $$(".prow, .appr li, .bt, .spot").forEach((card) => {
+  $$(".prow, .appr li, .bt, .spot, .credit").forEach((card) => {
     listen(card, "pointermove", (e) => {
       const r = card.getBoundingClientRect();
       card.style.setProperty("--mx", `${e.clientX - r.left}px`);

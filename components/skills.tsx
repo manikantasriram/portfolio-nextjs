@@ -3,9 +3,8 @@ import { OrbTap } from "./orb-tap";
 import { SkillMark } from "./skill-mark";
 
 /**
- * Skills as a bento grid of three tiers: the core production stack across the top, then
- * systems/testing/DevOps beside design and AI workflow. Each tile has its JSON-style key, a
- * one-line summary and the tools as overlapping logos; a logo's name shows on hover, focus or tap.
+ * Skills as a bento grid, one tile per tier. Each tile has its JSON-style key, a one-line summary and
+ * its tools, with every name in plain sight so nobody has to hover to read the stack.
  */
 export function SkillsGrid() {
   return (
@@ -33,19 +32,13 @@ export function SkillsGrid() {
           <p className="bt-blurb" data-item="">
             {group.blurb}
           </p>
-          <ul className="orbs" aria-label={`${group.title} tools`}>
-            {group.skills.map((s, j) => (
-              <li
-                key={s.name}
-                className="orb"
-                tabIndex={0}
-                data-item=""
-                style={{ zIndex: group.skills.length - j }}
-              >
+          <ul className="kit" aria-label={`${group.title} tools`}>
+            {group.skills.map((s) => (
+              <li key={s.name} data-item="">
                 <span className="orb-ic" aria-hidden="true">
                   <SkillMark icon={s.icon} />
                 </span>
-                <span className="orb-name">{s.name}</span>
+                {s.name}
               </li>
             ))}
           </ul>

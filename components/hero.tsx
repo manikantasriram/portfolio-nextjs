@@ -1,25 +1,10 @@
-import { OrbitToggle } from "./orbit-toggle";
 import { ArrowDown, ArrowDownRight, Download } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
-import { HeroBackdrop, ReactAtom } from "@/components/hero-backdrop";
+import { HeroBackdrop } from "@/components/hero-backdrop";
+import { HeroEditor } from "@/components/hero-editor";
 import { HeroDecor } from "@/components/hero-decor";
 import { hero } from "@/lib/content";
 import { site } from "@/lib/site";
-
-/** One token of the Developer.tsx listing: [text, syntax class]. */
-type Token = [text: string, cls?: string];
-
-const developerTsx: Token[][] = [
-  [["// shipped: Strider · NexusFlow · Hotel Manager", "cc"]],
-  [["export const ", "k"], ["Developer", "p"], [" = () => ("]],
-  [["  "], ["<", "tg"], ["Engineer", "re"], [" "], ["openToWork", "p"]],
-  [["    "], ["name", "p"], ["="], ['"Manikanta Sriram"', "s"]],
-  [["    "], ["role", "p"], ["="], ['"React + Full Stack Python"', "s"]],
-  [["    "], ["frontend", "p"], ["={["], ['"React"', "s"], [", "], ['"TypeScript"', "s"], ["]}"]],
-  [["    "], ["backend", "p"], ["={["], ['"Python"', "s"], [", "], ['"FastAPI"', "s"], ["]}"]],
-  [["    "], ["location", "p"], ["="], ['"Hyderabad, India"', "s"]],
-  [["  "], ["/>", "tg"], [");"]],
-];
 
 /** Letters carry their index so CSS can stagger them (`--i`). */
 const Letters = ({ text, from }: { text: string; from: number }) =>
@@ -96,36 +81,17 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="editor">
-            <OrbitToggle />
-            <div className="bar" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <span className="tab on">
-                <ReactAtom className="tab-atom" />
-                Developer.tsx
-              </span>
-            </div>
-            <pre className="code" aria-hidden="true">
-              <span className="code-highlight" />
-              {developerTsx.map((tokens, i) => (
-                <span key={i} className="l" style={{ "--i": i } as React.CSSProperties}>
-                  {tokens.map(([text, cls], j) =>
-                    cls ? (
-                      <b key={j} className={cls}>
-                        {text}
-                      </b>
-                    ) : (
-                      text
-                    ),
-                  )}
-                  {i === developerTsx.length - 1 && <b className="caret" />}
-                </span>
-              ))}
-            </pre>
-          </div>
+          <HeroEditor />
         </div>
+
+        <dl className="proof">
+          {hero.proof.map((p) => (
+            <div key={p.label}>
+              <dt>{p.label}</dt>
+              <dd>{p.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </header>
   );

@@ -257,7 +257,7 @@
     z-index: 20;
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    background: color-mix(in srgb, var(--bg) 93%, transparent);
     border-bottom: 1px solid transparent;
     transition: border-color 0.3s;
   }
@@ -722,17 +722,17 @@
     }
     .stk-4 {
       top: auto;
-      bottom: 6px;
-      right: 420px;
+      bottom: 176px;
+      right: 440px;
     }
     .stk-2 {
       top: auto;
-      bottom: 22px;
+      bottom: 196px;
       right: 260px;
     }
     .stk-6 {
       top: auto;
-      bottom: 2px;
+      bottom: 170px;
       right: 60px;
     }
   }
@@ -1145,7 +1145,6 @@
     html[data-lazy] #experience { contain-intrinsic-height: auto 2800px; }
     html[data-lazy] #projects { contain-intrinsic-height: auto 3600px; }
     html[data-lazy] #education { contain-intrinsic-height: auto 300px; }
-    html[data-lazy] #photos { contain-intrinsic-height: auto 950px; }
     html[data-lazy] .footer:not(.ready) { contain-intrinsic-height: auto 90px; }
   }
   /* section header */
@@ -1738,15 +1737,6 @@
   .prow h3 {
     grid-column: 1 / -1;
   }
-  .pbody {
-    grid-column: 1 / -1;
-    display: grid;
-    justify-items: start;
-  }
-  /* card rhythm: status 12px, description, logos 20px below it, links 18px below those */
-  .pbody > .pstack {
-    margin-top: 16px;
-  }
   /* outlined project number */
   .pidx b {
     font: 700 clamp(2.75rem, 6vw, 4.5rem) / 1.15 var(--f-head);
@@ -1764,10 +1754,6 @@
       color 0.3s,
       transform 0.6s var(--ease);
   }
-  .pbody > p:not([class]) {
-    color: var(--mute);
-    max-width: 40em;
-  }
   /* Tech stack: the same overlapping logos as Skills (.orbs / .orb), under a JSON-style key.
      The orbs sit on the card's surface, so their separating ring uses that colour, not the page's. */
   .pstack .orbs {
@@ -1777,27 +1763,6 @@
   }
   /* phones and tablets: the same logos as Skills (48px circles, 24px marks, 10px overlap) */
   /* (.pbody prefix: these must win over the base .pstack sizes further down this file) */
-  @media (max-width: 899px) {
-    .pbody .pstack .orbs {
-      padding-left: 6px;
-    }
-    .pbody .pstack .orb {
-      margin-left: -6px;
-    }
-    .pbody .pstack .orb-ic {
-      width: 48px;
-      height: 48px;
-    }
-    .pbody .pstack .orb-ic > img,
-    .pbody .pstack .orb-ic > .bd {
-      width: 24px;
-      height: 24px;
-    }
-    /* a stack with no links after it (in progress): room inside the card for the last row's label */
-    .pbody > .pstack:last-child {
-      padding-bottom: 32px;
-    }
-  }
   /* In project cards the name label opens BELOW the logo (arrow pointing up), into the gap before
      the links, so it never covers the description above. */
   .pstack .orb-name {
@@ -1814,10 +1779,6 @@
     bottom: 100%;
     border-top-color: transparent;
     border-bottom-color: var(--ink);
-  }
-  /* room for that label: about 24px tall plus its 8px offset */
-  .pbody > .pstack + .plinks {
-    margin-top: 40px;
   }
   .pstack .orb-ic > img,
   .pstack .orb-ic > .bd {
@@ -1844,26 +1805,6 @@
      (logo glyphs in the 24-32px range read clearly). The overlap scales with them; phones keep the
      smaller sizes above. */
   /* scoped to .bt so these win over the base Skills rules, which come later in this file */
-  @media (min-width: 1280px) {
-    .bt .orbs {
-      padding-left: 6px;
-    }
-    .bt .orb {
-      margin-left: -6px;
-    }
-    .bt .orb-ic {
-      width: 56px;
-      height: 56px;
-    }
-    .bt .orb-ic > img,
-    .bt .orb-ic > .bd {
-      width: 28px;
-      height: 28px;
-    }
-    .bt .orb-ic > .bd {
-      font-size: 0.75rem;
-    }
-  }
   @media (min-width: 900px) {
     .pstack .orbs {
       padding-left: 6px;
@@ -1894,33 +1835,6 @@
   /* Desktop: each full-width card uses its whole width. The description sits on the left, the tech
      stack and links on the right, so there is no empty half and lines stay a readable length. */
   @media (min-width: 900px) {
-    .pbody {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); /* stack column wide enough for 13 logos on one line */
-      grid-template-areas:
-        "tags tags"
-        "desc stack"
-        "desc links"
-        "arch arch";
-      column-gap: clamp(32px, 4vw, 64px);
-      align-items: start;
-    }
-    .pbody > .ptags {
-      grid-area: tags;
-    }
-    .pbody > p:not([class]) {
-      grid-area: desc;
-      max-width: none;
-    }
-    .pbody > .pstack {
-      grid-area: stack;
-      margin-top: 4px;
-    }
-    /* the last row's name label opens below its logo: keep 40px clear above the links */
-    .pbody > .plinks {
-      grid-area: links;
-      align-self: end;
-      margin-top: 40px;
-    }
     /* the logos can wrap here: 40px between rows (as main) so a first-row label never covers the next row */
     .pstack .orbs {
       row-gap: 40px;
@@ -2123,12 +2037,6 @@
     }
   }
 
-  .spot-note {
-    margin-top: 16px;
-    font: var(--fs-xs) / 1.5 var(--f-mono);
-    color: var(--c);
-  }
-
   /* the strip: five windows side by side, sliding so each takes its turn in the middle with the focus
      ring, the others dimmed, and the dot island's pill following along, as in the app. Always dark,
      like a desktop. Sizes are in container units so it scales with the card. */
@@ -2164,7 +2072,7 @@
     display: flex;
     gap: 3cqw;
     translate: 24cqw 0;
-    animation: sx-pan 14s var(--ease) infinite;
+    animation: sx-pan 14s var(--ease) 2;
   }
   .sx-win {
     --wc: #61dafb;
@@ -2177,7 +2085,7 @@
     border-radius: 1.6cqw;
     background: #141b2c;
     opacity: 0.45;
-    animation: sx-focus 14s var(--ease) infinite;
+    animation: sx-focus 14s var(--ease) 2;
     animation-delay: calc(var(--i) * 2.8s);
   }
   .sx-win:nth-child(1) { --i: 0; }
@@ -2244,7 +2152,7 @@
     height: 6px;
     border-radius: 999px;
     background: #fff;
-    animation: sx-pill 14s var(--ease) infinite;
+    animation: sx-pill 14s var(--ease) 2;
   }
   @keyframes sx-pan {
     0%, 16% { translate: 24cqw 0; }
@@ -2461,17 +2369,8 @@
   .spot-arch {
     grid-area: arch;
   }
-  .pbody > .arch {
-    justify-self: stretch;
-    margin-top: 32px;
-  }
   /* placed in the card's named "arch" row only where the card has a grid template (from 900px);
      a named area without a template would add an extra column on phones */
-  @media (min-width: 900px) {
-    .pbody > .arch {
-      grid-area: arch;
-    }
-  }
   .arch {
     border-top: 1px solid var(--line);
   }
@@ -2639,18 +2538,6 @@
       gap: 16px;
     }
   }
-
-  /* Skills: a bento grid of three tiers, one tile each, with overlapping logos (name on hover or focus).
-     Wide screens: the core stack across the top, then systems/testing/DevOps beside design and AI.
-     Under 900px: one column. */
-  .bento {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas:
-      "co co"
-      "sy ai";
-    gap: 16px;
-  }
   .bt {
     position: relative;
     display: flex;
@@ -2663,8 +2550,7 @@
     box-shadow: 0 24px 48px -36px var(--odrop);
     transition: border-color 0.3s;
   }
-  .bt:hover,
-  .bt:has(.orb:is(:focus-visible, [data-on])) {
+  .bt:hover {
     border-color: color-mix(in srgb, var(--acc) 40%, var(--line));
   }
   /* cursor glow, as on the project and "How I build" cards (motion-scenes.ts sets --mx / --my) */
@@ -2691,21 +2577,6 @@
   .bt > * {
     position: relative; /* above the glow */
   }
-  .bt[data-tile="core_stack"] {
-    grid-area: co;
-  }
-  .bt[data-tile="systems_testing_devops"] {
-    grid-area: sy;
-  }
-  .bt[data-tile="design_ai_workflow"] {
-    grid-area: ai;
-  }
-  /* the large tile: a React-cyan wash in its corner, so it reads first */
-  .bt[data-tile="core_stack"] {
-    background:
-      radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--re) 9%, transparent), transparent 55%),
-      var(--surface);
-  }
   .bt-head {
     display: flex;
     align-items: baseline;
@@ -2722,11 +2593,6 @@
   .bt h3 .skey {
     transition: color 0.3s;
   }
-  /* highlight the key while one of its tools is hovered or focused */
-  .bt:has(.orb:hover) h3 .skey,
-  .bt:has(.orb:is(:focus-visible, [data-on])) h3 .skey {
-    color: var(--acc);
-  }
   .bt-count {
     flex: none;
     font: var(--fs-xs) / 1 var(--f-mono);
@@ -2739,117 +2605,7 @@
     line-height: 1.55;
     color: var(--mute);
   }
-  .bt[data-tile="core_stack"] .bt-blurb {
-    font: 500 clamp(1.125rem, 1vw + 0.75rem, 1.375rem) / 1.35 var(--f-head);
-    letter-spacing: var(--tracking-copy);
-    color: var(--ink);
-  }
-  /* Logos follow the summary closely and sit at the bottom of the tile, so tiles in one row line up.
-     A logo's name label opens BELOW it (arrow pointing up), into the tile's bottom padding, so it
-     never covers the key or the summary. The label needs about 30px: the tile's 32px desktop
-     padding holds it; on phones (16px padding) the row adds the difference. */
-  .bt .orbs {
-    margin-top: auto;
-    padding-top: 24px;
-    padding-bottom: calc(32px - clamp(16px, 2.4vw, 32px));
-    row-gap: 40px; /* if a group wraps, room for a label between the rows */
-  }
-  .bt .orb-name {
-    bottom: auto;
-    top: calc(100% + 8px);
-    translate: calc(-50% + var(--dx, 0px)) -6px;
-  }
-  .bt .orb:hover .orb-name,
-  .bt .orb:is(:focus-visible, [data-on]) .orb-name {
-    translate: calc(-50% + var(--dx, 0px)) 0;
-  }
-  .bt .orb-name::after {
-    top: auto;
-    bottom: 100%;
-    border-top-color: transparent;
-    border-bottom-color: var(--ink);
-  }
-  /* the orbs sit on the tile's surface, so their separating ring uses that colour */
-  .bt .orb-ic {
-    box-shadow:
-      0 0 0 3px var(--surface),
-      inset -3px -4px 8px var(--osh),
-      0 8px 14px -10px var(--odrop);
-  }
-  .bt .orb:hover .orb-ic,
-  .bt .orb:is(:focus-visible, [data-on]) .orb-ic {
-    box-shadow:
-      0 0 0 3px var(--surface),
-      0 0 0 5px var(--acc),
-      0 12px 18px -10px var(--odrop);
-  }
   /* wide screens: the core tile puts its summary and its logos on one line */
-  @media (min-width: 900px) {
-    .bt[data-tile="core_stack"] {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas:
-        "head head"
-        "blurb orbs";
-      gap: 16px 32px;
-      align-items: center;
-    }
-    .bt[data-tile="core_stack"] .bt-head {
-      grid-area: head;
-    }
-    .bt[data-tile="core_stack"] .bt-blurb {
-      grid-area: blurb;
-      margin-top: 0;
-    }
-    .bt[data-tile="core_stack"] .orbs {
-      grid-area: orbs;
-      margin-top: 0;
-      padding-top: 0; /* centred on the summary's line */
-    }
-  }
-  @media (max-width: 899px) {
-    .bento {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "co" "sy" "ai";
-    }
-  }
-  @media (max-width: 720px) {
-    .bento {
-      gap: 12px;
-    }
-    .bt .orbs {
-      padding-top: 20px;
-      padding-left: 8px;
-    }
-    .bt .orb {
-      margin-left: -8px;
-    }
-    .bt .orb-ic {
-      width: 42px;
-      height: 42px;
-    }
-    .bt .orb-ic > img,
-    .bt .orb-ic > .bd {
-      width: 21px;
-      height: 21px;
-    }
-    /* the nine-logo core stack: a touch smaller, so it stays on one row from 375px */
-    .bt[data-tile="core_stack"] .orbs {
-      padding-left: 10px;
-    }
-    .bt[data-tile="core_stack"] .orb {
-      margin-left: -10px;
-    }
-    .bt[data-tile="core_stack"] .orb-ic {
-      width: 40px;
-      height: 40px;
-    }
-    .bt[data-tile="core_stack"] .orb-ic > img,
-    .bt[data-tile="core_stack"] .orb-ic > .bd {
-      width: 20px;
-      height: 20px;
-    }
-  }
   .orbs {
     display: flex;
     flex-wrap: wrap;
@@ -2971,75 +2727,8 @@
   [data-theme="dark"] .inv {
     filter: invert(1);
   }
-
-  /* Photography contact sheet */
-  #photos .sh {
-    margin-bottom: clamp(24px, 2.6vw, 32px);
-  }
-  .shots-intro {
-    max-width: 36em;
-    margin-bottom: clamp(24px, 2.6vw, 32px);
-    font-size: 1.125rem;
-    line-height: 1.6;
-    color: var(--mute);
-  }
-  .fl {
-    min-width: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .fl-cmd {
-    margin-right: 8px;
-    font: var(--fs-xs) / 1 var(--f-mono);
-    color: var(--c);
-    white-space: nowrap;
-  }
-  .fl-chip {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 4px;
-    padding: 8px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    font: var(--fs-xs) / 1 var(--f-mono);
-    color: var(--mute);
-    background: transparent;
-    white-space: nowrap;
-    cursor: pointer;
-    transition:
-      color 0.25s,
-      background-color 0.25s,
-      border-color 0.25s,
-      transform 0.4s var(--ease);
-  }
-  .fl-chip sup {
-    font-size: 0.75rem;
-    color: var(--c);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .fl-chip:hover {
-      color: var(--ink);
-      border-color: color-mix(in srgb, var(--acc) 45%, transparent);
-      transform: translateY(-2px);
-    }
-  }
-
-  .fl-chip[aria-pressed="true"] {
-    color: var(--bg);
-    background: var(--acc);
-    border-color: var(--acc);
-  }
-  .fl-chip[aria-pressed="true"] sup {
-    color: inherit;
-  }
   /* touch screens: 40px chips with 8px gaps, and a taller hit area on the project links */
   @media (pointer: coarse) {
-    .fl {
-      gap: 8px;
-    }
-    .fl-chip,
     .gf {
       min-height: 40px;
       align-items: center;
@@ -3048,701 +2737,11 @@
       min-height: 44px;
     }
   }
-  .fl-chip:focus-visible {
-    outline: 2px solid var(--acc);
-    outline-offset: 2px;
-  }
-  /* Horizontal scrolling strip with Dynamic Island navigation (mirrors Strider). */
-  .photo-sheet {
-    --gutter: clamp(10px, 1.25vw, 18px);
-    display: flex;
-    gap: var(--gutter);
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    margin-block: 20px 0;
-  }
-  .photo-sheet::-webkit-scrollbar {
-    display: none;
-  }
-  .shot {
-    --inset: clamp(12px, 1.6vw, 24px);
-    position: relative;
-    flex: 0 0 calc((100% - 2.4 * var(--gutter)) / 3.4);
-    aspect-ratio: 3 / 4;
-    min-width: 0;
-    scroll-snap-align: start;
-    container-type: inline-size;
-    border-radius: clamp(16px, 1.75vw, 26px);
-    color: white;
-    background: #18181b;
-  }
-  .shot:last-child { scroll-snap-align: end; }
-  .shot:only-child { flex: 0 0 100%; max-width: 460px; margin-inline: auto; aspect-ratio: 3 / 4; }
-  .shot-link, .shot figure { display: grid; height: 100%; border-radius: inherit; }
-  .shot-link { overflow: hidden; isolation: isolate; }
-  .shot figure { position: relative; align-items: end; }
-  .frame { z-index: -1; }
-  .frame, .frame img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .frame-photo { object-fit: cover; transform-origin: center center; }
-  .frame[data-photo="ambedkar-statue"] img { object-position: center 32%; }
-  .frame[data-photo="macaw"] img { object-position: 35% 18%; }
-  .frame[data-photo="raja-gopuram"] img { object-position: center 38%; }
-  .frame[data-photo="charminar"] img { object-position: center 22%; }
-  .frame[data-photo="chai"] img { object-position: center 50%; }
-  .frame[data-photo="signature-spider"] img { object-position: center 42%; }
-  .frame[data-photo="reclining-vishnu"] img { object-position: center 48%; }
-  .frame[data-photo="wings"] img { object-position: center 44%; }
-  @media (max-width: 600px) {
-    .frame[data-photo="macaw"] img { object-position: 35% top; }
-  }
-  @media (max-width: 900px) {
-    .shot { flex: 0 0 46%; }
-  }
-  .photo-island-wrap {
-    display: flex;
-    justify-content: center;
-    margin-block: 12px 14px;
-  }
-  .photo-island {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 8px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-  }
-  .island-nav {
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-    transition: background-color 0.2s, opacity 0.2s;
-  }
-  .island-nav:disabled {
-    opacity: 0.3;
-    cursor: default;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .island-nav:not(:disabled):hover {
-      background: var(--line);
-    }
-  }
-  .island-nav:focus-visible,
-  .island-dot:focus-visible {
-    outline: 2px solid var(--acc);
-    outline-offset: 2px;
-  }
-  .island-dots {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding-inline: 4px;
-  }
-  .island-dot {
-    width: 7px;
-    height: 7px;
-    padding: 0;
-    border: 0;
-    border-radius: 999px;
-    background: var(--mute);
-    opacity: 0.45;
-    cursor: pointer;
-    transition: width 0.28s var(--ease), opacity 0.25s, background-color 0.25s;
-  }
-  .island-dot[aria-current="true"] {
-    width: 22px;
-    opacity: 1;
-    background: var(--acc);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .photo-sheet { scroll-behavior: auto; }
-    .island-dot { transition: none; }
-  }
-  .vf {
-    position: absolute;
-    inset: 7px;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0;
-    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 55%));
-  }
-  .vf i {
-    position: absolute;
-    width: 22px;
-    height: 22px;
-    border: solid white;
-    border-width: 2px 0 0 2px;
-    border-top-left-radius: 6px;
-  }
-  .vf i:first-child { top: 0; left: 0; }
-  .vf i:nth-child(2) { top: 0; right: 0; rotate: 90deg; }
-  .vf i:nth-child(3) { bottom: 0; right: 0; rotate: 180deg; }
-  .vf i:last-child { bottom: 0; left: 0; rotate: 270deg; }
-  .shot-link:is(:hover,:focus-visible) .vf { opacity: 1; }
-  .shot figcaption {
-    padding: 84px var(--inset) var(--inset);
-    background: linear-gradient(transparent, rgb(0 0 0 / 73%) 84px, rgb(0 0 0 / 88%));
-  }
-  .cap-n, .frame-open {
-    position: absolute;
-    top: var(--inset);
-    display: grid;
-    place-items: center;
-    border-radius: 24px;
-    background: rgb(0 0 0 / 72%);
-    color: white;
-  }
-  .cap-n {
-    left: var(--inset);
-    display: flex;
-    gap: 0.45em;
-    padding: 0 10px;
-    min-height: 32px;
-    font: 500 0.75rem/1.4 var(--f-mono);
-  }
-  .frame-open {
-    right: var(--inset);
-    width: 32px;
-    height: 32px;
-  }
-  @container (max-width: 224px) { .cap-n span { display: none; } }
-  @container (min-width: 420px) { .shot-link b { font-size: 1.65rem; } }
-  .shot b {
-    display: block;
-    margin-top: 6px;
-    font: 700 clamp(1rem, 1.45vw, 1.375rem)/1.22 var(--f-head);
-    letter-spacing: var(--tracking-display);
-    text-wrap: balance;
-    overflow-wrap: anywhere;
-  }
-  .shot-link:focus-visible, .sheet-instagram:focus-visible {
-    outline: 3px solid var(--acc);
-    outline-offset: 4px;
-  }
-  .sheet-instagram:is(:hover,:focus-visible) .end-h { color: var(--acc); }
-  @media (max-width: 600px) {
-    .fl-cmd { display: none; }
-    .fl-chip { padding: 8px; }
-    .shot {
-      --inset: 10px;
-      flex: 0 0 86%;
-      aspect-ratio: auto;
-      height: clamp(310px, 100vw, 460px);
-    }
-    .photo-sheet {
-      scrollbar-width: thin;
-      scrollbar-color: var(--acc) var(--surface);
-      padding-bottom: 8px;
-      margin-block: 24px var(--gutter);
-    }
-    .photo-sheet::-webkit-scrollbar { display: revert; }
-    .shot:only-child { flex-basis: 100%; }
-    .shot-link:focus-visible { outline-offset: -4px; }
-    .photo-island-wrap { display: none; }
-  }
-  /* Freelance video & motion editing showcase */
-  .video-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(12px, 1.5vw, 20px);
-    margin-block: 24px 18px;
-    list-style: none;
-    padding: 0;
-  }
-  .video-card {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: clamp(18px, 2.2vw, 28px);
-    border-radius: 20px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .video-card:hover {
-      border-color: color-mix(in srgb, var(--acc) 55%, transparent);
-      transform: translateY(-2px);
-    }
-  }
-  .video-card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .video-card .num {
-    font: 600 var(--fs-xs) / 1 var(--f-mono);
-    color: var(--acc);
-  }
-  .video-tool {
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    font: 500 0.72rem / 1.2 var(--f-mono);
-    color: var(--mute);
-  }
-  .video-card h3 {
-    font: 700 clamp(1.05rem, 1.4vw, 1.25rem) / 1.25 var(--f-head);
-    letter-spacing: var(--tracking-display);
-  }
-  .video-card p {
-    font-size: var(--fs-sm);
-    line-height: 1.65;
-    color: var(--mute);
-  }
-  .video-client {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 24px;
-    margin-bottom: 24px;
-    padding: clamp(18px, 2.2vw, 26px);
-    border-radius: 20px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-  }
-  .video-client-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    flex: 1 1 420px;
-  }
-  .video-client-meta h3 {
-    font: 700 clamp(1.05rem, 1.35vw, 1.2rem) / 1.3 var(--f-head);
-    letter-spacing: var(--tracking-display);
-  }
-  .video-client-meta p {
-    font-size: var(--fs-sm);
-    line-height: 1.6;
-    color: var(--mute);
-  }
-  .video-client .btn {
-    white-space: nowrap;
-  }
-  .reel-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(12px, 1.5vw, 20px);
-    margin-block: 18px 20px;
-    list-style: none;
-    padding: 0;
-  }
-  .reel-card {
-    display: flex;
-    flex-direction: column;
-    border-radius: 22px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    overflow: hidden;
-    transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
-  }
-  .reel-frame {
-    padding: 12px 12px 0;
-  }
-  .reel-embed {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 9 / 15;
-    border-radius: 14px;
-    border: 1px solid var(--line);
-    overflow: hidden;
-    background: var(--bg);
-  }
-  .reel-embed iframe {
-    display: block;
-    width: 100%;
-    height: calc(100% + 56px);
-    margin-top: -56px;
-    border: 0;
-    overflow: hidden;
-  }
-  .reel-body {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-    padding: clamp(16px, 2vw, 22px);
-  }
-  .reel-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font: 500 0.72rem / 1.2 var(--f-mono);
-    color: var(--mute);
-  }
-  .reel-meta .num {
-    font-weight: 600;
-    color: var(--acc);
-  }
-  .reel-body h4 {
-    font: 700 1.02rem / 1.3 var(--f-head);
-    letter-spacing: var(--tracking-display);
-  }
-  .reel-body p {
-    font-size: var(--fs-sm);
-    line-height: 1.55;
-    color: var(--mute);
-  }
-  .reel-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: auto;
-    padding-top: 6px;
-    font: 600 0.8rem / 1.2 var(--f-mono);
-    color: var(--acc);
-  }
-  .reel-cta:focus-visible {
-    outline: 2px solid var(--acc);
-    outline-offset: 3px;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .reel-card:hover {
-      border-color: color-mix(in srgb, var(--acc) 55%, transparent);
-      transform: translateY(-2px);
-    }
-  }
-  .video-banner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: clamp(12px, 1.5vw, 18px);
-  }
-  .video-insta {
-    flex: 1 1 360px;
-  }
-  .video-cta {
-    display: flex;
-    align-items: center;
-  }
-  .video-cta .btn {
-    white-space: nowrap;
-  }
-  @media (max-width: 900px) {
-    .video-client {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 24px;
-    margin-bottom: 24px;
-    padding: clamp(18px, 2.2vw, 26px);
-    border-radius: 20px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-  }
-  .video-client-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    flex: 1 1 420px;
-  }
-  .video-client-meta h3 {
-    font: 700 clamp(1.05rem, 1.35vw, 1.2rem) / 1.3 var(--f-head);
-    letter-spacing: var(--tracking-display);
-  }
-  .video-client-meta p {
-    font-size: var(--fs-sm);
-    line-height: 1.6;
-    color: var(--mute);
-  }
-  .video-client .btn {
-    white-space: nowrap;
-  }
-  .reel-strip {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  @media (max-width: 720px) {
-    .video-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .video-cta,
-    .video-cta .btn {
-      width: 100%;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .video-card,
-    .reel-card,
-    .reel-play { transition: none; }
-  }
-  .sheet-instagram {
-    display: flex;
-    align-items: center;
-    gap: clamp(10px, 1.5vw, 22px);
-    padding: clamp(14px, 2.2vw, 32px);
-    border-radius: 20px;
-    border: 1px solid var(--line);
-    background: radial-gradient(ellipse at 88% 110%, color-mix(in srgb, var(--acc) 16%, transparent), transparent 60%), var(--surface);
-    color: var(--ink);
-  }
-  .sheet-instagram:is(:hover,:focus-visible) { border-color: var(--acc); }
-  .insta-mark {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: clamp(44px, 4.5vw, 56px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--acc);
-  }
-  .insta-mark svg { display: block; width: 54%; height: auto; }
-  .insta-identity { display: grid; gap: 3px; }
   .end-k { font: var(--fs-xs)/1.35 var(--f-mono); color: var(--mute); }
   .end-h {
     font: 600 clamp(1rem, 0.75rem + 1vw, 1.625rem)/1.25 var(--f-head);
     letter-spacing: var(--tracking-heading);
     overflow-wrap: anywhere;
-  }
-  .insta-prints { display: flex; margin-inline: auto 18px; }
-  .insta-prints img {
-    width: clamp(46px, 5vw, 64px);
-    height: auto;
-    aspect-ratio: 4/5;
-    object-fit: cover;
-    border: 3px solid var(--bg);
-    border-radius: 8px;
-    box-shadow: 0 6px 12px var(--odrop);
-  }
-  .insta-prints img:first-child { rotate: -10deg; }
-  .insta-prints img:nth-child(2) { margin-inline: -12px; z-index: 1; }
-  .insta-prints img:last-child { rotate: 10deg; }
-  .sheet-instagram > svg:last-child { color: var(--acc); flex: none; }
-  @media (max-width: 640px) {
-    .insta-prints { display: none; }
-    .sheet-instagram > svg:last-child { margin-left: auto; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes sheet-enter {
-      from { opacity: 0.35; transform: scale(0.98); }
-    }
-    .photo-sheet.in .shot { animation: sheet-enter 0.45s var(--ease) backwards; }
-    .photo-sheet.in .shot:nth-child(2n) { animation-delay: 55ms; }
-    .photo-sheet.in .shot:nth-child(3n) { animation-delay: 110ms; }
-    .frame-photo { transition: transform 0.65s var(--ease); }
-    .shot-link:focus-visible .frame-photo { transform: scale(1.08); }
-    @media (hover: hover) and (pointer: fine) {
-      .shot-link:hover .frame-photo { transform: scale(1.08); }
-    }
-    .vf { scale: 0.94; transition: opacity 0.25s, scale 0.42s var(--ease); }
-    .shot-link:is(:hover,:focus-visible) .vf { scale: 1; }
-    .insta-prints img { transition: translate 0.35s var(--ease); }
-    .sheet-instagram:is(:hover,:focus-visible) .insta-prints img:first-child { translate: -8px 0; }
-    .sheet-instagram:is(:hover,:focus-visible) .insta-prints img:nth-child(2) { translate: 0 -5px; }
-    .sheet-instagram:is(:hover,:focus-visible) .insta-prints img:last-child { translate: 8px 0; }
-    .sheet-instagram > svg:last-child { transition: transform 0.25s var(--ease); }
-    .sheet-instagram:is(:hover,:focus-visible) > svg:last-child { transform: translate(3px, -3px); }
-  }
-
-  /* Photo page */
-  .pv {
-    min-height: 100dvh;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-  }
-  .pv-bar {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 16px clamp(16px, 3vw, 32px);
-    border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
-    font: var(--fs-xs) / 1 var(--f-mono);
-    color: var(--mute);
-  }
-  .pv-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--acc);
-  }
-  .pv-path {
-    flex: 1;
-    text-align: center;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .pv-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
-    gap: clamp(24px, 4vw, 56px);
-    align-items: center;
-    padding: clamp(16px, 3vw, 40px) clamp(16px, 3vw, 32px);
-  }
-  .pv-stage {
-    display: grid;
-    place-items: center;
-    min-height: 0;
-  }
-  .pv-stage a {
-    display: block;
-    cursor: zoom-in;
-  }
-  .pv-stage img {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: calc(100dvh - 140px);
-    border-radius: 12px;
-    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
-    animation: pv-in 0.8s var(--ease) both;
-  }
-  @keyframes pv-in {
-    from {
-      opacity: 0;
-      scale: 0.97;
-      filter: grayscale(1);
-    }
-  }
-  .pv-info {
-    display: grid;
-    gap: 16px;
-    align-content: center;
-  }
-  .pv-tag {
-    font: var(--fs-xs) / 1 var(--f-mono);
-    color: var(--acc);
-  }
-  .pv-info h1 {
-    font-size: clamp(2rem, 3vw + 1rem, 3rem);
-    line-height: 1.2;
-    letter-spacing: var(--tracking-display);
-  }
-  .pv-cap {
-    color: var(--mute);
-    font-size: 1.0625rem;
-    max-width: 30em;
-  }
-  .pv-meta {
-    display: grid;
-    gap: 8px;
-    margin: 8px 0;
-    padding: 16px 0;
-    border-block: 1px solid var(--line);
-    font: var(--fs-xs) / 1.4 var(--f-mono);
-  }
-  .pv-meta div {
-    display: flex;
-    gap: 12px;
-  }
-  .pv-meta dt {
-    width: 88px;
-    color: var(--c);
-  }
-  .pv-meta dd {
-    color: var(--ink);
-  }
-  .pv-cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .pv-nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 8px;
-  }
-  .pv-nav a {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 16px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    font-size: var(--fs-sm);
-    color: var(--ink);
-    transition:
-      border-color 0.25s,
-      transform 0.4s var(--ease);
-  }
-  .pv-nav a[rel="next"] {
-    justify-content: flex-end;
-    text-align: right;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .pv-nav a:hover {
-      border-color: var(--acc);
-      transform: translateY(-2px);
-    }
-  }
-
-  .pv-nav small {
-    display: block;
-    font: var(--fs-xs) / 1.4 var(--f-mono);
-    color: var(--c);
-  }
-  .pv-ig {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    width: fit-content;
-    font-size: var(--fs-sm);
-    color: var(--mute);
-  }
-  .pv-ig > svg:first-child {
-    flex: none;
-    width: 1.05em;
-    height: 1.05em;
-  }
-  .pv-ig b {
-    color: var(--acc);
-    font-weight: 500;
-  }
-  .pv-keys {
-    font: var(--fs-xs) / 1 var(--f-mono);
-    color: var(--c);
-  }
-  @media (max-width: 860px) {
-    .pv-body {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .pv-stage img {
-      max-height: 72dvh;
-    }
-    .pv-keys {
-      display: none;
-    }
-  }
-  @media (max-width: 480px) {
-    .pv-path {
-      display: none;
-    }
-    .pv-bar {
-      justify-content: space-between;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pv-stage img {
-      animation: none;
-    }
   }
 
   /* Education */
@@ -3917,7 +2916,8 @@
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word; /* breaks at the @ first */
+    min-width: 0;
   }
   .copy-ic {
     position: relative;
@@ -4348,8 +3348,6 @@
       background-color 0.25s,
       border-color 0.25s;
   }
-  /* Keep the grid inside its bounds throughout the entrance. */
-  html[data-js] .photo-sheet[data-reveal] { translate: none; }
   html[data-js] [data-reveal].in,
   html[data-js] [data-item].in {
     opacity: 1;
@@ -4427,8 +3425,7 @@
 
 /* Reduce Transparency (macOS, iOS, Windows "transparency effects" off): the blurred bars go solid */
 @media (prefers-reduced-transparency: reduce) {
-  .nav,
-  .pv-bar {
+  .nav {
     background: var(--bg);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;

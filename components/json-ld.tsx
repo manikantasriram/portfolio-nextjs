@@ -1,4 +1,4 @@
-import { education, featuredProject, projects, skillGroups, videoEditing } from "@/lib/content";
+import { education, faqs, featuredProject, projects, skillGroups, videoEditing } from "@/lib/content";
 import { personId, site } from "@/lib/site";
 
 const portraitId = `${site.url}/#portrait`;
@@ -58,7 +58,7 @@ export function JsonLd() {
           "Core Web Vitals",
           "Multi-Tenant SaaS Architecture",
           "REST APIs",
-          ...new Set(skillGroups.slice(0, 3).flatMap((g) => g.skills.map((s) => s.name))),
+          ...new Set(skillGroups.flatMap((g) => g.skills.map((s) => s.name))),
         ],
         alumniOf: {
           "@type": "CollegeOrUniversity",
@@ -130,6 +130,19 @@ export function JsonLd() {
         publisher: { "@id": personId },
       },
       {
+        "@type": "FAQPage",
+        "@id": `${site.url}/#faq`,
+        url: `${site.url}/#faq`,
+        inLanguage: "en",
+        isPartOf: { "@id": websiteId },
+        about: { "@id": personId },
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+      },
+      {
         "@type": "Service",
         "@id": videoServiceId,
         name: "Freelance Video & Motion Editing",
@@ -138,6 +151,14 @@ export function JsonLd() {
         url: videoEditing.instagram.url,
         areaServed: "Worldwide",
         provider: { "@id": personId },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Video editing services",
+          itemListElement: videoEditing.services.map((service) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: service.title, description: service.description },
+          })),
+        },
       },
     ],
   };

@@ -6,7 +6,7 @@ import { PinIcon } from "@/components/pin-icon";
 import { experience, type CommitType, type Role } from "@/lib/content";
 
 type Filter = "all" | CommitType;
-const filters: Filter[] = ["all", "feat", "perf", "fix"];
+const filters: Filter[] = ["all", "feat", "perf", "fix", "docs"];
 const allCommits = experience.flatMap((r) => r.commits);
 const count = (f: Filter) =>
   f === "all" ? allCommits.length : allCommits.filter((c) => c.type === f).length;
@@ -56,6 +56,7 @@ function RoleEntry({ role, filter }: { role: Role; filter: Filter }) {
         <h3>
           <InstitutionLink name={role.company} href={role.website} />
         </h3>
+        {role.entity && <p className="g-entity">{role.entity}</p>}
         <h4>{role.title}</h4>
         <p className="meta">
           <time>{role.dates}</time>
@@ -152,7 +153,7 @@ export function ExperienceGraph() {
           <div className="g-meta" data-reveal="">
             <span className="ref">HEAD → next</span>
             <p className="nx">
-              Next chapter: frontend engineering, API integrations and thoughtful product experiences.{" "}
+              Next chapter: a product team that cares about the interface and the API behind it.{" "}
               <a className="ext" href="#contact">
                 Get in touch
               </a>

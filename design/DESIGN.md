@@ -2,7 +2,7 @@
 
 The visual rules for [manikantasriram.vercel.app](https://manikantasriram.vercel.app). The values here match `app/globals.css`, which is the source of truth, and `design/tokens.json` holds the same values as data. `npm run tokens:check` (also run in CI) fails if the colours in the two drift apart.
 
-The site is styled like a code editor: each section is a file (`about.md`, `experience.log`, `projects.tsx`, `skills.json`, `photos.raw`, `contact.sh`), work history is a `git log --graph`, and a status bar tracks which file you're reading.
+The site is styled like a code editor: each section is a file (`about.md`, `experience.log`, `projects.tsx`, `skills.json`, `reels.mov`, `README.md`, `contact.sh`), work history is a `git log --graph`, and a status bar tracks which file you're reading.
 
 ## Colour
 
@@ -54,7 +54,8 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
 ## Spacing and shape
 
-- The photo bento grid follows the same column as the heading. The 12-column layout pairs tall prints with stacked tiles. Tablets use a two-column grid. At 600px and below a single swipeable row snaps to each print. Photos fill each tile edge to edge. Hover and keyboard focus reveal viewfinder corners and a centered 8% zoom. Reduced motion keeps the image still. Only the title and metadata overlay the photo. Open the tile in a new tab for the original composition and description. The marquee is 36px high with a 44px pause target. The Instagram link always follows the grid.
+- The reel studio is one card: a 9:16 monitor beside the clip bin, with the timeline across the bottom. Below 900px the monitor stacks above the bin. Track colours come from the syntax tokens and repeat in the service list under the card.
+- The marquee is 36px high with a 44px pause target.
 - Sections have 44 to 80px of padding top and bottom.
 - Gaps step through 8, 12, 16, 24, 32, 48 and 72px.
 - Radii: 16px for cards, 999px for buttons, badges and chips, 5 to 6px for small tags.
@@ -65,11 +66,12 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 - **Buttons:** 48px tall pills. Primary is filled with `--ink`; secondary is outlined. Text links use `--acc` with an underline that thickens on hover.
 - **Section header:** number and file name, a hairline rule, the title, then a `//` comment.
 - **Editor card:** 16px radius, a 42px tab bar with the file name underlined in `--acc`, syntax colours from the `--k --s --p --n --c` tokens.
-- **Photo tags and commit filters:** JetBrains Mono 13px chips; the selected photo tag fills with `--acc`.
+- **Commit filters:** JetBrains Mono 13px chips.
 - **Commit graph** uses one accent line for all roles and tags each entry by type.
 - **Status badges** use `--ok` for live and released projects.
 - **Tech stack chips:** logo and name in a bordered pill.
-- **Skill logos:** overlapping 48px circles; hover or keyboard focus lifts one 4px, scales it 1.12 times, adds an `--acc` ring and shows its name.
+- **Skill logos:** 48px circles with the name always visible beside them. Project cards overlap theirs; hover or keyboard focus lifts one 4px, adds an `--acc` ring and shows its name.
+- **Project visuals:** small animated drawings of what each app does. They run only while on screen.
 
 ## Interaction design
 
@@ -89,5 +91,5 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 - Motion: things entering or answering the pointer use `--ease` (a strong ease-out); something travelling across the screen uses `--ease-move`. Interface motion stays at or under 300ms; scroll reveals and marketing moments may run longer. Nothing grows from zero: the smallest entrance scale is 0.8.
 - Buttons answer a press: `.btn` shrinks to 0.97 and the round icon buttons to 0.92, in 160ms (`--press`).
 - Hover effects apply on mouse and trackpad devices only (`@media (hover: hover) and (pointer: fine)`), so a tap on a phone never leaves a hover state or tooltip stuck on.
-- With Reduce Transparency, the blurred nav and photo bars turn solid. With Increase Contrast, secondary text and hairlines darken in both themes.
+- With Reduce Transparency, the blurred nav turns solid. With Increase Contrast, secondary text and hairlines darken in both themes.
 - Links that open a new tab (LinkedIn, GitHub, the live demo, source code and Instagram) say so to screen readers.

@@ -4,11 +4,11 @@ export const site = {
   name: "Manikanta Sriram",
   firstName: "Manikanta",
   lastName: "Sriram",
-  title: "Manikanta Sriram | Frontend & React Developer · Python Full Stack Developer",
+  title: "Manikanta Sriram | React Developer & Python Full Stack Developer",
   description:
-    "Manikanta Sriram is a Frontend Developer, React Developer, Python Full Stack Developer & Freelance Video Editor in Hyderabad. Explore projects & reels.",
+    "Full-stack engineer in Hyderabad: React, TypeScript, Python, FastAPI. 3+ years in hospitality SaaS at Cendyn. See live projects, code and video edits.",
   shortDescription:
-    "Manikanta Sriram — Frontend & React Developer, Python Full Stack Developer, and Freelance Video Editor (@manikantasriram.mov).",
+    "React, TypeScript, Python and FastAPI. 3+ years in hospitality SaaS, two live web apps and an open-source Rust app.",
   roles: ["Frontend Developer", "React Developer", "Python Full Stack Developer", "Freelance Video Editor"],
   keywords: [
     "Manikanta Sriram",
@@ -53,6 +53,7 @@ export const sections = [
   { id: "skills", label: "Skills", file: "skills.json", inNav: true },
   { id: "education", label: "Education", file: "education.md", inNav: true },
   { id: "video", label: "Reels", file: "reels.mov", inNav: true },
+  { id: "faq", label: "Quick answers", file: "README.md", inNav: false },
   { id: "contact", label: "Contact", file: "contact.sh", inNav: true },
 ] as const;
 

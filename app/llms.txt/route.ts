@@ -44,9 +44,9 @@ export function GET() {
     "",
     "## Work experience",
     "",
-    ...experience.flatMap(({ company, title, dates, location, commits }) => [
-      `### ${company} — ${title} (${dates}, ${location})`,
-      ...commits.map((c) => `- [${c.type}] ${c.text}`),
+    ...experience.flatMap(({ company, entity, title, dates, location, commits }) => [
+      `### ${company}${entity ? ` (${entity})` : ""}: ${title} (${dates}, ${location})`,
+      ...commits.map((c) => `- ${c.text}`),
       "",
     ]),
     "## Selected work",
@@ -54,17 +54,18 @@ export function GET() {
     `- [${featuredProject.name}](${featuredProject.links.site}) ([Source code](${featuredProject.links.code})): ${featuredProject.tagline}. ${featuredProject.description} (${featuredProject.tradeoffs.metric})`,
     ...projects.map(
       (project) =>
-        `- [${project.name}](${project.links.code}) ([Live demo](${project.links.demo})): ${project.description} Stack: ${project.stack.join(", ")}. Metric: ${project.tradeoffs.metric}`,
+        `- [${project.name}](${project.links.code}) ([Live demo](${project.links.demo})): ${project.description} Stack: ${project.stack.join(", ")}. Hard part: ${project.tradeoffs.challenge} Result: ${project.tradeoffs.metric}`,
     ),
     "",
     "## Freelance video & motion editing",
     "",
     videoEditing.intro,
+    ...videoEditing.reels.map((r) => `- [${r.title}](${r.url}): ${r.highlight}`),
     ...videoEditing.services.map((s) => `- ${s.title} (${s.tool}): ${s.description}`),
     "",
     "## Education",
     "",
-    `- ${education.school} — ${education.degree} (${education.dates}, ${education.location})`,
+    `- ${education.school}: ${education.degree} (${education.dates}, ${education.location})`,
     "",
     "## Frequently asked questions",
     "",
