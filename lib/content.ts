@@ -151,6 +151,8 @@ export const experience: Role[] = [
 
 export interface Project {
   name: string;
+  /** Its case study is at /work/<slug>. */
+  slug: string;
   tagline: string;
   /** Which animated model the card shows. */
   visual: "board" | "race";
@@ -172,6 +174,7 @@ export const projectCategories: { id: ProjectCategory; label: string }[] = [
 export const projects: Project[] = [
   {
     name: "NexusFlow",
+    slug: "nexusflow",
     tagline: "Multi-tenant SaaS for projects, tasks and documents",
     visual: "board",
     description:
@@ -192,6 +195,7 @@ export const projects: Project[] = [
   },
   {
     name: "Hotel Rate & Booking Manager",
+    slug: "hotel-booking-manager",
     tagline: "Booking operations that never sell the same room twice",
     visual: "race",
     description:

@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { featuredProject as fp, projectCategories, projects, stackIcon, type Project } from "@/lib/content";
 import { BuiltWithClaudeBadge } from "./claude-badge";
 import { ProjectVisual } from "./project-visual";
@@ -173,7 +173,7 @@ export function ProjectList() {
               {/* Strider is 01 */}
               <b>{String(i + 2).padStart(2, "0")}</b>
             </p>
-            <h3>{p.name}</h3>
+            <h3 style={{ viewTransitionName: `case-${p.slug}` }}>{p.name}</h3>
             <ProjectVisual kind={p.visual} />
             <div className="pbody">
               <p className="ptagline">{p.tagline}</p>
@@ -187,6 +187,10 @@ export function ProjectList() {
               <p>{p.description}</p>
               <StackOrbs label={`${p.name} tech stack`} stack={p.stack} />
               <p className="plinks">
+                <a href={`/work/${p.slug}`}>
+                  Case study <span className="sr-only">of {p.name}</span>
+                  <ArrowRight strokeWidth={2} aria-hidden="true" />
+                </a>
                 <OutLink href={p.links.demo}>Live demo</OutLink>
                 <OutLink href={p.links.code}>Source code</OutLink>
               </p>

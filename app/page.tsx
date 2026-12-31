@@ -14,6 +14,7 @@ import { ProjectList } from "@/components/projects";
 import { Section } from "@/components/section";
 import { SkillsGrid } from "@/components/skills";
 import { StatusBar } from "@/components/status-bar";
+import { Workbench } from "@/components/workbench";
 import { contact } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -101,6 +102,7 @@ export default function Home() {
       <Footer />
       <StatusBar />
       <Motion />
+      <Workbench />
     </>
   );
 }

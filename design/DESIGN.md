@@ -94,3 +94,12 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 - Hover effects apply on mouse and trackpad devices only (`@media (hover: hover) and (pointer: fine)`), so a tap on a phone never leaves a hover state or tooltip stuck on.
 - With Reduce Transparency, the blurred nav turns solid. With Increase Contrast, secondary text and hairlines darken in both themes.
 - Links that open a new tab (LinkedIn, GitHub, the live demo, source code and Instagram) say so to screen readers.
+
+## Editor tools and case studies
+
+The editor idea is functional, not only visual: the command palette, terminal, inspect mode, minimap and status bar all do real work. Rules for them:
+
+- Every value shown is real (branch, commit, file paths, scroll position). No invented metrics.
+- Each tool opens from the keyboard and from a visible control, closes with Escape and returns focus.
+- Tools load on first use, so they add nothing to the first paint.
+- Case studies share the home page's tokens. Numbers in them come from the project's own README, or say how they were measured.

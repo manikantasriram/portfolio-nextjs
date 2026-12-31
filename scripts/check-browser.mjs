@@ -72,6 +72,90 @@ async function checkReels(page, loads, touch = false) {
   assert.equal(count(0), first + 1, "a reel that is not playing must be left alone");
 }
 
+// The palette, terminal and inspector work from the keyboard and give focus back.
+async function checkTools(page) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.waitForFunction(() => window.__motionReady);
+  const palette = page.locator("dialog.pal");
+  const search = page.getByRole("combobox", { name: "Search commands" });
+  await page.locator(".cmdk").focus();
+  await page.keyboard.press("Control+k");
+  await search.fill("zzz");
+  await page.getByText('Nothing matches "zzz"').waitFor();
+  await audit(page);
+  await search.fill("case nexus");
+  assert.equal(await page.getByRole("option").count(), 1);
+  await page.keyboard.press("Escape");
+  await palette.waitFor({ state: "detached" });
+  await page.locator(".cmdk:focus").waitFor();
+  await page.keyboard.press("Control+k");
+  await search.waitFor();
+  await page.keyboard.press("ArrowDown");
+  assert.equal(await page.locator('[role="option"][aria-selected="true"]').getAttribute("id"), "cmd-1");
+  await page.keyboard.press("Enter");
+  await page.waitForURL("**/#experience");
+
+  await page.keyboard.press("Control+Backquote");
+  const prompt = page.getByRole("textbox", { name: "Command" });
+  const output = page.getByRole("log", { name: "Terminal output" });
+  await page.locator("#term-input:focus").waitFor();
+  const run = async (command, expected) => {
+    await prompt.fill(command);
+    await page.keyboard.press("Enter");
+    await output.getByText(expected).last().waitFor();
+  };
+  await run("help", /cat <file>/);
+  await run("whoami", "Manikanta Sriram");
+  await run("git status", /On branch/);
+  await run("rm -rf /", /command not found/);
+  await prompt.fill("cat ski");
+  await page.keyboard.press("Tab");
+  assert.equal(await prompt.inputValue(), "cat skills.json");
+  await run("cat skills.json", /TypeScript/);
+  await prompt.fill("");
+  await audit(page);
+  await page.keyboard.press("Escape");
+  await page.locator(".term").waitFor({ state: "detached" });
+
+  await page.getByRole("button", { name: "Inspect" }).click();
+  await page.locator(".ins-bar").waitFor();
+  await page.locator(".graph h3").first().hover();
+  await page.getByText("components/experience.tsx").waitFor();
+  await page.evaluate(() => { window.open = url => { window.__opened = url; return null; }; });
+  await page.locator(".graph h3").first().click();
+  assert.match(await page.evaluate(() => window.__opened), /blob\/[0-9a-f]{40}\/components\/experience\.tsx$/);
+  await page.keyboard.press("Escape");
+  await page.locator(".ins-bar").waitFor({ state: "detached" });
+}
+
+async function checkCaseStudies(page) {
+  await page.goto("/");
+  const paths = await page.locator('.plinks a[href^="/work/"]').evaluateAll(all => all.map(a => a.getAttribute("href")));
+  assert.equal(paths.length, 2);
+  for (const path of paths) {
+    for (const theme of ["light", "dark"]) {
+      await page.goto(path);
+      await page.evaluate(value => localStorage.setItem("theme", value), theme);
+      await page.reload();
+      await page.waitForLoadState("networkidle");
+      for (const width of [320, 390, 768, 1024, 1200, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 800 });
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} overflow at ${width}`);
+      }
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await audit(page);
+    }
+    for (const heading of await page.locator("h1, h2").all()) assert.ok(await heading.isVisible());
+    const step = page.locator(".walk-steps li").nth(1);
+    await step.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.locator('.walk-steps li:nth-child(2)[data-on="true"]').first().waitFor();
+    assert.ok(await page.locator('.walk .ln[data-on="true"]').count());
+  }
+  await page.locator(".cs-next").click();
+  await page.waitForURL("**" + paths[0]);
+}
+
 async function checkTouch(browser) {
   const page = await browser.newPage({
     baseURL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
@@ -125,6 +209,12 @@ async function checkTouch(browser) {
   await page.locator("#skills .orb").first().tap();
   await page.locator("#skills [data-on]").waitFor();
   await checkReels(page, reelLoads, true);
+  await page.tap(".burger");
+  await page.getByRole("button", { name: "Terminal" }).tap();
+  await page.locator(".term-chips button", { hasText: "whoami" }).tap();
+  await page.getByRole("log", { name: "Terminal output" }).getByText("Manikanta Sriram").waitFor();
+  await page.getByRole("button", { name: "Close terminal" }).tap();
+  await page.locator(".term").waitFor({ state: "detached" });
   await page.setViewportSize({ width: 812, height: 375 });
   await page.tap(".burger");
   await page.tap('#menu a[href="#contact"]');
@@ -357,6 +447,8 @@ async function check(engine) {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.waitForFunction(() => !document.querySelector(".mq-track").getAnimations().length);
     }
+    await checkTools(page);
+    await checkCaseStudies(page);
     assert.deepEqual(errors, []);
     if (engine !== firefox) await checkTouch(browser);
     console.log(engine.name() + " passed");

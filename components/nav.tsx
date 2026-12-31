@@ -3,6 +3,7 @@
 import { ArrowRight, ArrowUp, Menu, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { CommandButton, TerminalButton } from "@/components/workbench";
 import { startLazySections } from "@/lib/lazy-sections";
 import { subscribeScroll, useActiveSection } from "@/lib/scroll-store";
 import { navLinks, sectionMeta } from "@/lib/site";
@@ -85,6 +86,7 @@ export function Nav() {
               </li>
             ))}
           </ul>
+          <CommandButton />
           <ThemeToggle />
           <button
             type="button"
@@ -132,6 +134,7 @@ export function Nav() {
                   ))}
                 </ul>
                 <div className="nav-sheet-foot">
+                  <TerminalButton before={() => sheetRef.current?.close()} />
                   <a className="btn" href="#top" onClick={() => sheetRef.current?.close()}>
                     Back to top <ArrowUp size={20} aria-hidden="true" />
                   </a>

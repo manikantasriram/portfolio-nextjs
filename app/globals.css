@@ -3345,47 +3345,7 @@
     }
   }
 
-  /* Status bar (desktop) */
-  .sb {
-    display: none;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 28px;
-    z-index: 15;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 16px;
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    font: 0.75rem/1 var(--f-mono);
-    color: var(--mute);
-    user-select: none;
-    transition:
-      background-color 0.35s,
-      border-color 0.35s;
-  }
-  .sb > span {
-    display: flex;
-    gap: 16px;
-  }
-  .sb span span {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .sb svg {
-    width: 12px;
-    height: 12px;
-  }
-  .sb .br {
-    color: var(--acc);
-  }
   @media (min-width: 721px) {
-    .sb {
-      display: flex;
-    }
     .footer {
       padding-bottom: 64px; /* 28px status bar + 32px */
     }
@@ -3608,10 +3568,24 @@
 }
 
 /* Theme switch: circular reveal with View Transitions */
-::view-transition-old(root),
-::view-transition-new(root) {
+.theme-switching::view-transition-old(root),
+.theme-switching::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+/* only the page itself is captured, so named titles don't sit on top of the reveal */
+.theme-switching [style*="view-transition-name"] {
+  view-transition-name: none !important;
+}
+/* Between pages: the title travels from the project list to its case study, the rest cross-fades */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.35s;
+    animation-timing-function: var(--ease);
+  }
 }
 .theme-switching,
 .theme-switching *,

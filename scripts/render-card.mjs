@@ -1,5 +1,7 @@
 // Run after the static build. Reuse the site's own fonts and unmodified portrait.
 import { once } from "node:events";
+import { globSync } from "node:fs";
+import { basename } from "node:path";
 import { chromium } from "playwright";
 import { preview } from "./preview.mjs";
 
@@ -51,6 +53,33 @@ try {
     document.getAnimations().forEach(animation => animation.cancel());
   });
   await page.screenshot({ path: "public/og.png" });
+
+  // One card for each case study: its headline beside its own first screenshot.
+  for (const file of globSync("out/work/*.html")) {
+    const slug = basename(file, ".html");
+    await page.goto(`http://127.0.0.1:${server.address().port}/work/${slug}`);
+    await page.evaluate(async () => {
+      const name = document.querySelector("h1 span").textContent;
+      const headline = document.querySelector("h1 strong").textContent;
+      const image = document.querySelector(".shot img");
+      image.removeAttribute("srcset");
+      document.body.innerHTML = `<article><p></p><h1></h1><small>Manikanta Sriram / case study</small></article>`;
+      document.querySelector("article p").textContent = name;
+      document.querySelector("article h1").textContent = headline;
+      document.body.append(image);
+      await image.decode();
+      await document.fonts.ready;
+    });
+    await page.addStyleTag({ content: `
+      body { transition:none !important; position:relative; height:630px; padding:0 !important; overflow:hidden; background:#000; color:#fafafa; font-family:var(--font-jakarta); }
+      article { position:absolute; inset:0 auto 0 60px; width:560px; display:flex; flex-direction:column; justify-content:center; gap:26px; }
+      article p { font:500 24px/1.4 var(--font-jetbrains-mono); color:#61dafb; }
+      article h1 { font-size:62px; font-weight:700; line-height:1.08; letter-spacing:-.035em; text-wrap:balance; }
+      article small { font:400 21px/1.4 var(--font-jetbrains-mono); color:#a1a1aa; }
+      img { position:absolute; left:670px; top:90px; width:880px; border-radius:16px; }
+    ` });
+    await page.screenshot({ path: `public/images/work/${slug}-og.png` });
+  }
 } finally {
   await browser.close();
   server.close();

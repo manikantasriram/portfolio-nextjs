@@ -2,6 +2,7 @@ import { ArrowDown, Download } from "lucide-react";
 import { HeroBackdrop } from "@/components/hero-backdrop";
 import { HeroEditor } from "@/components/hero-editor";
 import { HeroDecor } from "@/components/hero-decor";
+import { NameField } from "@/components/name-field";
 import { hero } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -20,6 +21,7 @@ export function Hero() {
   return (
     <header className="hero">
       <HeroBackdrop />
+      <NameField />
       <div className="wrap">
         <HeroDecor />
         <div className="hero-top">

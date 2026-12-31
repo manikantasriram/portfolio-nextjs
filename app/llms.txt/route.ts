@@ -9,6 +9,7 @@ import {
   skillGroups,
   videoEditing,
 } from "@/lib/content";
+import { caseStudies } from "@/lib/case-studies";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -56,6 +57,10 @@ export function GET() {
       (project) =>
         `- [${project.name}](${project.links.code}) ([Live demo](${project.links.demo})): ${project.description} Stack: ${project.stack.join(", ")}. Hard part: ${project.tradeoffs.challenge} Result: ${project.tradeoffs.metric}`,
     ),
+    "",
+    "## Case studies",
+    "",
+    ...caseStudies.map((c) => `- [${c.name}](${site.url}/work/${c.slug}): ${c.description}`),
     "",
     "## Freelance video & motion editing",
     "",

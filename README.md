@@ -43,11 +43,25 @@ The [reels section](components/reel-studio.tsx) plays three edits in Instagram's
 
 The hero editor has three files, switched with a keyboard-accessible tab list. It starts in code view. On fine-pointer devices, GSAP tracks the hovered code row unless reduced motion is enabled. Opening the cube control loads either `lib/orbit-three.tsx` (WebGL2 with on-demand rendering) or `lib/orbit-vector.ts` (SVG). Closing the view releases the renderer. See [interaction design](design/DESIGN.md#interaction-design) for motion preferences and keyboard behavior.
 
+### Editor tools
+
+The page works like an editor. [components/workbench.tsx](components/workbench.tsx) owns the shortcuts and loads each tool only when it is first opened.
+
+| Tool | Open it with | Source |
+| --- | --- | --- |
+| Command palette | Ctrl+K or ⌘K, or the Commands button | `components/command-palette.tsx`, `lib/commands.ts` |
+| Terminal | Ctrl+`, the status bar, or the phone menu | `components/terminal.tsx`, `lib/shell.ts` |
+| Inspect mode | The status bar. Click any part of the page to open its source at the deployed commit | `components/inspector.tsx`, `inspectable` in `lib/commands.ts` |
+| Minimap | Shown from 1536px on fine-pointer devices | `components/minimap.tsx` |
+
+The status bar shows the branch and commit that produced the build. Vercel supplies both; local builds read them from Git in `next.config.ts`.
+
 ### Routes and data flow
 
 | URL | Entry point | Responsibility |
 | --- | --- | --- |
 | `/` | [app/page.tsx](app/page.tsx) | Composes the portfolio sections and renders [JSON-LD](components/json-ld.tsx) |
+| `/work/nexusflow`, `/work/hotel-booking-manager` | [app/work/[slug]/page.tsx](app/work/%5Bslug%5D/page.tsx) | Case studies, written in [lib/case-studies.ts](lib/case-studies.ts) |
 | `/llms.txt` | [Text profile](app/llms.txt/route.ts) | Builds a structured public summary (roles, skills, experience, projects, video editing, education, FAQs and social links) for AI and answer engines |
 | `/sitemap.xml`, `/robots.txt` | [Sitemap](app/sitemap.ts) and [robots](app/robots.ts) | Publish canonical routes, `lastmod` timestamps, and standard + AI crawler directives |
 
@@ -57,7 +71,7 @@ The hero editor has three files, switched with a keyboard-accessible tab list. I
 
 The [homepage graph](components/json-ld.tsx) connects the `Person` (with `hasOccupation` and `knowsAbout`), `ProfilePage`, `WebSite`, `Service` (freelance video & motion editing), and `ImageObject` to a single identity, reinforced by `rel="me"` GitHub, LinkedIn, and Instagram (`@manikantasriram.mov`) links, plus `<link rel="alternate" type="text/plain" href="/llms.txt">`. The full-size portrait is listed in the image sitemap, while the browser chooses an appropriate resolution for the About section. Run `node scripts/check-seo.mjs` after building to verify the exported HTML, linked accounts, image dimensions, plain-text profile and canonical URLs.
 
-To refresh the 1200 × 630 sharing card, install Playwright Chromium and run `npm run build`, then `node scripts/render-card.mjs`. Review `public/og.png` and rebuild before publishing.
+To refresh the 1200 × 630 sharing card, install Playwright Chromium and run `npm run build`, then `node scripts/render-card.mjs`. The script also renders one card per case study in `public/images/work/`. Review the images and rebuild before publishing.
 
 The [IndexNow route](app/indexnow.txt/route.ts) exports a public ownership key for this host. Use the absolute production URL of `/indexnow.txt` as the key location. Read the current key from production each time, as the build rotates it. Submit only changed canonical URLs after verifying the live deployment. Deployment alone does not submit URLs.
 
@@ -83,8 +97,9 @@ node scripts/measure-bundle.mjs
 | --- | --- |
 | Profile, experience, projects, skills and video editing services | `lib/content.ts` |
 | Site URLs, resume reference and shared identity | `lib/site.ts` |
+| Case studies | `lib/case-studies.ts` |
 | Page section composition | `app/page.tsx` |
-| Layout, spacing, colors and themes | `app/globals.css` (shared), `app/sections.css` (hero, projects, contact), `app/reels.css` (reels), `design/tokens.json` |
+| Layout, spacing, colors and themes | `app/globals.css` (shared), `app/sections.css` (hero, projects, contact), `app/reels.css` (reels), `app/workbench.css` (editor tools, status bar), `app/work/case-study.css`, `design/tokens.json` |
 | Resume PDF | `public/Manikanta_Sriram_Resume.pdf` |
 | Deployment headers and cache behavior | `vercel.json` |
 
