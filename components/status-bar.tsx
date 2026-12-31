@@ -1,16 +1,14 @@
 "use client";
 
-import { Check, GitBranch, ScanSearch, SquareTerminal } from "lucide-react";
+import { Check, GitBranch } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { build, shortCommit } from "@/lib/build";
 import { subscribeScroll, useActiveSection } from "@/lib/scroll-store";
 import { sections } from "@/lib/site";
-import { toggleTool, useTool } from "@/lib/workbench";
 
 /** Editor-style status bar (desktop only). The branch, commit and checks are those of the live build. */
 export function StatusBar({ file }: { file?: string }) {
   const section = useActiveSection();
-  const tool = useTool();
   const position = useRef<HTMLSpanElement>(null);
   const open = file ?? sections.find((s) => s.id === section)?.file ?? "Developer.tsx";
 
@@ -52,14 +50,6 @@ export function StatusBar({ file }: { file?: string }) {
         <span ref={position} className="sb-at" aria-hidden="true">
           Top
         </span>
-        <button type="button" aria-pressed={tool === "inspect"} onClick={() => toggleTool("inspect")}>
-          <ScanSearch strokeWidth={1.8} aria-hidden="true" />
-          Inspect
-        </button>
-        <button type="button" aria-expanded={tool === "terminal"} onClick={() => toggleTool("terminal")}>
-          <SquareTerminal strokeWidth={1.8} aria-hidden="true" />
-          Terminal
-        </button>
       </span>
     </aside>
   );

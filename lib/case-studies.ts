@@ -30,8 +30,6 @@ interface Shot {
 
 export interface CaseStudy {
   slug: string;
-  /** Name used by the terminal: open <short>. */
-  short: string;
   name: string;
   file: string;
   title: string;
@@ -58,7 +56,6 @@ const hotel = "https://github.com/manikantasriram/hotel-booking-manager";
 export const caseStudies: CaseStudy[] = [
   {
     slug: "nexusflow",
-    short: "nexusflow",
     name: "NexusFlow",
     file: "nexusflow.md",
     title: "NexusFlow case study: multi-tenant SaaS with React and FastAPI | Manikanta Sriram",
@@ -195,7 +192,6 @@ return user, issue_refresh_token(db, user.id, token.family_id)`,
   },
   {
     slug: "hotel-booking-manager",
-    short: "hotel",
     name: "Hotel Rate & Booking Manager",
     file: "hotel-booking-manager.md",
     title: "Hotel booking case study: no double-booking with PostgreSQL | Manikanta Sriram",

@@ -4,7 +4,6 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { InstitutionLink } from "@/components/institution-link";
 import { PinIcon } from "@/components/pin-icon";
 import { experience, type CommitType, type Role } from "@/lib/content";
-import { anchor } from "@/lib/site";
 
 type Filter = "all" | CommitType;
 const filters: Filter[] = ["all", "feat", "perf", "fix", "docs"];
@@ -50,7 +49,7 @@ function measure(list: HTMLOListElement): Geometry | null {
 
 function RoleEntry({ role, filter }: { role: Role; filter: Filter }) {
   return (
-    <li className="g-row" id={anchor(role.company)}>
+    <li className="g-row">
       <span className="node" data-pop="" aria-hidden="true" />
       <div className="g-meta" data-reveal="">
         <span className="ref">{role.ref}</span>

@@ -8,6 +8,3 @@ export const build = {
 };
 
 export const shortCommit = build.commit.slice(0, 7);
-
-/** A file of this site on GitHub, at the exact commit being viewed. */
-export const sourceUrl = (path: string) => `${build.repo}/blob/${build.commit || build.branch}/${path}`;

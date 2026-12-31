@@ -4,7 +4,6 @@ import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
 import { Education } from "@/components/education";
 import { ExperienceGraph } from "@/components/experience";
-import { Explorer } from "@/components/explorer";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { Marquee } from "@/components/marquee";
@@ -16,7 +15,6 @@ import { Section } from "@/components/section";
 import { SkillsGrid } from "@/components/skills";
 import { StatusBar } from "@/components/status-bar";
 import { Tilt } from "@/components/tilt";
-import { Workbench } from "@/components/workbench";
 import { contact } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -69,7 +67,6 @@ export default function Home() {
       </a>
       <JsonLd />
       <Nav />
-      <Explorer />
 
       <main id="top" tabIndex={-1} className="outline-none">
         <Hero />
@@ -106,7 +103,6 @@ export default function Home() {
       <StatusBar />
       <Motion />
       <Tilt />
-      <Workbench />
     </>
   );
 }

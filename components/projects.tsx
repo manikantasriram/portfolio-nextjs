@@ -1,6 +1,5 @@
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { featuredProject as fp, projectCategories, projects, stackIcon, type Project } from "@/lib/content";
-import { anchor } from "@/lib/site";
 import { BuiltWithClaudeBadge } from "./claude-badge";
 import { ProjectVisual } from "./project-visual";
 import { ProjectFilter } from "./project-filter";
@@ -64,7 +63,7 @@ const STRIP = ["code", "web", "term", "docs", "chat"] as const;
  */
 function FeaturedProject() {
   return (
-    <article className="spot" id={anchor(fp.name)} aria-labelledby="spot-title" data-stagger="" data-cat={fp.category}>
+    <article className="spot" aria-labelledby="spot-title" data-stagger="" data-cat={fp.category}>
       <div className="spot-stickers" aria-label="Project badges">
         <BuiltWithClaudeBadge className="spot-badge" />
       </div>
@@ -169,7 +168,7 @@ export function ProjectList() {
       <FeaturedProject />
       <ol className="plist">
         {projects.map((p, i) => (
-          <li key={p.name} id={anchor(p.name)} className="prow" data-scene="project" data-cat={p.category}>
+          <li key={p.name} className="prow" data-scene="project" data-cat={p.category}>
             <p className="pidx" aria-hidden="true">
               {/* Strider is 01 */}
               <b>{String(i + 2).padStart(2, "0")}</b>

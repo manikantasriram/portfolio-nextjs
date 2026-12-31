@@ -2,7 +2,6 @@
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { ReactAtom } from "@/components/hero-backdrop";
-import { HeroPreview } from "@/components/hero-preview";
 import { OrbitToggle } from "@/components/orbit-toggle";
 
 /** One token of a listing: [text, syntax class]. */
@@ -99,14 +98,13 @@ export function HeroEditor() {
         <pre key={file.name} className="code" id={`code-${f}`} role="tabpanel" aria-labelledby={`file-${f}`} tabIndex={0} hidden={f !== open}>
           {f === 0 && <span className="code-highlight" />}
           {file.lines.map((tokens, i) => (
-            <span key={i} className="l" data-l={f === 0 ? i : undefined} style={{ "--i": i } as CSSProperties}>
+            <span key={i} className="l" style={{ "--i": i } as CSSProperties}>
               {tokens.map(([text, cls], j) => (cls ? <b key={j} className={cls}>{text}</b> : text))}
               {i === file.lines.length - 1 && <b className="caret" />}
             </span>
           ))}
         </pre>
       ))}
-      <HeroPreview file={open} />
     </div>
   );
 }

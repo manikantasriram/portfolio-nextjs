@@ -1,0 +1,38 @@
+/* Status bar (desktop) and the hero name's pointer effect */
+@layer components {
+  .sb {
+    display: none;
+    position: fixed;
+    inset: auto 0 0;
+    height: 28px;
+    z-index: 40;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 0 8px;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    font: 0.75rem/1 var(--f-mono);
+    color: var(--mute);
+    transition: background-color 0.35s, border-color 0.35s;
+  }
+  .sb > span { display: flex; align-items: stretch; }
+  .sb > span > * {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+  .sb svg { width: 13px; height: 13px; }
+  .sb i { font-style: normal; color: var(--mute); }
+  .sb .br { color: var(--acc); }
+  .sb .sb-at { min-width: 44px; }
+  .sb a:focus-visible { outline-offset: -2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .sb a:hover { background: color-mix(in srgb, var(--acc) 14%, transparent); color: var(--ink); }
+  }
+  @media (min-width: 721px) { .sb { display: flex; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .name b { transition: font-weight 0.35s var(--ease); }
+  }
+}

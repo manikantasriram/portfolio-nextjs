@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { CaseNav, CaseStudy } from "@/components/case-study";
-import { Explorer } from "@/components/explorer";
 import { Footer } from "@/components/footer";
 import { StatusBar } from "@/components/status-bar";
-import { Workbench } from "@/components/workbench";
 import { caseStudies } from "@/lib/case-studies";
 import { personId, site } from "@/lib/site";
 import "../case-study.css";
@@ -87,12 +85,10 @@ export default async function Page({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }}
       />
-      <CaseNav file={`work/${study.file}`} />
-      <Explorer work={study.slug} />
+      <CaseNav />
       <CaseStudy study={study} next={caseStudies[(index + 1) % caseStudies.length]} />
       <Footer />
       <StatusBar file={`work/${study.file}`} />
-      <Workbench />
     </>
   );
 }

@@ -6,8 +6,8 @@ import { site } from "@/lib/site";
 import "./globals.css";
 import "./sections.css";
 import "./reels.css";
-import "./workbench.css";
-import "./wide.css";
+import "./status-bar.css";
+import "./finish.css";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
