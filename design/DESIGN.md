@@ -56,6 +56,7 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
 - The reels share one card, split into three columns from 860px and stacked below that. The reel that was started last gets an `--acc` ring.
 - The marquee is 36px high with a 44px pause target.
+- The page column is 1320px wide on laptops and 90% of the screen on larger monitors, up to 1760px.
 - Sections have 44 to 80px of padding top and bottom.
 - Gaps step through 8, 12, 16, 24, 32, 48 and 72px.
 - Radii: 16px for cards, 999px for buttons, badges and chips, 5 to 6px for small tags.

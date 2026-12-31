@@ -204,7 +204,7 @@ async function check(engine) {
     });
     await page.goto("/");
     await page.waitForFunction(() => window.__motionReady);
-    for (const width of [320, 340, 375, 390, 430, 500, 640, 720, 768, 860, 861, 900, 960, 1024, 1100, 1200, 1440, 1920]) {
+    for (const width of [320, 340, 375, 390, 430, 500, 640, 720, 768, 860, 861, 900, 960, 1024, 1100, 1200, 1440, 1920, 2560]) {
       await page.setViewportSize({ width, height: 800 });
       await page.evaluate(async () => {
         await document.fonts.ready;
@@ -335,7 +335,7 @@ async function check(engine) {
       await page.goto("/#video");
       await page.reload();
       await page.waitForFunction(() => window.__motionReady);
-      for (const width of [1920, 901, 768, 320, 375, 390, 430, 1440]) {
+      for (const width of [2560, 1920, 1024, 901, 860, 768, 320, 375, 390, 430, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         const bounds = await page.evaluate(() => {
           const cards = [...document.querySelectorAll(".reel")].map(el => el.getBoundingClientRect());
@@ -347,6 +347,10 @@ async function check(engine) {
               a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)),
           };
         });
+        const uneven = await page.evaluate(() => innerWidth < 860 ? [] : [".monitor", ".reel-meta", ".reel-text h4", ".reel-note", ".reel-cta"]
+          .filter(selector => new Set([...document.querySelectorAll(selector)]
+            .map(el => Math.round(el.getBoundingClientRect().top))).size > 1));
+        assert.deepEqual(uneven, [], "Reel text lines up at " + width);
         assert.deepEqual(bounds, { fits: true, below: true, noOverlap: true }, "Video section at " + width);
       }
       await checkMarquee(page);

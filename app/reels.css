@@ -27,6 +27,9 @@
   }
   .reel {
     display: grid;
+    /* video and text share one column, so their edges line up */
+    grid-template-columns: minmax(0, 420px);
+    justify-content: center;
     grid-template-rows: auto 1fr;
     gap: 22px;
     padding: clamp(18px, 2vw, 28px);
@@ -36,9 +39,8 @@
   .reel[data-active="true"] { background: color-mix(in srgb, var(--acc) 7%, transparent); }
   .monitor {
     position: relative;
-    justify-self: center;
-    width: min(100%, 380px);
-    aspect-ratio: 9 / 15;
+    width: 100%;
+    aspect-ratio: 9 / 16;
     overflow: hidden;
     border-radius: 20px;
     background: #0a0a0c;
@@ -48,13 +50,15 @@
   .reel[data-active="true"] .monitor {
     box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--acc), 0 32px 48px -36px var(--odrop);
   }
-  /* The embed's own header sits above the frame, so only the video shows. */
+  /* The embed is a 54px header, a 4:5 stage with the 9:16 video centred in it, then a comment bar.
+     At 142.3% of the frame's width the video itself is exactly the frame, and the rest is cropped. */
   .monitor iframe {
     position: absolute;
-    top: -56px;
-    left: 0;
-    width: 100%;
-    height: calc(100% + 56px);
+    top: -54px;
+    left: -21.15%;
+    width: 142.3%;
+    height: calc(100% + 54px);
+    max-width: none;
     border: 0;
   }
   .monitor-wait {
@@ -184,6 +188,9 @@
   }
   @media (min-width: 860px) {
     .reels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    /* one shared set of rows, so every title, description and link starts on the same line */
+    .reel { grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+    .reel-text { grid-row: span 4; grid-template-rows: subgrid; row-gap: 6px; padding-top: 22px; }
     .reel + .reel { border-top: 0; border-left: 1px solid var(--line); }
   }
   @media (max-width: 480px) {
