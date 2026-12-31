@@ -1,48 +1,43 @@
 {
   "name": "portfolio",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
-    "predev": "npm run photos",
+    "images": "node scripts/images.mjs",
+    "predev": "npm run images",
     "dev": "next dev",
-    "prebuild": "npm run photos",
+    "prebuild": "npm run images",
     "build": "next build && node scripts/secure-export.mjs",
     "start": "node scripts/preview.mjs",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
-    "photos": "node scripts/photo-variants.mjs",
-    "tokens:check": "node scripts/check-tokens.mjs",
-    "verify": "npm run typecheck && npm run lint && npm run tokens:check && npm run build && node scripts/check-seo.mjs",
-    "test": "node scripts/check-browser.mjs"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:export": "node scripts/check-export.mjs",
+    "test:e2e": "playwright test",
+    "og": "node scripts/og.mjs",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build && npm run test:export"
   },
   "dependencies": {
-    "@react-three/fiber": "9.8.2",
-    "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.1.0",
-    "animejs": "5.1.0",
-    "gsap": "^3.15.1",
-    "lottie-web": "5.13.0",
-    "lucide-react": "^1.76.0",
     "next": "16.5.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "three": "0.187.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@tailwindcss/turbopack": "^4.3.5",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.19.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "0.187.0",
     "compression": "1.8.2",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
-    "playwright": "1.66.1",
+    "playwright-core": "1.63.0",
     "sharp": "^0.35.5",
     "sirv": "3.0.2",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=24"

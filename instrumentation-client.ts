@@ -1,74 +1,71 @@
 /**
- * Lightweight PostHog bootstrap for the statically exported portfolio.
- * No analytics SDK is added to the main JS bundle.
- * Production only; excludes local development and preview deployments.
+ * PostHog, loaded after the page is idle and only on the production host.
+ * No SDK is bundled, no text or form input is captured, and sessions are not recorded.
  */
-type Analytics = {
+interface PostHog {
   init: (token: string, options: Record<string, unknown>) => void;
   capture: (event: string, properties?: Record<string, string>) => void;
-};
-declare global {
-  interface Window { posthog?: Analytics }
 }
 
-const token = "phc_wAauDVzYmutju2vzZ9pusfbKT6ocwZxeGWrJPBeRhgvg";
-const host = "https://us.i.posthog.com";
+declare global {
+  interface Window {
+    posthog?: PostHog;
+  }
+}
 
-if (window.location.hostname === "manikantasriram.vercel.app" ||
-    window.location.hostname === "manikantasriram.com") {
+const TOKEN = "phc_wAauDVzYmutju2vzZ9pusfbKT6ocwZxeGWrJPBeRhgvg";
+const HOSTS = ["manikantasriram.vercel.app", "manikantasriram.com"];
+
+function load() {
   const script = document.createElement("script");
   script.src = "https://us-assets.i.posthog.com/static/array.js";
   script.async = true;
   script.crossOrigin = "anonymous";
-  script.onload = () => {
-    if (!window.posthog) return;
-    window.posthog.init(token, {
-      api_host: host,
+  script.onload = () =>
+    window.posthog?.init(TOKEN, {
+      api_host: "https://us.i.posthog.com",
       defaults: "2026-08-30",
       capture_pageview: true,
       capture_pageleave: true,
-      // Report uncaught browser exceptions and unhandled promise rejections.
       capture_exceptions: true,
-      // Avoid capturing contact-form fields or other visitor-entered content.
       mask_all_text: true,
       mask_all_element_attributes: true,
       disable_session_recording: true,
       autocapture: false,
       person_profiles: "identified_only",
     });
-  };
-  document.head.appendChild(script);
+  document.head.append(script);
+}
 
-  document.addEventListener("submit", (event) => {
-    const form = event.target;
-    if (form instanceof HTMLFormElement && form.classList.contains("cform")) {
-      window.posthog?.capture("contact_form_submitted");
-    }
-  }, { capture: true });
+function eventFor(link: HTMLAnchorElement): string | undefined {
+  const href = link.getAttribute("href") ?? "";
+  if (link.hasAttribute("download")) return "resume_download_clicked";
+  if (href.startsWith("mailto:")) return "email_clicked";
+  if (href.endsWith("#contact")) return "contact_clicked";
+  if (href.includes("linkedin.com")) return "linkedin_clicked";
+  if (href.startsWith("/work/")) return "case_study_clicked";
+  if (link.closest("#work") && href.startsWith("http")) return "project_link_clicked";
+  if (href.includes("github.com")) return "github_clicked";
+}
 
-  document.addEventListener("click", (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    const anchor = target.closest("a[href]");
-    if (!anchor) return;
-    const href = anchor.getAttribute("href") || "";
-    const label = (anchor.textContent || "").trim().toLowerCase();
-    const location = anchor.closest("#contact") ? "contact" :
-      anchor.closest(".hero") ? "hero" : anchor.closest(".nav") ? "navigation" :
-      anchor.closest("#projects") ? "projects" : "other";
+if (HOSTS.includes(location.hostname)) {
+  addEventListener("load", () => ("requestIdleCallback" in window ? requestIdleCallback(load, { timeout: 4000 }) : setTimeout(load, 2000)), {
+    once: true,
+  });
 
-    let name: string | undefined;
-    if (href.toLowerCase().endsWith(".pdf") || anchor.hasAttribute("download")) name = "resume_download_clicked";
-    else if (href.includes("linkedin.com")) name = "linkedin_clicked";
-    else if (href.includes("github.com")) name = "github_clicked";
-    else if (href.startsWith("mailto:")) name = "email_clicked";
-    else if (href === "#contact") name = "contact_clicked";
-    else if (anchor.closest("#projects") && href.startsWith("http")) name = "project_link_clicked";
-    if (name) window.posthog?.capture(name, {
-      location,
-      ...(name === "project_link_clicked" ? { link_label: label.slice(0, 80) } : {}),
+  document.addEventListener("click", (e) => {
+    const link = e.target instanceof Element ? e.target.closest("a") : null;
+    const event = link && eventFor(link);
+    if (!event) return;
+    window.posthog?.capture(event, {
+      location: link.closest<HTMLElement>("[data-region]")?.dataset.region ?? "other",
+      href: link.href.startsWith("mailto:") ? "" : link.href,
     });
-  }, { capture: true });
+  });
+
+  document.addEventListener("submit", (e) => {
+    if (e.target instanceof HTMLFormElement && e.target.dataset.form === "contact") window.posthog?.capture("contact_form_submitted");
+  });
 }
 
 export {};

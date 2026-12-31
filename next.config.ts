@@ -12,19 +12,7 @@ const nextConfig: NextConfig = {
   // Static export to out/; headers are in vercel.json.
   output: "export",
   env: { NEXT_PUBLIC_SITE_URL: siteUrl },
-  images: {
-    // no image optimiser in a static export
-    unoptimized: true,
-  },
   poweredByHeader: false,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;
