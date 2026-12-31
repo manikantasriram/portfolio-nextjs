@@ -1,0 +1,59 @@
+import { Section } from "@/components/section";
+import { about, approach } from "@/lib/content";
+import { site } from "@/lib/site";
+
+export function About() {
+  return (
+    <Section id="about" comment="// React · TypeScript · Python · FastAPI">
+      <div className="about">
+        <div className="about-text">
+          {/* one span per word for the scroll highlight */}
+          <p className="statement" data-scene="statement">
+            {about.background.split(" ").map((word, i) => (
+              <span key={i} className="w">
+                {word}{" "}
+              </span>
+            ))}
+          </p>
+        </div>
+
+        <figure className="portrait" data-scene="portrait">
+          <figcaption aria-hidden="true">
+            <span>portrait.webp</span>
+            <span>{site.photoSize} × {site.photoSize}</span>
+          </figcaption>
+          <div className="portrait-img">
+            {/* no image optimiser in a static export, so the srcset is written by hand */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={site.photo}
+              srcSet={`/images/manikanta-sriram-portrait-240.webp 240w, ${site.thumbnail} 480w, ${site.photo} ${site.photoSize}w`}
+              width={site.photoSize}
+              height={site.photoSize}
+              sizes="(max-width: 720px) 60vw, 300px"
+              loading="lazy"
+              decoding="async"
+              alt={site.photoAlt}
+            />
+          </div>
+        </figure>
+      </div>
+
+      <h3 className="subhead" data-reveal="">
+        <b aria-hidden="true">##</b> How I build
+      </h3>
+      {/* cards styled like the project cards; the "approach" scene wipes them in, one after another */}
+      <ol className="appr" data-scene="approach">
+        {approach.map((a, i) => (
+          <li key={a.title}>
+            <span className="num" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h4>{a.title}</h4>
+            <p>{a.text}</p>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}

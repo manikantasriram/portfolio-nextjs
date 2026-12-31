@@ -29,14 +29,14 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - name: Types, lint, unit tests, build and exported pages
+      - name: Check source, build and verify exported pages
         run: npm run verify
-      - name: JavaScript size
+      - name: Check JavaScript bundle sizes
         run: node scripts/measure-bundle.mjs
-      - name: Browser and accessibility tests
+      - name: Check keyboard navigation, responsive layouts and accessibility
         run: |
           npx playwright install --with-deps chromium firefox webkit
-          npm run test:e2e
+          npm test
       - name: Check mobile and desktop Lighthouse budgets
         if: github.ref == 'refs/heads/develop' || github.event_name == 'workflow_dispatch'
         run: |

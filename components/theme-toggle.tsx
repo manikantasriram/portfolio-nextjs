@@ -1,24 +1,38 @@
 "use client";
 
-import { Icon } from "./icons";
+import { Moon, Sun } from "lucide-react";
+import { useEffect, useSyncExternalStore } from "react";
+import { applyTheme, getTheme, hasStoredTheme, subscribeTheme, syncThemeColor, toggleTheme } from "@/lib/theme";
 
-/** The current theme lives on <html>, so there is no state to hydrate. */
 export function ThemeToggle() {
-  function toggle() {
-    const root = document.documentElement;
-    const current = root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next = current === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // Private mode: the choice lasts for this page only.
-    }
-  }
+  // null during prerender; the real theme is read from <html> after hydration.
+  const theme = useSyncExternalStore(subscribeTheme, getTheme, () => null);
+
+  // follow the OS theme until the user picks one
+  useEffect(() => {
+    syncThemeColor(getTheme());
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => {
+      if (!hasStoredTheme()) applyTheme(mq.matches ? "dark" : "light");
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   return (
-    <button type="button" onClick={toggle} aria-label="Switch between light and dark" className="grid size-11 place-items-center rounded-lg transition-colors hover:bg-sunk">
-      <Icon name="theme" />
+    <button
+      type="button"
+      className="ib theme-btn"
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      }}
+      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+      title="Toggle light and dark theme"
+    >
+      {/* render both icons and let CSS pick, so nothing flips on hydration */}
+      <Sun className="sun" size={18} strokeWidth={1.8} aria-hidden="true" />
+      <Moon className="moon" size={18} strokeWidth={1.8} aria-hidden="true" />
     </button>
   );
 }
