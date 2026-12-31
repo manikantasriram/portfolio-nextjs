@@ -72,30 +72,12 @@ async function checkReels(page, loads, touch = false) {
   assert.equal(count(0), first + 1, "a reel that is not playing must be left alone");
 }
 
-// The palette, terminal and inspector work from the keyboard and give focus back.
+// The terminal and inspector work from the keyboard and give focus back.
 async function checkTools(page) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await page.waitForFunction(() => window.__motionReady);
-  const palette = page.locator("dialog.pal");
-  const search = page.getByRole("combobox", { name: "Search commands" });
-  await page.locator(".cmdk").focus();
-  await page.keyboard.press("Control+k");
-  await search.fill("zzz");
-  await page.getByText('Nothing matches "zzz"').waitFor();
-  await audit(page);
-  await search.fill("case nexus");
-  assert.equal(await page.getByRole("option").count(), 1);
-  await page.keyboard.press("Escape");
-  await palette.waitFor({ state: "detached" });
-  await page.locator(".cmdk:focus").waitFor();
-  await page.keyboard.press("Control+k");
-  await search.waitFor();
-  await page.keyboard.press("ArrowDown");
-  assert.equal(await page.locator('[role="option"][aria-selected="true"]').getAttribute("id"), "cmd-1");
-  await page.keyboard.press("Enter");
-  await page.waitForURL("**/#experience");
-
+  assert.equal(await page.getByText("Commands").count(), 0);
   await page.keyboard.press("Control+Backquote");
   const prompt = page.getByRole("textbox", { name: "Command" });
   const output = page.getByRole("log", { name: "Terminal output" });
@@ -127,6 +109,35 @@ async function checkTools(page) {
   assert.match(await page.evaluate(() => window.__opened), /blob\/[0-9a-f]{40}\/components\/experience\.tsx$/);
   await page.keyboard.press("Escape");
   await page.locator(".ins-bar").waitFor({ state: "detached" });
+}
+
+// Large monitors: the explorer replaces the top links, and the preview follows the open file.
+async function checkWide(page) {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.waitForFunction(() => window.__motionReady);
+  const explorer = page.getByRole("navigation", { name: "Explorer" });
+  assert.equal(await explorer.count(), 0);
+  await page.setViewportSize({ width: 1835, height: 950 });
+  assert.equal(await page.locator(".links").isVisible(), false);
+  await explorer.getByRole("link", { name: "Home" }).and(page.locator('[aria-current="location"]')).waitFor();
+  await page.getByRole("tab", { name: "tests.log" }).click();
+  await page.locator(".pv-tests").waitFor();
+  await audit(page);
+  await explorer.getByRole("link", { name: "Projects" }).click();
+  await explorer.getByRole("link", { name: "NexusFlow", exact: true }).click();
+  await page.waitForFunction(() => Math.abs(document.getElementById("nexusflow").getBoundingClientRect().top - 76) < 8);
+  await page.locator("#nexusflow .vz-board").hover();
+  assert.equal(await page.evaluate(() => document.querySelector("#nexusflow .pviz").style.transform), "", "no tilt with reduced motion");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.mouse.move(700, 300, { steps: 3 });
+  await page.waitForFunction(() => document.querySelector("#nexusflow .pviz").style.transform.includes("rotate"));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await explorer.getByRole("link", { name: "NexusFlow case study" }).click();
+  await page.waitForURL("**/work/nexusflow");
+  await explorer.locator('[aria-current="page"]').waitFor();
+  await explorer.getByRole("link", { name: "Education" }).click();
+  await page.waitForURL("**/#education");
 }
 
 async function checkCaseStudies(page) {
@@ -294,7 +305,7 @@ async function check(engine) {
     });
     await page.goto("/");
     await page.waitForFunction(() => window.__motionReady);
-    for (const width of [320, 340, 375, 390, 430, 500, 640, 720, 768, 860, 861, 900, 960, 1024, 1100, 1200, 1440, 1920, 2560]) {
+    for (const width of [320, 340, 375, 390, 430, 500, 640, 720, 768, 860, 861, 900, 960, 1024, 1100, 1200, 1440, 1699, 1700, 1835, 1920, 2560]) {
       await page.setViewportSize({ width, height: 800 });
       await page.evaluate(async () => {
         await document.fonts.ready;
@@ -448,6 +459,7 @@ async function check(engine) {
       await page.waitForFunction(() => !document.querySelector(".mq-track").getAnimations().length);
     }
     await checkTools(page);
+    await checkWide(page);
     await checkCaseStudies(page);
     assert.deepEqual(errors, []);
     if (engine !== firefox) await checkTouch(browser);

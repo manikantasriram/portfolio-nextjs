@@ -3,7 +3,8 @@
 import { ArrowRight, ArrowUp, Menu, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { CommandButton, TerminalButton } from "@/components/workbench";
+import { TerminalButton } from "@/components/workbench";
+import { WindowTitle } from "@/components/window-title";
 import { startLazySections } from "@/lib/lazy-sections";
 import { subscribeScroll, useActiveSection } from "@/lib/scroll-store";
 import { navLinks, sectionMeta } from "@/lib/site";
@@ -86,7 +87,7 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <CommandButton />
+          <WindowTitle />
           <ThemeToggle />
           <button
             type="button"

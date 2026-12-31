@@ -4,6 +4,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
+        <p className="foot-name" aria-hidden="true">{site.name}</p>
         <p className="foot-term" aria-hidden="true">
           <b>$</b> exit
           <span className="caret" />

@@ -49,10 +49,10 @@ The page works like an editor. [components/workbench.tsx](components/workbench.t
 
 | Tool | Open it with | Source |
 | --- | --- | --- |
-| Command palette | Ctrl+K or ⌘K, or the Commands button | `components/command-palette.tsx`, `lib/commands.ts` |
 | Terminal | Ctrl+`, the status bar, or the phone menu | `components/terminal.tsx`, `lib/shell.ts` |
-| Inspect mode | The status bar. Click any part of the page to open its source at the deployed commit | `components/inspector.tsx`, `inspectable` in `lib/commands.ts` |
-| Minimap | Shown from 1536px on fine-pointer devices | `components/minimap.tsx` |
+| Inspect mode | The status bar. Click any part of the page to open its source at the deployed commit | `components/inspector.tsx`, `inspectable` in `lib/actions.ts` |
+
+From 1700px, a [file explorer](components/explorer.tsx) replaces the links in the top bar and the hero editor gains a [live preview](components/hero-preview.tsx) of the open file. Those layouts are in `app/wide.css`.
 
 The status bar shows the branch and commit that produced the build. Vercel supplies both; local builds read them from Git in `next.config.ts`.
 
@@ -99,7 +99,7 @@ node scripts/measure-bundle.mjs
 | Site URLs, resume reference and shared identity | `lib/site.ts` |
 | Case studies | `lib/case-studies.ts` |
 | Page section composition | `app/page.tsx` |
-| Layout, spacing, colors and themes | `app/globals.css` (shared), `app/sections.css` (hero, projects, contact), `app/reels.css` (reels), `app/workbench.css` (editor tools, status bar), `app/work/case-study.css`, `design/tokens.json` |
+| Layout, spacing, colors and themes | `app/globals.css` (shared), `app/sections.css` (hero, projects, contact), `app/reels.css` (reels), `app/workbench.css` (editor tools, status bar), `app/wide.css` (large monitors), `app/work/case-study.css`, `design/tokens.json` |
 | Resume PDF | `public/Manikanta_Sriram_Resume.pdf` |
 | Deployment headers and cache behavior | `vercel.json` |
 

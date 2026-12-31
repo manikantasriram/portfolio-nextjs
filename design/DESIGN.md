@@ -97,9 +97,13 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
 ## Editor tools and case studies
 
-The editor idea is functional, not only visual: the command palette, terminal, inspect mode, minimap and status bar all do real work. Rules for them:
+The editor idea is functional, not only visual: the terminal, inspect mode and status bar all do real work. Rules for them:
 
 - Every value shown is real (branch, commit, file paths, scroll position). No invented metrics.
 - Each tool opens from the keyboard and from a visible control, closes with Escape and returns focus.
 - Tools load on first use, so they add nothing to the first paint.
 - Case studies share the home page's tokens. Numbers in them come from the project's own README, or say how they were measured.
+
+## Large monitors (1700px and up)
+
+The extra width holds more of the editor, not wider margins: the explorer on the left, a preview under the hero code, commits in two columns, the two web apps side by side. Smaller screens keep their own layouts. Do not bring back the minimap or the command palette.

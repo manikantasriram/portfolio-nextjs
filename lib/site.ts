@@ -56,6 +56,9 @@ export const sections = [
   { id: "contact", label: "Contact", file: "contact.sh", inNav: true },
 ] as const;
 
+/** The id a company or project gets on the page, so the explorer can jump to it. */
+export const anchor = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 export type SectionId = (typeof sections)[number]["id"];
 
 export const navLinks = sections.filter((s) => s.inNav);

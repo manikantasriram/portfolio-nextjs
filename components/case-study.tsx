@@ -3,7 +3,7 @@ import { Fragment } from "react";
 import { CodeWalk } from "@/components/code-walk";
 import { SkillMark } from "@/components/skill-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { CommandButton } from "@/components/workbench";
+import { WindowTitle } from "@/components/window-title";
 import type { CaseStudy as Study } from "@/lib/case-studies";
 import { stackIcon } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 // Full page loads on purpose: the home page's first-paint script has to run again.
 const home = (hash = "") => `/${hash}`;
 
-export function CaseNav() {
+export function CaseNav({ file }: { file: string }) {
   return (
     <nav className="nav" aria-label="Primary" data-stuck="true">
       <div className="wrap flex h-16 items-center justify-between gap-3">
@@ -22,7 +22,7 @@ export function CaseNav() {
           <a className="cs-back" href={home("#projects")}>
             <ArrowLeft size={16} aria-hidden="true" /> <span>All projects</span>
           </a>
-          <CommandButton />
+          <WindowTitle file={file} />
           <ThemeToggle />
         </div>
       </div>

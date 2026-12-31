@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 /** The editor-like tools that sit on top of the page. Only one is open at a time. */
-export type Tool = "palette" | "terminal" | "inspect" | null;
+export type Tool = "terminal" | "inspect" | null;
 
 let tool: Tool = null;
 const listeners = new Set<() => void>();
@@ -25,8 +25,3 @@ function subscribe(listener: () => void) {
 }
 
 export const useTool = () => useSyncExternalStore(subscribe, getTool, () => null);
-
-const never = () => () => {};
-/** "⌘" on Apple devices, "Ctrl" elsewhere. */
-export const useModKey = () =>
-  useSyncExternalStore(never, () => (/Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘" : "Ctrl"), () => "Ctrl");

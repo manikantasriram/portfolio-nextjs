@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { inspect, openTab } from "@/lib/commands";
+import { inspect, openTab } from "@/lib/actions";
 import { setTool } from "@/lib/workbench";
 
 type Found = NonNullable<ReturnType<typeof inspect>>;

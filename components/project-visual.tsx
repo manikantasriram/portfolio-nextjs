@@ -7,7 +7,7 @@ import type { Project } from "@/lib/content";
  */
 export function ProjectVisual({ kind }: { kind: Project["visual"] }) {
   return (
-    <figure className="pviz" data-kind={kind} data-loop="">
+    <figure className="pviz" data-tilt="" data-kind={kind} data-loop="">
       {kind === "board" ? <Board /> : <Race />}
       <figcaption>
         {kind === "board"

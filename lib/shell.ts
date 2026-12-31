@@ -2,7 +2,7 @@
 
 import { caseStudies } from "@/lib/case-studies";
 import { build, shortCommit } from "@/lib/build";
-import { copyEmail, downloadResume, goTo, openTab, visit } from "@/lib/commands";
+import { copyEmail, downloadResume, goTo, openTab, visit } from "@/lib/actions";
 import { about, contact, education, experience, featuredProject, projects, skillGroups, videoEditing } from "@/lib/content";
 import { sections, site } from "@/lib/site";
 import { applyTheme, getTheme, toggleTheme } from "@/lib/theme";
