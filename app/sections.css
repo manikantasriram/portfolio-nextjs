@@ -1,4 +1,4 @@
-/* Hero files and proof, project visuals, skills, answers and contact */
+/* Hero files, project visuals and contact */
 @layer components {
   /* hero: three open files */
   .tabs {
@@ -21,45 +21,6 @@
   .code[hidden] { display: none; }
   .code + .code .l { --wait: 0s; }
 
-  .proof {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px clamp(16px, 2.4vw, 32px);
-    margin-top: clamp(32px, 4vw, 48px);
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-  }
-  .proof > div {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: 4px;
-  }
-  .proof dd {
-    font: 700 clamp(1.5rem, 1.6vw + 0.75rem, 2.25rem) / 1.1 var(--f-head);
-    letter-spacing: var(--tracking-display);
-  }
-  .proof dt {
-    max-width: 20em;
-    font-size: var(--fs-sm);
-    line-height: 1.4;
-    color: var(--mute);
-  }
-  @media (min-width: 1200px) {
-    .hero > .wrap {
-      grid-template-areas:
-        "top  card"
-        "lead card"
-        "proof proof";
-    }
-    .proof { grid-area: proof; }
-    /* résumé, projects, contact and both profiles on one line */
-    .hero .cta { gap: 8px; }
-    .hero .cta .btn:not(.icon) { padding-inline: 14px; font-size: 1rem; }
-  }
-  @media (max-width: 720px) {
-    .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
   @media (max-width: 560px) {
     .editor .bar > i { display: none; }
     .editor .bar { padding-left: 4px; }
@@ -297,73 +258,6 @@
   @keyframes vz-out-a { 0%, 42% { opacity: 0; } 46%, 100% { opacity: 1; } }
   @keyframes vz-out-b { 0%, 64% { opacity: 0; } 68%, 100% { opacity: 1; } }
   @keyframes vz-lock { 0%, 20% { opacity: 0.25; } 24%, 100% { opacity: 1; } }
-
-  /* skills: every name visible */
-  .bento {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .bt:nth-of-type(4n + 1), .bt:nth-of-type(4n) { grid-column: span 7; }
-  .bt:nth-of-type(4n + 2), .bt:nth-of-type(4n + 3) { grid-column: span 5; }
-  .bt[data-tile="frontend"] {
-    background:
-      radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--re) 9%, transparent), transparent 55%),
-      var(--surface);
-  }
-  .kit {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px 24px;
-    margin-top: auto;
-    padding-top: 28px;
-  }
-  .kit li {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font: 500 var(--fs-sm) / 1.2 var(--f-body);
-  }
-  .kit .orb-ic { width: 44px; height: 44px; }
-  .kit .orb-ic > :is(img, .bd) { width: 22px; height: 22px; }
-  .bt { transition: border-color 0.3s; }
-  @media (hover: hover) and (pointer: fine) {
-    .kit li:hover .orb-ic { transform: translateY(-3px); }
-  }
-  @media (max-width: 899px) {
-    .bento > .bt { grid-column: 1 / -1; }
-  }
-  @media (max-width: 560px) {
-    .kit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  }
-
-  /* quick answers */
-  .answers { border-top: 1px solid var(--line); }
-  .answer { border-bottom: 1px solid var(--line); }
-  .answer summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    min-height: 64px;
-    padding: 16px 0;
-    cursor: pointer;
-    list-style: none;
-  }
-  .answer summary::-webkit-details-marker { display: none; }
-  .answer h3 {
-    font-size: clamp(1.125rem, 1vw + 0.85rem, 1.5rem);
-    letter-spacing: var(--tracking-heading);
-  }
-  .answer p {
-    max-width: 44em;
-    padding-bottom: 24px;
-    color: var(--mute);
-  }
-  .answer[open] .arch-chev { rotate: 180deg; }
-  @media (hover: hover) and (pointer: fine) {
-    .answer summary:hover { color: var(--acc); }
-  }
 
   /* contact: the pitch beside the form */
   .facts {

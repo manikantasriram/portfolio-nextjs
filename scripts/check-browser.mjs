@@ -37,27 +37,39 @@ async function checkMarquee(page) {
   }
 }
 
-// The reel studio is the one place that can load a third party, so prove it waits to be asked.
-async function checkStudio(page, touch = false) {
-  const studio = page.locator(".studio");
-  const press = locator => touch ? locator.tap() : locator.click();
-  await studio.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
-  const frames = studio.locator("iframe");
-  assert.equal(await frames.count(), 0, "Instagram loaded before anyone asked");
-  await press(studio.locator(".clip-pick").nth(1));
-  await studio.locator('.clip[data-active="true"] h4', { hasText: "Fintech" }).waitFor();
-  assert.equal(await studio.locator('.clip-pick[aria-pressed="true"]').count(), 1);
-  const scrub = studio.getByRole("slider", { name: "Scrub the edit preview" });
-  await scrub.press("End");
-  await studio.locator('.clip[data-active="true"] h4', { hasText: "Podcast" }).waitFor();
-  assert.match(await scrub.getAttribute("aria-valuetext"), /^Clip 3 of 3/);
-  await studio.getByRole("button", { name: "Play preview" }).waitFor();
-  await press(studio.getByRole("button", { name: /Watch the reel/ }));
-  await studio.locator(".monitor-close:focus").waitFor();
-  assert.match(await frames.getAttribute("src"), /^https:\/\/www\.instagram\.com\/(reel|p)\/[\w-]+\/embed\//);
-  await press(studio.getByRole("button", { name: "Close the reel" }));
-  await studio.locator(".monitor-play:focus").waitFor();
-  assert.equal(await frames.count(), 0);
+// Instagram is stubbed: what matters here is that starting one reel unloads the one before it.
+async function stubInstagram(page) {
+  const loads = [];
+  await page.route("https://www.instagram.com/**", route => {
+    loads.push(new URL(route.request().url()).pathname);
+    return route.fulfill({ contentType: "text/html", body: "<!doctype html><title>Reel</title><button style='width:100%;height:90vh'>Play</button>" });
+  });
+  return loads;
+}
+
+async function checkReels(page, loads, touch = false) {
+  const reels = page.locator(".reel");
+  assert.equal(await reels.count(), 3);
+  const play = async i => {
+    await reels.nth(i).locator("iframe").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const button = reels.nth(i).frameLocator("iframe").getByRole("button", { name: "Play" });
+    await button.waitFor();
+    if (touch) await button.tap(); else await button.click();
+    await page.locator(`.reel:nth-child(${i + 1})[data-active="true"]`).waitFor();
+    assert.equal(await page.locator('.reel[data-active="true"]').count(), 1);
+  };
+  const paths = await page.locator(".reel iframe").evaluateAll(all => all.map(el => new URL(el.src).pathname));
+  const count = i => loads.filter(path => path === paths[i]).length;
+  await play(0);
+  const first = count(0);
+  await play(1);
+  await page.waitForTimeout(500);
+  assert.equal(count(0), first + 1, "the first reel must stop when the second starts");
+  const second = count(1);
+  await play(2);
+  await page.waitForTimeout(500);
+  assert.equal(count(1), second + 1, "the second reel must stop when the third starts");
+  assert.equal(count(0), first + 1, "a reel that is not playing must be left alone");
 }
 
 async function checkTouch(browser) {
@@ -67,6 +79,7 @@ async function checkTouch(browser) {
   page.setDefaultTimeout(15000);
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
+  const reelLoads = await stubInstagram(page);
   await page.goto("/");
   await page.waitForFunction(() => window.__motionReady);
   // Keep the scroll-linked scenes separate from desktop-only entrances.
@@ -109,7 +122,9 @@ async function checkTouch(browser) {
   });
   await page.locator(".pf-btn").last().tap();
   assert.ok(await page.locator("[data-cat]:visible").count());
-  await checkStudio(page, true);
+  await page.locator("#skills .orb").first().tap();
+  await page.locator("#skills [data-on]").waitFor();
+  await checkReels(page, reelLoads, true);
   await page.setViewportSize({ width: 812, height: 375 });
   await page.tap(".burger");
   await page.tap('#menu a[href="#contact"]');
@@ -159,7 +174,7 @@ async function check(engine) {
     const policy = await staticPage.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
     assert.match(policy, /script-src 'self' (?:https:\/\/\*\.posthog\.com )?'sha256-/);
     assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
-    for (const selector of [".graph", ".pf-list", ".bento", ".studio", ".answers", ".cform"]) {
+    for (const selector of [".graph", ".pf-list", ".bento", ".studio iframe", ".cform"]) {
       assert.ok(await staticPage.locator(selector).first().isVisible(), selector + " requires JS");
     }
     assert.ok(await staticPage.locator(".cform button[type=submit]").isDisabled());
@@ -176,6 +191,7 @@ async function check(engine) {
       if (response.url().startsWith(baseURL) && !response.ok()) errors.push(response.url());
     });
     // Never deliver test mail. Exercise provider failure, retry and rate limiting.
+    const reelLoads = await stubInstagram(page);
     let attempts = 0;
     await page.route("https://api.web3forms.com/**", route => {
       const request = route.request();
@@ -220,7 +236,7 @@ async function check(engine) {
         if (parseFloat(getComputedStyle(badge).fontSize) < 12) failures.push("availability size");
         const code = document.querySelector(".code");
         if (code.scrollWidth > code.clientWidth + 1) failures.push("code overflow");
-        const content = [...document.querySelectorAll(".name b, .lead, .editor, .hero-availability, .cta .btn, .proof")]
+        const content = [...document.querySelectorAll(".name b, .lead, .editor, .hero-availability, .cta .btn")]
           .map(el => el.getBoundingClientRect());
         for (const sticker of document.querySelectorAll(".stk")) {
           if (!sticker.offsetWidth) continue;
@@ -284,12 +300,12 @@ async function check(engine) {
     assert.equal(attempts, 2);
 
     const company = page.locator("#experience .company-link").first();
-    const skills = await page.locator("#skills .kit li").allTextContents();
+    const skills = await page.locator("#skills .orb-name").allTextContents();
     for (const tool of ["Rust", "Tauri", "Win32 API"]) assert.ok(!skills.includes(tool));
     const about = await page.locator("#about").textContent();
     assert.doesNotMatch(about, /Sri Vasavi|immediate|NexusFlow/i);
-    assert.match(about, /React and TypeScript/);
-    assert.match(about, /full-stack/);
+    assert.match(about, /React, TypeScript/);
+    assert.match(about, /Python Full Stack/);
     assert.match(about, /FastAPI/);
     const school = page.locator("#education .company-link");
     assert.equal(await school.getAttribute("class"), await company.getAttribute("class"));
@@ -301,13 +317,9 @@ async function check(engine) {
     await page.keyboard.press("ArrowRight");
     await page.locator('[role="tab"][aria-selected="true"]:focus', { hasText: "tests.log" }).waitFor();
     assert.match(await page.locator('[role="tabpanel"]:visible').innerText(), /89/);
-    // Reduced motion: the preview only moves when someone presses play.
-    await page.locator(".studio").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
-    await page.waitForTimeout(400);
-    assert.ok(await page.getByRole("button", { name: "Play preview" }).isVisible());
-    await checkStudio(page);
+    await checkReels(page, reelLoads);
     if (engine === chromium) {
-      // Check the reel studio at every size before enabling reduced motion mid-session.
+      // Check the reels at every size before enabling reduced motion mid-session.
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto("/");
@@ -326,7 +338,7 @@ async function check(engine) {
       for (const width of [1920, 901, 768, 320, 375, 390, 430, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         const bounds = await page.evaluate(() => {
-          const cards = [...document.querySelectorAll(".monitor, .bin, .tl")].map(el => el.getBoundingClientRect());
+          const cards = [...document.querySelectorAll(".reel")].map(el => el.getBoundingClientRect());
           const banner = document.querySelector(".credits").getBoundingClientRect();
           return {
             fits: [...cards, banner].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
@@ -337,8 +349,6 @@ async function check(engine) {
         });
         assert.deepEqual(bounds, { fits: true, below: true, noOverlap: true }, "Video section at " + width);
       }
-      await page.locator(".monitor").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
-      await page.getByRole("button", { name: "Pause preview" }).waitFor();
       await checkMarquee(page);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.waitForFunction(() => !document.querySelector(".mq-track").getAnimations().length);

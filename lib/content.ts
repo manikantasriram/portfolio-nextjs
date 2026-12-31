@@ -4,17 +4,11 @@ export const hero = {
   /** The middle phrase is underlined. */
   tagline: ["React & TypeScript frontends.", "Python & FastAPI backends.", "From UI to API."],
   /** Numbers from the resume. */
-  proof: [
-    { value: "3+ years", label: "production UI in hospitality SaaS" },
-    { value: "~120", label: "hotel clients and properties served" },
-    { value: "126", label: "automated tests across two live apps" },
-    { value: "3", label: "products shipped, web and desktop" },
-  ],
 } as const;
 
 export const about = {
   background:
-    "I'm a full-stack software engineer in Hyderabad who takes features from interface to database. At Cendyn I spent 3+ years shipping responsive, accessible UI for about 120 hotel clients and properties. My own products pair React and TypeScript with Python, FastAPI and PostgreSQL: two live web apps with 126 automated tests, plus an open-source Windows app in Rust.",
+    "I'm a Frontend Developer and Python Full Stack Developer based in Hyderabad, India, building web applications with React, TypeScript, Next.js, Python, FastAPI, and PostgreSQL. With 3+ years of production UI experience, I focus on web accessibility, Core Web Vitals performance, and maintainable full-stack architecture.",
 } as const;
 
 export const contact = {
@@ -99,12 +93,27 @@ export const experience: Role[] = [
       {
         hash: "6f2b8d3",
         type: "feat",
-        text: "Designed wireframes and interactive prototypes in Figma and Adobe XD for a risk-management fintech app.",
+        text: "Created wireframes for a fintech risk-management web app in Figma and Adobe XD, setting out the layout and content of each screen.",
+      },
+      {
+        hash: "b40e7c9",
+        type: "feat",
+        text: "Linked the wireframes into clickable prototypes, so the flow between screens could be reviewed before development.",
+      },
+      {
+        hash: "8c15a7e",
+        type: "feat",
+        text: "Designed the company's website and web app screens, from first layout to finished UI.",
       },
       {
         hash: "d93a1f5",
         type: "feat",
-        text: "Worked with UI engineers to keep design standards consistent from first layout to handoff.",
+        text: "Refined existing layouts with the UI team, applying the same design standards across web and app screens.",
+      },
+      {
+        hash: "3e90b6c",
+        type: "feat",
+        text: "Handed over developer-ready designs and worked with UI engineers to keep the build consistent with them.",
       },
     ],
   },
@@ -246,27 +255,27 @@ export const featuredProject = {
 export const approach = [
   {
     title: "Accessible by default",
-    text: "Semantic HTML, visible focus and full keyboard support. My Kanban board works without a mouse.",
+    text: "Semantic HTML, accessible interaction patterns, keyboard navigation and visible focus states.",
   },
   {
-    title: "Solid in every client",
-    text: "Cross-browser and email-client rendering, down to recurring Outlook (MSO) defects.",
+    title: "Reliable across browsers",
+    text: "Cross-browser layouts and email-client compatibility, including Outlook and mobile rendering.",
   },
   {
-    title: "Built to be reused",
-    text: "Typed components, design tokens and shared templates, so the next screen is cheaper than the last.",
+    title: "Reusable components",
+    text: "Reusable components, consistent design tokens and maintainable frontend architecture.",
   },
   {
     title: "Typed and tested",
-    text: "Strict TypeScript, validated API contracts and 126 automated tests across two live apps.",
+    text: "TypeScript-driven development, component testing and CI checks to reduce regressions.",
   },
   {
-    title: "Correct under load",
-    text: "PostgreSQL row locks and rotating tokens. Ten requests for one hotel room create exactly one booking.",
+    title: "Owned end to end",
+    text: "Requirements analysis, implementation, QA validation and release handoff.",
   },
   {
-    title: "Easy to work with",
-    text: "Trained 6 colleagues, wrote the SOPs and reviewed code in a 6-member Agile team.",
+    title: "Clear communication",
+    text: "Documented implementation decisions and clear collaboration with design, QA and stakeholders.",
   },
 ];
 
@@ -294,36 +303,25 @@ const badge = (text: string, color: string, bg: string, small = false): SkillIco
 
 export const skillGroups: { title: string; key: string; blurb: string; skills: Skill[] }[] = [
   {
-    title: "Frontend",
-    key: "frontend",
-    blurb: "Typed, accessible React interfaces, and hand-written HTML and SASS when that is the right tool.",
+    title: "Core production stack",
+    key: "core_stack",
+    blurb: "What I ship to production: typed React frontends on Python APIs.",
     skills: [
       { name: "React", icon: icon("react") },
       { name: "TypeScript", icon: icon("typescript") },
       { name: "Next.js", icon: icon("nextjs", true) },
-      { name: "JavaScript", icon: icon("javascript") },
       { name: "TanStack Query", icon: icon("tanstack") },
       { name: "Tailwind CSS", icon: icon("tailwindcss") },
-      { name: "HTML5", icon: icon("html5") },
-      { name: "SASS", icon: icon("sass") },
-    ],
-  },
-  {
-    title: "Backend and data",
-    key: "backend_data",
-    blurb: "REST APIs with typed contracts, safe sessions and real transactions.",
-    skills: [
       { name: "Python", icon: icon("python") },
       { name: "FastAPI", icon: icon("fastapi") },
-      { name: "Pydantic", icon: icon("pydantic") },
       { name: "PostgreSQL", icon: icon("postgresql") },
       { name: "Redis", icon: icon("redis") },
     ],
   },
   {
-    title: "Testing and DevOps",
-    key: "testing_devops",
-    blurb: "Containers, CI pipelines and the tests that gate a release.",
+    title: "Systems, testing and DevOps",
+    key: "systems_testing_devops",
+    blurb: "Docker containers, CI pipelines, and the tests that gate every release.",
     skills: [
       { name: "Docker", icon: icon("docker") },
       { name: "GitHub Actions", icon: icon("github", true) },
@@ -333,16 +331,15 @@ export const skillGroups: { title: string; key: string; blurb: string; skills: S
     ],
   },
   {
-    title: "Design, motion and AI",
-    key: "design_motion_ai",
-    blurb: "Figma for layout, Adobe for motion, and AI pair-programming. Strider was built with Claude Code.",
+    title: "Design and AI workflow",
+    key: "design_ai_workflow",
+    blurb: "Figma and motion for the craft, AI pair-programming for the pace. Strider was built with Claude Code.",
     skills: [
       { name: "Figma", icon: icon("figma") },
-      { name: "GSAP", icon: icon("gsap") },
-      { name: "Premiere Pro", icon: badge("Pr", "#EA9BFF", "#2A0034") },
-      { name: "After Effects", icon: badge("Ae", "#CF96FD", "#1F0040") },
+      { name: "Motion / GSAP", icon: icon("motion", true) },
       { name: "Photoshop", icon: badge("Ps", "#31A8FF", "#001E36") },
       { name: "Claude Code", icon: icon("claude") },
+      { name: "Grok Build", icon: icon("grok", true) },
     ],
   },
 ];
@@ -356,6 +353,7 @@ const stackOnlyIcons: Record<string, SkillIcon> = {
   Motion: icon("motion", true),
   Vercel: icon("vercel", true),
   "Three.js": icon("threejs", true),
+  GSAP: icon("gsap"),
   Vite: icon("vite"),
 };
 
@@ -421,34 +419,23 @@ export const faqs: FaqItem[] = [
   },
 ];
 
-export type ReelScene = "wipe" | "motion" | "grade";
-/** [start, end, label], as fractions of the clip. */
-type Segment = readonly [number, number, string];
-
 export interface VideoService {
-  /** Its track in the timeline. */
-  track: "V3" | "V2" | "V1" | "A1";
-  short: string;
   title: string;
   tool: string;
   description: string;
 }
 
-interface Reel {
+export interface Reel {
   title: string;
   format: string;
   highlight: string;
   url: string;
   embedUrl: string;
-  /** The drawing that shows this edit's technique, and the moment its thumbnail is frozen at. */
-  scene: ReelScene;
-  still: number;
-  edit: Record<"V3" | "V2" | "V1", Segment[]>;
 }
 
 export const videoEditing = {
   intro:
-    "I also edit short-form video for creators, tech channels and brands, from raw footage to the published cut. Each of these three edits leans on a different technique. Scrub the timeline to see it, then watch the real reel.",
+    "I also edit short-form video for creators, tech channels and brands, from raw footage to the published cut. Press play on any of these three edits to watch it right here.",
   availability: "Open for reels, creator edits and monthly retainers",
   instagram: { handle: "manikantasriram.mov", url: "https://www.instagram.com/manikantasriram.mov" },
   clientHighlight: {
@@ -461,29 +448,21 @@ export const videoEditing = {
   },
   services: [
     {
-      track: "V3",
-      short: "Covers",
       title: "Covers and thumbnails",
       tool: "Photoshop",
       description: "High-contrast cover frames that stay readable at feed size on a phone.",
     },
     {
-      track: "V2",
-      short: "Motion",
       title: "Motion graphics and titles",
       tool: "After Effects",
       description: "Kinetic type, animated callouts, lower thirds and custom transitions.",
     },
     {
-      track: "V1",
-      short: "Cuts",
       title: "Short-form cuts",
       tool: "Premiere Pro",
       description: "Tight hooks, beat-synced cuts and pacing made for Reels and Shorts.",
     },
     {
-      track: "A1",
-      short: "Audio",
       title: "Sound, colour and delivery",
       tool: "Raw to publish",
       description: "Audio cleanup, colour balance and captions, exported in 9:16 or 16:9.",
@@ -496,13 +475,6 @@ export const videoEditing = {
       highlight: "A raw talking-head clip, reframed with punch-ins, clean captions and background motion.",
       url: "https://www.instagram.com/p/C1z4ljMrS32/",
       embedUrl: "https://www.instagram.com/p/C1z4ljMrS32/embed/",
-      scene: "wipe",
-      still: 0.24,
-      edit: {
-        V3: [[0, 0.08, ""]],
-        V2: [[0.42, 0.58, "caption"], [0.58, 0.76, "caption"], [0.76, 1, "caption"]],
-        V1: [[0, 0.38, "raw"], [0.38, 0.58, "reframe"], [0.58, 1, "punch-in"]],
-      },
     },
     {
       title: "Fintech Explainer Motion Reel",
@@ -510,13 +482,6 @@ export const videoEditing = {
       highlight: "A script turned from whiteboard into motion graphics, with animated callouts that hold attention.",
       url: "https://www.instagram.com/p/DMkmEzsJOuU/",
       embedUrl: "https://www.instagram.com/p/DMkmEzsJOuU/embed/",
-      scene: "motion",
-      still: 0.62,
-      edit: {
-        V3: [[0, 0.08, ""]],
-        V2: [[0.02, 0.3, "title"], [0.3, 0.66, "chart"], [0.66, 1, "callout"]],
-        V1: [[0, 0.3, "hook"], [0.3, 0.68, "show"], [0.68, 1, "payoff"]],
-      },
     },
     {
       title: "Color Grading & Podcast Cut",
@@ -524,13 +489,6 @@ export const videoEditing = {
       highlight: "A warm cinematic grade, audio cleanup and a multi-track podcast assembly.",
       url: "https://www.instagram.com/p/CxTmg9ChKcE/",
       embedUrl: "https://www.instagram.com/p/CxTmg9ChKcE/embed/",
-      scene: "grade",
-      still: 0.7,
-      edit: {
-        V3: [[0, 0.08, ""]],
-        V2: [[0.08, 0.62, "grade"]],
-        V1: [[0, 0.44, "cam A"], [0.44, 0.7, "cam B"], [0.7, 1, "cam A"]],
-      },
     },
   ] satisfies Reel[],
 };

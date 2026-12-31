@@ -49,7 +49,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "autoplay=(), clipboard-read=(), camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), display-capture=(), accelerometer=(), gyroscope=(), magnetometer=(), browsing-topics=()"
+          "value": "autoplay=(self \"https://www.instagram.com\"), clipboard-read=(), camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), display-capture=(), accelerometer=(), gyroscope=(), magnetometer=(), browsing-topics=()"
         },
         {
           "key": "X-DNS-Prefetch-Control",

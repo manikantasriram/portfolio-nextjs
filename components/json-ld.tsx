@@ -1,4 +1,4 @@
-import { education, faqs, featuredProject, projects, skillGroups, videoEditing } from "@/lib/content";
+import { education, featuredProject, projects, skillGroups, videoEditing } from "@/lib/content";
 import { personId, site } from "@/lib/site";
 
 const portraitId = `${site.url}/#portrait`;
@@ -128,19 +128,6 @@ export function JsonLd() {
         alternateName: "Manikanta Sriram Portfolio",
         inLanguage: "en",
         publisher: { "@id": personId },
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${site.url}/#faq`,
-        url: `${site.url}/#faq`,
-        inLanguage: "en",
-        isPartOf: { "@id": websiteId },
-        about: { "@id": personId },
-        mainEntity: faqs.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: { "@type": "Answer", text: item.answer },
-        })),
       },
       {
         "@type": "Service",

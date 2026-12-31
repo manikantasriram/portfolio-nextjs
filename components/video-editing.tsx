@@ -13,11 +13,10 @@ export function VideoEditing() {
       <h3 className="sr-only">Featured edits on Instagram</h3>
       <ReelStudio />
 
-      {/* the four tracks of the timeline above are the four services */}
       <ul className="tracks" data-stagger="" aria-label="Video editing services">
         {videoEditing.services.map((service) => (
-          <li key={service.track} data-track={service.track} data-item="">
-            <p className="track-tool"><b aria-hidden="true">{service.track}</b>{service.tool}</p>
+          <li key={service.title} data-item="">
+            <p className="track-tool">{service.tool}</p>
             <h3>{service.title}</h3>
             <p>{service.description}</p>
           </li>

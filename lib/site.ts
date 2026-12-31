@@ -53,7 +53,6 @@ export const sections = [
   { id: "skills", label: "Skills", file: "skills.json", inNav: true },
   { id: "education", label: "Education", file: "education.md", inNav: true },
   { id: "video", label: "Reels", file: "reels.mov", inNav: true },
-  { id: "faq", label: "Quick answers", file: "README.md", inNav: false },
   { id: "contact", label: "Contact", file: "contact.sh", inNav: true },
 ] as const;
 

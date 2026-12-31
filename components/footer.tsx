@@ -10,7 +10,7 @@ export function Footer() {
         </p>
         <div className="foot-row">
           <span>
-            © {new Date().getFullYear()} {site.name}
+            © {Math.max(2027, new Date().getFullYear())} {site.name}
           </span>
           <div className="foot-links">
             <a href={site.github} target="_blank" rel="noopener noreferrer me">

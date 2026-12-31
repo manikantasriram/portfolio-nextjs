@@ -1,5 +1,4 @@
-import { ArrowDown, ArrowDownRight, Download } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
+import { ArrowDown, Download } from "lucide-react";
 import { HeroBackdrop } from "@/components/hero-backdrop";
 import { HeroEditor } from "@/components/hero-editor";
 import { HeroDecor } from "@/components/hero-decor";
@@ -53,45 +52,11 @@ export function Hero() {
               <a className="btn" href="#projects" data-magnetic="">
                 View projects <ArrowDown className="i-down" strokeWidth={2} aria-hidden="true" />
               </a>
-              <a className="btn" href="#contact" data-magnetic="">
-                Get in touch <ArrowDownRight className="i-out" strokeWidth={2} aria-hidden="true" />
-              </a>
-              <a
-                className="btn icon"
-                href={site.github}
-                target="_blank"
-                rel="noopener noreferrer me"
-                data-magnetic=""
-                data-tip="GitHub"
-              >
-                <GitHubIcon />
-                <span className="sr-only">Manikanta Sriram on GitHub (opens in a new tab)</span>
-              </a>
-              <a
-                className="btn icon"
-                href={site.linkedin}
-                target="_blank"
-                rel="noopener noreferrer me"
-                data-magnetic=""
-                data-tip="LinkedIn"
-              >
-                <LinkedInIcon />
-                <span className="sr-only">Manikanta Sriram on LinkedIn (opens in a new tab)</span>
-              </a>
             </div>
           </div>
 
           <HeroEditor />
         </div>
-
-        <dl className="proof">
-          {hero.proof.map((p) => (
-            <div key={p.label}>
-              <dt>{p.label}</dt>
-              <dd>{p.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </header>
   );

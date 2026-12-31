@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { About } from "@/components/about";
-import { Answers } from "@/components/answers";
 import { Contact } from "@/components/contact";
 import { Education } from "@/components/education";
 import { ExperienceGraph } from "@/components/experience";
@@ -80,7 +79,7 @@ export default function Home() {
           <ProjectList />
         </Section>
 
-        <Section id="skills" comment="// what I build with, grouped by where it runs">
+        <Section id="skills" comment="// React · TypeScript · responsive UI · Python · FastAPI · PostgreSQL">
           <SkillsGrid />
         </Section>
 
@@ -93,10 +92,6 @@ export default function Home() {
         </Section>
 
         <Marquee />
-
-        <Section id="faq" comment="// the short version, for people and answer engines">
-          <Answers />
-        </Section>
 
         <Section id="contact" comment={`// ${contact.availability}`}>
           <Contact />

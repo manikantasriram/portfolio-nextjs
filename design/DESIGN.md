@@ -2,7 +2,7 @@
 
 The visual rules for [manikantasriram.vercel.app](https://manikantasriram.vercel.app). The values here match `app/globals.css`, which is the source of truth, and `design/tokens.json` holds the same values as data. `npm run tokens:check` (also run in CI) fails if the colours in the two drift apart.
 
-The site is styled like a code editor: each section is a file (`about.md`, `experience.log`, `projects.tsx`, `skills.json`, `reels.mov`, `README.md`, `contact.sh`), work history is a `git log --graph`, and a status bar tracks which file you're reading.
+The site is styled like a code editor: each section is a file (`about.md`, `experience.log`, `projects.tsx`, `skills.json`, `reels.mov`, `contact.sh`), work history is a `git log --graph`, and a status bar tracks which file you're reading.
 
 ## Colour
 
@@ -54,7 +54,7 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
 ## Spacing and shape
 
-- The reel studio is one card: a 9:16 monitor beside the clip bin, with the timeline across the bottom. Below 900px the monitor stacks above the bin. Track colours come from the syntax tokens and repeat in the service list under the card.
+- The reels share one card, split into three columns from 860px and stacked below that. The reel that was started last gets an `--acc` ring.
 - The marquee is 36px high with a 44px pause target.
 - Sections have 44 to 80px of padding top and bottom.
 - Gaps step through 8, 12, 16, 24, 32, 48 and 72px.
@@ -70,7 +70,7 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 - **Commit graph** uses one accent line for all roles and tags each entry by type.
 - **Status badges** use `--ok` for live and released projects.
 - **Tech stack chips:** logo and name in a bordered pill.
-- **Skill logos:** 48px circles with the name always visible beside them. Project cards overlap theirs; hover or keyboard focus lifts one 4px, adds an `--acc` ring and shows its name.
+- **Skill logos:** overlapping 48px circles; hover or keyboard focus lifts one 4px, scales it 1.12 times, adds an `--acc` ring and shows its name.
 - **Project visuals:** small animated drawings of what each app does. They run only while on screen.
 
 ## Interaction design

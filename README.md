@@ -39,7 +39,7 @@ The home page is composed in `app/page.tsx` from section-level components. Portf
 
 Project filters and theme switching use client-side React state. Native anchors handle section jumps. At 860px and below, the [navigation sheet](components/nav.tsx) uses a native modal dialog with numbered links and a back-to-top shortcut. On touch screens up to 600px wide, [Motion](components/motion.tsx) keeps CSS section fades and loads [GSAP and ScrollTrigger](lib/scroll-scenes.ts) on first scroll for the About text, Experience timeline and marquee speed. The marquee loops in CSS independently. Larger screens and fine pointers also get [desktop effects](lib/motion-scenes.ts) after interaction. Reduced motion skips both modules.
 
-The [reel studio](components/reel-studio.tsx) presents the video work as an edit: a 9:16 monitor, a clip bin and a four-track timeline whose tracks are the four services. The [scenes](components/reel-scenes.tsx) are inline SVG drawings of each technique, driven by one CSS variable (`--t`), so the section ships no video files. A native range input is the playhead. The preview plays while it is on screen, has a pause button and never starts by itself with reduced motion. The Instagram player loads only after a visitor presses **Watch the reel**, so the page contacts no third party for it before that.
+The [reels section](components/reel-studio.tsx) plays three edits in Instagram's own embedded player. Instagram offers no pause control to the host page, so the component watches which player has focus. When a visitor starts another reel, the previous player reloads, which stops it. The players use `loading="lazy"`, so Instagram is contacted only as a visitor scrolls near them.
 
 The hero editor has three files, switched with a keyboard-accessible tab list. It starts in code view. On fine-pointer devices, GSAP tracks the hovered code row unless reduced motion is enabled. Opening the cube control loads either `lib/orbit-three.tsx` (WebGL2 with on-demand rendering) or `lib/orbit-vector.ts` (SVG). Closing the view releases the renderer. See [interaction design](design/DESIGN.md#interaction-design) for motion preferences and keyboard behavior.
 
@@ -74,7 +74,7 @@ node scripts/measure-bundle.mjs
 
 - **Verification** — `npm run verify` checks types, lint and design tokens, builds the static site, then validates metadata, image variants and skill icons against the exported pages.
 - **Static preview** — Run `npm start` and open [127.0.0.1:4173](http://127.0.0.1:4173). The [preview server](scripts/preview.mjs) uses compression and production headers with HTTPS enforcement omitted for local HTTP.
-- **Browser coverage** — [Playwright](scripts/check-browser.mjs) exercises 18 viewport widths, keyboard navigation, touch controls, reduced motion and mocked form submissions. It also proves that the Instagram player waits for a click. Chromium also runs axe accessibility checks and checks the script policy on exported pages. Set `BROWSERS=chromium` to test one engine.
+- **Browser coverage** — [Playwright](scripts/check-browser.mjs) exercises 18 viewport widths, keyboard navigation, touch controls, reduced motion and mocked form submissions. It also checks that starting one reel unloads the previous one. Chromium also runs axe accessibility checks and checks the script policy on exported pages. Set `BROWSERS=chromium` to test one engine.
 - **Bundle analysis** — The bundle script prints the ten largest chunks and total gzip size, including deferred code. It writes no report files. Use the network panel to measure what a visitor actually downloads.
 
 ## Updating content
@@ -84,7 +84,7 @@ node scripts/measure-bundle.mjs
 | Profile, experience, projects, skills and video editing services | `lib/content.ts` |
 | Site URLs, resume reference and shared identity | `lib/site.ts` |
 | Page section composition | `app/page.tsx` |
-| Layout, spacing, colors and themes | `app/globals.css` (shared), `app/sections.css` (hero, projects, skills, answers, contact), `app/reels.css` (reel studio), `design/tokens.json` |
+| Layout, spacing, colors and themes | `app/globals.css` (shared), `app/sections.css` (hero, projects, contact), `app/reels.css` (reels), `design/tokens.json` |
 | Resume PDF | `public/Manikanta_Sriram_Resume.pdf` |
 | Deployment headers and cache behavior | `vercel.json` |
 
@@ -116,7 +116,7 @@ The browser tests intercept Web3Forms requests to exercise validation, retries, 
 
 The site restricts third-party scripts. To keep the injected feedback toolbar out of `develop` previews, set `VERCEL_PREVIEW_FEEDBACK_ENABLED=0` in Vercel's Preview environment for the `develop` branch and redeploy. Existing preview URLs retain their original setting. See [Vercel's branch configuration](https://vercel.com/docs/vercel-toolbar/managing-toolbar#enable-or-disable-the-toolbar-for-a-specific-branch).
 
-After deployment, confirm the deployed commit, canonical URL, résumé download, mobile marquee and the Instagram player in the reel studio. Check the browser console for blocked resources. A passing local audit does not verify the hosted response headers.
+After deployment, confirm the deployed commit, canonical URL, résumé download, mobile marquee and Instagram playback in the reels section. Check the browser console for blocked resources. A passing local audit does not verify the hosted response headers.
 
 ## License
 
