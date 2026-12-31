@@ -99,4 +99,4 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
 - The status bar shows only real values: branch, commit, open file and scroll position.
 - Case studies share the home page's tokens. Numbers in them come from the project's own README, or say how they were measured.
-- Every screen from laptop up uses one layout; monitors only get a wider container. Tried and removed: side navigation, minimap, command palette, terminal, inspect mode.
+- Every screen from laptop up uses one layout; monitors only get a wider container. Tried and removed: side navigation, minimap, command palette, terminal, inspect mode, large footer name.

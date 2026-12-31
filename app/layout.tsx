@@ -7,7 +7,6 @@ import "./globals.css";
 import "./sections.css";
 import "./reels.css";
 import "./status-bar.css";
-import "./finish.css";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],

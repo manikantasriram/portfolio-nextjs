@@ -39,6 +39,8 @@
   }
 
   /* projects */
+  /* screens lean towards the pointer (components/tilt.tsx) */
+  [data-tilt] { transition: transform 0.35s var(--ease); }
   .pbody {
     grid-column: 1 / -1;
     display: grid;

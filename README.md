@@ -90,7 +90,7 @@ node scripts/measure-bundle.mjs
 | Site URLs, resume reference and shared identity | `lib/site.ts` |
 | Case studies | `lib/case-studies.ts` |
 | Page section composition | `app/page.tsx` |
-| Layout, spacing, colors and themes | `app/globals.css` (shared), `app/sections.css` (hero, projects, contact), `app/reels.css` (reels), `app/status-bar.css`, `app/finish.css` (tilt, footer name), `app/work/case-study.css`, `design/tokens.json` |
+| Layout, spacing, colors and themes | `app/globals.css` (shared), `app/sections.css` (hero, projects, contact), `app/reels.css` (reels), `app/status-bar.css`, `app/work/case-study.css`, `design/tokens.json` |
 | Resume PDF | `public/Manikanta_Sriram_Resume.pdf` |
 | Deployment headers and cache behavior | `vercel.json` |
 
