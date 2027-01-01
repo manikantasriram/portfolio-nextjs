@@ -218,12 +218,12 @@ export const projects: Project[] = [
 /** The featured project, shown above the others: a shipped product with a website and a Windows app. */
 export const featuredProject = {
   name: "Strider",
-  tagline: "A Rust-powered scrolling window manager for Windows",
-  version: "1.0.0 · free open-source RC1 available",
+  tagline: "A keyboard-first, scrolling window manager for Windows",
+  version: "1.1.1",
   description:
-    "Strider lines up your open windows in one scrolling strip, so you move between them from the keyboard instead of dragging and resizing. A Rust engine works out the layout, Win32 moves the windows, and a Tauri 2 and React app handles settings and saved workspaces. It runs on Windows 10 and 11, and the source and installer are free.",
+    "Strider lines up your open windows on one long strip, so opening another app never shrinks the rest. You move between them from the keyboard, keep nine workspaces on each display, and press one key to fill the screen with one to four windows. A scratchpad window, focus that follows the mouse and settings backup are built in. It is free and open source, for Windows 10 and 11 on x64.",
   stats: [
-    { value: "108", label: "layout engine tests" },
+    { value: "115", label: "layout engine tests" },
     { value: "Rust", label: "window engine" },
     { value: "Tauri 2", label: "settings app" },
     { value: "MIT", label: "open source" },
@@ -231,8 +231,8 @@ export const featuredProject = {
   parts: [
     {
       title: "Windows app",
-      text: "The Rust layout engine calculates window positions per display. Win32 moves the windows, the native tray keeps shortcuts active, and a Tauri 2 + React 19 interface handles settings and workspaces.",
-      stack: ["Rust", "Win32 API", "Tauri", "React", "Vite", "Motion"],
+      text: "A Rust engine works out the layout and Win32 moves the windows, from a small program in the tray. The window you see is Tauri 2, React 19 and TypeScript, with a welcome tour that uses your own windows and labels for screen readers on every screen.",
+      stack: ["Rust", "Win32 API", "Tauri", "React", "TypeScript", "Vite"],
     },
     {
       title: "Product website",
@@ -243,9 +243,9 @@ export const featuredProject = {
   category: "systems" as ProjectCategory,
   tradeoffs: {
     challenge:
-      "Keep other apps responsive without modifying them. The Rust engine calculates geometry and focus separately from the Win32 calls that move windows, while a separate tray host keeps tiling active when Settings closes.",
+      "Keep other apps responsive without modifying them. Strider asks Windows to move windows without waiting for an answer, so one frozen app can't hold up the rest. The layout arithmetic is its own Rust crate with no Windows code, so it can be tested with plain numbers. If Strider stops responding, a watchdog restarts it and restores the layout.",
     metric:
-      "Update checks run at startup and every six hours. The updater verifies a signed manifest and the installer checksum before applying an update. The standalone installer is not publisher-signed and can still trigger a Windows warning.",
+      "On one test PC, version 1.1.0 opened its window in about 1.0 s, down from 1.8 s in 1.0.0, and used 234 MB while open, down from 313 MB. Updates need a valid signature and checksum. The installer has no publisher certificate, so Windows can show a warning, and touchpad swipes are still untested.",
   },
   links: {
     site: "https://striderwm.vercel.app",
@@ -403,7 +403,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What has Manikanta Sriram built?",
     answer:
-      "Three products. NexusFlow is a multi-tenant project and document SaaS with 89 automated tests. Hotel Rate & Booking Manager uses PostgreSQL row locks to prevent double-booking. Strider is an open-source scrolling window manager for Windows, written in Rust and Tauri 2.",
+      "Three products. NexusFlow is a multi-tenant project and document SaaS with 89 automated tests. Hotel Rate & Booking Manager uses PostgreSQL row locks to prevent double-booking. Strider is a free, open-source scrolling window manager for Windows 10 and 11, built with Rust, Tauri 2 and React.",
   },
   {
     question: "Which technologies does Manikanta Sriram use?",
