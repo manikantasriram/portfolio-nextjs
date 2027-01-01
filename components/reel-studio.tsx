@@ -1,7 +1,7 @@
 "use client";
 
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { ArrowDownRight, ArrowUpRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
 import { videoEditing } from "@/lib/content";
 
 const { reels, services } = videoEditing;
@@ -25,18 +25,51 @@ const brief = (wanted: string[], like: string) =>
   "\n\nAbout the footage: ";
 
 /**
- * Six published reels laid out as an editing timeline. Instagram's own player sits in the monitor, and
- * there is only ever one of it: choosing another clip replaces it, so two reels can never play at once.
- * Moving a mouse along the timeline shows that moment of the reel in the monitor.
+ * Six published reels laid out as an editing timeline. Clicking anywhere on it plays from that moment,
+ * and clicking again pauses. There is one video element for all six, so two reels can never play at once.
+ * While it is paused, moving a mouse along the timeline shows that moment of the reel in the monitor.
  */
 export function ReelStudio() {
   const [clip, setClip] = useState(0);
   const [picked, setPicked] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [waiting, setWaiting] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [muted, setMuted] = useState(false);
+  /** Frame that fills the monitor until the video has loaded. */
+  const [still, setStill] = useState(0);
   const [scrub, setScrub] = useState<{ clip: number; at: number } | null>(null);
   const [wanted, setWanted] = useState<string[]>([]);
   const studio = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const playhead = useRef<HTMLSpanElement>(null);
+  const time = useRef<HTMLElement>(null);
+  const seekTo = useRef(0);
   const lastBrief = useRef("");
+
+  /** Moves the playhead and the clock. Written to the DOM, so playback doesn't re-render on every frame. */
+  const paint = useCallback((seconds: number) => {
+    playhead.current?.style.setProperty("--at", String(seconds / total));
+    if (time.current) time.current.textContent = clock(seconds);
+  }, []);
+
+  useEffect(() => {
+    if (scrub) {
+      paint(starts[scrub.clip] + scrub.at * reels[scrub.clip].seconds);
+      return;
+    }
+    const position = () => starts[clip] + Math.min(video.current?.currentTime ?? 0, reels[clip].seconds);
+    let frame = 0;
+    const follow = () => {
+      paint(position());
+      frame = requestAnimationFrame(follow);
+    };
+    if (playing) follow();
+    else if (video.current?.readyState) paint(position());
+    else paint(starts[clip] + seekTo.current);
+    return () => cancelAnimationFrame(frame);
+  }, [scrub, playing, clip, paint]);
 
   // The first time the timeline is on screen, run the playhead over clip one so it is clear that it moves.
   useEffect(() => {
@@ -52,6 +85,7 @@ export function ReelStudio() {
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         io.disconnect();
+        if (!video.current?.paused) return;
         timer = window.setInterval(() => {
           step += 1;
           setScrub(step < FRAMES ? { clip: 0, at: step / FRAMES } : null);
@@ -68,30 +102,81 @@ export function ReelStudio() {
     io.observe(el);
     const root = studio.current;
     root?.addEventListener("pointerdown", take, { once: true });
+    root?.addEventListener("keydown", take, { once: true });
     el.addEventListener("pointerenter", take, { once: true });
     return () => {
       io.disconnect();
       stop();
       root?.removeEventListener("pointerdown", take);
+      root?.removeEventListener("keydown", take);
       el.removeEventListener("pointerenter", take);
     };
   }, []);
 
-  function move(event: PointerEvent<HTMLButtonElement>, i: number) {
-    if (event.pointerType !== "mouse") return;
-    const box = event.currentTarget.getBoundingClientRect();
-    setScrub({ clip: i, at: Math.min(0.999, Math.max(0, (event.clientX - box.left) / box.width)) });
-  }
+  // Scrolling the whole section away pauses it.
+  useEffect(() => {
+    const el = studio.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.current?.pause();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
-  function choose(i: number, button: HTMLElement) {
-    setClip(i);
+  function play(i: number, seconds: number) {
+    const player = video.current;
+    if (!player) return;
     setPicked(true);
     setScrub(null);
-    // on phones the timeline scrolls sideways: bring the chosen clip to the middle
+    setFailed(false);
+    seekTo.current = seconds;
+    if (i !== clip || player.error) {
+      setClip(i);
+      setStill(Math.floor((seconds / reels[i].seconds) * FRAMES));
+      player.src = reels[i].video;
+      reveal(i);
+    }
+    if (player.readyState) player.currentTime = seconds;
+    // rejected when another clip is chosen before this one has loaded
+    player.play().catch(() => {});
+  }
+
+  /** Play or pause where the playhead is. */
+  function toggle() {
+    const player = video.current;
+    if (!player) return;
+    if (player.paused) play(clip, player.ended ? 0 : player.readyState ? player.currentTime : seekTo.current);
+    else player.pause();
+  }
+
+  /** On phones the timeline scrolls sideways: bring the clip to the middle. */
+  function reveal(i: number) {
     const scroller = track.current?.parentElement;
-    if (!scroller || scroller.scrollWidth <= scroller.clientWidth) return;
+    const button = track.current?.querySelectorAll<HTMLElement>(".clip")[i];
+    if (!scroller || !button || scroller.scrollWidth <= scroller.clientWidth) return;
     const shift = button.getBoundingClientRect().left - scroller.getBoundingClientRect().left;
     scroller.scrollBy({ left: shift - (scroller.clientWidth - button.offsetWidth) / 2 });
+  }
+
+  /** The clip and moment under the pointer. */
+  function locate(x: number) {
+    const box = track.current!.getBoundingClientRect();
+    const seconds = Math.min(0.9999, Math.max(0, (x - box.left) / box.width)) * total;
+    const i = starts.findLastIndex((start) => start <= seconds);
+    return { clip: i, at: Math.min(0.99, (seconds - starts[i]) / reels[i].seconds) };
+  }
+
+  function click(event: MouseEvent<HTMLDivElement>) {
+    const button = (event.target as HTMLElement).closest<HTMLElement>(".clip");
+    // the keyboard has no position: play or pause the focused clip
+    const spot = event.detail === 0 && button ? { clip: Number(button.dataset.clip), at: 0 } : locate(event.clientX);
+    if (spot.clip === clip && (playing || event.detail === 0)) toggle();
+    else play(spot.clip, spot.at * reels[spot.clip].seconds);
+  }
+
+  function move(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "mouse" && !playing) setScrub(locate(event.clientX));
   }
 
   function writeBrief() {
@@ -103,7 +188,6 @@ export function ReelStudio() {
 
   const current = reels[clip];
   const shown = scrub ? reels[scrub.clip] : current;
-  const now = scrub ? starts[scrub.clip] + scrub.at * shown.seconds : starts[clip];
   const frame = scrub ? Math.floor(scrub.at * FRAMES) : 0;
 
   return (
@@ -111,7 +195,6 @@ export function ReelStudio() {
       <div className="bar" aria-hidden="true">
         <i /><i /><i />
         <span className="tab on">reels.mov</span>
-        <span className="studio-clock"><b>{clock(now)}</b> / {clock(total)}</span>
       </div>
 
       <div className="studio-main">
@@ -133,14 +216,32 @@ export function ReelStudio() {
           </a>
         </div>
 
-        <div className="monitor" style={{ "--sheet": `url(${current.frames})` } as CSSProperties}>
-          <iframe
-            key={current.embedUrl}
-            src={current.embedUrl}
-            title={`${current.title}, Instagram reel`}
-            loading="lazy"
-            scrolling="no"
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        <div
+          className="monitor"
+          data-wait={playing && waiting}
+          style={{ "--sheet": `url(${current.frames})`, "--still": still } as CSSProperties}
+        >
+          {/* the source of later clips is set in play(), inside the click, so browsers allow the sound */}
+          <video
+            ref={video}
+            src={reels[0].video}
+            preload="none"
+            playsInline
+            muted={muted}
+            aria-label={`${current.title}, video reel`}
+            onLoadedMetadata={(event) => {
+              const player = event.currentTarget;
+              if (Math.abs(player.currentTime - seekTo.current) > 0.3) player.currentTime = seekTo.current;
+            }}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onWaiting={() => setWaiting(true)}
+            onPlaying={() => setWaiting(false)}
+            onEnded={() => clip < reels.length - 1 && play(clip + 1, 0)}
+            onError={() => {
+              setPlaying(false);
+              setFailed(true);
+            }}
           />
           <div
             className="monitor-scrub"
@@ -148,6 +249,9 @@ export function ReelStudio() {
             data-on={scrub !== null}
             style={{ "--sheet": `url(${shown.frames})`, "--frame": frame } as CSSProperties}
           />
+          <button type="button" className="monitor-play" aria-label={playing ? "Pause the reel" : "Play the reel"} onClick={toggle}>
+            <span data-on={!playing && !scrub}><Play strokeWidth={0} fill="currentColor" aria-hidden="true" /></span>
+          </button>
         </div>
 
         <div className="brief">
@@ -177,24 +281,43 @@ export function ReelStudio() {
         </div>
       </div>
 
+      <div className="transport">
+        <button type="button" aria-label={playing ? "Pause" : "Play"} onClick={toggle}>
+          {playing ? <Pause fill="currentColor" strokeWidth={0} aria-hidden="true" /> : <Play fill="currentColor" strokeWidth={0} aria-hidden="true" />}
+        </button>
+        <button type="button" aria-label="Mute" aria-pressed={muted} onClick={() => setMuted(!muted)}>
+          {muted ? <VolumeX strokeWidth={2} aria-hidden="true" /> : <Volume2 strokeWidth={2} aria-hidden="true" />}
+        </button>
+        <p className="studio-clock"><b ref={time}>0:00</b> / {clock(total)}</p>
+        <p className="transport-hint" role="status">
+          {failed
+            ? "This reel didn't load. You can watch it on Instagram."
+            : playing ? "Click or tap the clip again to pause" : "Click or tap any moment to play it"}
+        </p>
+      </div>
+
       <div className="timeline">
-        <div className="track" ref={track} onPointerLeave={() => setScrub(null)}>
+        {/* clicks are handled here so the ruler works too; keyboards use the clip buttons inside */}
+        <div className="track" ref={track} onClick={click} onPointerMove={move} onPointerLeave={() => setScrub(null)}>
           <div className="ruler" aria-hidden="true">
             {marks.map((at) => (
               <span key={at} style={{ left: `${(at / total) * 100}%` }}>{clock(at)}</span>
             ))}
           </div>
-          <ol className="clips" aria-label="Choose an edit">
+          <ol className="clips" aria-label="Edits on the timeline">
             {reels.map((reel, i) => (
               <li key={reel.url} style={{ width: `${(reel.seconds / total) * 100}%` }}>
                 <button
                   type="button"
                   className="clip"
-                  aria-pressed={i === clip}
-                  onClick={(event) => choose(i, event.currentTarget)}
-                  onPointerMove={(event) => move(event, i)}
+                  data-clip={i}
+                  aria-current={i === clip}
                 >
-                  <span className="clip-name">{reel.title}</span>
+                  <span className="clip-name">
+                    {i === clip && (playing ? <Pause fill="currentColor" strokeWidth={0} aria-hidden="true" /> : <Play fill="currentColor" strokeWidth={0} aria-hidden="true" />)}
+                    <span className="sr-only">{i === clip && playing ? "Pause" : "Play"} </span>
+                    {reel.title}
+                  </span>
                   <span className="strip" aria-hidden="true">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={reel.frames} alt="" width={3024} height={448} loading="lazy" decoding="async" />
@@ -211,7 +334,7 @@ export function ReelStudio() {
               </li>
             ))}
           </ol>
-          <span className="playhead" aria-hidden="true" style={{ "--at": now / total } as CSSProperties} />
+          <span className="playhead" ref={playhead} aria-hidden="true" />
         </div>
       </div>
     </div>

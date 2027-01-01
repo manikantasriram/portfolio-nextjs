@@ -440,18 +440,19 @@ export interface Reel {
   year: string;
   seconds: number;
   url: string;
-  embedUrl: string;
+  /** The published reel, compressed for the web. */
+  video: string;
   /** 12 frames spread over the reel, side by side, each 252 x 448. */
   frames: string;
   /** Loudness every half second, 0 to 9. */
   wave: string;
 }
 
-const reel = (code: string, frames: string, rest: Omit<Reel, "url" | "embedUrl" | "frames">): Reel => ({
+const reel = (code: string, name: string, rest: Omit<Reel, "url" | "video" | "frames">): Reel => ({
   ...rest,
   url: `https://www.instagram.com/p/${code}/`,
-  embedUrl: `https://www.instagram.com/p/${code}/embed/`,
-  frames: `/images/reels/${frames}.webp`,
+  video: `/videos/reels/${name}.mp4`,
+  frames: `/images/reels/${name}.webp`,
 });
 
 export const videoEditing = {

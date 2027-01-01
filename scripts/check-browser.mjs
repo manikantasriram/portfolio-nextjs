@@ -37,36 +37,47 @@ async function checkMarquee(page) {
   }
 }
 
-// Instagram is stubbed: what matters here is that choosing a reel replaces the player before it.
-async function stubInstagram(page) {
-  const loads = [];
-  await page.route("https://www.instagram.com/**", route => {
-    loads.push(new URL(route.request().url()).pathname);
-    return route.fulfill({ contentType: "text/html", body: "<!doctype html><title>Reel</title><button style='width:100%;height:90vh'>Play</button>" });
-  });
-  return loads;
-}
-
-async function checkReels(page, loads, touch = false) {
+// The player works on real files. Browsers built without H.264 (some test builds) skip playback only.
+async function checkReels(page, touch = false) {
   const clips = page.locator(".clip");
-  const press = async target => (touch ? target.tap() : target.click());
+  const press = async (target, options) => (touch ? target.tap(options) : target.click(options));
+  const state = () => page.locator(".monitor video").evaluate(v => ({ file: v.src.split("/").pop(), paused: v.paused, at: v.currentTime }));
+  const plays = await page.evaluate(() => !!document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"'));
   assert.equal(await clips.count(), 6);
-  await page.locator(".monitor").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  assert.equal(await page.locator("#video video").count(), 1, "one player, so only one reel can play");
+  await page.locator(".timeline").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  assert.equal((await state()).paused, true, "nothing plays until it is asked to");
   const seen = new Set();
   for (let i = 0; i < 6; i++) {
+    const { width, height } = await clips.nth(i).boundingBox();
+    await press(clips.nth(i), { position: { x: width / 2, y: height / 2 } });
+    assert.equal(await page.locator('.clip[aria-current="true"]').count(), 1);
+    assert.equal(await clips.nth(i).getAttribute("aria-current"), "true");
+    seen.add((await state()).file);
+    if (!plays) continue;
+    await page.waitForFunction(() => {
+      const v = document.querySelector(".monitor video");
+      return !v.paused && v.currentTime > v.duration * 0.4; // started from the middle, where it was clicked
+    });
+    await page.getByRole("button", { name: "Pause", exact: true }).waitFor();
     await press(clips.nth(i));
-    assert.equal(await clips.nth(i).getAttribute("aria-pressed"), "true");
-    assert.equal(await page.locator('.clip[aria-pressed="true"]').count(), 1);
-    assert.equal(await page.locator("#video iframe").count(), 1, "only one player, so only one reel can play");
-    await page.locator(".monitor").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
-    const button = page.frameLocator(".monitor iframe").getByRole("button", { name: "Play" });
-    await button.waitFor();
-    await press(button);
-    const path = new URL(await page.locator(".monitor iframe").getAttribute("src")).pathname;
-    assert.ok(loads.includes(path));
-    seen.add(path);
+    await page.waitForFunction(() => document.querySelector(".monitor video").paused);
   }
   assert.equal(seen.size, 6);
+  if (plays && !touch) {
+    await clips.nth(0).focus();
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => document.querySelector(".monitor video").currentTime > 0.2);
+    // one clip runs on into the next, as on a real timeline
+    await page.locator(".monitor video").evaluate(v => { v.currentTime = v.duration - 0.4; });
+    await page.waitForFunction(() => document.querySelector(".monitor video").src.endsWith("upi-apps.mp4"));
+    await page.locator(".monitor-play").click();
+    await page.waitForFunction(() => document.querySelector(".monitor video").paused);
+    await page.mouse.move(5, 5);
+    await clips.nth(5).click();
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => document.querySelector(".monitor video").paused);
+  }
   if (!touch) {
     await clips.nth(1).hover();
     await page.locator('.monitor-scrub[data-on="true"]').waitFor();
@@ -119,7 +130,6 @@ async function checkTouch(browser) {
   page.setDefaultTimeout(15000);
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  const reelLoads = await stubInstagram(page);
   await page.goto("/");
   await page.waitForFunction(() => window.__motionReady);
   // Keep the scroll-linked scenes separate from desktop-only entrances.
@@ -164,7 +174,7 @@ async function checkTouch(browser) {
   assert.ok(await page.locator("[data-cat]:visible").count());
   await page.locator("#skills .orb").first().tap();
   await page.locator("#skills [data-on]").waitFor();
-  await checkReels(page, reelLoads, true);
+  await checkReels(page, true);
   await page.setViewportSize({ width: 812, height: 375 });
   await page.tap(".burger");
   await page.tap('#menu a[href="#contact"]');
@@ -214,7 +224,7 @@ async function check(engine) {
     const policy = await staticPage.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
     assert.match(policy, /script-src 'self' (?:https:\/\/\*\.posthog\.com )?'sha256-/);
     assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
-    for (const selector of [".graph", ".pf-list", ".bento", ".studio iframe", ".cform"]) {
+    for (const selector of [".graph", ".pf-list", ".bento", ".studio video", ".cform"]) {
       assert.ok(await staticPage.locator(selector).first().isVisible(), selector + " requires JS");
     }
     assert.ok(await staticPage.locator(".cform button[type=submit]").isDisabled());
@@ -231,7 +241,6 @@ async function check(engine) {
       if (response.url().startsWith(baseURL) && !response.ok()) errors.push(response.url());
     });
     // Never deliver test mail. Exercise provider failure, retry and rate limiting.
-    const reelLoads = await stubInstagram(page);
     let attempts = 0;
     await page.route("https://api.web3forms.com/**", route => {
       const request = route.request();
@@ -357,7 +366,7 @@ async function check(engine) {
     await page.keyboard.press("ArrowRight");
     await page.locator('[role="tab"][aria-selected="true"]:focus', { hasText: "cendyn.json" }).waitFor();
     assert.match(await page.locator('[role="tabpanel"]:visible').innerText(), /Software Engineer/);
-    await checkReels(page, reelLoads);
+    await checkReels(page);
     const [video, audio] = await page.locator(".clip").first().evaluate(el =>
       [".strip", ".wave"].map(part => el.querySelector(part).getBoundingClientRect().height));
     assert.equal(video, audio, "The video and audio rows are the same height");

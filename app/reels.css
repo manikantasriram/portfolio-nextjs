@@ -1,4 +1,4 @@
-/* reels.mov: an editing timeline with Instagram's player as its monitor (components/reel-studio.tsx) */
+/* reels.mov: an editing timeline with one video player as its monitor (components/reel-studio.tsx) */
 @layer components {
   .reels-pitch {
     display: grid;
@@ -24,8 +24,32 @@
     background: var(--surface);
     box-shadow: 0 30px 60px -40px var(--odrop);
   }
+  /* play, sound and position, above the timeline they control */
+  .transport {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px clamp(18px, 2.6vw, 40px) 4px calc(clamp(18px, 2.6vw, 40px) - 12px);
+    border-top: 1px solid var(--line);
+    font: var(--fs-xs) / 1.4 var(--f-mono);
+    color: var(--mute);
+    background: color-mix(in srgb, var(--ink) 3%, var(--surface));
+  }
+  .transport button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .transport button:focus-visible { outline: 2px solid var(--acc); outline-offset: -3px; }
+  .transport svg { width: 18px; height: 18px; }
+  .transport-hint { margin-left: auto; text-align: right; }
   .studio-clock {
-    margin-left: auto;
+    margin-left: 6px;
+    white-space: nowrap;
     font-variant-numeric: tabular-nums;
     color: var(--mute);
   }
@@ -86,7 +110,7 @@
     text-underline-offset: 4px;
   }
 
-  /* the monitor: Instagram's player over the reel's first frame, which shows until it has loaded */
+  /* the monitor: one frame of the reel, which shows until the video has loaded */
   .monitor {
     position: relative;
     justify-self: center;
@@ -95,21 +119,50 @@
     aspect-ratio: 9 / 16;
     overflow: hidden;
     border-radius: 20px;
-    background: #0a0a0c var(--sheet) 0 0 / 1200% 100% no-repeat;
+    background: #0a0a0c var(--sheet) calc(var(--still) * 100% / 11) 0 / 1200% 100% no-repeat;
     box-shadow: 0 0 0 1px var(--line), 0 32px 48px -30px var(--odrop);
   }
-  /* The embed is a 54px header, a 4:5 stage with the 9:16 video centred in it, then a comment bar.
-     At 142.3% of the frame's width the video itself is exactly the frame, and the rest is cropped. */
-  .monitor iframe {
+  .monitor video {
     position: absolute;
-    top: -54px;
-    left: -21.15%;
-    width: 142.3%;
-    height: calc(100% + 54px);
-    max-width: none;
-    border: 0;
-    color-scheme: light;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
+  .monitor-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    border-radius: inherit;
+    cursor: pointer;
+  }
+  .monitor-play:focus-visible { outline: 3px solid var(--acc); outline-offset: -5px; }
+  .monitor-play span {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    color: #fff;
+    background: rgb(0 0 0 / 0.62);
+    opacity: 0;
+    scale: 0.85;
+    transition: opacity 0.2s, scale 0.3s var(--ease);
+  }
+  .monitor-play span[data-on="true"] { opacity: 1; scale: 1; }
+  .monitor-play svg { width: 30px; height: 30px; translate: 2px 0; }
+  .monitor[data-wait="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--acc);
+    animation: studio-wait 0.9s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes studio-wait { from { opacity: 0.2; } }
   .monitor-scrub {
     position: absolute;
     inset: 0;
@@ -179,11 +232,11 @@
     overscroll-behavior-x: contain;
     scrollbar-width: thin;
     padding: 0 clamp(18px, 2.6vw, 40px) 20px;
-    border-top: 1px solid var(--line);
     background: color-mix(in srgb, var(--ink) 3%, var(--surface));
   }
   .track {
     position: relative;
+    cursor: pointer;
     min-width: 1080px;
     container-type: inline-size;
   }
@@ -219,7 +272,8 @@
   }
   .clip:active { transform: scale(0.99); }
   .clip:focus-visible { outline: 2px solid var(--acc); outline-offset: -3px; }
-  .clip[aria-pressed="true"] { border-color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); }
+  .clip[aria-current="true"] { border-color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); }
+  .clip-name svg { display: inline; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
   .clip-name {
     overflow: hidden;
     padding: 7px 9px;
@@ -227,7 +281,7 @@
     white-space: nowrap;
     text-overflow: ellipsis;
   }
-  .clip[aria-pressed="true"] .clip-name { background: var(--acc); color: var(--bg); }
+  .clip[aria-current="true"] .clip-name { background: var(--acc); color: var(--bg); }
   .strip {
     position: relative;
     display: block;
@@ -260,8 +314,7 @@
     width: 2px;
     border-radius: 2px;
     background: var(--k);
-    transform: translateX(calc(var(--at) * 100cqw));
-    transition: transform 0.12s linear;
+    transform: translateX(calc(var(--at, 0) * 100cqw));
     pointer-events: none;
   }
   .playhead::before {
@@ -275,9 +328,11 @@
     background: var(--k);
   }
   @media (prefers-reduced-motion: reduce) {
-    .playhead, .clip { transition: none; }
+    .clip, .monitor-play span { transition: none; }
+    .monitor[data-wait="true"]::after { animation: none; }
   }
   @media (hover: hover) and (pointer: fine) {
+    .transport button:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
     .clip:hover { border-color: var(--acc); }
   }
 
@@ -342,6 +397,7 @@
     .studio { display: flex; flex-direction: column; }
     .studio-main { display: contents; }
     .monitor { order: 1; align-self: center; width: calc(100% - 36px); max-width: 320px; margin-block: 18px; }
+    .transport { order: 2; }
     .timeline { order: 2; }
     .clip-info, .brief { order: 3; padding: 24px 18px; border-top: 1px solid var(--line); }
   }
