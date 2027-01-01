@@ -442,23 +442,26 @@ export interface Reel {
   url: string;
   /** The published reel, compressed for the web. */
   video: string;
+  /** The reel's own cover, 540 x 960. */
+  cover: string;
   /** 12 frames spread over the reel, side by side, each 252 x 448. */
   frames: string;
   /** Loudness every half second, 0 to 9. */
   wave: string;
 }
 
-const reel = (code: string, name: string, rest: Omit<Reel, "url" | "video" | "frames">): Reel => ({
+const reel = (code: string, name: string, rest: Omit<Reel, "url" | "video" | "cover" | "frames">): Reel => ({
   ...rest,
   url: `https://www.instagram.com/p/${code}/`,
   video: `/videos/reels/${name}.mp4`,
+  cover: `/images/reels/${name}-cover.webp`,
   frames: `/images/reels/${name}.webp`,
 });
 
 export const videoEditing = {
   headline: "Send me the raw clip. Get back a finished reel.",
   intro:
-    "I edit short-form video for creators, tech channels and brands. This timeline holds six edits from my Instagram, and five of them show the raw clip next to the finished one.",
+    "I edit short-form video for creators, tech channels and brands. These six are from my Instagram, and five of them show the raw clip next to the finished one.",
   availability: "Open for freelance edits",
   offer: "One-off reels, creator edits and monthly retainers. Tick what you need and I'll put it in the message for you.",
   instagram: { handle: "manikantasriram.mov", url: "https://www.instagram.com/manikantasriram.mov" },

@@ -1,4 +1,4 @@
-/* reels.mov: an editing timeline with one video player as its monitor (components/reel-studio.tsx) */
+/* reels.mov: six reels as cards, linked to one editing timeline (components/reel-studio.tsx) */
 @layer components {
   .reels-pitch {
     display: grid;
@@ -56,6 +56,7 @@
   .studio-clock b { font-weight: 500; color: var(--ink); }
 
   .studio-main {
+    border-top: 1px solid var(--line);
     display: grid;
     gap: 28px;
     padding: clamp(18px, 2.6vw, 40px);
@@ -110,28 +111,70 @@
     text-underline-offset: 4px;
   }
 
-  /* the monitor: one frame of the reel, which shows until the video has loaded */
+  /* the cards: one row, which scrolls sideways when six don't fit */
+  .reel-rail {
+    --gut: clamp(16px, 1.3vw, 24px);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, clamp(232px, 68vw, 270px));
+    grid-template-rows: auto auto;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .reel-rail::-webkit-scrollbar { display: none; }
+  .reel-rail > ol { display: contents; list-style: none; }
+  .reel {
+    display: grid;
+    grid-row: 1 / span 2;
+    grid-template-rows: subgrid;
+    padding-inline: var(--gut);
+    scroll-snap-align: center;
+    transition: background 0.3s;
+  }
+  .reel:nth-child(1) { grid-column: 1; }
+  .reel:nth-child(2) { grid-column: 2; }
+  .reel:nth-child(3) { grid-column: 3; }
+  .reel:nth-child(4) { grid-column: 4; }
+  .reel:nth-child(5) { grid-column: 5; }
+  .reel:nth-child(6) { grid-column: 6; }
+  .reel + .reel { box-shadow: -1px 0 var(--line); }
+  .reel[data-active="true"] { background: color-mix(in srgb, var(--acc) 7%, transparent); }
+  .monitor, .reel-player {
+    aspect-ratio: 9 / 16;
+    margin-top: var(--gut);
+    overflow: hidden;
+    border-radius: 18px;
+  }
   .monitor {
     position: relative;
-    justify-self: center;
-    width: 100%;
-    max-width: 360px;
-    aspect-ratio: 9 / 16;
-    overflow: hidden;
-    border-radius: 20px;
-    background: #0a0a0c var(--sheet) calc(var(--still) * 100% / 11) 0 / 1200% 100% no-repeat;
-    box-shadow: 0 0 0 1px var(--line), 0 32px 48px -30px var(--odrop);
+    background: #0a0a0c;
+    box-shadow: 0 0 0 1px var(--line), 0 32px 48px -36px var(--odrop);
+    transition: box-shadow 0.3s;
   }
-  .monitor video {
+  .reel[data-active="true"] .monitor { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--acc); }
+  .monitor img { width: 100%; height: 100%; object-fit: cover; }
+  /* the one video, over the card that is playing and under that card's button */
+  .reel-player {
+    position: relative;
+    z-index: 1;
+    grid-row: 1;
+    margin-inline: var(--gut);
+    pointer-events: none;
+  }
+  .reel-player video { width: 100%; height: 100%; object-fit: cover; }
+  .monitor-scrub {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    z-index: 2;
+    background: var(--sheet) calc(var(--frame) * 100% / 11) 0 / 1200% 100% no-repeat;
+    pointer-events: none;
   }
   .monitor-play {
     position: absolute;
     inset: 0;
+    z-index: 3;
     display: grid;
     place-items: center;
     width: 100%;
@@ -139,11 +182,11 @@
     cursor: pointer;
   }
   .monitor-play:focus-visible { outline: 3px solid var(--acc); outline-offset: -5px; }
-  .monitor-play span {
+  .monitor-icon {
     display: grid;
     place-items: center;
-    width: 72px;
-    height: 72px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     color: #fff;
     background: rgb(0 0 0 / 0.62);
@@ -151,26 +194,34 @@
     scale: 0.85;
     transition: opacity 0.2s, scale 0.3s var(--ease);
   }
-  .monitor-play span[data-on="true"] { opacity: 1; scale: 1; }
-  .monitor-play svg { width: 30px; height: 30px; translate: 2px 0; }
-  .monitor[data-wait="true"]::after {
+  .monitor-icon[data-on="true"] { opacity: 1; scale: 1; }
+  .monitor-icon svg { width: 24px; height: 24px; translate: 2px 0; }
+  .reel-player[data-wait="true"]::after {
     content: "";
     position: absolute;
     inset: auto 0 0;
     height: 3px;
     background: var(--acc);
     animation: studio-wait 0.9s ease-in-out infinite alternate;
-    pointer-events: none;
   }
   @keyframes studio-wait { from { opacity: 0.2; } }
-  .monitor-scrub {
-    position: absolute;
-    inset: 0;
-    background: var(--sheet) calc(var(--frame) * 100% / 11) 0 / 1200% 100% no-repeat;
-    opacity: 0;
-    pointer-events: none;
+  .reel-text { padding: 16px 0 20px; }
+  .reel-meta {
+    font: var(--fs-xs) / 1.4 var(--f-mono);
+    color: var(--mute);
   }
-  .monitor-scrub[data-on="true"] { opacity: 1; }
+  .reel-meta b {
+    margin-right: 8px;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--acc) 80%, var(--ink));
+  }
+  .reel-text h4 {
+    margin-top: 6px;
+    font: 700 1.0625rem / 1.3 var(--f-head);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+  .studio-note { margin-left: auto; color: var(--mute); }
 
   /* the offer */
   .brief {
@@ -328,8 +379,8 @@
     background: var(--k);
   }
   @media (prefers-reduced-motion: reduce) {
-    .clip, .monitor-play span { transition: none; }
-    .monitor[data-wait="true"]::after { animation: none; }
+    .clip, .monitor-icon { transition: none; }
+    .reel-player[data-wait="true"]::after { animation: none; }
   }
   @media (hover: hover) and (pointer: fine) {
     .transport button:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
@@ -382,24 +433,19 @@
   @media (min-width: 760px) {
     .credits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  @media (max-width: 480px) {
+    .studio-note { display: none; }
+  }
   @media (min-width: 720px) {
-    .studio-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(28px, 4vw, 64px); }
-    .monitor { grid-area: 1 / 1 / 3 / 2; align-self: start; }
+    .studio-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(28px, 6vw, 96px); }
   }
   @media (min-width: 1000px) {
     .reels-pitch { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; }
-    /* short enough that the monitor and the timeline are on screen together */
-    .studio-main { grid-template-columns: minmax(0, 1fr) clamp(240px, 29svh, 320px) minmax(0, 1fr); }
-    .monitor { grid-area: auto; }
+    .brief fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
   }
-  @media (max-width: 719px) {
-    /* watch, choose the next one, then read about it */
-    .studio { display: flex; flex-direction: column; }
-    .studio-main { display: contents; }
-    .monitor { order: 1; align-self: center; width: calc(100% - 36px); max-width: 320px; margin-block: 18px; }
-    .transport { order: 2; }
-    .timeline { order: 2; }
-    .clip-info, .brief { order: 3; padding: 24px 18px; border-top: 1px solid var(--line); }
+  @media (min-width: 1100px) {
+    /* all six at once */
+    .reel-rail { grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; }
   }
   @media (hover: hover) and (pointer: fine) {
     .credit:hover { border-color: var(--acc); }

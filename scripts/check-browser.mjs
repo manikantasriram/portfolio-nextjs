@@ -41,9 +41,11 @@ async function checkMarquee(page) {
 async function checkReels(page, touch = false) {
   const clips = page.locator(".clip");
   const press = async (target, options) => (touch ? target.tap(options) : target.click(options));
-  const state = () => page.locator(".monitor video").evaluate(v => ({ file: v.src.split("/").pop(), paused: v.paused, at: v.currentTime }));
+  const state = () => page.locator(".reel-player video").evaluate(v => ({ file: v.src.split("/").pop(), paused: v.paused, at: v.currentTime }));
   const plays = await page.evaluate(() => !!document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"'));
+  const cards = page.locator(".monitor-play");
   assert.equal(await clips.count(), 6);
+  assert.equal(await cards.count(), 6);
   assert.equal(await page.locator("#video video").count(), 1, "one player, so only one reel can play");
   await page.locator(".timeline").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
   assert.equal((await state()).paused, true, "nothing plays until it is asked to");
@@ -56,33 +58,45 @@ async function checkReels(page, touch = false) {
     seen.add((await state()).file);
     if (!plays) continue;
     await page.waitForFunction(() => {
-      const v = document.querySelector(".monitor video");
+      const v = document.querySelector(".reel-player video");
       return !v.paused && v.currentTime > v.duration * 0.4; // started from the middle, where it was clicked
     });
     await page.getByRole("button", { name: "Pause", exact: true }).waitFor();
     await press(clips.nth(i));
-    await page.waitForFunction(() => document.querySelector(".monitor video").paused);
+    await page.waitForFunction(() => document.querySelector(".reel-player video").paused);
   }
   assert.equal(seen.size, 6);
   if (plays && !touch) {
     await clips.nth(0).focus();
     await page.keyboard.press("Enter");
-    await page.waitForFunction(() => document.querySelector(".monitor video").currentTime > 0.2);
+    await page.waitForFunction(() => document.querySelector(".reel-player video").currentTime > 0.2);
     // one clip runs on into the next, as on a real timeline
-    await page.locator(".monitor video").evaluate(v => { v.currentTime = v.duration - 0.4; });
-    await page.waitForFunction(() => document.querySelector(".monitor video").src.endsWith("upi-apps.mp4"));
-    await page.locator(".monitor-play").click();
-    await page.waitForFunction(() => document.querySelector(".monitor video").paused);
+    await page.locator(".reel-player video").evaluate(v => { v.currentTime = v.duration - 0.4; });
+    await page.waitForFunction(() => document.querySelector(".reel-player video").src.endsWith("upi-apps.mp4"));
+    await cards.nth(1).click();
+    await page.waitForFunction(() => document.querySelector(".reel-player video").paused);
+    // a card plays its own clip, under the video that moves to it, and lights it up on the timeline
+    await cards.nth(3).click();
+    await page.waitForFunction(() => document.querySelector(".reel-player video").currentTime > 0.1);
+    assert.match((await state()).file, /dominos/);
+    assert.equal(await clips.nth(3).getAttribute("aria-current"), "true");
+    const [card, player] = [await cards.nth(3).boundingBox(), await page.locator(".reel-player").boundingBox()];
+    assert.ok(Math.abs(card.x - player.x) < 1 && Math.abs(card.y - player.y) < 1 && Math.abs(card.width - player.width) < 1);
+    await cards.nth(3).click();
+    await page.waitForFunction(() => document.querySelector(".reel-player video").paused);
     await page.mouse.move(5, 5);
     await clips.nth(5).click();
     await page.keyboard.press("Enter");
-    await page.waitForFunction(() => document.querySelector(".monitor video").paused);
+    await page.waitForFunction(() => document.querySelector(".reel-player video").paused);
   }
   if (!touch) {
     await clips.nth(1).hover();
-    await page.locator('.monitor-scrub[data-on="true"]').waitFor();
+    await page.locator('.reel:nth-child(2) .monitor-scrub').waitFor();
     await page.mouse.move(5, 5);
-    await page.locator('.monitor-scrub[data-on="false"]').waitFor({ state: "attached" });
+    await page.locator('.monitor-scrub').waitFor({ state: "detached" });
+    await cards.nth(4).hover();
+    await page.locator('.reel:nth-child(5) .monitor-scrub').waitFor();
+    await page.mouse.move(5, 5);
   }
   // the quote button starts the message, and leaves the visitor's own words alone
   await page.locator(".brief label").first().click();

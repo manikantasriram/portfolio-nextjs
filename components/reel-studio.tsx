@@ -25,9 +25,10 @@ const brief = (wanted: string[], like: string) =>
   "\n\nAbout the footage: ";
 
 /**
- * Six published reels laid out as an editing timeline. Clicking anywhere on it plays from that moment,
- * and clicking again pauses. There is one video element for all six, so two reels can never play at once.
- * While it is paused, moving a mouse along the timeline shows that moment of the reel in the monitor.
+ * Six published reels as cards, with one editing timeline underneath. The two are linked: a card plays its
+ * clip and moves the playhead, and clicking the timeline plays the card from that moment. Clicking again
+ * pauses. There is one video element, which sits over the chosen card, so two reels can never play at once.
+ * While it is paused, moving a mouse over a card or along the timeline shows that moment of the reel.
  */
 export function ReelStudio() {
   const [clip, setClip] = useState(0);
@@ -36,12 +37,11 @@ export function ReelStudio() {
   const [waiting, setWaiting] = useState(false);
   const [failed, setFailed] = useState(false);
   const [muted, setMuted] = useState(false);
-  /** Frame that fills the monitor until the video has loaded. */
-  const [still, setStill] = useState(0);
   const [scrub, setScrub] = useState<{ clip: number; at: number } | null>(null);
   const [wanted, setWanted] = useState<string[]>([]);
   const studio = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const rail = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const playhead = useRef<HTMLSpanElement>(null);
   const time = useRef<HTMLElement>(null);
@@ -133,7 +133,6 @@ export function ReelStudio() {
     seekTo.current = seconds;
     if (i !== clip || player.error) {
       setClip(i);
-      setStill(Math.floor((seconds / reels[i].seconds) * FRAMES));
       player.src = reels[i].video;
       reveal(i);
     }
@@ -150,13 +149,14 @@ export function ReelStudio() {
     else player.pause();
   }
 
-  /** On phones the timeline scrolls sideways: bring the clip to the middle. */
+  /** On smaller screens the cards and the timeline scroll sideways: bring the clip to the middle of both. */
   function reveal(i: number) {
-    const scroller = track.current?.parentElement;
-    const button = track.current?.querySelectorAll<HTMLElement>(".clip")[i];
-    if (!scroller || !button || scroller.scrollWidth <= scroller.clientWidth) return;
-    const shift = button.getBoundingClientRect().left - scroller.getBoundingClientRect().left;
-    scroller.scrollBy({ left: shift - (scroller.clientWidth - button.offsetWidth) / 2 });
+    for (const [scroller, name] of [[rail.current, ".reel"], [track.current?.parentElement, ".clip"]] as const) {
+      const item = scroller?.querySelectorAll<HTMLElement>(name)[i];
+      if (!scroller || !item || scroller.scrollWidth <= scroller.clientWidth) continue;
+      const shift = item.getBoundingClientRect().left - scroller.getBoundingClientRect().left;
+      scroller.scrollBy({ left: shift - (scroller.clientWidth - item.offsetWidth) / 2 });
+    }
   }
 
   /** The clip and moment under the pointer. */
@@ -179,6 +179,12 @@ export function ReelStudio() {
     if (event.pointerType === "mouse" && !playing) setScrub(locate(event.clientX));
   }
 
+  function hoverCard(event: PointerEvent<HTMLElement>, i: number) {
+    if (event.pointerType !== "mouse" || playing) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    setScrub({ clip: i, at: Math.min(0.99, Math.max(0, (event.clientX - box.left) / box.width)) });
+  }
+
   function writeBrief() {
     const field = document.querySelector<HTMLTextAreaElement>("#cf-message");
     if (!field || (field.value && field.value !== lastBrief.current)) return;
@@ -186,41 +192,19 @@ export function ReelStudio() {
     field.value = lastBrief.current;
   }
 
-  const current = reels[clip];
-  const shown = scrub ? reels[scrub.clip] : current;
-  const frame = scrub ? Math.floor(scrub.at * FRAMES) : 0;
+  const on = scrub?.clip ?? clip;
+  const shown = reels[on];
 
   return (
     <div className="studio" ref={studio} data-reveal="">
       <div className="bar" aria-hidden="true">
         <i /><i /><i />
         <span className="tab on">reels.mov</span>
+        <span className="studio-note">{"// one plays at a time"}</span>
       </div>
 
-      <div className="studio-main">
-        <div className="clip-info">
-          <p className="clip-count">
-            <b>{String((scrub?.clip ?? clip) + 1).padStart(2, "0")}</b>/{String(reels.length).padStart(2, "0")} {shown.format}
-          </p>
-          <h4>{shown.title}</h4>
-          <p className="clip-note">{shown.highlight}</p>
-          <dl className="clip-facts">
-            {shown.client && <div><dt>client</dt><dd>{shown.client}</dd></div>}
-            {shown.tools && <div><dt>tools</dt><dd>{shown.tools}</dd></div>}
-            <div><dt>length</dt><dd>{Math.round(shown.seconds)} seconds</dd></div>
-            <div><dt>posted</dt><dd>{shown.year}</dd></div>
-          </dl>
-          <a className="clip-link" href={shown.url} target="_blank" rel="noopener noreferrer">
-            Open on Instagram<span className="sr-only">: {shown.title} (opens in a new tab)</span>
-            <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
-          </a>
-        </div>
-
-        <div
-          className="monitor"
-          data-wait={playing && waiting}
-          style={{ "--sheet": `url(${current.frames})`, "--still": still } as CSSProperties}
-        >
+      <div className="reel-rail" ref={rail}>
+        <div className="reel-player" data-wait={playing && waiting} style={{ gridColumn: clip + 1 }}>
           {/* the source of later clips is set in play(), inside the click, so browsers allow the sound */}
           <video
             ref={video}
@@ -228,7 +212,7 @@ export function ReelStudio() {
             preload="none"
             playsInline
             muted={muted}
-            aria-label={`${current.title}, video reel`}
+            aria-label={`${reels[clip].title}, video reel`}
             onLoadedMetadata={(event) => {
               const player = event.currentTarget;
               if (Math.abs(player.currentTime - seekTo.current) > 0.3) player.currentTime = seekTo.current;
@@ -243,42 +227,37 @@ export function ReelStudio() {
               setFailed(true);
             }}
           />
-          <div
-            className="monitor-scrub"
-            aria-hidden="true"
-            data-on={scrub !== null}
-            style={{ "--sheet": `url(${shown.frames})`, "--frame": frame } as CSSProperties}
-          />
-          <button type="button" className="monitor-play" aria-label={playing ? "Pause the reel" : "Play the reel"} onClick={toggle}>
-            <span data-on={!playing && !scrub}><Play strokeWidth={0} fill="currentColor" aria-hidden="true" /></span>
-          </button>
         </div>
-
-        <div className="brief">
-          <p className="brief-open"><i aria-hidden="true" />{videoEditing.availability}</p>
-          <p className="brief-note">{videoEditing.offer}</p>
-          <fieldset>
-            <legend className="sr-only">What do you need?</legend>
-            {services.map((service) => (
-              <label key={service.title}>
-                <input
-                  type="checkbox"
-                  checked={wanted.includes(service.title)}
-                  onChange={(event) =>
-                    setWanted((all) =>
-                      event.target.checked ? [...all, service.title] : all.filter((title) => title !== service.title),
-                    )
-                  }
-                />
-                <span><b>{service.title}</b><small>{service.description}</small></span>
-              </label>
-            ))}
-          </fieldset>
-          <a className="btn main" href="#contact" onClick={writeBrief}>
-            Ask for a quote
-            <ArrowDownRight className="i-out" strokeWidth={2} aria-hidden="true" />
-          </a>
-        </div>
+        <ol aria-label="Edits">
+          {reels.map((reel, i) => {
+            const live = playing && i === clip;
+            return (
+              <li key={reel.url} className="reel" data-active={i === on}>
+                <div className="monitor" onPointerMove={(event) => hoverCard(event, i)} onPointerLeave={() => setScrub(null)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={reel.cover} alt="" width={540} height={960} loading="lazy" decoding="async" />
+                  {scrub?.clip === i && (
+                    <span
+                      className="monitor-scrub"
+                      aria-hidden="true"
+                      style={{ "--sheet": `url(${reel.frames})`, "--frame": Math.floor(scrub.at * FRAMES) } as CSSProperties}
+                    />
+                  )}
+                  <button type="button" className="monitor-play" onClick={() => (i === clip ? toggle() : play(i, 0))}>
+                    <span className="sr-only">{live ? "Pause" : "Play"} {reel.title}</span>
+                    <span className="monitor-icon" data-on={!live} aria-hidden="true">
+                      <Play strokeWidth={0} fill="currentColor" />
+                    </span>
+                  </button>
+                </div>
+                <div className="reel-text">
+                  <p className="reel-meta"><b>{String(i + 1).padStart(2, "0")}</b>{reel.format}</p>
+                  <h4>{reel.title}</h4>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </div>
 
       <div className="transport">
@@ -304,7 +283,7 @@ export function ReelStudio() {
               <span key={at} style={{ left: `${(at / total) * 100}%` }}>{clock(at)}</span>
             ))}
           </div>
-          <ol className="clips" aria-label="Edits on the timeline">
+          <ol className="clips" aria-label="Timeline">
             {reels.map((reel, i) => (
               <li key={reel.url} style={{ width: `${(reel.seconds / total) * 100}%` }}>
                 <button
@@ -335,6 +314,52 @@ export function ReelStudio() {
             ))}
           </ol>
           <span className="playhead" ref={playhead} aria-hidden="true" />
+        </div>
+      </div>
+
+      <div className="studio-main">
+        <div className="clip-info">
+          <p className="clip-count">
+            <b>{String(on + 1).padStart(2, "0")}</b>/{String(reels.length).padStart(2, "0")} {shown.format}
+          </p>
+          <h4>{shown.title}</h4>
+          <p className="clip-note">{shown.highlight}</p>
+          <dl className="clip-facts">
+            {shown.client && <div><dt>client</dt><dd>{shown.client}</dd></div>}
+            {shown.tools && <div><dt>tools</dt><dd>{shown.tools}</dd></div>}
+            <div><dt>length</dt><dd>{Math.round(shown.seconds)} seconds</dd></div>
+            <div><dt>posted</dt><dd>{shown.year}</dd></div>
+          </dl>
+          <a className="clip-link" href={shown.url} target="_blank" rel="noopener noreferrer">
+            Open on Instagram<span className="sr-only">: {shown.title} (opens in a new tab)</span>
+            <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="brief">
+          <p className="brief-open"><i aria-hidden="true" />{videoEditing.availability}</p>
+          <p className="brief-note">{videoEditing.offer}</p>
+          <fieldset>
+            <legend className="sr-only">What do you need?</legend>
+            {services.map((service) => (
+              <label key={service.title}>
+                <input
+                  type="checkbox"
+                  checked={wanted.includes(service.title)}
+                  onChange={(event) =>
+                    setWanted((all) =>
+                      event.target.checked ? [...all, service.title] : all.filter((title) => title !== service.title),
+                    )
+                  }
+                />
+                <span><b>{service.title}</b><small>{service.description}</small></span>
+              </label>
+            ))}
+          </fieldset>
+          <a className="btn main" href="#contact" onClick={writeBrief}>
+            Ask for a quote
+            <ArrowDownRight className="i-out" strokeWidth={2} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </div>
