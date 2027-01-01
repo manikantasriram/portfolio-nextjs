@@ -276,44 +276,48 @@ export function ReelStudio() {
       </div>
 
       <div className="timeline">
-        {/* clicks are handled here so the ruler works too; keyboards use the clip buttons inside */}
-        <div className="track" ref={track} onClick={click} onPointerMove={move} onPointerLeave={() => setScrub(null)}>
-          <div className="ruler" aria-hidden="true">
-            {marks.map((at) => (
-              <span key={at} style={{ left: `${(at / total) * 100}%` }}>{clock(at)}</span>
-            ))}
-          </div>
-          <ol className="clips" aria-label="Timeline">
-            {reels.map((reel, i) => (
-              <li key={reel.url} style={{ width: `${(reel.seconds / total) * 100}%` }}>
-                <button
-                  type="button"
-                  className="clip"
-                  data-clip={i}
-                  aria-current={i === clip}
-                >
-                  <span className="clip-name">
-                    {i === clip && (playing ? <Pause fill="currentColor" strokeWidth={0} aria-hidden="true" /> : <Play fill="currentColor" strokeWidth={0} aria-hidden="true" />)}
-                    <span className="sr-only">{i === clip && playing ? "Pause" : "Play"} </span>
-                    {reel.title}
-                  </span>
-                  <span className="strip" aria-hidden="true">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={reel.frames} alt="" width={3024} height={448} loading="lazy" decoding="async" />
-                  </span>
-                  <svg
-                    className="wave"
-                    viewBox={`0 0 ${reel.wave.length} 20.6`}
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
+        <div className="track-heads" aria-hidden="true"><span>V1</span><span>A1</span></div>
+        <div className="track-scroll">
+          {/* clicks are handled here so the ruler works too; keyboards use the clip buttons inside */}
+          <div className="track" ref={track} onClick={click} onPointerMove={move} onPointerLeave={() => setScrub(null)}>
+            <div className="ruler" aria-hidden="true">
+              {marks.map((at) => (
+                <span key={at} style={{ left: `${(at / total) * 100}%` }}>{clock(at)}</span>
+              ))}
+            </div>
+            <ol className="clips" aria-label="Timeline">
+              {reels.map((reel, i) => (
+                <li key={reel.url} style={{ width: `${(reel.seconds / total) * 100}%` }}>
+                  <button
+                    type="button"
+                    className="clip"
+                    data-clip={i}
+                    aria-current={i === clip}
                   >
-                    <path d={wavePath(reel.wave)} vectorEffect="non-scaling-stroke" />
-                  </svg>
-                </button>
-              </li>
-            ))}
-          </ol>
-          <span className="playhead" ref={playhead} aria-hidden="true" />
+                    <span className="clip-video" style={{ "--sheet": `url(${reel.frames})` } as CSSProperties}>
+                      {reel.cuts?.map((at) => (
+                        <i key={at} style={{ left: `${(at / reel.seconds) * 100}%` }} aria-hidden="true" />
+                      ))}
+                      <span className="clip-name">
+                        <b aria-hidden="true">fx</b>
+                        <span className="sr-only">{i === clip && playing ? "Pause" : "Play"} </span>
+                        {reel.title}
+                      </span>
+                    </span>
+                    <svg
+                      className="wave"
+                      viewBox={`0 0 ${reel.wave.length} 20.6`}
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path d={wavePath(reel.wave)} vectorEffect="non-scaling-stroke" />
+                    </svg>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <span className="playhead" ref={playhead} aria-hidden="true" />
+          </div>
         </div>
       </div>
 

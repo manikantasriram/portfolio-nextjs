@@ -446,6 +446,8 @@ export interface Reel {
   cover: string;
   /** 12 frames spread over the reel, side by side, each 252 x 448. */
   frames: string;
+  /** Seconds at which the picture cuts, detected in the reel itself. */
+  cuts?: number[];
   /** Loudness every half second, 0 to 9. */
   wave: string;
 }
@@ -504,6 +506,7 @@ export const videoEditing = {
       tools: "After Effects, Premiere Pro",
       year: "2024",
       seconds: 37.8,
+      cuts: [0.8, 6.8, 16.1, 20.6, 24.6, 32.6, 35.3],
       wave: "4888786688776588766679768388858769987578669797677587867767887677759777577575",
     }),
     reel("DMkmEzsJOuU", "upi-apps", {
@@ -524,6 +527,7 @@ export const videoEditing = {
       tools: "Premiere Pro",
       year: "2023",
       seconds: 30.1,
+      cuts: [6.4, 9.1, 15.5, 17.3, 22.3, 24.3],
       wave: "786664447587368896647675667773399632666753324852553453453332",
     }),
     reel("C9BHkxMyoVA", "dominos", {
@@ -534,6 +538,7 @@ export const videoEditing = {
       tools: "Premiere Pro, After Effects",
       year: "2024",
       seconds: 27.1,
+      cuts: [2.2, 4.8, 6, 12.4, 15, 20.9, 24.5],
       wave: "666766774754874566664876755684667656466655889666700000",
     }),
     reel("C4EEFsMSMAn", "wonderla", {
@@ -543,6 +548,7 @@ export const videoEditing = {
       tools: "Premiere Pro, After Effects",
       year: "2024",
       seconds: 18.8,
+      cuts: [6.1, 7.3, 9.6, 16.3, 17.3],
       wave: "27887757878868879887888787789878587687",
     }),
     reel("DEQP3MOSR4c", "new-year", {

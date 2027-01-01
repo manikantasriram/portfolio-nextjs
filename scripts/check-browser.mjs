@@ -382,7 +382,7 @@ async function check(engine) {
     assert.match(await page.locator('[role="tabpanel"]:visible').innerText(), /Software Engineer/);
     await checkReels(page);
     const [video, audio] = await page.locator(".clip").first().evaluate(el =>
-      [".strip", ".wave"].map(part => el.querySelector(part).getBoundingClientRect().height));
+      [".clip-video", ".wave"].map(part => el.querySelector(part).getBoundingClientRect().height));
     assert.equal(video, audio, "The video and audio rows are the same height");
     // phones show three highlights per role until asked for the rest
     const size = page.viewportSize();
