@@ -111,6 +111,7 @@ export function ContactForm() {
       <h3 id="cform-title" className="cform-title">
         Send me a message
       </h3>
+      <p className="cf-note">It goes straight to my inbox, through Web3Forms.</p>
 
       <div className="cf-row">
         <div className="cf-field">

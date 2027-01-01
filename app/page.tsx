@@ -15,7 +15,6 @@ import { Section } from "@/components/section";
 import { SkillsGrid } from "@/components/skills";
 import { StatusBar } from "@/components/status-bar";
 import { Tilt } from "@/components/tilt";
-import { contact } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -88,13 +87,13 @@ export default function Home() {
           <Education />
         </Section>
 
-        <Section id="video" comment="// freelance video and motion editing · Premiere Pro · After Effects · Photoshop">
+        <Section id="video" comment="// freelance video and motion editing · six edits you can play right here">
           <VideoEditing />
         </Section>
 
         <Marquee />
 
-        <Section id="contact" comment={`// ${contact.availability}`}>
+        <Section id="contact" comment="// write to me about a job or a video edit">
           <Contact />
         </Section>
       </main>

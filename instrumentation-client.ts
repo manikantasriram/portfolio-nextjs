@@ -62,7 +62,7 @@ if (window.location.hostname === "manikantasriram.vercel.app" ||
     const label = (anchor.textContent || "").trim().toLowerCase();
     const location = anchor.closest("#contact") ? "contact" :
       anchor.closest(".hero") ? "hero" : anchor.closest(".nav") ? "navigation" :
-      anchor.closest("#projects") ? "projects" : "other";
+      anchor.closest("#projects") ? "projects" : anchor.closest("#video") ? "reels" : "other";
 
     let name: string | undefined;
     if (href.toLowerCase().endsWith(".pdf") || anchor.hasAttribute("download")) name = "resume_download_clicked";

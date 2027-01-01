@@ -37,7 +37,7 @@ async function checkMarquee(page) {
   }
 }
 
-// Instagram is stubbed: what matters here is that starting one reel unloads the one before it.
+// Instagram is stubbed: what matters here is that choosing a reel replaces the player before it.
 async function stubInstagram(page) {
   const loads = [];
   await page.route("https://www.instagram.com/**", route => {
@@ -48,28 +48,40 @@ async function stubInstagram(page) {
 }
 
 async function checkReels(page, loads, touch = false) {
-  const reels = page.locator(".reel");
-  assert.equal(await reels.count(), 3);
-  const play = async i => {
-    await reels.nth(i).locator("iframe").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
-    const button = reels.nth(i).frameLocator("iframe").getByRole("button", { name: "Play" });
+  const clips = page.locator(".clip");
+  const press = async target => (touch ? target.tap() : target.click());
+  assert.equal(await clips.count(), 6);
+  await page.locator(".monitor").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  const seen = new Set();
+  for (let i = 0; i < 6; i++) {
+    await press(clips.nth(i));
+    assert.equal(await clips.nth(i).getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator('.clip[aria-pressed="true"]').count(), 1);
+    assert.equal(await page.locator("#video iframe").count(), 1, "only one player, so only one reel can play");
+    await page.locator(".monitor").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const button = page.frameLocator(".monitor iframe").getByRole("button", { name: "Play" });
     await button.waitFor();
-    if (touch) await button.tap(); else await button.click();
-    await page.locator(`.reel:nth-child(${i + 1})[data-active="true"]`).waitFor();
-    assert.equal(await page.locator('.reel[data-active="true"]').count(), 1);
-  };
-  const paths = await page.locator(".reel iframe").evaluateAll(all => all.map(el => new URL(el.src).pathname));
-  const count = i => loads.filter(path => path === paths[i]).length;
-  await play(0);
-  const first = count(0);
-  await play(1);
-  await page.waitForTimeout(500);
-  assert.equal(count(0), first + 1, "the first reel must stop when the second starts");
-  const second = count(1);
-  await play(2);
-  await page.waitForTimeout(500);
-  assert.equal(count(1), second + 1, "the second reel must stop when the third starts");
-  assert.equal(count(0), first + 1, "a reel that is not playing must be left alone");
+    await press(button);
+    const path = new URL(await page.locator(".monitor iframe").getAttribute("src")).pathname;
+    assert.ok(loads.includes(path));
+    seen.add(path);
+  }
+  assert.equal(seen.size, 6);
+  if (!touch) {
+    await clips.nth(1).hover();
+    await page.locator('.monitor-scrub[data-on="true"]').waitFor();
+    await page.mouse.move(5, 5);
+    await page.locator('.monitor-scrub[data-on="false"]').waitFor({ state: "attached" });
+  }
+  // the quote button starts the message, and leaves the visitor's own words alone
+  await page.locator(".brief label").first().click();
+  await press(page.locator(".brief .btn"));
+  const message = page.locator("#cf-message");
+  assert.match(await message.inputValue(), /quote for short-form cuts.*New Year 2025/);
+  await message.fill("My own words");
+  await page.locator(".brief .btn").evaluate(el => el.click());
+  assert.equal(await message.inputValue(), "My own words");
+  await message.fill("");
 }
 
 async function checkCaseStudies(page) {
@@ -330,7 +342,7 @@ async function check(engine) {
     const company = page.locator("#experience .company-link").first();
     const skills = await page.locator("#skills .orb-name").allTextContents();
     for (const tool of ["Rust", "Tauri", "Win32 API"]) assert.ok(!skills.includes(tool));
-    const about = await page.locator("#about").textContent();
+    const about = await page.locator("#about .statement").textContent();
     assert.doesNotMatch(about, /Sri Vasavi|immediate|NexusFlow/i);
     assert.match(about, /React, TypeScript/);
     assert.match(about, /Python Full Stack/);
@@ -363,23 +375,24 @@ async function check(engine) {
       await page.goto("/#video");
       await page.reload();
       await page.waitForFunction(() => window.__motionReady);
+      // let the entrance finish, so positions are final
+      await page.locator(".credits").evaluate(el => el.scrollIntoView({ block: "end", behavior: "instant" }));
+      await page.waitForTimeout(1200);
       for (const width of [2560, 1920, 1024, 901, 860, 768, 320, 375, 390, 430, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         const bounds = await page.evaluate(() => {
-          const cards = [...document.querySelectorAll(".reel")].map(el => el.getBoundingClientRect());
-          const banner = document.querySelector(".credits").getBoundingClientRect();
+          const box = selector => document.querySelector(selector).getBoundingClientRect();
+          const parts = [".clip-info", ".monitor", ".brief", ".timeline"].map(box);
+          const banner = box(".credits");
           return {
-            fits: [...cards, banner].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
-            below: cards.every(r => r.bottom <= banner.top),
-            noOverlap: cards.every((a, i) => cards.slice(i + 1).every(b =>
+            fits: [...parts, banner].every(r => r.width > 0 && r.left >= 0 && r.right <= innerWidth + 1),
+            below: parts.every(r => r.bottom <= banner.top),
+            noOverlap: parts.every((a, i) => parts.slice(i + 1).every(b =>
               a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top)),
+            portrait: Math.abs(box(".monitor").height / box(".monitor").width - 16 / 9) < 0.02,
           };
         });
-        const uneven = await page.evaluate(() => innerWidth < 860 ? [] : [".monitor", ".reel-meta", ".reel-text h4", ".reel-note", ".reel-cta"]
-          .filter(selector => new Set([...document.querySelectorAll(selector)]
-            .map(el => Math.round(el.getBoundingClientRect().top))).size > 1));
-        assert.deepEqual(uneven, [], "Reel text lines up at " + width);
-        assert.deepEqual(bounds, { fits: true, below: true, noOverlap: true }, "Video section at " + width);
+        assert.deepEqual(bounds, { fits: true, below: true, noOverlap: true, portrait: true }, "Video section at " + width);
       }
       await checkMarquee(page);
       await page.emulateMedia({ reducedMotion: "reduce" });

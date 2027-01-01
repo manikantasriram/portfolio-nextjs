@@ -3183,6 +3183,11 @@
     font-size: clamp(1.25rem, 1vw + 1rem, 1.5rem);
     letter-spacing: var(--tracking-copy);
   }
+  .cf-note {
+    margin-top: -8px;
+    font-size: var(--fs-sm);
+    color: var(--mute);
+  }
   .cf-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

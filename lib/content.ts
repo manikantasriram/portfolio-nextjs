@@ -3,7 +3,6 @@
 export const hero = {
   /** The middle phrase is underlined. */
   tagline: ["React & TypeScript frontends.", "Python & FastAPI backends.", "From UI to API."],
-  /** Numbers from the resume. */
 } as const;
 
 export const about = {
@@ -15,8 +14,8 @@ export const contact = {
   availability: "open to Frontend, React and Python Full Stack roles · Hyderabad or remote · immediate joiner",
   facts: [
     { label: "roles", value: "Frontend, React, Python Full Stack" },
+    { label: "freelance", value: "Video edits and motion graphics" },
     { label: "where", value: "Hyderabad or remote" },
-    { label: "notice", value: "None, can join immediately" },
   ],
 } as const;
 
@@ -178,7 +177,7 @@ export const projects: Project[] = [
     tagline: "Multi-tenant SaaS for projects, tasks and documents",
     visual: "board",
     description:
-      "Teams plan work on a keyboard-accessible Kanban board that updates instantly and rolls back if the server refuses. React, TanStack Query and Zustand run on FastAPI, PostgreSQL and Redis, with owner, admin and member roles, rotating refresh tokens and 89 automated tests in CI.",
+      "Teams plan projects, tasks and documents in one workspace. Move a card and the Kanban board updates at once, then rolls back if the server refuses the change. React, TanStack Query and Zustand run on FastAPI, PostgreSQL and Redis, with owner, admin and member roles, rotating refresh tokens and 89 automated tests in CI.",
     stack: ["React", "TypeScript", "TanStack Query", "FastAPI", "PostgreSQL", "Redis"],
     links: {
       demo: "https://nexusflow-manikanta.vercel.app",
@@ -199,7 +198,7 @@ export const projects: Project[] = [
     tagline: "Booking operations that never sell the same room twice",
     visual: "race",
     description:
-      "Admins manage hotels, rooms and nightly rates while staff take bookings. A React 19 and TypeScript frontend sits on a documented FastAPI and PostgreSQL REST API, with JWT roles, Argon2id passwords, optimistic updates and a row lock that prevents double-booking.",
+      "Two people can go for the last room at the same moment, and only one gets it: a PostgreSQL row lock lets the first booking through and tells the second it is sold out. Staff take bookings and admins set rooms and nightly rates in a React 19 and TypeScript app, on a FastAPI REST API with JWT roles and Argon2id passwords.",
     stack: ["React", "TypeScript", "TanStack Query", "FastAPI", "PostgreSQL", "Docker"],
     links: {
       demo: "https://hotel-booking-manager.vercel.app",
@@ -222,12 +221,12 @@ export const featuredProject = {
   tagline: "A Rust-powered scrolling window manager for Windows",
   version: "1.0.0 · free open-source RC1 available",
   description:
-    "A keyboard-first window manager for Windows 10 and 11. A Rust engine works out where every window goes, Win32 moves them, and a Tauri 2 and React app handles settings and saved workspaces. It tiles across mixed-DPI displays, and the source and installer are free to download.",
+    "Strider lines up your open windows in one scrolling strip, so you move between them from the keyboard instead of dragging and resizing. A Rust engine works out the layout, Win32 moves the windows, and a Tauri 2 and React app handles settings and saved workspaces. It runs on Windows 10 and 11, and the source and installer are free.",
   stats: [
-    { value: "108", label: "unit tests on the layout engine" },
-    { value: "Rust", label: "native window engine" },
-    { value: "Tauri 2", label: "React settings app" },
-    { value: "MIT", label: "open-source license" },
+    { value: "108", label: "layout engine tests" },
+    { value: "Rust", label: "window engine" },
+    { value: "Tauri 2", label: "settings app" },
+    { value: "MIT", label: "open source" },
   ],
   parts: [
     {
@@ -259,27 +258,27 @@ export const featuredProject = {
 export const approach = [
   {
     title: "Accessible by default",
-    text: "Semantic HTML, accessible interaction patterns, keyboard navigation and visible focus states.",
+    text: "You can use what I build without a mouse. In NexusFlow, that includes moving cards on the Kanban board.",
   },
   {
     title: "Reliable across browsers",
-    text: "Cross-browser layouts and email-client compatibility, including Outlook and mobile rendering.",
+    text: "At Cendyn I closed 50 to 60 tickets a month, including layouts that broke in one browser or only in Outlook.",
   },
   {
     title: "Reusable components",
-    text: "Reusable components, consistent design tokens and maintainable frontend architecture.",
+    text: "I build a part once and share it. My HTML, SASS and JavaScript templates at Cendyn cut template build time by about 25%.",
   },
   {
     title: "Typed and tested",
-    text: "TypeScript-driven development, component testing and CI checks to reduce regressions.",
+    text: "I write in TypeScript and back it with tests. NexusFlow runs 89 automated tests in CI, and the booking manager has 37.",
   },
   {
     title: "Owned end to end",
-    text: "Requirements analysis, implementation, QA validation and release handoff.",
+    text: "I take a requirement, build it, test it and release it. At Cendyn that meant 20+ modules and templates a month.",
   },
   {
     title: "Clear communication",
-    text: "Documented implementation decisions and clear collaboration with design, QA and stakeholders.",
+    text: "I write down how things work so the next person can pick them up. I trained 6 colleagues and wrote SOPs for the team.",
   },
 ];
 
@@ -429,18 +428,38 @@ export interface VideoService {
   description: string;
 }
 
+/** One edit on the timeline. Frames and sound levels are taken from the published reel itself. */
 export interface Reel {
   title: string;
+  /** What kind of piece it is. */
   format: string;
   highlight: string;
+  /** Who it was made for, when it was client work. */
+  client?: string;
+  tools?: string;
+  year: string;
+  seconds: number;
   url: string;
   embedUrl: string;
+  /** 12 frames spread over the reel, side by side, each 252 x 448. */
+  frames: string;
+  /** Loudness every half second, 0 to 9. */
+  wave: string;
 }
 
+const reel = (code: string, frames: string, rest: Omit<Reel, "url" | "embedUrl" | "frames">): Reel => ({
+  ...rest,
+  url: `https://www.instagram.com/p/${code}/`,
+  embedUrl: `https://www.instagram.com/p/${code}/embed/`,
+  frames: `/images/reels/${frames}.webp`,
+});
+
 export const videoEditing = {
+  headline: "Send me the raw clip. Get back a finished reel.",
   intro:
-    "I also edit short-form video for creators, tech channels and brands, from raw footage to the published cut. Press play on any of these three edits to watch it right here.",
-  availability: "Open for reels, creator edits and monthly retainers",
+    "I edit short-form video for creators, tech channels and brands. This timeline holds six edits from my Instagram, and five of them show the raw clip next to the finished one.",
+  availability: "Open for freelance edits",
+  offer: "One-off reels, creator edits and monthly retainers. Tick what you need and I'll put it in the message for you.",
   instagram: { handle: "manikantasriram.mov", url: "https://www.instagram.com/manikantasriram.mov" },
   clientHighlight: {
     name: "Gadgetbytes",
@@ -448,51 +467,87 @@ export const videoEditing = {
     dates: "Feb 2022 – Apr 2024",
     handle: "gadgetbytes",
     url: "https://www.instagram.com/gadgetbytes/",
-    summary: "Two years of short-form tech videos: the cut, the motion graphics and the cover.",
+    summary: "Two years of short-form tech videos. I did the cut, the motion graphics and the covers.",
   },
   services: [
     {
-      title: "Covers and thumbnails",
-      tool: "Photoshop",
-      description: "High-contrast cover frames that stay readable at feed size on a phone.",
+      title: "Short-form cuts",
+      tool: "Premiere Pro",
+      description: "Hooks, pacing and captions for Reels and Shorts",
     },
     {
       title: "Motion graphics and titles",
       tool: "After Effects",
-      description: "Kinetic type, animated callouts, lower thirds and custom transitions.",
+      description: "Animated text, callouts, diagrams and logos",
     },
     {
-      title: "Short-form cuts",
+      title: "Covers and thumbnails",
+      tool: "Photoshop",
+      description: "Cover frames people can read at phone size",
+    },
+    {
+      title: "Sound and colour",
       tool: "Premiere Pro",
-      description: "Tight hooks, beat-synced cuts and pacing made for Reels and Shorts.",
-    },
-    {
-      title: "Sound, colour and delivery",
-      tool: "Raw to publish",
-      description: "Audio cleanup, colour balance and captions, exported in 9:16 or 16:9.",
+      description: "Audio cleanup, sound effects and colour balance",
     },
   ] satisfies VideoService[],
   reels: [
-    {
-      title: "Before & After Creator Edit",
-      format: "9:16 · Premiere Pro",
-      highlight: "A raw talking-head clip, reframed with punch-ins, clean captions and background motion.",
-      url: "https://www.instagram.com/p/C1z4ljMrS32/",
-      embedUrl: "https://www.instagram.com/p/C1z4ljMrS32/embed/",
-    },
-    {
-      title: "Fintech Explainer Motion Reel",
-      format: "Motion · After Effects",
-      highlight: "A script turned from whiteboard into motion graphics, with animated callouts that hold attention.",
-      url: "https://www.instagram.com/p/DMkmEzsJOuU/",
-      embedUrl: "https://www.instagram.com/p/DMkmEzsJOuU/embed/",
-    },
-    {
-      title: "Color Grading & Podcast Cut",
-      format: "Colour · Premiere Pro",
-      highlight: "A warm cinematic grade, audio cleanup and a multi-track podcast assembly.",
-      url: "https://www.instagram.com/p/CxTmg9ChKcE/",
-      embedUrl: "https://www.instagram.com/p/CxTmg9ChKcE/embed/",
-    },
-  ] satisfies Reel[],
+    reel("C1z4ljMrS32", "qr-codes", {
+      title: "How QR codes work",
+      format: "Before and after",
+      highlight:
+        "I recut one talking-head clip with full-screen QR diagrams, labelled callouts, captions and sound effects.",
+      tools: "After Effects, Premiere Pro",
+      year: "2024",
+      seconds: 37.8,
+      wave: "4888786688776588766679768388858769987578669797677587867767887677759777577575",
+    }),
+    reel("DMkmEzsJOuU", "upi-apps", {
+      title: "How many UPI apps you need",
+      format: "Before and after",
+      highlight: "I rebuilt a pen-and-paper recording as an animated diagram that builds up one step at a time.",
+      client: "Geniee Finance",
+      tools: "Premiere Pro",
+      year: "2025",
+      seconds: 37.9,
+      wave: "9745667377637486574758573756775555654368554677457475866666485665436667386730",
+    }),
+    reel("CxTmg9ChKcE", "podcast", {
+      title: "Podcast clip",
+      format: "Before and after",
+      highlight:
+        "I added pop-up graphics to a two-person podcast clip. My Premiere Pro timeline runs underneath, so you can see every layer.",
+      tools: "Premiere Pro",
+      year: "2023",
+      seconds: 30.1,
+      wave: "786664447587368896647675667773399632666753324852553453453332",
+    }),
+    reel("C9BHkxMyoVA", "dominos", {
+      title: "Domino's offer video",
+      format: "Before and after",
+      highlight: "I cut a piece to camera together with food shots, a phone walkthrough and an animated logo.",
+      client: "Gadgetbytes",
+      tools: "Premiere Pro, After Effects",
+      year: "2024",
+      seconds: 27.1,
+      wave: "666766774754874566664876755684667656466655889666700000",
+    }),
+    reel("C4EEFsMSMAn", "wonderla", {
+      title: "Wonderla Women's Day offer",
+      format: "Before and after",
+      highlight: "I turned one static shot into a split layout with animated logos and the booking page on a phone.",
+      tools: "Premiere Pro, After Effects",
+      year: "2024",
+      seconds: 18.8,
+      wave: "27887757878868879887888787789878587687",
+    }),
+    reel("DEQP3MOSR4c", "new-year", {
+      title: "New Year 2025",
+      format: "Motion titles",
+      highlight: "I animated the year rolling from 2024 to 2025 as a ten-second title.",
+      year: "2024",
+      seconds: 10.1,
+      wave: "75667767798997786697",
+    }),
+  ],
 };

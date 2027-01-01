@@ -54,7 +54,7 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
 ## Spacing and shape
 
-- The reels share one card, split into three columns from 860px and stacked below that. The reel that was started last gets an `--acc` ring.
+- The reels are one editing workspace: details, monitor and offer in three columns from 1000px, two from 720px, stacked below that, with the timeline underneath. On phones the timeline sits right under the monitor and scrolls sideways. The chosen clip gets an `--acc` title and border, and the playhead is `--k`.
 - The marquee is 36px high with a 44px pause target.
 - The page column is 1320px wide on laptops and 90% of the screen on larger monitors, up to 1760px.
 - Sections have 44 to 80px of padding top and bottom.

@@ -3,6 +3,7 @@ const items = [
   "Python / FastAPI developer",
   "React · TypeScript · Python · FastAPI · PostgreSQL",
   "3+ years · CRM & UI engineering",
+  "Freelance video editor · open for projects",
 ];
 
 /** Two equal sets loop in CSS, even before ScrollTrigger loads. */
@@ -10,7 +11,7 @@ export function Marquee() {
   return (
     <div className="mq" data-scene="marquee">
       <p className="sr-only">
-        Frontend developer experienced in React, TypeScript, CRM and responsive UI, with Python, FastAPI and PostgreSQL projects. Based in Hyderabad and open to remote roles.
+        Frontend developer with 3+ years in React, TypeScript, CRM and responsive UI, plus Python, FastAPI and PostgreSQL projects. Also a freelance video editor, open for projects. Based in Hyderabad and open to remote roles.
       </p>
       <input className="mq-control" type="checkbox" aria-label="Pause scrolling announcements" />
       <span className="mq-icon" aria-hidden="true" />

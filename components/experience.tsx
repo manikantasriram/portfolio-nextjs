@@ -153,7 +153,7 @@ export function ExperienceGraph() {
           <div className="g-meta" data-reveal="">
             <span className="ref">HEAD → next</span>
             <p className="nx">
-              Next chapter: a product team that cares about the interface and the API behind it.{" "}
+              Next: a product team where I own the interface and the API behind it.{" "}
               <a className="ext" href="#contact">
                 Get in touch
               </a>

@@ -1,9 +1,18 @@
-/* reels.mov: three Instagram players in one frame (components/reel-studio.tsx) */
+/* reels.mov: an editing timeline with Instagram's player as its monitor (components/reel-studio.tsx) */
 @layer components {
-  .reels-intro {
-    max-width: 38em;
-    margin-bottom: clamp(24px, 2.6vw, 32px);
-    font-size: 1.125rem;
+  .reels-pitch {
+    display: grid;
+    gap: 14px clamp(32px, 5vw, 80px);
+    margin-bottom: clamp(24px, 3vw, 40px);
+  }
+  .reels-pitch h3 {
+    max-width: 15em;
+    font: 700 clamp(1.625rem, 2.2vw + 1rem, 2.75rem) / 1.12 var(--f-head);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+  .reels-pitch p {
+    max-width: 34em;
     line-height: 1.6;
     color: var(--mute);
   }
@@ -15,40 +24,79 @@
     background: var(--surface);
     box-shadow: 0 30px 60px -40px var(--odrop);
   }
-  .studio-note {
+  .studio-clock {
     margin-left: auto;
+    font-variant-numeric: tabular-nums;
     color: var(--mute);
   }
-  .reels {
+  .studio-clock b { font-weight: 500; color: var(--ink); }
+
+  .studio-main {
     display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    gap: 28px;
+    padding: clamp(18px, 2.6vw, 40px);
   }
-  .reel {
+
+  /* the chosen edit */
+  .clip-info {
     display: grid;
-    /* video and text share one column, so their edges line up */
-    grid-template-columns: minmax(0, 420px);
-    justify-content: center;
-    grid-template-rows: auto 1fr;
-    gap: 22px;
-    padding: clamp(18px, 2vw, 28px);
-    transition: background 0.3s;
+    align-content: start;
+    justify-items: start;
+    gap: 10px;
   }
-  .reel + .reel { border-top: 1px solid var(--line); }
-  .reel[data-active="true"] { background: color-mix(in srgb, var(--acc) 7%, transparent); }
+  .clip-count {
+    font: var(--fs-xs) / 1.4 var(--f-mono);
+    color: var(--mute);
+  }
+  .clip-count b {
+    font-weight: 500;
+    color: color-mix(in srgb, var(--acc) 80%, var(--ink));
+  }
+  .clip-info h4 {
+    font: 700 clamp(1.375rem, 1vw + 1rem, 1.875rem) / 1.2 var(--f-head);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+  .clip-note {
+    max-width: 34em;
+    line-height: 1.6;
+    color: var(--mute);
+  }
+  .clip-facts { width: 100%; margin: 6px 0 0; }
+  .clip-facts > div {
+    display: grid;
+    grid-template-columns: 5em minmax(0, 1fr);
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-sm);
+  }
+  .clip-facts dt {
+    font: var(--fs-xs) / 1.7 var(--f-mono);
+    color: var(--mute);
+  }
+  .clip-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font: 500 var(--fs-xs) / 1.2 var(--f-mono);
+    color: color-mix(in srgb, var(--acc) 80%, var(--ink));
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* the monitor: Instagram's player over the reel's first frame, which shows until it has loaded */
   .monitor {
     position: relative;
+    justify-self: center;
     width: 100%;
+    max-width: 360px;
     aspect-ratio: 9 / 16;
     overflow: hidden;
     border-radius: 20px;
-    background: #0a0a0c;
-    box-shadow: 0 0 0 1px var(--line), 0 32px 48px -36px var(--odrop);
-    transition: box-shadow 0.3s;
-  }
-  .reel[data-active="true"] .monitor {
-    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--acc), 0 32px 48px -36px var(--odrop);
+    background: #0a0a0c var(--sheet) 0 0 / 1200% 100% no-repeat;
+    box-shadow: 0 0 0 1px var(--line), 0 32px 48px -30px var(--odrop);
   }
   /* The embed is a 54px header, a 4:5 stage with the 9:16 video centred in it, then a comment bar.
      At 142.3% of the frame's width the video itself is exactly the frame, and the rest is cropped. */
@@ -60,90 +108,182 @@
     height: calc(100% + 54px);
     max-width: none;
     border: 0;
+    color-scheme: light;
   }
-  .monitor-wait {
+  .monitor-scrub {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
-    padding: 24px;
-    text-align: center;
-    font: var(--fs-xs) / 1.5 var(--f-mono);
-    color: #a1a1aa;
+    background: var(--sheet) calc(var(--frame) * 100% / 11) 0 / 1200% 100% no-repeat;
+    opacity: 0;
+    pointer-events: none;
   }
-  .reel-text {
+  .monitor-scrub[data-on="true"] { opacity: 1; }
+
+  /* the offer */
+  .brief {
     display: grid;
     align-content: start;
     justify-items: start;
-    gap: 6px;
+    gap: 14px;
   }
-  .reel-meta {
-    font: var(--fs-xs) / 1.4 var(--f-mono);
-    color: var(--mute);
-  }
-  .reel-meta b {
-    margin-right: 8px;
-    font-weight: 500;
-    color: color-mix(in srgb, var(--acc) 80%, var(--ink));
-  }
-  .reel-text h4 {
-    font: 700 1.25rem / 1.3 var(--f-head);
-    letter-spacing: var(--tracking-heading);
-  }
-  .reel-note {
-    font-size: var(--fs-sm);
-    line-height: 1.55;
-    color: var(--mute);
-  }
-  .reel-cta {
+  .brief-open {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    margin-top: auto;
-    font: 500 var(--fs-xs) / 1.2 var(--f-mono);
-    color: color-mix(in srgb, var(--acc) 80%, var(--ink));
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    gap: 10px;
+    font: 700 1.125rem / 1.3 var(--f-head);
   }
-
-  /* services */
-  .tracks {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-    gap: clamp(20px, 2.4vw, 32px);
-    margin: clamp(24px, 3vw, 36px) 0;
-    padding: 0;
-    list-style: none;
+  .brief-open i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent);
   }
-  .tracks li {
-    padding-top: 16px;
-    border-top: 2px solid var(--tk);
-  }
-  .tracks li:nth-child(1) { --tk: var(--p); }
-  .tracks li:nth-child(2) { --tk: var(--n); }
-  .tracks li:nth-child(3) { --tk: var(--k); }
-  .tracks li:nth-child(4) { --tk: var(--s); }
-  .track-tool {
-    margin-bottom: 8px;
-    font: var(--fs-xs) / 1.4 var(--f-mono);
-    color: var(--mute);
-  }
-  .tracks h3 {
-    margin-bottom: 6px;
-    font-size: 1.125rem;
-    letter-spacing: var(--tracking-heading);
-  }
-  .tracks li > p:last-child {
+  .brief-note {
+    max-width: 34em;
     font-size: var(--fs-sm);
     line-height: 1.6;
     color: var(--mute);
+  }
+  .brief fieldset {
+    display: grid;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .brief label {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .brief input {
+    width: 20px;
+    height: 20px;
+    margin: 1px 0 0;
+    accent-color: var(--acc);
+    cursor: pointer;
+  }
+  .brief input:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+  .brief label b { display: block; font-size: var(--fs-sm); font-weight: 600; line-height: 1.45; }
+  .brief label small { display: block; font-size: var(--fs-xs); line-height: 1.5; color: var(--mute); }
+  .brief .btn { margin-top: 6px; }
+
+  /* the timeline: every clip is as wide as it is long */
+  .timeline {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    padding: 0 clamp(18px, 2.6vw, 40px) 20px;
+    border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--ink) 3%, var(--surface));
+  }
+  .track {
+    position: relative;
+    min-width: 1080px;
+    container-type: inline-size;
+  }
+  .ruler {
+    position: relative;
+    height: 30px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 32.36)) 0 100% / 100% 7px no-repeat;
+  }
+  .ruler span {
+    position: absolute;
+    top: 6px;
+    padding-left: 5px;
+    font: 0.75rem / 1 var(--f-mono);
+    color: var(--mute);
+  }
+  .clips {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .clips li { flex: none; min-width: 0; padding-right: 3px; }
+  .clip {
+    display: grid;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, transform var(--press);
+  }
+  .clip:active { transform: scale(0.99); }
+  .clip:focus-visible { outline: 2px solid var(--acc); outline-offset: -3px; }
+  .clip[aria-pressed="true"] { border-color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); }
+  .clip-name {
+    overflow: hidden;
+    padding: 7px 9px;
+    font: 500 0.75rem / 1.3 var(--f-mono);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .clip[aria-pressed="true"] .clip-name { background: var(--acc); color: var(--bg); }
+  .strip {
+    position: relative;
+    display: block;
+    height: 92px;
+    overflow: hidden;
+    background: #0a0a0c;
+  }
+  /* zoomed in a little: the reels keep their subject in the middle of the frame */
+  .strip img {
+    position: absolute;
+    top: -14%;
+    left: 0;
+    width: auto;
+    max-width: none;
+    height: 134%;
+  }
+  .wave {
+    width: 100%;
+    height: 38px;
+    padding: 5px 3px;
+    color: color-mix(in srgb, var(--s) 75%, var(--mute));
+  }
+  .wave path { fill: none; stroke: currentColor; stroke-width: 2; }
+  .playhead {
+    position: absolute;
+    top: 20px;
+    bottom: 0;
+    left: -1px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--k);
+    transform: translateX(calc(var(--at) * 100cqw));
+    transition: transform 0.12s linear;
+    pointer-events: none;
+  }
+  .playhead::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px 3px 50% 50%;
+    background: var(--k);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .playhead, .clip { transition: none; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .clip:hover { border-color: var(--acc); }
   }
 
   /* client and channel */
   .credits {
     display: grid;
     gap: 16px;
+    margin-top: 16px;
   }
   .credit {
     position: relative;
@@ -181,20 +321,27 @@
     font: 500 var(--fs-xs) / 1.3 var(--f-mono);
     color: var(--acc);
   }
-  .reels-cta { margin-top: 24px; }
 
   @media (min-width: 760px) {
     .credits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (min-width: 860px) {
-    .reels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    /* one shared set of rows, so every title, description and link starts on the same line */
-    .reel { grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
-    .reel-text { grid-row: span 4; grid-template-rows: subgrid; row-gap: 6px; padding-top: 22px; }
-    .reel + .reel { border-top: 0; border-left: 1px solid var(--line); }
+  @media (min-width: 720px) {
+    .studio-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(28px, 4vw, 64px); }
+    .monitor { grid-area: 1 / 1 / 3 / 2; align-self: start; }
   }
-  @media (max-width: 480px) {
-    .studio-note { display: none; }
+  @media (min-width: 1000px) {
+    .reels-pitch { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; }
+    /* short enough that the monitor and the timeline are on screen together */
+    .studio-main { grid-template-columns: minmax(0, 1fr) clamp(240px, 29svh, 320px) minmax(0, 1fr); }
+    .monitor { grid-area: auto; }
+  }
+  @media (max-width: 719px) {
+    /* watch, choose the next one, then read about it */
+    .studio { display: flex; flex-direction: column; }
+    .studio-main { display: contents; }
+    .monitor { order: 1; align-self: center; width: calc(100% - 36px); max-width: 320px; margin-block: 18px; }
+    .timeline { order: 2; }
+    .clip-info, .brief { order: 3; padding: 24px 18px; border-top: 1px solid var(--line); }
   }
   @media (hover: hover) and (pointer: fine) {
     .credit:hover { border-color: var(--acc); }
