@@ -1,6 +1,6 @@
 /* Hero files, project visuals and contact */
 @layer components {
-  /* hero: three open files */
+  /* hero: open files */
   .tabs {
     display: flex;
     align-self: stretch;

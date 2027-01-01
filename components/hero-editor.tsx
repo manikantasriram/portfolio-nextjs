@@ -7,12 +7,12 @@ import { OrbitToggle } from "@/components/orbit-toggle";
 /** One token of a listing: [text, syntax class]. */
 type Token = readonly [text: string, cls?: string];
 
-/** Three files of nine lines each, so switching tabs never moves the page. */
+/** Files of nine lines each, so switching tabs never moves the page. */
 const files: { name: string; lines: Token[][] }[] = [
   {
     name: "Developer.tsx",
     lines: [
-      [["// shipped: Strider · NexusFlow · Hotel Manager", "cc"]],
+      [["// Strider · NexusFlow · Hotel Manager", "cc"]],
       [["export const ", "k"], ["Developer", "p"], [" = () => ("]],
       [["  "], ["<", "tg"], ["Engineer", "re"], [" "], ["openToWork", "p"]],
       [["    "], ["name", "p"], ["="], ['"Manikanta Sriram"', "s"]],
@@ -21,20 +21,6 @@ const files: { name: string; lines: Token[][] }[] = [
       [["    "], ["backend", "p"], ["={["], ['"Python"', "s"], [", "], ['"FastAPI"', "s"], ["]}"]],
       [["    "], ["location", "p"], ["="], ['"Hyderabad, India"', "s"]],
       [["  "], ["/>", "tg"], [");"]],
-    ],
-  },
-  {
-    name: "tests.log",
-    lines: [
-      [["// what the test suites cover", "cc"]],
-      [["✓ ", "s"], ["NexusFlow", "p"], ["       "], ["89", "n"], ["  pytest + vitest"]],
-      [["✓ ", "s"], ["Hotel Manager", "p"], ["   "], ["37", "n"], ["  pytest + vitest"]],
-      [["✓ ", "s"], ["Strider engine", "p"], [" "], ["108", "n"], ["  rust"]],
-      [[" "]],
-      [["// 10 requests at once, 1 room left", "cc"]],
-      [["✓ ", "s"], ["1", "n"], [" booking created"]],
-      [["✓ ", "s"], ["9", "n"], [" refused, none double-booked"]],
-      [["  "], ["SELECT", "k"], [" … "], ["FOR UPDATE", "k"]],
     ],
   },
   {
@@ -53,7 +39,7 @@ const files: { name: string; lines: Token[][] }[] = [
   },
 ];
 
-/** The hero's editor card. Three open files say who, how well tested and at what scale. */
+/** The hero's editor card. Two open files say who and at what scale. */
 export function HeroEditor() {
   const [open, setOpen] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);

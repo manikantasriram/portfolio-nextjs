@@ -30,7 +30,7 @@ export function About() {
               srcSet={`/images/manikanta-sriram-portrait-240.webp 240w, ${site.thumbnail} 480w, ${site.photo} ${site.photoSize}w`}
               width={site.photoSize}
               height={site.photoSize}
-              sizes="(max-width: 720px) 60vw, 300px"
+              sizes="(max-width: 720px) 90vw, 300px"
               loading="lazy"
               decoding="async"
               alt={site.photoAlt}

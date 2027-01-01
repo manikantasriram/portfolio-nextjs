@@ -355,9 +355,22 @@ async function check(engine) {
     const tab = page.getByRole("tab", { name: "Developer.tsx" });
     await tab.focus();
     await page.keyboard.press("ArrowRight");
-    await page.locator('[role="tab"][aria-selected="true"]:focus', { hasText: "tests.log" }).waitFor();
-    assert.match(await page.locator('[role="tabpanel"]:visible').innerText(), /89/);
+    await page.locator('[role="tab"][aria-selected="true"]:focus', { hasText: "cendyn.json" }).waitFor();
+    assert.match(await page.locator('[role="tabpanel"]:visible').innerText(), /Software Engineer/);
     await checkReels(page, reelLoads);
+    const [video, audio] = await page.locator(".clip").first().evaluate(el =>
+      [".strip", ".wave"].map(part => el.querySelector(part).getBoundingClientRect().height));
+    assert.equal(video, audio, "The video and audio rows are the same height");
+    // phones show three highlights per role until asked for the rest
+    const size = page.viewportSize();
+    await page.setViewportSize({ width: 390, height: 844 });
+    const shown = page.locator("#experience .cl").first().locator(".cmt:visible");
+    assert.equal(await shown.count(), 3);
+    await page.getByRole("button", { name: "Show 3 more highlights from Cendyn" }).click();
+    assert.equal(await shown.count(), 6);
+    await page.setViewportSize({ width: 1024, height: 768 });
+    assert.equal(await page.locator(".cl-more:visible").count(), 0);
+    await page.setViewportSize(size);
     if (engine === chromium) {
       // Check the reels at every size before enabling reduced motion mid-session.
       await page.emulateMedia({ reducedMotion: "no-preference" });

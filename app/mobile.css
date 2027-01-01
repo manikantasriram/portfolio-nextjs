@@ -1,0 +1,93 @@
+/* Phones and touch screens: bigger targets, less scrolling, no empty space */
+@layer components {
+  .cl-more { display: none; }
+
+  @media (pointer: coarse) {
+    .editor .bar { height: 44px; }
+    .orbit-toggle { width: 44px; height: 44px; }
+    .orbit-stage { inset-block-start: 44px; }
+    .gf, .spot-note a, .credit-link { min-height: 44px; }
+    /* heading and inline links keep their look; only the area you can tap grows */
+    .company-link, .nx .ext, .g-init .ext { position: relative; }
+    .company-link::after, .nx .ext::after, .g-init .ext::after {
+      content: "";
+      position: absolute;
+      inset: 50% 0 auto;
+      height: 44px;
+      translate: 0 -50%;
+    }
+  }
+
+  @media (max-width: 600px) {
+    /* the portrait fills the column */
+    .portrait { max-width: none; }
+    .portrait-img { aspect-ratio: 5 / 4; }
+    .portrait img { object-position: 50% 12%; }
+
+    /* How I build: the number sits beside the title */
+    .appr { gap: 10px; }
+    .appr li {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      padding: 18px 18px 18px 16px;
+      border-radius: 16px;
+    }
+    .appr li::before { left: 16px; }
+    .appr .num { margin: 0; line-height: 1.375rem; }
+    .appr h4 { margin-bottom: 4px; font-size: 1.125rem; }
+    .appr p { grid-column: 2; line-height: 1.55; }
+
+    /* Experience: three highlights per role, the rest one tap away */
+    .gfilter { gap: 6px; }
+    .gf { flex: 1 0 auto; justify-content: center; gap: 5px; padding: 0 5px; }
+    .graph { --l0: 8px; --pad: 32px; }
+    .g-row { padding-bottom: 44px; }
+    .cl[data-short="true"] > :nth-child(n + 4),
+    .cmt[data-dim="true"] { display: none; }
+    .cl-more {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font: 500 var(--fs-xs) / 1 var(--f-mono);
+      color: color-mix(in srgb, var(--acc) 80%, var(--ink));
+      background: var(--surface);
+    }
+    .cl-more:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+    /* Projects: links as two buttons and a full-width one */
+    .plinks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+    .pbody > .plinks { margin-top: 32px; }
+    .plinks a {
+      justify-content: center;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink);
+      background: var(--bg);
+      text-decoration: none;
+    }
+    .plinks a:last-child { grid-column: 1 / -1; }
+    .spot-note { gap: 0 24px; margin-top: 10px; }
+    .fpart .pstack { padding-bottom: 8px; }
+
+    /* Contact: the address fits on one line from 390px */
+    .facts > div { grid-template-columns: 4.6em minmax(0, 1fr); gap: 8px; }
+  }
+  @media (min-width: 390px) and (max-width: 600px) {
+    .cmail wbr { display: none; }
+  }
+  @media (min-width: 390px) and (max-width: 400px) {
+    .cmail a { font-size: 0.8125rem; }
+  }
+
+  /* a phone on its side has little height to spare */
+  @media (max-height: 500px) and (pointer: coarse) {
+    .sb { display: none; }
+    .hero .name { font-size: clamp(3rem, 24svh, 6rem); }
+  }
+}

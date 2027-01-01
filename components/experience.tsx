@@ -47,7 +47,14 @@ function measure(list: HTMLOListElement): Geometry | null {
   };
 }
 
+/** Phones show this many highlights per role until "Show more" is tapped. */
+const SHORT = 3;
+
 function RoleEntry({ role, filter }: { role: Role; filter: Filter }) {
+  const [open, setOpen] = useState(false);
+  const more = role.commits.length - SHORT;
+  const folds = more > 1 && filter === "all";
+
   return (
     <li className="g-row">
       <span className="node" data-pop="" aria-hidden="true" />
@@ -66,24 +73,38 @@ function RoleEntry({ role, filter }: { role: Role; filter: Filter }) {
           </span>
         </p>
       </div>
-      <ul className="cl" aria-label={`${role.company} highlights`} data-stagger="">
-        {role.commits.map((c) => (
-          <li
-            key={c.hash}
-            className="cmt"
-            data-item=""
-            data-dim={filter !== "all" && filter !== c.type}
+      <div>
+        <ul className="cl" data-short={folds && !open} id={`cl-${role.ref}`} aria-label={`${role.company} highlights`} data-stagger="">
+          {role.commits.map((c) => (
+            <li
+              key={c.hash}
+              className="cmt"
+              data-item=""
+              data-dim={filter !== "all" && filter !== c.type}
+            >
+              <code className="h" aria-hidden="true">
+                {c.hash}
+              </code>
+              <span className={`ty ${c.type}`} aria-hidden="true">
+                {c.type}
+              </span>
+              <span className="msg">{c.text}</span>
+            </li>
+          ))}
+        </ul>
+        {folds && (
+          <button
+            type="button"
+            className="cl-more"
+            aria-expanded={open}
+            aria-controls={`cl-${role.ref}`}
+            onClick={() => setOpen(!open)}
           >
-            <code className="h" aria-hidden="true">
-              {c.hash}
-            </code>
-            <span className={`ty ${c.type}`} aria-hidden="true">
-              {c.type}
-            </span>
-            <span className="msg">{c.text}</span>
-          </li>
-        ))}
-      </ul>
+            {open ? "Show fewer" : `Show ${more} more`}
+            <span className="sr-only"> highlights from {role.company}</span>
+          </button>
+        )}
+      </div>
     </li>
   );
 }
