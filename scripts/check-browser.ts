@@ -1,47 +1,54 @@
 import assert from "node:assert/strict";
 import { globSync } from "node:fs";
 import { once } from "node:events";
-import { chromium, firefox, webkit } from "playwright";
+import type { AddressInfo } from "node:net";
+import { chromium, firefox, webkit, type Browser, type BrowserType, type Locator, type Page } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
-import { preview } from "./preview.mjs";
+import { preview } from "./preview.ts";
 
 // Use the exported site and Vercel headers adapted for local HTTP.
 const server = preview();
 server.listen(0, "127.0.0.1");
 await once(server, "listening");
-const baseURL = "http://127.0.0.1:" + server.address().port;
+declare global {
+  interface Window {
+    reportPolicyViolation(url: string, directive: string): void;
+  }
+}
 
-async function audit(page) {
+const baseURL = "http://127.0.0.1:" + (server.address() as AddressInfo).port;
+
+async function audit(page: Page) {
   const { violations } = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   assert.deepEqual(violations.map(v => [v.id, v.nodes.slice(0, 4).map(n => n.target)]), []);
 }
 
-async function checkMarquee(page) {
+async function checkMarquee(page: Page) {
   const track = page.locator(".mq-track");
   await page.locator(".mq").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
   const x = await track.evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).m41);
   await page.waitForFunction(start => {
-    const transform = getComputedStyle(document.querySelector(".mq-track")).transform;
+    const transform = getComputedStyle(document.querySelector(".mq-track")!).transform;
     return Math.abs(new DOMMatrixReadOnly(transform).m41 - start) > 2;
   }, x);
   const control = page.getByRole("checkbox", { name: "Pause scrolling announcements" });
-  assert.equal((await page.locator(".mq").boundingBox()).height, 36);
-  assert.ok((await control.boundingBox()).height >= 44);
+  assert.equal((await page.locator(".mq").boundingBox())!.height, 36);
+  assert.ok((await control.boundingBox())!.height >= 44);
   for (const state of ["paused", "running"]) {
     if (await page.evaluate(() => matchMedia("(pointer: coarse)").matches)) await control.tap();
     else await control.click();
     assert.equal(await control.isChecked(), state === "paused");
     await page.waitForFunction(expected =>
-      document.querySelector(".mq-track").getAnimations()[0]?.playState === expected, state);
+      document.querySelector(".mq-track")!.getAnimations()[0]?.playState === expected, state);
   }
 }
 
 // The player works on real files. Browsers built without H.264 (some test builds) skip playback only.
-async function checkReels(page, touch = false) {
+async function checkReels(page: Page, touch = false) {
   const clips = page.locator(".clip");
-  const press = async (target, options) => (touch ? target.tap(options) : target.click(options));
-  const state = () => page.locator(".reel-player video").evaluate(v => ({ file: v.src.split("/").pop(), paused: v.paused, at: v.currentTime }));
+  const press = async (target: Locator, options?: { position: { x: number; y: number } }) => (touch ? target.tap(options) : target.click(options));
+  const state = () => page.locator(".reel-player video").evaluate((v: HTMLVideoElement) => ({ file: v.src.split("/").pop(), paused: v.paused, at: v.currentTime }));
   const plays = await page.evaluate(() => !!document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"'));
   const cards = page.locator(".monitor-play");
   assert.equal(await clips.count(), 6);
@@ -49,45 +56,45 @@ async function checkReels(page, touch = false) {
   assert.equal(await page.locator("#video video").count(), 1, "one player, so only one reel can play");
   await page.locator(".timeline").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
   assert.equal((await state()).paused, true, "nothing plays until it is asked to");
-  const seen = new Set();
+  const seen = new Set<string | undefined>();
   for (let i = 0; i < 6; i++) {
-    const { width, height } = await clips.nth(i).boundingBox();
+    const { width, height } = (await clips.nth(i).boundingBox())!;
     await press(clips.nth(i), { position: { x: width / 2, y: height / 2 } });
     assert.equal(await page.locator('.clip[aria-current="true"]').count(), 1);
     assert.equal(await clips.nth(i).getAttribute("aria-current"), "true");
     seen.add((await state()).file);
     if (!plays) continue;
     await page.waitForFunction(() => {
-      const v = document.querySelector(".reel-player video");
+      const v = document.querySelector<HTMLVideoElement>(".reel-player video")!;
       return !v.paused && v.currentTime > v.duration * 0.4; // started from the middle, where it was clicked
     });
     await page.getByRole("button", { name: "Pause", exact: true }).waitFor();
     await press(clips.nth(i));
-    await page.waitForFunction(() => document.querySelector(".reel-player video").paused);
+    await page.waitForFunction(() => document.querySelector<HTMLVideoElement>(".reel-player video")!.paused);
   }
   assert.equal(seen.size, 6);
   if (plays && !touch) {
     await clips.nth(0).focus();
     await page.keyboard.press("Enter");
-    await page.waitForFunction(() => document.querySelector(".reel-player video").currentTime > 0.2);
+    await page.waitForFunction(() => document.querySelector<HTMLVideoElement>(".reel-player video")!.currentTime > 0.2);
     // one clip runs on into the next, as on a real timeline
-    await page.locator(".reel-player video").evaluate(v => { v.currentTime = v.duration - 0.4; });
-    await page.waitForFunction(() => document.querySelector(".reel-player video").src.endsWith("upi-apps.mp4"));
+    await page.locator(".reel-player video").evaluate((v: HTMLVideoElement) => { v.currentTime = v.duration - 0.4; });
+    await page.waitForFunction(() => document.querySelector<HTMLVideoElement>(".reel-player video")!.src.endsWith("upi-apps.mp4"));
     await cards.nth(1).click();
-    await page.waitForFunction(() => document.querySelector(".reel-player video").paused);
+    await page.waitForFunction(() => document.querySelector<HTMLVideoElement>(".reel-player video")!.paused);
     // a card plays its own clip, under the video that moves to it, and lights it up on the timeline
     await cards.nth(3).click();
-    await page.waitForFunction(() => document.querySelector(".reel-player video").currentTime > 0.1);
-    assert.match((await state()).file, /dominos/);
+    await page.waitForFunction(() => document.querySelector<HTMLVideoElement>(".reel-player video")!.currentTime > 0.1);
+    assert.match((await state()).file ?? "", /dominos/);
     assert.equal(await clips.nth(3).getAttribute("aria-current"), "true");
-    const [card, player] = [await cards.nth(3).boundingBox(), await page.locator(".reel-player").boundingBox()];
+    const [card, player] = [(await cards.nth(3).boundingBox())!, (await page.locator(".reel-player").boundingBox())!];
     assert.ok(Math.abs(card.x - player.x) < 1 && Math.abs(card.y - player.y) < 1 && Math.abs(card.width - player.width) < 1);
     await cards.nth(3).click();
-    await page.waitForFunction(() => document.querySelector(".reel-player video").paused);
+    await page.waitForFunction(() => document.querySelector<HTMLVideoElement>(".reel-player video")!.paused);
     await page.mouse.move(5, 5);
     await clips.nth(5).click();
     await page.keyboard.press("Enter");
-    await page.waitForFunction(() => document.querySelector(".reel-player video").paused);
+    await page.waitForFunction(() => document.querySelector<HTMLVideoElement>(".reel-player video")!.paused);
   }
   if (!touch) {
     await clips.nth(1).hover();
@@ -104,15 +111,15 @@ async function checkReels(page, touch = false) {
   const message = page.locator("#cf-message");
   assert.match(await message.inputValue(), /quote for short-form cuts.*New Year 2025/);
   await message.fill("My own words");
-  await page.locator(".brief .btn").evaluate(el => el.click());
+  await page.locator(".brief .btn").evaluate((el: HTMLElement) => el.click());
   assert.equal(await message.inputValue(), "My own words");
   await message.fill("");
 }
 
-async function checkCaseStudies(page) {
+async function checkCaseStudies(page: Page) {
   await page.goto("/");
   assert.equal(await page.getByRole("button", { name: /terminal|inspect|commands/i }).count(), 0);
-  const paths = await page.locator('.plinks a[href^="/work/"]').evaluateAll(all => all.map(a => a.getAttribute("href")));
+  const paths = await page.locator('.plinks a[href^="/work/"]').evaluateAll(all => all.map(a => a.getAttribute("href")!));
   assert.equal(paths.length, 2);
   for (const path of paths) {
     for (const theme of ["light", "dark"]) {
@@ -137,12 +144,12 @@ async function checkCaseStudies(page) {
   await page.waitForURL("**" + paths[0]);
 }
 
-async function checkTouch(browser) {
+async function checkTouch(browser: Browser) {
   const page = await browser.newPage({
     baseURL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
   });
   page.setDefaultTimeout(15000);
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/");
   await page.waitForFunction(() => window.__motionReady);
@@ -153,11 +160,11 @@ async function checkTouch(browser) {
     const lit = document.querySelectorAll(".statement .w.on").length;
     return lit > 0 && lit < document.querySelectorAll(".statement .w").length;
   });
-  await page.locator(".graph").evaluate(el =>
+  await page.locator(".graph").evaluate((el: HTMLElement) =>
     scrollBy({ top: el.getBoundingClientRect().top + el.offsetHeight / 2 - innerHeight * 0.62, behavior: "instant" }));
   await page.waitForFunction(() => {
     const line = document.querySelector(".g-line");
-    const progress = line && parseFloat(getComputedStyle(line).strokeDashoffset);
+    const progress = line ? parseFloat(getComputedStyle(line).strokeDashoffset) : 0;
     return progress > 0 && progress < 1 && document.querySelector(".graph .node.on");
   });
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
@@ -171,7 +178,7 @@ async function checkTouch(browser) {
   await page.tap(".burger");
   await page.waitForSelector("#menu:modal");
   assert.ok(await page.locator("#menu").evaluate(menu =>
-    menu.scrollWidth <= menu.clientWidth && [...menu.querySelectorAll("a, button")].every(el =>
+    menu.scrollWidth <= menu.clientWidth && [...menu.querySelectorAll<HTMLElement>("a, button")].every(el =>
       el.offsetHeight >= 44 && el.offsetWidth >= 44)));
   assert.equal(await page.locator("#menu ul a").count(), 7);
   assert.equal(await page.locator("#menu [download]").count(), 0);
@@ -181,7 +188,7 @@ async function checkTouch(browser) {
   await page.waitForSelector("#menu", { state: "hidden" });
   await page.waitForURL("**/#projects");
   await page.waitForFunction(() => {
-    const top = document.getElementById("projects").getBoundingClientRect().top;
+    const top = document.getElementById("projects")!.getBoundingClientRect().top;
     return Math.abs(top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)) < 5;
   });
   await page.locator(".pf-btn").last().tap();
@@ -199,10 +206,10 @@ async function checkTouch(browser) {
 }
 
 // Check each exported document with its own inline script hashes.
-async function checkScriptPolicies(browser) {
+async function checkScriptPolicies(browser: Browser) {
   const page = await browser.newPage({ baseURL, reducedMotion: "reduce" });
-  const violations = [];
-  await page.exposeFunction("reportPolicyViolation", (url, directive) => {
+  const violations: { url: string; directive: string }[] = [];
+  await page.exposeFunction("reportPolicyViolation", (url: string, directive: string) => {
     violations.push({ url, directive });
   });
   await page.addInitScript(() => {
@@ -222,7 +229,7 @@ async function checkScriptPolicies(browser) {
   }
 }
 
-async function check(engine) {
+async function check(engine: BrowserType) {
   const browser = await engine.launch(engine === chromium && process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH } : {});
   try {
@@ -230,12 +237,12 @@ async function check(engine) {
     // Static exports must expose the complete portfolio before React starts.
     const staticPage = await browser.newPage({ baseURL, javaScriptEnabled: false });
     const response = await staticPage.goto("/");
-    const headers = response.headers();
+    const headers = response!.headers();
     assert.equal(headers["referrer-policy"], "same-origin");
     assert.equal(headers["x-content-type-options"], "nosniff");
     assert.match(headers["content-security-policy"], /frame-ancestors 'none'/);
     assert.match(headers["content-security-policy"], /form-action 'none'/);
-    const policy = await staticPage.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
+    const policy = await staticPage.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content") ?? "";
     assert.match(policy, /script-src 'self' (?:https:\/\/\*\.posthog\.com )?'sha256-/);
     assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
     for (const selector of [".graph", ".pf-list", ".bento", ".studio video", ".cform"]) {
@@ -249,7 +256,7 @@ async function check(engine) {
     const context = await browser.newContext({ baseURL, reducedMotion: "reduce", colorScheme: "light" });
     const page = await context.newPage();
     page.setDefaultTimeout(15000);
-    const errors = [];
+    const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
     page.on("response", response => {
       if (response.url().startsWith(baseURL) && !response.ok()) errors.push(response.url());
@@ -276,7 +283,7 @@ async function check(engine) {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         engine.name() + " overflow at " + width);
       const issues = await page.evaluate(() => {
-        const failures = [];
+        const failures: string[] = [];
         if (innerWidth <= 600) {
           for (const wrap of document.querySelectorAll(".wrap")) {
             const box = wrap.getBoundingClientRect();
@@ -285,23 +292,23 @@ async function check(engine) {
             const right = innerWidth - box.right + parseFloat(css.paddingRight);
             if (Math.abs(left - right) > 1) failures.push("uneven gutters");
           }
-          const left = selector => document.querySelector(selector).getBoundingClientRect().left;
+          const left = (selector: string) => document.querySelector(selector)!.getBoundingClientRect().left;
           if (left("#about-title") !== left(".statement")) failures.push("About alignment");
           if (innerWidth <= 560 && left(".g-meta h3") !== left(".cl .msg")) failures.push("timeline alignment");
         }
-        const statement = getComputedStyle(document.querySelector(".statement"));
+        const statement = getComputedStyle(document.querySelector(".statement")!);
         if (parseFloat(statement.lineHeight) < 1.49 * parseFloat(statement.fontSize)) failures.push("About line spacing");
         for (const number of document.querySelectorAll(".pidx b")) {
           const font = parseFloat(getComputedStyle(number).fontSize);
-          if (number.parentElement.clientHeight < 1.1 * font) failures.push("clipped project " + number.textContent);
+          if (number.parentElement!.clientHeight < 1.1 * font) failures.push("clipped project " + number.textContent);
         }
-        const badge = document.querySelector(".hero-availability");
+        const badge = document.querySelector(".hero-availability")!;
         if (parseFloat(getComputedStyle(badge).fontSize) < 12) failures.push("availability size");
-        const code = document.querySelector(".code");
+        const code = document.querySelector(".code")!;
         if (code.scrollWidth > code.clientWidth + 1) failures.push("code overflow");
         const content = [...document.querySelectorAll(".name b, .lead, .editor, .hero-availability, .cta .btn")]
           .map(el => el.getBoundingClientRect());
-        for (const sticker of document.querySelectorAll(".stk")) {
+        for (const sticker of document.querySelectorAll<HTMLElement>(".stk")) {
           if (!sticker.offsetWidth) continue;
           const s = sticker.getBoundingClientRect();
           if (content.some(r => r.left < s.right && r.right > s.left && r.top < s.bottom && r.bottom > s.top)) {
@@ -312,10 +319,10 @@ async function check(engine) {
       });
       assert.deepEqual(issues, [], engine.name() + " hero layout at " + width + ": " + issues);
     }
-    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')]
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
       .filter(a => !document.getElementById(a.hash.slice(1))).map(a => a.href)), []);
     if (engine === chromium) await audit(page);
-    const file = await page.locator("a[download]").first().getAttribute("href");
+    const file = await page.locator("a[download]").first().getAttribute("href") ?? "";
     const resume = await context.request.get(file);
     assert.equal((await resume.body()).subarray(0, 5).toString(), "%PDF-");
 
@@ -365,7 +372,7 @@ async function check(engine) {
     const company = page.locator("#experience .company-link").first();
     const skills = await page.locator("#skills .orb-name").allTextContents();
     for (const tool of ["Rust", "Tauri", "Win32 API"]) assert.ok(!skills.includes(tool));
-    const about = await page.locator("#about .statement").textContent();
+    const about = await page.locator("#about .statement").textContent() ?? "";
     assert.doesNotMatch(about, /Sri Vasavi|immediate|NexusFlow/i);
     assert.match(about, /React, TypeScript/);
     assert.match(about, /Python Full Stack/);
@@ -382,10 +389,10 @@ async function check(engine) {
     assert.match(await page.locator('[role="tabpanel"]:visible').innerText(), /Software Engineer/);
     await checkReels(page);
     const [video, audio] = await page.locator(".clip").first().evaluate(el =>
-      [".clip-video", ".wave"].map(part => el.querySelector(part).getBoundingClientRect().height));
+      [".clip-video", ".wave"].map(part => el.querySelector(part)!.getBoundingClientRect().height));
     assert.equal(video, audio, "The video and audio rows are the same height");
     // phones show three highlights per role until asked for the rest
-    const size = page.viewportSize();
+    const size = page.viewportSize()!;
     await page.setViewportSize({ width: 390, height: 844 });
     const shown = page.locator("#experience .cl").first().locator(".cmt:visible");
     assert.equal(await shown.count(), 3);
@@ -402,10 +409,10 @@ async function check(engine) {
       await page.waitForFunction(() => window.__motionReady);
       await page.evaluate(() => document.fonts.ready);
       const heroGap = () => page.evaluate(() =>
-        document.querySelector(".cta").getBoundingClientRect().top -
-        document.querySelector(".hero-availability").getBoundingClientRect().bottom);
+        document.querySelector(".cta")!.getBoundingClientRect().top -
+        document.querySelector(".hero-availability")!.getBoundingClientRect().bottom);
       const initialGap = await heroGap();
-      await page.evaluate(() => window.scrollTo({ top: document.querySelector(".hero").offsetHeight * 0.5, behavior: "instant" }));
+      await page.evaluate(() => window.scrollTo({ top: document.querySelector<HTMLElement>(".hero")!.offsetHeight * 0.5, behavior: "instant" }));
       await page.waitForTimeout(700);
       assert.ok(initialGap > 0 && Math.abs(await heroGap() - initialGap) < 1, "Hero badge and buttons keep their gap while scrolling");
       await page.goto("/#video");
@@ -417,7 +424,7 @@ async function check(engine) {
       for (const width of [2560, 1920, 1024, 901, 860, 768, 320, 375, 390, 430, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         const bounds = await page.evaluate(() => {
-          const box = selector => document.querySelector(selector).getBoundingClientRect();
+          const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
           const parts = [".clip-info", ".monitor", ".brief", ".timeline"].map(box);
           const banner = box(".credits");
           return {
@@ -432,7 +439,7 @@ async function check(engine) {
       }
       await checkMarquee(page);
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.waitForFunction(() => !document.querySelector(".mq-track").getAnimations().length);
+      await page.waitForFunction(() => !document.querySelector(".mq-track")!.getAnimations().length);
     }
     await checkCaseStudies(page);
     assert.deepEqual(errors, []);

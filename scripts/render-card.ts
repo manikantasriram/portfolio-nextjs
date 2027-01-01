@@ -1,22 +1,24 @@
 // Run after the static build. Reuse the site's own fonts and unmodified portrait.
 import { once } from "node:events";
 import { globSync } from "node:fs";
+import type { AddressInfo } from "node:net";
 import { basename } from "node:path";
 import { chromium } from "playwright";
-import { preview } from "./preview.mjs";
+import { preview } from "./preview.ts";
 
 const server = preview().listen(0, "127.0.0.1");
 await once(server, "listening");
+const { port } = server.address() as AddressInfo;
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await page.route("**/*", route => route.request().resourceType() === "script"
     ? route.abort() : route.continue());
-  await page.goto(`http://127.0.0.1:${server.address().port}/`);
+  await page.goto(`http://127.0.0.1:${port}/`);
   await page.evaluate(async () => {
-    const json = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
-    const person = json["@graph"].find(item => item["@type"] === "Person");
-    const portrait = document.querySelector(".portrait img");
+    const json = JSON.parse(document.querySelector('script[type="application/ld+json"]')!.textContent);
+    const person = json["@graph"].find((item: { "@type": string }) => item["@type"] === "Person");
+    const portrait = document.querySelector<HTMLImageElement>(".portrait img")!;
     portrait.removeAttribute("srcset");
     portrait.loading = "eager";
     document.body.innerHTML = `
@@ -27,11 +29,11 @@ try {
         <div class="domain"></div>
       </article>
       <div class="photo"></div>`;
-    document.querySelector(".place").append(person.address.addressLocality + ", India");
-    document.querySelector("h1").innerText = person.givenName + "\n" + person.familyName;
-    document.querySelector("p").innerText = person.jobTitle.join("\n");
-    document.querySelector(".domain").innerText = new URL(person.url).hostname;
-    document.querySelector(".photo").append(portrait);
+    document.querySelector(".place")!.append(person.address.addressLocality + ", India");
+    document.querySelector("h1")!.innerText = person.givenName + "\n" + person.familyName;
+    document.querySelector("p")!.innerText = person.jobTitle.join("\n");
+    document.querySelector<HTMLElement>(".domain")!.innerText = new URL(person.url).hostname;
+    document.querySelector(".photo")!.append(portrait);
     await portrait.decode();
   });
   await page.addStyleTag({ content: `
@@ -57,15 +59,15 @@ try {
   // One card for each case study: its headline beside its own first screenshot.
   for (const file of globSync("out/work/*.html")) {
     const slug = basename(file, ".html");
-    await page.goto(`http://127.0.0.1:${server.address().port}/work/${slug}`);
+    await page.goto(`http://127.0.0.1:${port}/work/${slug}`);
     await page.evaluate(async () => {
-      const name = document.querySelector("h1 span").textContent;
-      const headline = document.querySelector("h1 strong").textContent;
-      const image = document.querySelector(".shot img");
+      const name = document.querySelector("h1 span")!.textContent;
+      const headline = document.querySelector("h1 strong")!.textContent;
+      const image = document.querySelector<HTMLImageElement>(".shot img")!;
       image.removeAttribute("srcset");
       document.body.innerHTML = `<article><p></p><h1></h1><small>Manikanta Sriram / case study</small></article>`;
-      document.querySelector("article p").textContent = name;
-      document.querySelector("article h1").textContent = headline;
+      document.querySelector("article p")!.textContent = name;
+      document.querySelector("article h1")!.textContent = headline;
       document.body.append(image);
       await image.decode();
       await document.fonts.ready;

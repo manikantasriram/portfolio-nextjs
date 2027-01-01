@@ -46,9 +46,9 @@ The [status bar](../components/status-bar.tsx) shows the branch and commit that 
 
 ## Search and link previews
 
-The [homepage graph](../components/json-ld.tsx) connects the `Person` (with `hasOccupation` and `knowsAbout`), `ProfilePage`, `WebSite`, `Service` (freelance video & motion editing), and `ImageObject` to a single identity, reinforced by `rel="me"` GitHub, LinkedIn, and Instagram (`@manikantasriram.mov`) links, plus `<link rel="alternate" type="text/plain" href="/llms.txt">`. The full-size portrait is listed in the image sitemap, while the browser chooses an appropriate resolution for the About section. Run `node scripts/check-seo.mjs` after building to verify the exported HTML, linked accounts, image dimensions, plain-text profile and canonical URLs.
+The [homepage graph](../components/json-ld.tsx) connects the `Person` (with `hasOccupation` and `knowsAbout`), `ProfilePage`, `WebSite`, `Service` (freelance video & motion editing), and `ImageObject` to a single identity, reinforced by `rel="me"` GitHub, LinkedIn, and Instagram (`@manikantasriram.mov`) links, plus `<link rel="alternate" type="text/plain" href="/llms.txt">`. The full-size portrait is listed in the image sitemap, while the browser chooses an appropriate resolution for the About section. Run `node scripts/check-seo.ts` after building to verify the exported HTML, linked accounts, image dimensions, plain-text profile and canonical URLs.
 
-To refresh the 1200 × 630 sharing card, install Playwright Chromium and run `npm run build`, then `node scripts/render-card.mjs`. The script also renders one card per case study in `public/images/work/`. Review the images and rebuild before publishing.
+To refresh the 1200 × 630 sharing card, install Playwright Chromium and run `npm run build`, then `node scripts/render-card.ts`. The script also renders one card per case study in `public/images/work/`. Review the images and rebuild before publishing.
 
 The [IndexNow route](../app/indexnow.txt/route.ts) exports a public ownership key for this host. Use the absolute production URL of `/indexnow.txt` as the key location. Read the current key from production each time, as the build rotates it. Submit only changed canonical URLs after verifying the live deployment. Deployment alone does not submit URLs.
 
@@ -56,7 +56,7 @@ Keep the Google verification file in `public/` and its rewrite in [vercel.json](
 
 ## Security and privacy
 
-- **Content Security Policy.** `npm run build` runs [`scripts/secure-export.mjs`](../scripts/secure-export.mjs) after Next.js exports the site. Each page receives a second policy that allows its generated inline scripts by SHA-256 hash. Both the response header and the page policy apply, so serve the exported HTML without rewriting script contents.
+- **Content Security Policy.** `npm run build` runs [`scripts/secure-export.ts`](../scripts/secure-export.ts) after Next.js exports the site. Each page receives a second policy that allows its generated inline scripts by SHA-256 hash. Both the response header and the page policy apply, so serve the exported HTML without rewriting script contents.
 - **Headers.** [vercel.json](../vercel.json) blocks framing, native form posts and cross-origin referrers, and turns off browser features the site doesn't use.
 - **Contact form.** The React form sends the submitted name, email and message to Web3Forms over HTTPS. It rejects redirects and omits credentials. The recipient key is public by design. The honeypot and cooldown are browser safeguards. Provider-side abuse protection must be configured separately.
 - **Analytics.** On the production domain only, [`instrumentation-client.ts`](../instrumentation-client.ts) loads PostHog once the page is idle. It records page views, uncaught errors, contact form submissions without their contents, and clicks on the resume, profile, project, email and contact links. Autocapture and session recording are off. PostHog keeps an anonymous identifier in the visitor's browser. Local and preview builds don't load it.

@@ -3,13 +3,29 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import sharp from "sharp";
 import { join } from "node:path";
 
+/** A node of the JSON-LD graph, with the fields this script reads. */
+type Ref = { "@id": string };
+type Node = Ref & {
+  "@type": string;
+  name: string;
+  url: string;
+  description: string;
+  contentUrl: string;
+  codeRepository?: string;
+  width: number;
+  height: number;
+  jobTitle: string[];
+  sameAs: string[];
+  mentions: Node[];
+} & Record<"mainEntity" | "mainEntityOfPage" | "isPartOf" | "publisher" | "author" | "image" | "about" | "primaryImageOfPage", Ref>;
+
 const out = join(process.cwd(), "out");
-const read = (path) => readFileSync(join(out, path), "utf8");
+const read = (path: string) => readFileSync(join(out, path), "utf8");
 const html = read("index.html");
 const sitemap = read("sitemap.xml");
 const robots = read("robots.txt");
 
-const assertMatch = (text, pattern, message) =>
+const assertMatch = (text: string, pattern: RegExp, message: string) =>
   assert.match(text, pattern, message);
 
 assertMatch(html, /<title>[^<]*Manikanta Sriram[^<]*<\/title>/i, "Missing page title");
@@ -21,15 +37,15 @@ assertMatch(html, /<meta[^>]+name="google-site-verification"[^>]+content="[^"]+"
 
 const jsonLdScripts = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
 assert.ok(jsonLdScripts.length, "Missing JSON-LD");
-const graphs = jsonLdScripts.flatMap((match) => {
+const graphs: Node[] = jsonLdScripts.flatMap((match) => {
   const data = JSON.parse(match[1]);
   return data["@graph"] ?? [data];
 });
 for (const type of ["Person", "ProfilePage", "WebSite", "Service"]) {
   assert.ok(graphs.some((node) => node["@type"] === type && node["@id"]), `Missing structured data: ${type}`);
 }
-const profile = graphs.find(node => node["@type"] === "ProfilePage");
-const person = graphs.find(node => node["@type"] === "Person");
+const profile = graphs.find(node => node["@type"] === "ProfilePage")!;
+const person = graphs.find(node => node["@type"] === "Person")!;
 assert.equal(profile.mainEntity["@id"], person["@id"]);
 assert.equal(person.mainEntityOfPage["@id"], profile["@id"]);
 assert.equal(person.name, "Manikanta Sriram");
@@ -52,11 +68,11 @@ assert.equal(summary.split("\n")[0], `# ${person.name}`);
 assert.ok(summary.includes(person.description) && summary.includes(portrait.contentUrl));
 assert.deepEqual(person.sameAs.map(url => new URL(url).hostname), ["www.linkedin.com", "github.com", "www.instagram.com"]);
 for (const url of person.sameAs) {
-  const tag = html.match(/<a\s[^>]*>/g).find(a => a.includes(`href="${url}"`));
+  const tag = html.match(/<a\s[^>]*>/g)?.find(a => a.includes(`href="${url}"`));
   assert.ok(tag?.includes('rel="noopener noreferrer me"') && summary.includes(`(${url})`), `Inconsistent social link: ${url}`);
 }
 assert.ok(summary.includes(`(${person.url})`));
-const homeTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1];
+const homeTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] ?? "";
 for (const role of ["Frontend Developer", "React Developer", "Python Full Stack Developer", "Freelance Video Editor"]) {
   assert.ok(person.jobTitle.includes(role), `Missing portfolio role in JSON-LD: ${role}`);
 }
@@ -72,7 +88,7 @@ for (const work of profile.mentions) {
 }
 const ids = new Set(graphs.map((node) => node["@id"]));
 for (const node of graphs) {
-  for (const field of ["mainEntity", "isPartOf", "publisher", "author", "image", "about", "primaryImageOfPage"]) {
+  for (const field of ["mainEntity", "isPartOf", "publisher", "author", "image", "about", "primaryImageOfPage"] as const) {
     const ref = node[field]?.["@id"];
     if (ref) assert.ok(ids.has(ref), `Broken JSON-LD reference: ${field} -> ${ref}`);
   }
@@ -81,7 +97,7 @@ assertMatch(sitemap, /<loc>https?:\/\/[^<]+<\/loc>/, "Sitemap has no URLs");
 assertMatch(robots, /Sitemap:\s*https?:\/\/\S+\/sitemap\.xml/i, "Robots sitemap reference missing");
 assert.ok(existsSync(join(out, "og.png")), "Open Graph image missing from static output");
 
-const checkFiles = (folder, names) => {
+const checkFiles = (folder: string, names: string[]) => {
   assert.deepEqual(readdirSync(join(out, folder)).sort(), [...new Set(names)].sort(), `Unexpected files in ${folder}`);
 };
 checkFiles("skills", [...html.matchAll(/src="\/skills\/([\w-]+\.svg)"/g)].map(match => match[1]));
@@ -90,7 +106,7 @@ const sitemapUrls = [...sitemap.matchAll(/<loc>(https?:\/\/[^<]+)<\/loc>/g)].map
 assert.ok(sitemapUrls.length >= 1, "Sitemap missing homepage URL");
 const canonicalSet = new Set();
 const titles = new Set();
-const origin = new URL(robots.match(/Sitemap:\s*(\S+)/i)[1]).origin;
+const origin = new URL(robots.match(/Sitemap:\s*(\S+)/i)![1]).origin;
 assert.ok(sitemapUrls.some(url => url.href === origin + "/"));
 for (const [, src] of sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) {
   const image = new URL(src);
@@ -110,7 +126,7 @@ for (const url of sitemapUrls) {
   titles.add(title);
   assert.equal(page.match(/property="og:title" content="([^"]+)"/i)?.[1], title);
   assert.equal(page.match(/name="twitter:title" content="([^"]+)"/i)?.[1], title);
-  assert.equal(new URL(page.match(/property="og:url" content="([^"]+)"/i)?.[1]).href, url.href);
+  assert.equal(new URL(page.match(/property="og:url" content="([^"]+)"/i)?.[1] ?? "").href, url.href);
   if (url.pathname !== "/") {
     assert.ok(!page.includes('"@type":"ProfilePage"'), `Profile schema leaked onto ${url.href}`);
   }
@@ -125,13 +141,13 @@ for (const url of sitemapUrls) {
   assert.ok(existsSync(join(out, social.pathname)), `Missing social preview: ${social}`);
   assert.ok(!canonicalSet.has(canonical), `Duplicate canonical: ${canonical}`);
   canonicalSet.add(canonical);
-  for (const [label, pattern] of [
-    ["description", /<meta[^>]+name="description"[^>]+content="[^"]+"/i],
-    ["Open Graph title", /<meta[^>]+property="og:title"[^>]+content="[^"]+"/i],
-    ["Open Graph description", /<meta[^>]+property="og:description"[^>]+content="[^"]+"/i],
-    ["Open Graph image", /<meta[^>]+property="og:image"[^>]+content="[^"]+"/i],
-    ["Twitter card", /<meta[^>]+name="twitter:card"[^>]+content="summary_large_image"/i],
-  ]) assertMatch(page, pattern, `Missing ${label}: ${url.href}`);
+  for (const [label, pattern] of Object.entries({
+    "description": /<meta[^>]+name="description"[^>]+content="[^"]+"/i,
+    "Open Graph title": /<meta[^>]+property="og:title"[^>]+content="[^"]+"/i,
+    "Open Graph description": /<meta[^>]+property="og:description"[^>]+content="[^"]+"/i,
+    "Open Graph image": /<meta[^>]+property="og:image"[^>]+content="[^"]+"/i,
+    "Twitter card": /<meta[^>]+name="twitter:card"[^>]+content="summary_large_image"/i,
+  })) assertMatch(page, pattern, `Missing ${label}: ${url.href}`);
 }
 assertMatch(robots, /User-agent:\s*\*/i, "Robots.txt missing wildcard crawler rule");
 assertMatch(robots, /Allow:\s*\//i, "Robots.txt missing crawl allowance");

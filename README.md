@@ -81,8 +81,8 @@ Open [localhost:3000](http://localhost:3000). There is no database or API server
 | `npm start` | Serves `out/` at [127.0.0.1:4173](http://127.0.0.1:4173) with compression and the production headers, except HTTPS enforcement |
 | `npm run verify` | Runs type checks, lint and design token checks, then builds and checks the exported pages |
 | `npm test` | Runs the browser tests against `out/` |
-| `node scripts/measure-bundle.mjs` | Lists the largest JavaScript files and the total compressed size |
-| `node scripts/render-card.mjs` | Redraws the sharing cards |
+| `node scripts/measure-bundle.ts` | Lists the largest JavaScript files and the total compressed size |
+| `node scripts/render-card.ts` | Redraws the sharing cards |
 
 ## Project structure
 
@@ -100,7 +100,7 @@ lib/
 design/               Design rules and tokens
 docs/                 Architecture notes and README images
 public/               Resume, images, reels and icons
-scripts/              Build, preview and test scripts
+scripts/              Build, preview and test scripts (TypeScript, run directly by Node.js)
 ```
 
 ## Testing and quality checks
@@ -113,7 +113,7 @@ npm test
 
 Rebuild after changing source files, because the browser tests serve the files in `out/`.
 
-- **Browser tests.** [`scripts/check-browser.mjs`](scripts/check-browser.mjs) covers responsive layouts, keyboard navigation, touch controls, reduced motion, reel playback and the contact form in all three engines. Chromium also runs axe and checks the Content Security Policy on every exported page. Set `BROWSERS=chromium` to test one engine.
+- **Browser tests.** [`scripts/check-browser.ts`](scripts/check-browser.ts) covers responsive layouts, keyboard navigation, touch controls, reduced motion, reel playback and the contact form in all three engines. Chromium also runs axe and checks the Content Security Policy on every exported page. Set `BROWSERS=chromium` to test one engine.
 - **Contact form.** Tests intercept the Web3Forms request, so no mail is sent. Check inbox delivery by hand before a release.
 - **Lighthouse.** The [shared configuration](scripts/lighthouse.json) takes three samples per device. It requires at least 90 for performance and 100 for accessibility, best practices and SEO, with a median Largest Contentful Paint within 2.5 seconds.
 

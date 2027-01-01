@@ -32,7 +32,7 @@ jobs:
       - name: Check source, build and verify exported pages
         run: npm run verify
       - name: Check JavaScript bundle sizes
-        run: node scripts/measure-bundle.mjs
+        run: node scripts/measure-bundle.ts
       - name: Check keyboard navigation, responsive layouts and accessibility
         run: |
           npx playwright install --with-deps chromium firefox webkit
