@@ -1257,6 +1257,11 @@
     height: 100%;
     object-fit: cover;
   }
+  /* beside the text, the photo starts level with the top of the "About" heading:
+     lift it past the heading (1.24em, minus the gap above its capital letter), its comment line and the two margins */
+  @media (min-width: 720.02px) {
+    .portrait { margin-top: calc(var(--d2) * -1.025 - var(--fs-sm) * 1.5 - 28px); }
+  }
   @media (max-width: 720px) {
     .about {
       grid-template-columns: minmax(0, 1fr);

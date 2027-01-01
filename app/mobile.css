@@ -81,6 +81,9 @@
   @media (min-width: 390px) and (max-width: 600px) {
     .cmail wbr { display: none; }
   }
+  @media (pointer: coarse) {
+    .cmail a { padding-block: 12px; }
+  }
   @media (min-width: 390px) and (max-width: 400px) {
     .cmail a { font-size: 0.8125rem; }
   }
