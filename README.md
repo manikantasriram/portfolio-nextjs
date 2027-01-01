@@ -1,129 +1,163 @@
-# Manikanta Sriram — Developer Portfolio
+# Manikanta Sriram | Developer Portfolio
 
-A responsive developer portfolio built with **Next.js 16**, **React 19**, and **TypeScript**. The application uses static generation, data-driven sections, accessible UI components, and progressively enhanced scroll interactions.
+The source of [manikantasriram.vercel.app](https://manikantasriram.vercel.app/), my portfolio as a Frontend and Python Full Stack Developer. It is a static Next.js site styled like a code editor: every section is a file, work history reads as a `git log --graph`, and my video edits sit on a timeline you can play.
 
-**[Live website](https://manikantasriram.vercel.app/)** · **[GitHub profile](https://github.com/manikantasriram)** · **[LinkedIn](https://www.linkedin.com/in/manekanttasriram/)**
+**[Live site](https://manikantasriram.vercel.app/)** · **[Resume](https://manikantasriram.vercel.app/Manikanta_Sriram_Resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/manekanttasriram/)** · **[GitHub](https://github.com/manikantasriram)**
 
-## Quick start
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/home-light.webp">
+  <img src="docs/images/home-dark.webp" alt="Home page: the name Manikanta Sriram beside a code editor card, with buttons to download the resume and view projects" width="100%">
+</picture>
 
-Use Node.js 24 or newer with npm. The repository pins Node.js 26 in [`.nvmrc`](.nvmrc). The first build downloads the font files that Next.js serves locally.
+## Contents
 
-```bash
-git clone --branch develop https://github.com/manikantasriram/portfolio-nextjs.git
-cd portfolio-nextjs
-npm ci
-npm run dev
-```
+- [Highlights](#highlights)
+- [Projects featured](#projects-featured)
+- [Technology stack](#technology-stack)
+- [Quick start](#quick-start)
+- [Commands](#commands)
+- [Project structure](#project-structure)
+- [Testing and quality checks](#testing-and-quality-checks)
+- [Updating content](#updating-content)
+- [Configuration](#configuration)
+- [Branches and releases](#branches-and-releases)
+- [Documentation](#documentation)
+- [License](#license)
 
-Open [localhost:3000](http://localhost:3000). No database or local API server is required. For deployment checks, use the [static build and test sequence](#build-and-test).
+## Highlights
+
+- **Static and fast.** Every page is rendered at build time. Animation code, the 3D view and the videos load only when they are needed.
+- **Accessible.** Full keyboard support, visible focus, reduced-motion support and text contrast of at least 4.5:1 in both themes. Automated axe checks run with the browser tests.
+- **Works on any screen.** Layouts are tested at 22 widths from 320px to 2560px in Chromium, Firefox and WebKit.
+- **Reels on an editing timeline.** Six published edits play one at a time. Each clip is as wide as its reel is long, and the cuts and waveform come from the reel itself.
+- **Readable by search and AI tools.** Linked JSON-LD, a sitemap, canonical URLs, sharing cards and a plain-text profile at [`/llms.txt`](https://manikantasriram.vercel.app/llms.txt).
+- **Locked down.** A strict Content Security Policy with a hash for every inline script, plus HSTS and framing protection.
+
+<img src="docs/images/reels.webp" alt="Reels section: six video cards above an editing timeline with a colored clip and a green waveform for each reel" width="100%">
+
+<img src="docs/images/phones.webp" alt="Four phone screens: home, experience, projects and reels" width="100%">
+
+## Projects featured
+
+| Project | What it is | Built with | Links |
+| --- | --- | --- | --- |
+| **Strider** | A scrolling window manager for Windows | Rust, Win32, Tauri 2, React | [Website](https://striderwm.vercel.app) · [Code](https://github.com/manikantasriram/strider) |
+| **NexusFlow** | Multi-tenant SaaS for projects, tasks and documents | React, TypeScript, FastAPI, PostgreSQL, Redis | [Demo](https://nexusflow-manikanta.vercel.app) · [Code](https://github.com/manikantasriram/nexusflow) · [Case study](https://manikantasriram.vercel.app/work/nexusflow) |
+| **Hotel Rate & Booking Manager** | Bookings that never sell the same room twice | React, TypeScript, FastAPI, PostgreSQL, Docker | [Demo](https://hotel-booking-manager.vercel.app) · [Code](https://github.com/manikantasriram/hotel-booking-manager) · [Case study](https://manikantasriram.vercel.app/work/hotel-booking-manager) |
 
 ## Technology stack
 
 | Layer | Implementation |
 | --- | --- |
-| Framework | Next.js 16, App Router, static export |
+| Framework | Next.js 16 (App Router, static export) |
 | UI | React 19, TypeScript |
 | Styling | Tailwind CSS 4, custom CSS, design tokens |
-| Animation | CSS, GSAP and ScrollTrigger for page motion. React Three Fiber, Anime.js and Lottie for the optional editor view |
-| Assets | SVG icons, responsive WebP images, Next.js font integration |
-| Contact | Web3Forms |
+| Motion | CSS, GSAP and ScrollTrigger |
+| Optional 3D view | React Three Fiber, Anime.js, Lottie |
+| Contact form | Web3Forms |
+| Analytics | PostHog, on the production domain only |
+| Testing | Playwright, axe, Lighthouse CI |
 | Hosting | Vercel |
-| Observability | Vercel Analytics and Speed Insights |
-| Automation | GitHub Actions, Lighthouse CI |
 
-## Architecture
+## Quick start
 
-The application uses Next.js static export (`output: "export"` in `next.config.ts`). At build time, route content is rendered into the `out/` directory. Vercel serves the exported assets with the routing and HTTP headers configured in `vercel.json`.
+You need Node.js 24 or newer and npm. The repository pins Node.js 26 in [`.nvmrc`](.nvmrc).
 
-The home page is composed in `app/page.tsx` from section-level components. Portfolio content is maintained separately from presentation logic in `lib/content.ts`, while `lib/site.ts` contains shared site metadata and URLs.
+```bash
+git clone https://github.com/manikantasriram/portfolio-nextjs.git
+cd portfolio-nextjs
+npm ci
+npm run dev
+```
 
-Project filters and theme switching use client-side React state. Native anchors handle section jumps. At 860px and below, the [navigation sheet](components/nav.tsx) uses a native modal dialog with numbered links and a back-to-top shortcut. On touch screens up to 600px wide, [Motion](components/motion.tsx) keeps CSS section fades and loads [GSAP and ScrollTrigger](lib/scroll-scenes.ts) on first scroll for the About text, Experience timeline and marquee speed. The marquee loops in CSS independently. Larger screens and fine pointers also get [desktop effects](lib/motion-scenes.ts) after interaction. Reduced motion skips both modules.
+Open [localhost:3000](http://localhost:3000). There is no database or API server to set up. The first build downloads the font files that Next.js then serves locally.
 
-The [reels section](components/reel-studio.tsx) shows six published edits as cards, with one editing timeline underneath. On the timeline each clip is as wide as the reel is long, and the cut marks on its video track and the waveform on its audio track come from the reel itself. Clicking a card plays it and moves the playhead. Clicking anywhere on the timeline plays the matching card from that moment, and a second click pauses. While it is paused, moving a mouse over a card or clip shows that moment, from 12 frames a reel in `public/images/reels`. There is one `<video>` element, which sits over the chosen card, so two reels can't play at once, and nothing in `public/videos/reels` downloads until a visitor presses play. "Ask for a quote" starts the contact message from the services the visitor ticked.
+## Commands
 
-The hero editor has three files, switched with a keyboard-accessible tab list. It starts in code view. On fine-pointer devices, GSAP tracks the hovered code row unless reduced motion is enabled. Opening the cube control loads either `lib/orbit-three.tsx` (WebGL2 with on-demand rendering) or `lib/orbit-vector.ts` (SVG). Closing the view releases the renderer. See [interaction design](design/DESIGN.md#interaction-design) for motion preferences and keyboard behavior.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Exports the site to `out/` and adds the script hashes |
+| `npm start` | Serves `out/` at [127.0.0.1:4173](http://127.0.0.1:4173) with compression and the production headers, except HTTPS enforcement |
+| `npm run verify` | Runs type checks, lint and design token checks, then builds and checks the exported pages |
+| `npm test` | Runs the browser tests against `out/` |
+| `node scripts/measure-bundle.mjs` | Lists the largest JavaScript files and the total compressed size |
+| `node scripts/render-card.mjs` | Redraws the sharing cards |
 
-### Status bar
+## Project structure
 
-The [status bar](components/status-bar.tsx) shows the branch and commit that produced the build. Vercel supplies both; local builds read them from Git in `next.config.ts`.
+```text
+app/                  Routes, metadata and global styles
+  work/[slug]/        Case study pages
+  llms.txt/           Plain-text profile for AI tools
+components/           Page sections and interactive parts
+lib/
+  content.ts          Experience, projects, skills and reels
+  case-studies.ts     Case study text
+  site.ts             Name, links, SEO defaults and section order
+  motion-scenes.ts    Desktop motion
+  scroll-scenes.ts    Scroll motion for phones
+design/               Design rules and tokens
+docs/                 Architecture notes and README images
+public/               Resume, images, reels and icons
+scripts/              Build, preview and test scripts
+```
 
-### Routes and data flow
-
-| URL | Entry point | Responsibility |
-| --- | --- | --- |
-| `/` | [app/page.tsx](app/page.tsx) | Composes the portfolio sections and renders [JSON-LD](components/json-ld.tsx) |
-| `/work/nexusflow`, `/work/hotel-booking-manager` | [app/work/[slug]/page.tsx](app/work/%5Bslug%5D/page.tsx) | Case studies, written in [lib/case-studies.ts](lib/case-studies.ts) |
-| `/llms.txt` | [Text profile](app/llms.txt/route.ts) | Builds a structured public summary (roles, skills, experience, projects, video editing, education, FAQs and social links) for AI and answer engines |
-| `/sitemap.xml`, `/robots.txt` | [Sitemap](app/sitemap.ts) and [robots](app/robots.ts) | Publish canonical routes, `lastmod` timestamps, and standard + AI crawler directives |
-
-[Root layout](app/layout.tsx) configures Plus Jakarta Sans for headings and body copy and JetBrains Mono for code, tags, metadata and the marquee. [Shared site configuration](lib/site.ts) supplies the section order, navigation labels, profile URLs and SEO defaults. [Portfolio data](lib/content.ts) supplies the content rendered by the section components.
-
-### Search and link previews
-
-The [homepage graph](components/json-ld.tsx) connects the `Person` (with `hasOccupation` and `knowsAbout`), `ProfilePage`, `WebSite`, `Service` (freelance video & motion editing), and `ImageObject` to a single identity, reinforced by `rel="me"` GitHub, LinkedIn, and Instagram (`@manikantasriram.mov`) links, plus `<link rel="alternate" type="text/plain" href="/llms.txt">`. The full-size portrait is listed in the image sitemap, while the browser chooses an appropriate resolution for the About section. Run `node scripts/check-seo.mjs` after building to verify the exported HTML, linked accounts, image dimensions, plain-text profile and canonical URLs.
-
-To refresh the 1200 × 630 sharing card, install Playwright Chromium and run `npm run build`, then `node scripts/render-card.mjs`. The script also renders one card per case study in `public/images/work/`. Review the images and rebuild before publishing.
-
-The [IndexNow route](app/indexnow.txt/route.ts) exports a public ownership key for this host. Use the absolute production URL of `/indexnow.txt` as the key location. Read the current key from production each time, as the build rotates it. Submit only changed canonical URLs after verifying the live deployment. Deployment alone does not submit URLs.
-
-## Build and test
-
-Run these commands from the repository root. Rebuild after source changes because the browser tests serve files from `out/` on an ephemeral port.
+## Testing and quality checks
 
 ```bash
 npm run verify
 npx playwright install chromium firefox webkit
 npm test
-node scripts/measure-bundle.mjs
 ```
 
-- **Verification** — `npm run verify` checks types, lint and design tokens, builds the static site, then validates metadata, image variants and skill icons against the exported pages.
-- **Static preview** — Run `npm start` and open [127.0.0.1:4173](http://127.0.0.1:4173). The [preview server](scripts/preview.mjs) uses compression and production headers with HTTPS enforcement omitted for local HTTP.
-- **Browser coverage** — [Playwright](scripts/check-browser.mjs) exercises 18 viewport widths, keyboard navigation, touch controls, reduced motion and mocked form submissions. It also checks that choosing a reel replaces the previous player. Chromium also runs axe accessibility checks and checks the script policy on exported pages. Set `BROWSERS=chromium` to test one engine.
-- **Bundle analysis** — The bundle script prints the ten largest chunks and total gzip size, including deferred code. It writes no report files. Use the network panel to measure what a visitor actually downloads.
+Rebuild after changing source files, because the browser tests serve the files in `out/`.
+
+- **Browser tests.** [`scripts/check-browser.mjs`](scripts/check-browser.mjs) covers responsive layouts, keyboard navigation, touch controls, reduced motion, reel playback and the contact form in all three engines. Chromium also runs axe and checks the Content Security Policy on every exported page. Set `BROWSERS=chromium` to test one engine.
+- **Contact form.** Tests intercept the Web3Forms request, so no mail is sent. Check inbox delivery by hand before a release.
+- **Lighthouse.** The [shared configuration](scripts/lighthouse.json) takes three samples per device. It requires at least 90 for performance and 100 for accessibility, best practices and SEO, with a median Largest Contentful Paint within 2.5 seconds.
 
 ## Updating content
 
 | Change | Location |
 | --- | --- |
-| Profile, experience, projects, skills and video editing services | `lib/content.ts` |
-| Site URLs, resume reference and shared identity | `lib/site.ts` |
+| Experience, projects, skills and reels | `lib/content.ts` |
+| Name, links, SEO defaults and section order | `lib/site.ts` |
 | Case studies | `lib/case-studies.ts` |
-| Page section composition | `app/page.tsx` |
-| Layout, spacing, colors and themes | `app/globals.css` (shared), `app/sections.css` (hero, projects, contact), `app/reels.css` (reels), `app/mobile.css` (phones and touch), `app/status-bar.css`, `app/work/case-study.css`, `design/tokens.json` |
-| Resume PDF | `public/Manikanta_Sriram_Resume.pdf` |
-| Deployment headers and cache behavior | `vercel.json` |
+| Page composition | `app/page.tsx` |
+| Shared layout, color and themes | `app/globals.css`, `design/tokens.json` |
+| Section styles | `app/sections.css`, `app/reels.css`, `app/mobile.css`, `app/status-bar.css`, `app/work/case-study.css` |
+| Resume | `public/Manikanta_Sriram_Resume.pdf` |
+| Headers, redirects and caching | `vercel.json` |
 
-### Build configuration
+## Configuration
+
+Every variable is optional.
 
 | Variable | Behavior |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Overrides the canonical origin. Defaults to the Vercel production domain or the public portfolio URL in [next.config.ts](next.config.ts). |
-| `ENABLE_METRICS` | Set to `1` to include Analytics and Speed Insights when `VERCEL_ENV=production`. |
-| `VERCEL_PREVIEW_FEEDBACK_ENABLED` | Set to `0` on the Vercel Preview environment scoped to `develop` to disable toolbar injection. |
+| `NEXT_PUBLIC_SITE_URL` | Overrides the canonical origin. The default is the Vercel production domain, or the public portfolio URL outside Vercel. |
+| `ENABLE_METRICS` | Set to `1` to include Vercel Analytics and Speed Insights in production builds. |
+| `VERCEL_PREVIEW_FEEDBACK_ENABLED` | Set to `0` in Vercel's Preview environment to keep the [feedback toolbar](https://vercel.com/docs/vercel-toolbar/managing-toolbar#enable-or-disable-the-toolbar-for-a-specific-branch) out of previews. |
 
-Keep the Google verification file in `public/` and its rewrite in [vercel.json](vercel.json) synchronized.
+## Branches and releases
 
-## Branching and release workflow
+| Branch | Purpose |
+| --- | --- |
+| `develop` | Daily work. Vercel builds a preview for each push. |
+| `main` | Production. Vercel deploys each push to the live site. |
 
-Work on `develop` and promote validated changes to `main` for the production Vercel deployment.
+[CI](.github/workflows/ci.yml) is set up for pushes and pull requests to both branches. It installs the locked dependencies, builds once, and runs the checks and browser tests against that build. Lighthouse also runs on pushes to `develop` and on manual runs.
 
-[CI](.github/workflows/ci.yml) runs on pushes and pull requests to both branches. Each run installs locked dependencies, builds once, checks the export and runs the browser suite against that same build. Pushes to `develop` and manual runs also audit mobile and desktop in Chrome. The [shared Lighthouse configuration](scripts/lighthouse.json) requires three samples per device, a performance score of at least 90 and scores of 100 for accessibility, best practices and SEO. Median Largest Contentful Paint must stay within 2.5 seconds.
+After a release, confirm the deployed commit, the canonical URL, the resume download and reel playback, and check the browser console for blocked resources.
 
-Review failures in the Actions log. Lighthouse output stays on the temporary runner. Generated reports and browser test output are ignored locally. CI and Vercel can run concurrently, so verify both statuses for the release commit.
+## Documentation
 
-The browser tests intercept Web3Forms requests to exercise validation, retries, success and cooldown without sending mail. Verify inbox delivery separately before release.
-
-### Security and privacy
-
-- `npm run build` runs `scripts/secure-export.mjs` after Next.js exports the site. Each page receives a second Content Security Policy allowing its generated inline scripts by SHA-256 hash. Both the response header and the page policy apply. Serve the exported HTML without rewriting script contents.
-- `vercel.json` blocks framing, native form posts and cross-origin referrers. The React form sends the submitted name, email and message to Web3Forms over HTTPS. It rejects redirects and omits credentials. The recipient key is public. The honeypot and cooldown are browser safeguards. Provider-side abuse protection must be configured separately.
-- Storage is limited by the application to the theme preference. Vercel Analytics and Speed Insights are disabled by default. Only a production build with `ENABLE_METRICS=1` includes them.
-
-The site restricts third-party scripts. To keep the injected feedback toolbar out of `develop` previews, set `VERCEL_PREVIEW_FEEDBACK_ENABLED=0` in Vercel's Preview environment for the `develop` branch and redeploy. Existing preview URLs retain their original setting. See [Vercel's branch configuration](https://vercel.com/docs/vercel-toolbar/managing-toolbar#enable-or-disable-the-toolbar-for-a-specific-branch).
-
-After deployment, confirm the deployed commit, canonical URL, résumé download, mobile marquee and Instagram playback in the reels section. Check the browser console for blocked resources. A passing local audit does not verify the hosted response headers.
+- [Architecture](docs/ARCHITECTURE.md): routes, motion, the reels timeline, search metadata, security and privacy
+- [Design](design/DESIGN.md): color, typography, spacing, components and interaction rules
 
 ## License
 
-Copyright © 2026 Manikanta Sriram. All rights reserved. The repository is available for inspection and technical evaluation. See [LICENSE](LICENSE) for reuse restrictions and third-party terms.
+Copyright © 2027 Manikanta Sriram. All rights reserved.
+
+This repository is public for viewing and technical evaluation. It is not open source. See [LICENSE](LICENSE) for reuse restrictions and third-party terms.

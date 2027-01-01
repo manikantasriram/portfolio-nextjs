@@ -1,6 +1,14 @@
 {
   "name": "portfolio",
   "version": "0.1.0",
+  "description": "Developer portfolio of Manikanta Sriram, built with Next.js, React and TypeScript",
+  "author": "Manikanta Sriram (https://manikantasriram.vercel.app)",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://manikantasriram.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manikantasriram/portfolio-nextjs.git"
+  },
   "private": true,
   "scripts": {
     "predev": "npm run photos",

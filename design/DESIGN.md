@@ -54,7 +54,7 @@ Display sizes are fluid (`clamp`), so the larger number is the desktop size.
 
 ## Spacing and shape
 
-- The reels are one editing workspace: details, monitor and offer in three columns from 1000px, two from 720px, stacked below that, with the timeline underneath. On phones the timeline sits right under the monitor and scrolls sideways. The chosen clip gets an `--acc` title and border, and the playhead is `--k`.
+- The reels are one editing workspace: six cards in a row (swiped sideways on small screens), the timeline under them, then the details and the offer. V1 and A1 are the same height. Each clip has its own `--tone`, shared with its card; the chosen one turns bright in dark mode and deeper in light mode. Waveforms stay green.
 - The marquee is 36px high with a 44px pause target.
 - The page column is 1320px wide on laptops and 90% of the screen on larger monitors, up to 1760px.
 - Sections have 44 to 80px of padding top and bottom.
