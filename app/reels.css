@@ -31,7 +31,7 @@
     gap: 4px;
     padding: 4px clamp(18px, 2.6vw, 40px) 4px calc(clamp(18px, 2.6vw, 40px) - 12px);
     border-top: 1px solid var(--line);
-    font: var(--fs-xs) / 1.4 var(--f-mono);
+    font: 500 var(--fs-xs) / 1.4 var(--f-body);
     color: var(--mute);
     background: color-mix(in srgb, var(--ink) 3%, var(--surface));
   }
@@ -53,7 +53,7 @@
     font-variant-numeric: tabular-nums;
     color: var(--mute);
   }
-  .studio-clock b { font-weight: 500; color: var(--ink); }
+  .studio-clock b { font-size: 1rem; font-weight: 700; color: var(--ink); }
 
   .studio-main {
     border-top: 1px solid var(--line);
@@ -111,6 +111,24 @@
     text-underline-offset: 4px;
   }
 
+  /* every edit has its own color, like the clip labels in Premiere Pro. Its card uses it too. */
+  :is(.reel, .clips li):nth-child(1) { --tone: #4fa3e0; }
+  :is(.reel, .clips li):nth-child(2) { --tone: #f0a04b; }
+  :is(.reel, .clips li):nth-child(3) { --tone: #a08bf0; }
+  :is(.reel, .clips li):nth-child(4) { --tone: #ee7fa6; }
+  :is(.reel, .clips li):nth-child(5) { --tone: #3fc1b0; }
+  :is(.reel, .clips li):nth-child(6) { --tone: #d9c24a; }
+  .reel, .clips li {
+    --clip: color-mix(in srgb, var(--tone) 38%, #fff);
+    --clip-text: color-mix(in srgb, var(--tone) 28%, #000);
+    --clip-on: color-mix(in srgb, var(--tone) 54%, #000);
+  }
+  [data-theme="dark"] :is(.reel, .clips li) {
+    --clip: color-mix(in srgb, var(--tone) 42%, #0a0a0c);
+    --clip-text: color-mix(in srgb, var(--tone) 14%, #fff);
+    --clip-on: var(--tone);
+  }
+
   /* the cards: one row, which scrolls sideways when six don't fit */
   .reel-rail {
     --gut: clamp(16px, 1.3vw, 24px);
@@ -140,7 +158,7 @@
   .reel:nth-child(5) { grid-column: 5; }
   .reel:nth-child(6) { grid-column: 6; }
   .reel + .reel { box-shadow: -1px 0 var(--line); }
-  .reel[data-active="true"] { background: color-mix(in srgb, var(--acc) 7%, transparent); }
+  .reel[data-active="true"] { background: color-mix(in srgb, var(--tone) 9%, transparent); }
   .monitor, .reel-player {
     aspect-ratio: 9 / 16;
     margin-top: var(--gut);
@@ -153,7 +171,7 @@
     box-shadow: 0 0 0 1px var(--line), 0 32px 48px -36px var(--odrop);
     transition: box-shadow 0.3s;
   }
-  .reel[data-active="true"] .monitor { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--acc); }
+  .reel[data-active="true"] .monitor { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--clip-on); }
   .monitor img { width: 100%; height: 100%; object-fit: cover; }
   /* the one video, over the card that is playing and under that card's button */
   .reel-player {
@@ -213,7 +231,7 @@
   .reel-meta b {
     margin-right: 8px;
     font-weight: 500;
-    color: color-mix(in srgb, var(--acc) 80%, var(--ink));
+    color: var(--clip-on);
   }
   .reel-text h4 {
     margin-top: 6px;
@@ -280,18 +298,10 @@
      clip is as wide as it is long */
   .timeline {
     --row: 32px; /* both tracks are the same height */
-    --clip: #cdc4f5;
-    --clip-on: #6a55cf;
-    --clip-text: #2a2057;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     padding: 0 0 18px clamp(18px, 2.6vw, 40px);
     background: color-mix(in srgb, var(--ink) 3%, var(--surface));
-  }
-  [data-theme="dark"] .timeline {
-    --clip: #453b78;
-    --clip-on: #b3a4ff;
-    --clip-text: #ebe7ff;
   }
   .track-heads {
     display: grid;
@@ -306,7 +316,7 @@
     height: var(--row);
     border: 1px solid var(--line);
     border-radius: 4px;
-    font: 500 0.75rem / 1 var(--f-mono);
+    font: 700 0.75rem / 1 var(--f-body);
     color: var(--mute);
     background: var(--bg);
   }
@@ -331,7 +341,8 @@
     position: absolute;
     top: 6px;
     padding-left: 5px;
-    font: 0.75rem / 1 var(--f-mono);
+    font: 500 0.75rem / 1 var(--f-body);
+    font-variant-numeric: tabular-nums;
     color: var(--mute);
   }
   .clips {
@@ -383,7 +394,8 @@
     overflow: hidden;
     min-width: 0;
     padding: 0 8px;
-    font: 500 0.75rem / var(--row) var(--f-mono);
+    font: 700 0.8125rem / var(--row) var(--f-body);
+    letter-spacing: -0.01em;
     white-space: nowrap;
     text-overflow: ellipsis;
     background-color: var(--clip);
@@ -394,7 +406,8 @@
     padding: 0 3px;
     border: 1px solid currentColor;
     border-radius: 3px;
-    font-weight: 500;
+    font-size: 0.75rem;
+    font-weight: 600;
     font-style: italic;
   }
   @container (max-width: 130px) {
