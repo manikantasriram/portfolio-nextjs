@@ -81,6 +81,36 @@ export const experience: Role[] = [
     ],
   },
   {
+    company: "Gadgetbytes",
+    website: "https://www.instagram.com/gadgetbytes/",
+    location: "Hyderabad, India",
+    title: "Freelance Video & Motion Editor",
+    dates: "Nov 2022 – Jun 2025",
+    ref: "freelance",
+    commits: [
+      {
+        hash: "9d4e2a1",
+        type: "feat",
+        text: "Edited short-form tech videos for the Gadgetbytes Instagram page for over two years, from raw footage to the published cut.",
+      },
+      {
+        hash: "4b7c3e8",
+        type: "feat",
+        text: "Cut, paced and sequenced footage in Adobe Premiere Pro so every video stays tight and easy to follow.",
+      },
+      {
+        hash: "c82f1d6",
+        type: "feat",
+        text: "Designed motion graphics and animated titles in Adobe After Effects.",
+      },
+      {
+        hash: "1e5a9b0",
+        type: "feat",
+        text: "Designed cover and thumbnail graphics in Adobe Photoshop.",
+      },
+    ],
+  },
+  {
     company: "Ascent Business Technology",
     entity: "Kinolve Software India Pvt Ltd",
     website: "https://www.ascentbusiness.com/",
@@ -113,36 +143,6 @@ export const experience: Role[] = [
         hash: "3e90b6c",
         type: "feat",
         text: "Handed over developer-ready designs and worked with UI engineers to keep the build consistent with them.",
-      },
-    ],
-  },
-  {
-    company: "Gadgetbytes",
-    website: "https://www.instagram.com/gadgetbytes/",
-    location: "Hyderabad, India",
-    title: "Freelance Video & Motion Editor",
-    dates: "Feb 2022 – Apr 2024",
-    ref: "freelance",
-    commits: [
-      {
-        hash: "9d4e2a1",
-        type: "feat",
-        text: "Edited short-form tech videos for the Gadgetbytes Instagram page for over two years, from raw footage to the published cut.",
-      },
-      {
-        hash: "4b7c3e8",
-        type: "feat",
-        text: "Cut, paced and sequenced footage in Adobe Premiere Pro so every video stays tight and easy to follow.",
-      },
-      {
-        hash: "c82f1d6",
-        type: "feat",
-        text: "Designed motion graphics and animated titles in Adobe After Effects.",
-      },
-      {
-        hash: "1e5a9b0",
-        type: "feat",
-        text: "Designed cover and thumbnail graphics in Adobe Photoshop.",
       },
     ],
   },
@@ -464,10 +464,10 @@ export const videoEditing = {
   clientHighlight: {
     name: "Gadgetbytes",
     role: "Freelance Video & Motion Editor",
-    dates: "Feb 2022 – Apr 2024",
+    dates: "Nov 2022 – Jun 2025",
     handle: "gadgetbytes",
     url: "https://www.instagram.com/gadgetbytes/",
-    summary: "Two years of short-form tech videos. I did the cut, the motion graphics and the covers.",
+    summary: "More than two years of short-form tech videos. I did the cut, the motion graphics and the covers.",
   },
   services: [
     {
