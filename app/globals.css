@@ -938,14 +938,6 @@
     .cta .btn.icon {
       flex: none;
     }
-    /* Contact: Resume and the two icon buttons share one row, all 48px tall */
-    .contact .cta {
-      flex-wrap: nowrap;
-    }
-    .contact .cta .btn.main {
-      flex: 1 1 0;
-      min-width: 0;
-    }
     .cta .btn.icon + .btn:not(.icon) {
       flex: 1 1 0;
     }
@@ -3043,32 +3035,6 @@
       animation-duration: 2.4s;
     }
   }
-  /* the address plus a small copy button */
-  .cmail {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 8px;
-    margin-top: 16px;
-    font-size: var(--fs-sm);
-    color: var(--mute);
-  }
-  /* address + copy button: one group that never wraps apart */
-  .cmail-addr {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
-  .cmail a {
-    color: var(--acc);
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    overflow-wrap: break-word; /* breaks at the @ first */
-    min-width: 0;
-  }
   .copy-ic {
     position: relative;
     flex: none; /* never squeezed below its touch size */
@@ -3135,36 +3101,12 @@
     }
   }
 
-  /* "Download resume" becomes "Resume" on phones, so the button never wraps beside the icon buttons;
-     the long label stays for screen readers */
-  .lbl-short {
-    display: none;
-  }
-  @media (max-width: 420px) {
-    .lbl-long {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-    .lbl-short {
-      display: inline;
-    }
-  }
-
-  /* Contact form: a card like the project cards; labels above fields, 48px tall inputs */
+  /* Contact form: labels above fields, 48px tall inputs; the card around it is .contact */
   .cform {
     display: grid;
+    align-content: start;
     gap: 16px;
-    max-width: 720px;
-    margin-top: 32px;
-    padding: clamp(24px, 4vw, 32px);
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    background: var(--surface);
-    box-shadow: 0 30px 60px -40px var(--odrop);
+    padding: clamp(24px, 3vw, 40px);
   }
   .cform-title {
     font-size: clamp(1.25rem, 1vw + 1rem, 1.5rem);

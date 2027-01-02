@@ -261,26 +261,78 @@
   @keyframes vz-out-b { 0%, 64% { opacity: 0; } 68%, 100% { opacity: 1; } }
   @keyframes vz-lock { 0%, 20% { opacity: 0.25; } 24%, 100% { opacity: 1; } }
 
-  /* contact: email and links on one line, above a form as wide as the section */
-  .contact-bar {
+  /* contact: one card, with the links on the left and the form on the right */
+  .contact {
+    display: grid;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: 0 30px 60px -40px var(--odrop);
+  }
+  .clinks { --px: clamp(16px, 3vw, 40px); --ic: 48px; --gap: 16px; display: grid; border-bottom: 1px solid var(--line); }
+  .clinks li {
+    position: relative; /* the link below covers the whole row */
     display: flex;
-    flex-wrap: wrap;
+    container-type: inline-size;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px 32px;
+    gap: var(--gap);
+    min-width: 0;
+    min-height: 76px;
+    padding: 12px var(--px);
   }
-  .contact .cmail { margin-top: 0; gap: 4px 16px; }
-  .contact .cta { margin-top: 0; }
-  .contact .cform { max-width: none; margin-top: 24px; }
-  @media (max-width: 600px) {
-    .contact .cta { flex: 1 0 100%; }
+  .clinks li + li { border-top: 1px solid var(--line); }
+  .clinks li:first-child { border-top-left-radius: 23px; }
+  .clink-ic {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--ic);
+    height: var(--ic);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    color: var(--acc);
+    background: var(--bg);
   }
-  @media (min-width: 900px) {
-    /* name and email on the left, the message beside them at the same height */
-    .contact .cform { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: clamp(24px, 3vw, 48px); }
-    .contact :is(.cform-title, .cf-note, .cf-foot) { grid-column: 1 / -1; }
-    .contact .cf-row { grid-template-columns: minmax(0, 1fr); align-content: start; }
-    .contact .cform > .cf-field { grid-template-rows: auto minmax(132px, 1fr); }
-    .contact .cform > .cf-field textarea { height: 0; min-height: 100%; }
+  .clink-ic svg { width: 20px; height: 20px; }
+  .clinks a {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink);
+  }
+  .clinks a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .clinks a > span:first-child {
+    display: block;
+    font: var(--fs-xs) / 1.5 var(--f-mono);
+    color: var(--mute);
+  }
+  .clinks b { display: block; font-size: var(--fs-md); font-weight: 600; line-height: 1.35; overflow-wrap: break-word; }
+  /* the address shrinks a little to stay on one line beside its copy button (it is about 15.5em wide) */
+  .clinks .cmail b { font-size: clamp(0.8125rem, calc((100cqw - var(--ic) - 2 * var(--gap) - 44px) / 15.5), var(--fs-md)); }
+  .clinks a:focus-visible { outline: none; }
+  .clinks a:focus-visible::after { outline: 2px solid var(--acc); outline-offset: -4px; border-radius: 20px; }
+  .clinks .copy-ic { z-index: 1; }
+  .clink-go { flex: none; width: 20px; height: 20px; margin-right: 8px; color: var(--mute); }
+  .clinks li, .clink-ic, .clink-go { transition: color 0.2s, background-color 0.2s, border-color 0.2s; }
+  @media (hover: hover) and (pointer: fine) {
+    .clinks li:hover { background: color-mix(in srgb, var(--acc) 7%, transparent); }
+    .clinks li:hover .clink-ic { border-color: var(--acc); }
+    .clinks li:hover .clink-go { color: var(--acc); }
+  }
+  .contact .cf-field textarea { min-height: 200px; }
+  @media (max-width: 480px) {
+    .clinks { --px: 14px; --ic: 40px; --gap: 10px; }
+    .clinks b { font-size: var(--fs-sm); }
+  }
+  @media (min-width: 820px) and (max-width: 999.98px) {
+    /* tablets: two by two above the form */
+    .clinks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .clinks li:nth-child(2) { border-top: 0; border-top-right-radius: 23px; }
+    .clinks li:nth-child(odd) { border-right: 1px solid var(--line); }
+  }
+  @media (min-width: 1000px) {
+    .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+    /* the four rows share the height of the form, so both sides end together */
+    .clinks { grid-auto-rows: 1fr; border: 0; border-right: 1px solid var(--line); }
+    .clinks li:last-child { border-bottom-left-radius: 23px; }
   }
 }
