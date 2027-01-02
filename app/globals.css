@@ -3043,14 +3043,7 @@
       animation-duration: 2.4s;
     }
   }
-  .contact .kick {
-    margin-bottom: 8px;
-  }
-  .contact .cta {
-    margin-top: 32px;
-  }
-
-  /* "Prefer email?" line under the form: the address plus a small copy button */
+  /* the address plus a small copy button */
   .cmail {
     display: flex;
     flex-wrap: wrap;

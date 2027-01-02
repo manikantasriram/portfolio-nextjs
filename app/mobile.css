@@ -74,9 +74,6 @@
     .plinks a:last-child { grid-column: 1 / -1; }
     .spot-note { gap: 0 24px; margin-top: 10px; }
     .fpart .pstack { padding-bottom: 8px; }
-
-    /* Contact: the address fits on one line from 390px */
-    .facts > div { grid-template-columns: 4.6em minmax(0, 1fr); gap: 8px; }
   }
   @media (min-width: 390px) and (max-width: 600px) {
     .cmail wbr { display: none; }

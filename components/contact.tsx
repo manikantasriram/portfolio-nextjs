@@ -8,22 +8,17 @@ export function Contact() {
   const [user, domain] = site.email.split("@");
   return (
     <div className="contact">
-      <div className="contact-side">
-        <p className="kick" data-reveal="" aria-hidden="true">
-          <b>$</b>mail
-        </p>
-        <dl className="facts" data-reveal="">
-          <div>
-            <dt>email</dt>
-            {/* the address and its copy button are one group, so they never wrap apart */}
-            <dd className="cmail">
-              <span className="cmail-addr">
-                <a href={`mailto:${site.email}`}>{user}@<wbr />{domain}</a>
-                <CopyEmail email={site.email} compact />
-              </span>
-            </dd>
-          </div>
-        </dl>
+      <div className="contact-bar">
+        <div className="cmail" data-reveal="">
+          <span className="kick" aria-hidden="true">
+            <b>$</b>mail
+          </span>
+          {/* the address and its copy button are one group, so they never wrap apart */}
+          <span className="cmail-addr">
+            <a href={`mailto:${site.email}`}>{user}@<wbr />{domain}</a>
+            <CopyEmail email={site.email} compact />
+          </span>
+        </div>
 
         <div className="cta" data-stagger="">
           <a className="btn main" href={site.resume} download={site.resumeFile} data-item="" data-magnetic="">
