@@ -2,7 +2,6 @@ import { Download } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
 import { ContactForm } from "@/components/contact-form";
 import { CopyEmail } from "@/components/copy-email";
-import { contact } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export function Contact() {
@@ -13,17 +12,7 @@ export function Contact() {
         <p className="kick" data-reveal="" aria-hidden="true">
           <b>$</b>mail
         </p>
-        <div className="big-mask" data-scene="email">
-          <h3 className="ctitle">Open to hire. Joining immediately.</h3>
-        </div>
-
         <dl className="facts" data-reveal="">
-          {contact.facts.map((fact) => (
-            <div key={fact.label}>
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))}
           <div>
             <dt>email</dt>
             {/* the address and its copy button are one group, so they never wrap apart */}

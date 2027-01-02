@@ -12,11 +12,6 @@ export const about = {
 
 export const contact = {
   availability: "open to Frontend, React and Python Full Stack roles · Hyderabad or remote · immediate joiner",
-  facts: [
-    { label: "roles", value: "Frontend, React, Python Full Stack" },
-    { label: "freelance", value: "Video edits and motion graphics" },
-    { label: "where", value: "Hyderabad or remote" },
-  ],
 } as const;
 
 export type CommitType = "feat" | "perf" | "fix" | "docs";

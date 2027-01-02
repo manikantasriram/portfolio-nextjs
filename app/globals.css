@@ -3046,21 +3046,10 @@
   .contact .kick {
     margin-bottom: 8px;
   }
-  .big-mask {
-    overflow: hidden;
-    padding-bottom: 0.1em;
-  }
   .contact .cta {
     margin-top: 32px;
   }
 
-  /* Contact headline (replaces the giant address; the form is the main action) */
-  .ctitle {
-    font: 700 clamp(2rem, 3.4vw + 1rem, 3.5rem) / 1.2 var(--f-head);
-    letter-spacing: var(--tracking-display);
-    text-wrap: balance;
-    max-width: 18ch;
-  }
   /* "Prefer email?" line under the form: the address plus a small copy button */
   .cmail {
     display: flex;
@@ -3506,7 +3495,6 @@
   html[data-js] .sh > *,
   html[data-js] [data-scene="project"],
   html[data-js] [data-scene="portrait"],
-  html[data-js] [data-scene="email"],
   html[data-js] [data-scene="edu"],
   html[data-js] [data-scene="approach"] {
     opacity: 0;
@@ -3514,7 +3502,6 @@
   html[data-js] .sh.in > *,
   html[data-js] [data-scene="project"].in,
   html[data-js] [data-scene="portrait"].in,
-  html[data-js] [data-scene="email"].in,
   html[data-js] [data-scene="edu"].in,
   html[data-js] [data-scene="approach"].in {
     opacity: 1;

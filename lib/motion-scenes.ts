@@ -189,44 +189,7 @@ const enterScenes = {
       },
     );
   },
-
-  /**
-   * Contact email: a quick, quiet rise out of its mask with a short fade (about half a second), then its
-   * letters ripple up under the cursor (fine pointers only).
-   */
-  email(mask: HTMLElement) {
-    const email = mask.querySelector<HTMLElement>(".ctitle");
-    gsap.set(mask, { opacity: 1 });
-    if (!email) return;
-    gsap.fromTo(
-      email,
-      { yPercent: 60, opacity: 0 },
-      { yPercent: 0, opacity: 1, duration: 0.55, ease: "power3.out", onComplete: () => ripple(email) },
-    );
-  },
 };
-
-/** Letters lift towards the cursor and settle when it leaves. Splits into spans because it's a link. */
-function ripple(el: HTMLElement) {
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const split = SplitText.create(el, { type: "chars", tag: "span" });
-  const chars = split.chars as HTMLElement[];
-  const lifts = chars.map((c) => gsap.quickTo(c, "y", { duration: 0.45, ease: "power3.out" }));
-  const controller = new AbortController();
-  const reach = 110;
-  el.addEventListener("pointermove", (e) => {
-    chars.forEach((c, i) => {
-      const r = c.getBoundingClientRect();
-      const d = Math.abs(e.clientX - (r.left + r.width / 2));
-      lifts[i](-Math.max(0, 1 - d / reach) * 0.22 * r.height);
-    });
-  }, { signal: controller.signal });
-  el.addEventListener("pointerleave", () => lifts.forEach((lift) => lift(0)), { signal: controller.signal });
-  cleanup.add(() => {
-    controller.abort();
-    split.revert();
-  });
-}
 
 function enter(scene: keyof typeof enterScenes, el: HTMLElement) {
   enterScenes[scene](el);

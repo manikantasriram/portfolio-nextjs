@@ -47,6 +47,11 @@
   .transport button:focus-visible { outline: 2px solid var(--acc); outline-offset: -3px; }
   .transport svg { width: 18px; height: 18px; }
   .transport-hint { margin-left: auto; text-align: right; }
+  @media (max-width: 560px) {
+    /* phones: the hint gets its own line under the controls, instead of squeezing in beside them */
+    .transport { flex-wrap: wrap; row-gap: 0; }
+    .transport-hint { flex: 1 0 100%; margin: 0; padding: 0 0 10px 12px; text-align: left; }
+  }
   .studio-clock {
     margin-left: 6px;
     white-space: nowrap;
